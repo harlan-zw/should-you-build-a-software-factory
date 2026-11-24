@@ -17,13 +17,13 @@ const agentTools = [
 ]
 
 defineSlide({
-  title: 'Signals in, checked PRs out',
+  title: 'Problems in, merge-ready PRs out',
   layout: 'center',
   chapter: 'Why I built it',
   loop: 'factory',
   notes: `0:25 → 0:45
 
-Point down the inputs, then across to Hogwild and the checked PR.
+Point down the inputs, then across to Hogwild and the merge-ready PR.
 
 Say
 GitHub issues and PRs are one input. The rest come from scheduled checks: site health, Sentry errors, failing CI, and dependency updates. Hogwild runs the factory and CI. Codex, Claude Code, and GLM handle the work. I decide what ships.
@@ -34,7 +34,7 @@ EVIDENCE.md E14–E16. Routine names from the Harlan GitHub Agent configuration.
 </script>
 
 <template>
-  <ol class="factory" aria-label="GitHub, site health, Sentry, CI, and dependency updates feed Hogwild. Checked PRs come back.">
+  <ol class="factory" aria-label="GitHub, site health, Sentry, CI, and dependency updates feed Hogwild. Merge-ready PRs come back.">
     <li class="inputs deck-panel deck-rise">
       <ul class="grid gap-1">
         <li v-for="(input, index) in inputs" :key="input.label" class="input" :data-github="index === 0 || undefined">
@@ -75,7 +75,7 @@ EVIDENCE.md E14–E16. Routine names from the Harlan GitHub Agent configuration.
       <span class="end-icon">
         <UIcon name="i-lucide-git-pull-request" />
       </span>
-      <strong>Checked PRs</strong>
+      <strong>Merge&#8209;ready PRs</strong>
       <span class="deck-label">Back in GitHub for my decision</span>
     </li>
   </ol>
@@ -140,9 +140,9 @@ EVIDENCE.md E14–E16. Routine names from the Harlan GitHub Agent configuration.
 .end strong {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: 52px;
-  line-height: 1.15;
-  white-space: nowrap;
+  font-size: 50px;
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
 .end-icon {
