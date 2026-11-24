@@ -36,7 +36,7 @@ I used saved PRs to replay a dependency rule. Four of my twenty-four PRs qualifi
 If asked
 Without the split, none of the 32 would qualify. With it, 4 to 21 of the 24 owned PRs could qualify. The low figure keeps non-version edits. The high figure assumes the agent follows the new scope. The replay assumes direct lockfile dependencies follow the manifests.
 
-Payback records turns from 17 November, when turn tracking started, to 23 November. It counted 179 conflict resolution turns and 346 Repair turns. A wasted turn went to work that produced nothing or needed Action Required. Repair waste was 61 percent in the first three days of tracking. Review has no recorded Payback outcome, even though Stats counts findings. Payback priced 1,705 Review turns at US$793 at API list rates. Subscription billing is separate.
+Payback records turns from 17 November, when turn tracking started, to 23 November. It counted 179 conflict resolution turns and 346 Repair turns. A wasted turn went to work that produced nothing or needed Action Required. On 20 November, three days into tracking, Payback showed 61 percent for Repair. Review has no recorded Payback outcome, even though Stats counts findings. Payback priced 1,705 Review turns at US$793 at API list rates. Subscription billing is separate.
 
 Across all 2,448 turns, Payback logged 5.4 billion input tokens and 12.4 million output tokens. 96 percent of input was cached. Usage was reported for 1,940 turns. US$1,045 is the API list value.
 
