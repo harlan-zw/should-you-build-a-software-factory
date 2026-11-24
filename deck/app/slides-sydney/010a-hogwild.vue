@@ -17,10 +17,11 @@ const agentTools = [
 ]
 
 defineSlide({
-  title: 'I built a factory that turns signals into checked PRs',
+  title: 'Signals in, checked PRs out',
+  layout: 'center',
   chapter: 'Why I built it',
   loop: 'factory',
-  notes: `0:20 → 0:45
+  notes: `0:25 → 0:45
 
 Point down the inputs, then across to Hogwild and the checked PR.
 
@@ -33,9 +34,6 @@ EVIDENCE.md E14–E16. Routine names from the Harlan GitHub Agent configuration.
 </script>
 
 <template>
-  <DeckHeading size="md">
-    I built a factory that turns signals into checked PRs
-  </DeckHeading>
   <ol class="factory" aria-label="GitHub, site health, Sentry, CI, and dependency updates feed Hogwild. Checked PRs come back.">
     <li class="inputs deck-panel deck-rise">
       <ul class="grid gap-1">
@@ -59,7 +57,8 @@ EVIDENCE.md E14–E16. Routine names from the Harlan GitHub Agent configuration.
         <img src="/sources/hogwild-hardware/minisforum-ms02-ultra-cutout.png" alt="Minisforum MS-02 Ultra" class="machine-image">
         <figcaption class="mt-4 text-center">
           <strong class="block text-[52px] leading-tight text-highlighted">Hogwild</strong>
-          <span class="deck-label">My home server · Minisforum MS-02 Ultra</span>
+          <span class="deck-label block">My home server · Minisforum MS-02 Ultra</span>
+          <a href="https://hogwild.harlanzw.com" target="_blank" rel="noopener noreferrer" class="deck-link mt-3 inline-block font-mono text-[28px]">hogwild.harlanzw.com</a>
         </figcaption>
       </figure>
       <ul class="tools" aria-label="Agent tools and models">
@@ -85,20 +84,22 @@ EVIDENCE.md E14–E16. Routine names from the Harlan GitHub Agent configuration.
 <style scoped>
 .factory {
   display: grid;
-  grid-template-columns: 1.1fr auto 1.3fr auto 0.9fr;
+  grid-template-columns: 1.25fr auto 1.45fr auto 1fr;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
+  width: 100%;
+  text-align: left;
 }
 
 .inputs {
-  padding: 20px 24px;
+  padding: 28px 32px;
 }
 
 .input {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 12px 8px;
+  gap: 22px;
+  padding: 18px 8px;
 }
 
 .input + .input {
@@ -107,19 +108,20 @@ EVIDENCE.md E14–E16. Routine names from the Harlan GitHub Agent configuration.
 
 .input strong {
   color: var(--ui-text-highlighted);
-  font-size: 32px;
+  font-size: 36px;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .input-icon {
   display: grid;
-  flex: 0 0 60px;
+  flex: 0 0 76px;
   place-items: center;
-  height: 60px;
-  border-radius: 16px;
+  height: 76px;
+  border-radius: 20px;
   background: color-mix(in oklab, var(--deck-factory) 14%, transparent);
   color: var(--deck-factory);
-  font-size: 32px;
+  font-size: 40px;
 }
 
 .input[data-github] .input-icon {
@@ -131,28 +133,29 @@ EVIDENCE.md E14–E16. Routine names from the Harlan GitHub Agent configuration.
   display: grid;
   justify-items: center;
   gap: 14px;
-  padding: 56px 32px;
+  padding: 72px 24px;
   text-align: center;
 }
 
 .end strong {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: 42px;
+  font-size: 52px;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .end-icon {
   display: grid;
   place-items: center;
-  width: 120px;
-  height: 120px;
-  margin-bottom: 8px;
-  border-radius: 30px;
+  width: 144px;
+  height: 144px;
+  margin-bottom: 12px;
+  border-radius: 36px;
   background: color-mix(in oklab, var(--deck-factory) 14%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--deck-factory) 30%, transparent);
   color: var(--deck-factory);
-  font-size: 64px;
+  font-size: 76px;
 }
 
 .machine {
@@ -172,7 +175,7 @@ EVIDENCE.md E14–E16. Routine names from the Harlan GitHub Agent configuration.
 
 .machine-image {
   position: relative;
-  height: 360px;
+  height: 500px;
   margin-inline: auto;
   object-fit: contain;
   filter: drop-shadow(0 32px 40px rgb(0 0 0 / 0.6));
