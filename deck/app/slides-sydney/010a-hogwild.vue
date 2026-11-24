@@ -17,7 +17,7 @@ const agentTools = [
 ]
 
 defineSlide({
-  title: 'Problems in, merge-ready PRs out',
+  title: 'Findings in, merge-ready PRs out',
   layout: 'center',
   chapter: 'Why I built it',
   loop: 'factory',
