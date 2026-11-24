@@ -10,7 +10,7 @@ defineSlide({
   title: 'The runner ran out of memory',
   chapter: 'What broke at scale',
   loop: 'factory',
-  notes: `12:50 → 13:35
+  notes: `13:35 → 14:20
 
 Point to configured limits and installed RAM. Then read max-parallel.
 

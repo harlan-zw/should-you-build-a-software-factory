@@ -17,7 +17,7 @@ defineSlide({
   title: 'From your issue to my merge decision',
   chapter: 'Should you build one?',
   loop: 'factory',
-  notes: `15:30 → 16:30
+  notes: `16:15 → 17:15
 
 Trace the four steps once. Advance to the live board after the workflow.
 

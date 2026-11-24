@@ -15,7 +15,7 @@ const videoFailed = ref(false)
 defineSlide({
   title: 'Where did your issue get to?',
   chapter: 'Should you build one?',
-  notes: `16:30 → 17:30
+  notes: `17:15 → 18:15
 
 Start the minute as the slide opens. Use the list or select one issue. Keep the suggestion text hidden.
 0:00–0:05 · If the board is unavailable or empty, start the recorded MelbJS example.

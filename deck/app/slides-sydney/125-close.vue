@@ -8,7 +8,7 @@ const opened = snapshot.days.map(day => day.opened)
 defineSlide({
   title: 'Pick one job. Make its result checkable.',
   layout: 'hero',
-  notes: `17:30 → 18:15
+  notes: `18:15 → 19:00
 
 Face the audience. Pause with the resources on screen so people can photograph them.
 

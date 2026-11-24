@@ -22,7 +22,8 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - The same query reproduces the earlier snapshot at its 19 November cutoff: 584 openings, 546 matched PRs, and 509 merges.
 - Daily fixes, conflicts, and findings come from Stats. Per-step run counts come from the Stats work table.
 - Payback counts agent turns from 17 November, when turn tracking started. Prices are API list rates checked on 17 November.
-- The Review comment on slide 13 is Unhead PR #1104, captured on 24 November after the Status line change. [Unhead #1104](https://github.com/unjs/unhead/pull/1104)
+- The Review comment on slide 14 is Unhead PR #1104, captured on 24 November after the Status line change. [Unhead #1104](https://github.com/unjs/unhead/pull/1104)
 - `mergedBySource` splits the 531 merges by where the work started. A merge counts for a routine when a routine Candidate names its pull request. The 105 GitHub issues had 52 issues filed by Harlan, 46 by other people, and 7 by the agent. The 59 base-branch repairs fixed a broken main branch before other work.
 - Routine runs count runs scheduled from 15 August to 23 November. Sentry ran as its own routine before the daily check-in took it over.
-- Claude Code `/ship` and scheduled task behaviour on slide 10 comes from the Claude Code docs, read on 24 November. [/ship and /steward](https://code.claude.com/docs/en/ship-command) · [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks)
+- Claude Code `/ship` and scheduled task behaviour on slide 11 comes from the Claude Code docs, read on 24 November. [/ship and /steward](https://code.claude.com/docs/en/ship-command) · [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks)
+- `findingScores` counts Review findings from runs completed 29 September to 23 November. Impact scoring started on 29 September. Each finding counts once per PR, by fingerprint or summary, at its latest score. Findings above 80 block a merge under the Review contract. The 1,891 PRs include every reviewed PR, not only factory PRs.
