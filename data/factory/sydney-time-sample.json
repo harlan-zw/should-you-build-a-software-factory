@@ -1,0 +1,33 @@
+{
+  "from": "2026-08-15T00:00:00.000Z",
+  "to": "2026-11-19T04:42:56.228Z",
+  "mergedPullRequests": 509,
+  "samplingMethod": "One PR from the midpoint of each of 30 equal portions of the factory-authored PRs, sorted by merge time, repository and PR number.",
+  "illustrativeHourlyRateAUD": 100,
+  "groups": [
+    {
+      "label": "Small edits",
+      "example": "Dependency refresh",
+      "exampleUrl": "https://github.com/harlan-zw/nuxt-skew-protection/pull/125",
+      "count": 8,
+      "minMinutes": 4,
+      "maxMinutes": 8
+    },
+    {
+      "label": "Focused fixes",
+      "example": "Fix diagram URLs and add a test",
+      "exampleUrl": "https://github.com/harlan-zw/harlanzw.com/pull/134",
+      "count": 19,
+      "minMinutes": 10,
+      "maxMinutes": 22
+    },
+    {
+      "label": "Multi-step changes",
+      "example": "Fix duplicate robots tags across runtimes",
+      "exampleUrl": "https://github.com/nuxt-modules/robots/pull/368",
+      "count": 3,
+      "minMinutes": 20,
+      "maxMinutes": 40
+    }
+  ]
+}

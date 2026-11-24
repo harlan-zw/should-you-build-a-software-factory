@@ -1,0 +1,24 @@
+import process from 'node:process'
+import { resolve } from 'pathe'
+
+const here = import.meta.dirname
+const designSystem = resolve(here, 'layers/design-system')
+
+export default defineNuxtConfig({
+  extends: [designSystem],
+  modules: ['@nuxt/ui', '@vueuse/nuxt', resolve(here, 'modules/deck/module')],
+  components: [{ path: resolve(here, 'app/components'), pathPrefix: false }],
+  imports: { autoImport: false },
+  nitro: { imports: { autoImport: false } },
+  css: [resolve(here, 'app/assets/main.css')],
+  alias: { '#design/rangi': resolve(designSystem, 'shared/rangi.ts') },
+  deck: { slidesDir: resolve(here, 'app/slides-sydney') },
+  runtimeConfig: {
+    public: { feedbackUrl: 'https://ai-engineer.harlanzw.com/' },
+  },
+  routeRules: { '/**': { headers: { 'x-robots-tag': 'noindex, nofollow' } } },
+  devServer: { port: 3031 },
+  devtools: { enabled: process.env.DECK_DEVTOOLS === '1' },
+  future: { compatibilityVersion: 5 },
+  compatibilityDate: '2026-05-01',
+})
