@@ -143,7 +143,7 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
 
 .chart-row {
   display: grid;
-  grid-template-columns: 330px minmax(0, 1fr) 120px;
+  grid-template-columns: 380px minmax(0, 1fr) 120px;
   align-items: center;
   gap: 24px;
 }

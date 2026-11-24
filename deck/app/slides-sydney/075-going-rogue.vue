@@ -29,8 +29,8 @@ Unlighthouse #456. Service Incident, 22 October 2026. createIssueWorktreeManager
     <DeckShot
       src="/sources/sydney/unlighthouse-issue-456.png"
       alt="CI review opened Unlighthouse issue 456 to fix tests that read source files."
-      :width="945"
-      :height="486"
+      :width="1872"
+      :height="982"
       url="github.com/harlan-zw/unlighthouse/issues/456"
       class="deck-rise"
     />

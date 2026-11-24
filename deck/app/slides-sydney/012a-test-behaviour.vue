@@ -38,7 +38,7 @@ https://github.com/harlan-zw/harlan-agent-kit/tree/main/harlan-agent-kit/skills/
           <UIcon name="i-lucide-circle-x" aria-hidden="true" />
           Checks the file text
         </p>
-        <DeckSnippet :code="fileAssertion" path="resolve-path.test.ts" tone="fail" :start-line="13" :focus="[13]" caption="File-read assertion in no-test-file-reads.md" />
+        <DeckSnippet :code="fileAssertion" path="no-test-file-reads.md" tone="fail" :start-line="13" :focus="[13]" caption="File-read assertion in no-test-file-reads.md" />
         <p class="deck-label">
           Still passes if <code class="font-mono">resolvePath</code> accepts a path it should reject.
         </p>
@@ -48,7 +48,7 @@ https://github.com/harlan-zw/harlan-agent-kit/tree/main/harlan-agent-kit/skills/
           <UIcon name="i-lucide-circle-check" aria-hidden="true" />
           Checks the returned result
         </p>
-        <DeckSnippet :code="behaviourCheck" path="resolve-path.test.ts" tone="pass" :start-line="20" :focus="[21]" caption="Behaviour example in no-test-file-reads.md" />
+        <DeckSnippet :code="behaviourCheck" path="no-test-file-reads.md" tone="pass" :start-line="20" :focus="[21]" caption="Behaviour example in no-test-file-reads.md" />
       </div>
     </div>
     <div class="rule deck-panel deck-rise" :style="{ '--i': 2 }">

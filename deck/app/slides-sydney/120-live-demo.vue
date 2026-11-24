@@ -76,7 +76,11 @@ https://github.com/harlan-zw/melbjs-clone/pull/114`,
         </p>
         <img src="/sources/sydney/melbjs-merged-pr.png" alt="GitHub shows MelbJS PR 114 merged" width="1010" height="99" class="w-full rounded-lg">
       </div>
-      <DeckShot src="/sources/sydney/melbjs-at-merge.png" alt="MelbJS site rendered from the merge commit for the Papyrus request" :width="1080" :height="670" url="The site at the merge commit" />
+      <DeckShot src="/sources/sydney/melbjs-at-merge.png" alt="MelbJS site rendered from the merge commit for the Papyrus request" :width="1080" :height="670">
+        <template #caption>
+          <span class="deck-source">The site at the merge commit</span>
+        </template>
+      </DeckShot>
     </div>
     <div v-if="!presenter" class="flex flex-wrap gap-x-10 gap-y-2 text-[26px]">
       <a v-if="boardUrl" :href="boardUrl.href" target="_blank" rel="noopener noreferrer" class="deck-link">Open the Sydney board</a>

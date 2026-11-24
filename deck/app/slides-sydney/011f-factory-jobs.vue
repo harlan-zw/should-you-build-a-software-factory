@@ -4,7 +4,7 @@ import { defineSlide } from '#imports'
 /** Regions of the 1766x447 capture, in percent, with what each one tells me. */
 const marks = [
   { n: 1, box: { left: 7.8, top: 26.5, width: 17.4, height: 13 }, title: 'Status first', detail: 'Ready, with a score' },
-  { n: 2, box: { left: 7.8, top: 44, width: 24.5, height: 13 }, title: 'The exact commit', detail: 'A new head gets a fresh Review' },
+  { n: 2, box: { left: 7.8, top: 44, width: 24.5, height: 13 }, title: 'The exact commit', detail: 'New commits get a fresh Review' },
   { n: 3, box: { left: 7.8, top: 61, width: 29, height: 13 }, title: 'What can wait', detail: 'Follow-ups stay folded' },
   { n: 4, box: { left: 7.8, top: 79, width: 79, height: 13 }, title: 'Who merges', detail: 'A person. Rerun or stop from a comment' },
 ]
@@ -18,14 +18,14 @@ defineSlide({
 Walk the four marks top to bottom. Finish on “a person merges”.
 
 Say
-Every PR gets one Review comment, and it opens with a status line. Ready, ninety-four out of a hundred. It names the commit it checked, so a new push means a fresh Review. Follow-ups that don’t block merge stay folded. And the last line says it plainly: a person merges. I can rerun or stop Review with a comment.
+Every PR gets one Review comment, and it opens with a status line. Ready, ninety-four out of a hundred. It names the commit it checked, so new commits get a fresh Review. Follow-ups that don’t block merge stay folded. And the last line says it plainly: a person merges. I can rerun or stop Review with a comment.
 
 I still review most PRs. When I have more than I can read, I cap new work.
 
 The tests also have to prove something.
 
 If asked
-When Review finds a blocking issue, a separate Repair agent fixes it and a fresh Review checks the repaired commit. Fixed findings show struck through. This comment format shipped on 24 November 2026, and the factory rewrote its open comments to match.
+A clean merge from the base branch keeps the earlier Review. When Review finds a blocking issue, a separate Repair agent fixes it and a fresh Review checks the repaired commit. Fixed findings show struck through. This comment format shipped on 24 November 2026, and the factory rewrote its open comments to match.
 
 Sources
 https://github.com/unjs/unhead/pull/1104, captured 24 November 2026.
