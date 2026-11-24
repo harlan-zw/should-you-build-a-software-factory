@@ -8,8 +8,7 @@ const counts = new Map(findingScores.byScore.map(([score, count]) => [score!, co
 const line = findingScores.blockingAbove
 const followUps = findingScores.distinct - findingScores.blocking
 const quietShare = Math.round(followUps / findingScores.distinct * 100)
-const perPullRequest = (findingScores.distinct / findingScores.pullRequests).toFixed(1)
-const blockingPerPullRequest = (findingScores.blocking / findingScores.pullRequests).toFixed(1)
+const blockedShare = Math.round(findingScores.pullRequestsBlocked / findingScores.pullRequestsReviewed * 100)
 
 const plot = { left: 60, right: 1690, top: 70, bottom: 430 }
 /** Five-point bins: 0 to 5, 6 to 10, and so on, so the 80 line falls on a bin edge. */
@@ -37,10 +36,10 @@ defineSlide({
 Point to the grey mass, then the line at 80.
 
 Say
-The reviewer finds something on almost every PR. Over ten thousand findings across nineteen hundred PRs. That's more than I can read. So every finding gets an impact score, and one line decides. Above eighty blocks the merge and goes to Repair. Everything else folds into follow-ups. Ninety-four percent of findings never block a merge.
+Review checked over three thousand PRs and raised over ten thousand findings. That's more than I can read. So every finding gets an impact score, and one line decides. Above eighty blocks the merge and goes to Repair. Everything else folds into follow-ups. Ninety-four percent of findings never block a merge. Only one PR in ten had something that did.
 
 If asked
-Scores pile up from 75 to 79, just under the line. A person can still pick any follow-up for Repair. Impact scoring started on 29 September, so earlier findings are left out. Each finding counts once per PR, at its latest score.
+Scores pile up from 75 to 79, just under the line. 1,891 of the 3,148 PRs had at least one finding, and 327 had one above 80. Follow-ups can still be real fixes that wait. I sent 31 of them to Repair anyway. Impact scoring started on 29 September, so earlier findings are left out. Each finding counts once per PR, at its latest score.
 
 Sources
 data/factory/agent-2026-11-24.json. Harlan GitHub Agent Review runs. The 80 line comes from the Review contract in Harlan Agent Kit.`,
@@ -82,6 +81,14 @@ data/factory/agent-2026-11-24.json. Harlan GitHub Agent Review runs. The 80 line
       <dl>
         <div>
           <dt class="deck-label">
+            PRs reviewed
+          </dt>
+          <dd class="deck-num text-[52px]">
+            {{ number.format(findingScores.pullRequestsReviewed) }}
+          </dd>
+        </div>
+        <div>
+          <dt class="deck-label">
             Distinct findings
           </dt>
           <dd class="deck-num text-[52px]">
@@ -90,26 +97,18 @@ data/factory/agent-2026-11-24.json. Harlan GitHub Agent Review runs. The 80 line
         </div>
         <div>
           <dt class="deck-label">
-            PRs reviewed
-          </dt>
-          <dd class="deck-num text-[52px]">
-            {{ number.format(findingScores.pullRequests) }}
-          </dd>
-        </div>
-        <div>
-          <dt class="deck-label">
-            Findings per PR
-          </dt>
-          <dd class="deck-num text-[52px]">
-            {{ perPullRequest }}
-          </dd>
-        </div>
-        <div>
-          <dt class="deck-label">
-            That block
+            Blocked PRs
           </dt>
           <dd class="deck-num text-[52px] text-[var(--deck-factory)]">
-            {{ blockingPerPullRequest }}
+            {{ blockedShare }}%
+          </dd>
+        </div>
+        <div>
+          <dt class="deck-label">
+            Sent to Repair
+          </dt>
+          <dd class="deck-num text-[52px] text-[var(--deck-human)]">
+            {{ findingScores.followUpsChosenForRepair }}
           </dd>
         </div>
       </dl>
