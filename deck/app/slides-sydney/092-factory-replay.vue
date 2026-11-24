@@ -24,7 +24,7 @@ defineSlide({
   title: 'Replay a rule before it ships',
   chapter: 'What broke at scale',
   loop: 'factory',
-  notes: `12:15 → 13:15
+  notes: `13:35 → 14:35
 
 Point to SQLite, then Payback. Finish on the replay result.
 

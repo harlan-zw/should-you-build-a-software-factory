@@ -10,6 +10,15 @@
     "mergedWithReviewFix": 92,
     "mergedWithConflictResolution": 30
   },
+  "mergedBySource": [
+    { "source": "daily-checkin", "label": "Daily check-ins", "detail": "Site health checks", "routine": true, "merged": 163 },
+    { "source": "ci-review", "label": "CI review", "detail": "Failing and flaky checks", "routine": true, "merged": 103 },
+    { "source": "sentry-checkin", "label": "Sentry", "detail": "Production errors", "routine": true, "merged": 41 },
+    { "source": "dependency-updates", "label": "Dependency updates", "detail": "Weekly upgrades", "routine": true, "merged": 37 },
+    { "source": "other-routines", "label": "Other checks", "detail": "D1, SEO, perf, retros", "routine": true, "merged": 23 },
+    { "source": "github-issues", "label": "GitHub issues", "detail": "52 mine, 46 others, 7 agent", "routine": false, "merged": 105 },
+    { "source": "baseline-repair", "label": "Broken main branch", "detail": "Repaired before other work", "routine": false, "merged": 59 }
+  ],
   "stats": {
     "changedPullRequests": 760,
     "fixCommits": 1039,

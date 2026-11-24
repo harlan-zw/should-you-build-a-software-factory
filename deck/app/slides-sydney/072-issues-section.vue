@@ -8,7 +8,7 @@ defineSlide({
   title: 'What broke at scale',
   layout: 'hero',
   chapter: 'What broke at scale',
-  notes: `8:45 → 8:50
+  notes: `10:05 → 10:10
 
 Pause. The next cases show when work stops, what it costs, and when it waits.
 

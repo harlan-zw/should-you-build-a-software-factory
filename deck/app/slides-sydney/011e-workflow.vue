@@ -11,7 +11,7 @@ const steps: DeckFlowStep[] = [
 defineSlide({
   title: 'My GitHub workflow',
   chapter: 'How I run it',
-  notes: `4:15 → 4:50
+  notes: `5:35 → 6:10
 
 Point to the maintainer decisions on either side of the agent.
 

@@ -13,7 +13,7 @@ defineSlide({
   title: 'What I see before I merge',
   chapter: 'How I run it',
   loop: 'review',
-  notes: `4:50 → 6:00
+  notes: `6:10 → 7:20
 
 Walk the four marks top to bottom. Finish on “a person merges”.
 

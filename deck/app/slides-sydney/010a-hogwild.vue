@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
 
+/** Where work enters the factory. GitHub is one source; scheduled checks are the rest. */
+const inputs = [
+  { icon: 'i-simple-icons-github', label: 'Issues and PRs', detail: 'From GitHub' },
+  { icon: 'i-lucide-heart-pulse', label: 'Site health', detail: 'Daily check-ins' },
+  { icon: 'i-simple-icons-sentry', label: 'Production errors', detail: 'Sentry' },
+  { icon: 'i-lucide-circle-x', label: 'Failing CI', detail: 'CI review' },
+  { icon: 'i-lucide-package', label: 'Dependencies', detail: 'Weekly updates' },
+]
+
 const agentTools = [
   { name: 'Codex', logo: 'codex.svg' },
   { name: 'Claude Code', logo: 'claude.svg' },
@@ -8,32 +17,38 @@ const agentTools = [
 ]
 
 defineSlide({
-  title: 'I built a factory to move issues and PRs',
+  title: 'I built a factory that turns signals into checked PRs',
   chapter: 'Why I built it',
   loop: 'factory',
   notes: `0:20 → 0:45
 
-Point left to right · GitHub issue → Hogwild → checked PR.
+Point down the inputs, then across to Hogwild and the checked PR.
 
 Say
-GitHub queues the work. Hogwild runs the factory and CI. Codex, Claude Code, and GLM handle the work. I decide what ships.
+GitHub issues and PRs are one input. The rest come from scheduled checks: site health, Sentry errors, failing CI, and dependency updates. Hogwild runs the factory and CI. Codex, Claude Code, and GLM handle the work. I decide what ships.
 
 Sources
-EVIDENCE.md E14–E16`,
+EVIDENCE.md E14–E16. Routine names from the Harlan GitHub Agent configuration.`,
 })
 </script>
 
 <template>
   <DeckHeading size="md">
-    I built a factory to move issues and PRs
+    I built a factory that turns signals into checked PRs
   </DeckHeading>
-  <ol class="factory" aria-label="GitHub issues go to Hogwild. Checked PRs come back.">
-    <li class="end deck-panel deck-rise">
-      <span class="end-icon">
-        <UIcon name="i-simple-icons-github" />
-      </span>
-      <strong>Issues and scheduled work</strong>
-      <span class="deck-label">Queued in GitHub</span>
+  <ol class="factory" aria-label="GitHub, site health, Sentry, CI, and dependency updates feed Hogwild. Checked PRs come back.">
+    <li class="inputs deck-panel deck-rise">
+      <ul class="grid gap-1">
+        <li v-for="(input, index) in inputs" :key="input.label" class="input" :data-github="index === 0 || undefined">
+          <span class="input-icon">
+            <UIcon :name="input.icon" />
+          </span>
+          <span>
+            <strong>{{ input.label }}</strong>
+            <span class="deck-source block">{{ input.detail }}</span>
+          </span>
+        </li>
+      </ul>
     </li>
     <li class="deck-fade flex" :style="{ '--i': 1 }" aria-hidden="true">
       <DeckFlowLink />
@@ -70,9 +85,46 @@ EVIDENCE.md E14–E16`,
 <style scoped>
 .factory {
   display: grid;
-  grid-template-columns: 1fr auto 1.5fr auto 1fr;
+  grid-template-columns: 1.1fr auto 1.3fr auto 0.9fr;
   align-items: center;
   gap: 24px;
+}
+
+.inputs {
+  padding: 20px 24px;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 8px;
+}
+
+.input + .input {
+  border-top: 1px solid var(--ui-border);
+}
+
+.input strong {
+  color: var(--ui-text-highlighted);
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.input-icon {
+  display: grid;
+  flex: 0 0 60px;
+  place-items: center;
+  height: 60px;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--deck-factory) 14%, transparent);
+  color: var(--deck-factory);
+  font-size: 32px;
+}
+
+.input[data-github] .input-icon {
+  background: color-mix(in oklab, var(--ui-text) 10%, transparent);
+  color: var(--ui-text-highlighted);
 }
 
 .end {
@@ -120,7 +172,7 @@ EVIDENCE.md E14–E16`,
 
 .machine-image {
   position: relative;
-  height: 380px;
+  height: 360px;
   margin-inline: auto;
   object-fit: contain;
   filter: drop-shadow(0 32px 40px rgb(0 0 0 / 0.6));

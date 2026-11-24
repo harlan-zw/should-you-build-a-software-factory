@@ -5,7 +5,7 @@ defineSlide({
   title: 'When an agent goes rogue',
   chapter: 'What broke at scale',
   loop: 'factory',
-  notes: `8:50 → 9:45
+  notes: `10:10 → 11:05
 
 Point back to the CI-filed issue, then to “No PR published.”
 
