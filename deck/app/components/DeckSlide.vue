@@ -11,21 +11,46 @@ const total = slides.length
 const components = new Map(slides.map(s => [s.meta.id, defineAsyncComponent(s.component)]))
 const Slide = computed(() => components.get(props.meta.id))
 
+interface Act { name: string, first: number, last: number }
+
+/** Consecutive slides that share a chapter form one act of the talk. */
+const acts = slides.reduce<Act[]>((list, { meta }) => {
+  if (!meta.chapter)
+    return list
+  const previous = list.at(-1)
+  if (previous?.name === meta.chapter && previous.last === meta.index - 1)
+    previous.last = meta.index
+  else
+    list.push({ name: meta.chapter, first: meta.index, last: meta.index })
+  return list
+}, [])
+
+const act = computed(() => acts.find(a => props.meta.index >= a.first && props.meta.index <= a.last))
+
+function progress(a: Act) {
+  if (props.meta.index > a.last)
+    return 1
+  if (props.meta.index < a.first)
+    return 0
+  return (props.meta.index - a.first + 1) / (a.last - a.first + 1)
+}
+
 provideDeckClicks(toRef(props, 'click'))
 </script>
 
 <template>
   <section class="deck-slide" :data-layout="meta.layout" :data-slide="meta.id">
     <div class="deck-body">
-      <div class="deck-body">
-        <Slide v-if="Slide" :key="meta.id" />
-      </div>
+      <Slide v-if="Slide" :key="meta.id" />
     </div>
-    <footer v-if="footer" class="deck-footer">
-      <span>{{ meta.chapter ?? '' }}</span>
-      <span />
-      <span>{{ meta.index }}</span>
+    <footer v-if="footer && act && meta.layout !== 'hero'" class="deck-footer">
+      <span class="deck-footer-act">{{ act.name }}</span>
+      <ol class="deck-acts" :aria-label="`Part ${acts.indexOf(act) + 1} of ${acts.length}`">
+        <li v-for="a in acts" :key="a.first" :style="{ flexGrow: a.last - a.first + 1 }" :data-current="a === act || undefined">
+          <span :style="{ transform: `scaleX(${progress(a)})` }" />
+        </li>
+      </ol>
+      <span>{{ meta.index }} / {{ total }}</span>
     </footer>
-    <div v-if="footer" class="deck-progress" :style="{ width: `${(meta.index / total) * 100}%` }" />
   </section>
 </template>

@@ -8,7 +8,7 @@ const behaviourCheck = boundaryCall!.replace('// Good\n', '')
 
 defineSlide({
   title: 'The tests passed without proving much',
-  chapter: 'What broke and what I changed',
+  chapter: 'How I run it',
   loop: 'code',
   notes: `6:00 → 7:00
 
@@ -31,40 +31,77 @@ https://github.com/harlan-zw/harlan-agent-kit/tree/main/harlan-agent-kit/skills/
   <DeckHeading size="md">
     The tests passed without proving much
   </DeckHeading>
-  <div class="grid gap-8">
-    <blockquote class="m-0 border-y border-default py-5 text-[33px] text-highlighted">
-      “A unit test exercises an API. Input goes in, output gets asserted.”
-      <a
-        href="https://github.com/harlan-zw/harlan-agent-kit/tree/main/harlan-agent-kit/skills/unit-tests"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="ml-5 whitespace-nowrap font-mono text-[25px] text-primary underline underline-offset-8"
-      >unit-tests Skill</a>
-    </blockquote>
-    <div class="comparison grid grid-cols-2 items-start gap-10">
-      <div>
-        <p class="mb-5 text-[35px] font-semibold text-toned">
+  <div class="grid gap-10">
+    <div class="comparison">
+      <div class="grid gap-5 deck-rise">
+        <p class="verdict" data-tone="fail">
+          <UIcon name="i-lucide-circle-x" aria-hidden="true" />
           Checks the file text
         </p>
-        <DeckSnippet :code="fileAssertion" path="File-read assertion in no-test-file-reads.md" :start-line="13" :focus="[13]" />
+        <DeckSnippet :code="fileAssertion" path="resolve-path.test.ts" tone="fail" :start-line="13" :focus="[13]" caption="File-read assertion in no-test-file-reads.md" />
+        <p class="deck-label">
+          Still passes if <code class="font-mono">resolvePath</code> accepts a path it should reject.
+        </p>
       </div>
-      <div>
-        <p class="mb-5 text-[35px] font-semibold text-highlighted">
+      <div class="grid gap-5 deck-rise" :style="{ '--i': 1 }">
+        <p class="verdict" data-tone="pass">
+          <UIcon name="i-lucide-circle-check" aria-hidden="true" />
           Checks the returned result
         </p>
-        <DeckSnippet :code="behaviourCheck" path="Behaviour example in no-test-file-reads.md" :start-line="20" :focus="[21]" />
+        <DeckSnippet :code="behaviourCheck" path="resolve-path.test.ts" tone="pass" :start-line="20" :focus="[21]" caption="Behaviour example in no-test-file-reads.md" />
       </div>
     </div>
-    <a
-      href="https://github.com/harlan-zw/eslint-plugin-harlanzw/blob/main/src/rules/no-test-file-reads.md"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="w-fit font-mono text-[27px] text-primary underline underline-offset-8"
-    >Enforced by harlanzw/no-test-file-reads</a>
+    <div class="rule deck-panel deck-rise" :style="{ '--i': 2 }">
+      <blockquote class="m-0 text-[34px] text-highlighted">
+        “A unit test exercises an API. Input goes in, output gets asserted.”
+      </blockquote>
+      <span class="flex flex-wrap justify-end gap-3">
+        <a href="https://github.com/harlan-zw/harlan-agent-kit/tree/main/harlan-agent-kit/skills/unit-tests" target="_blank" rel="noopener noreferrer" class="deck-pill">unit-tests Skill</a>
+        <a href="https://github.com/harlan-zw/eslint-plugin-harlanzw/blob/main/src/rules/no-test-file-reads.md" target="_blank" rel="noopener noreferrer" class="deck-pill">harlanzw/no-test-file-reads</a>
+      </span>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.comparison :deep(pre) { font-size: 36px; }
-.comparison :deep(.snippet-line) { column-gap: 12px; overflow-wrap: normal; }
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 48px;
+}
+
+.comparison :deep(pre) {
+  font-size: 32px;
+}
+
+.comparison :deep(.snippet-line) {
+  column-gap: 14px;
+  overflow-wrap: normal;
+}
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ui-text-highlighted);
+  font-size: 38px;
+  font-weight: 650;
+}
+
+.verdict[data-tone='fail'] :deep(svg) {
+  color: var(--deck-fail);
+}
+
+.verdict[data-tone='pass'] :deep(svg) {
+  color: var(--deck-pass);
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 28px 36px;
+}
 </style>

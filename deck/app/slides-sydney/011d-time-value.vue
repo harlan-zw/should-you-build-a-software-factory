@@ -1,30 +1,38 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
+import snapshot from '../../../data/factory/agent-2026-11-24.json'
 import sample from '../../../data/factory/sydney-time-sample.json'
 
-const { groups, mergedPullRequests, illustrativeHourlyRateAUD } = sample
+const { groups, sampledFromMergedPullRequests, illustrativeHourlyRateAUD } = sample
+const merged = snapshot.pullRequests.merged
 const sampleSize = groups.reduce((total, group) => total + group.count, 0)
+
+/** Average minutes per PR in the sample, applied to every confirmed merge, rounded to 5 h. */
 function estimatedHours(bound: 'minMinutes' | 'maxMinutes') {
   const minutes = groups.reduce((total, group) => total + group.count * group[bound], 0)
-  return Math.round(minutes / sampleSize * mergedPullRequests / 60 / 5) * 5
+  return Math.round(minutes / sampleSize * merged / 60 / 5) * 5
 }
 const minHours = estimatedHours('minMinutes')
 const maxHours = estimatedHours('maxMinutes')
 const money = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
 const timeValue = (hours: number) => `A$${money.format(hours * illustrativeHourlyRateAUD).toLowerCase()}`
 
+const axisMax = 50
+const axisTicks = [0, 10, 20, 30, 40, 50]
+const share = (count: number) => `${Math.round(count / sampleSize * 100)}%`
+
 defineSlide({
   title: 'What work did the factory take on?',
-  chapter: 'How it went',
+  chapter: 'Was it worth it?',
   notes: `3:30 → 4:15
 
-Point to the three examples, then the hours at the bottom.
+Point to the three kinds of work, then the hours at the bottom.
 
 Say
-I sampled thirty merged PRs, from dependency refreshes to a prerender fix across two runtimes. I estimated the time for each kind of work, then applied that mix across all the merges. That’s roughly eighty to a hundred and seventy hours of PR prep. I still decide what ships.
+I sampled thirty merged PRs, from dependency refreshes to a prerender fix across two runtimes. I estimated the time for each kind of work, then applied that mix across all the merges. That’s roughly eighty-five to a hundred and eighty hours of PR prep. I still decide what ships.
 
 If asked
-I spaced the sample evenly through the merge history. I estimated time to find the change, make it, check it and open the PR. The estimate assumes I would prepare all 509 changes by hand. I left out CI wait, human review, the merge decision and work after opening. Across the 509, the factory also published Review fixes on 87 PRs and resolved conflicts on 29. A$100 per hour is an illustrative rate.
+I drew the sample evenly through the first 509 merges, up to 19 November. I estimated time to find the change, make it, check it and open the PR. The estimate assumes the same mix holds for all 531 merges and that I would prepare each one by hand. I left out CI wait, human review, the merge decision and work after opening. Of the 531 merged PRs, the factory also published Review fixes on 92 and resolved conflicts on 30. A$100 per hour is an illustrative rate.
 
 Sources
 Harlan GitHub Agent Journal and original published PR changes. Public examples: nuxt-skew-protection #125, harlanzw.com #134 and nuxt-modules/robots #368.`,
@@ -35,48 +43,86 @@ Harlan GitHub Agent Journal and original published PR changes. Public examples: 
   <DeckHeading size="md">
     What work did the factory take on?
     <template #sub>
-      {{ sampleSize }} sampled from {{ mergedPullRequests }} merged PRs
+      {{ sampleSize }} PRs sampled from the first {{ sampledFromMergedPullRequests }} merges · mix applied to all {{ merged }}
     </template>
   </DeckHeading>
-  <figure class="mx-auto m-0 w-full max-w-[1420px]">
-    <table class="w-full table-fixed text-left">
-      <thead class="text-[28px] text-toned">
-        <tr class="border-b border-default">
-          <th scope="col" class="w-[16%] pb-2 font-normal">
-            Sample
-          </th>
-          <th scope="col" class="pb-2 font-normal">
-            Work the factory did
-          </th>
-          <th scope="col" class="w-[28%] pb-2 text-right font-normal">
-            Est. time per PR
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="group in groups" :key="group.label" class="border-b border-default">
-          <td class="py-4 font-mono text-[38px] text-highlighted">
-            {{ group.count }}
-          </td>
-          <th scope="row" class="py-4 font-normal leading-tight">
-            <span class="block text-[36px] font-semibold text-highlighted">{{ group.label }}</span>
-            <span class="block text-[28px] text-toned">{{ group.example }}</span>
-          </th>
-          <td class="py-4 text-right font-mono text-[33px] text-highlighted">
-            {{ group.minMinutes }}–{{ group.maxMinutes }} min
-          </td>
-        </tr>
-      </tbody>
-    </table>
-    <figcaption class="mt-6 flex items-baseline justify-between gap-6">
-      <p class="m-0">
-        <strong class="mr-3 font-mono text-[64px] font-semibold text-primary">{{ minHours }}–{{ maxHours }} h</strong>
-        <span class="text-[28px] text-toned">estimated PR prep</span>
+  <div class="grid gap-14">
+    <figure class="m-0 deck-rise">
+      <div class="work-row deck-source pb-4">
+        <span>Share of sample</span>
+        <span>Work the factory did</span>
+        <div class="flex justify-between" aria-hidden="true">
+          <span v-for="tick in axisTicks" :key="tick">{{ tick }}</span>
+        </div>
+        <span class="text-right">Per PR</span>
+      </div>
+      <ul class="divide-y divide-default border-y border-default">
+        <li v-for="(group, index) in groups" :key="group.label" class="work-row py-7">
+          <span class="flex items-baseline gap-3">
+            <b class="deck-num text-[52px]">{{ share(group.count) }}</b>
+            <span class="deck-source">{{ group.count }} of {{ sampleSize }}</span>
+          </span>
+          <span>
+            <strong class="block text-[38px] leading-tight text-highlighted">{{ group.label }}</strong>
+            <a :href="group.exampleUrl" target="_blank" rel="noopener noreferrer" class="deck-label hover:underline">{{ group.example }}</a>
+          </span>
+          <span class="range" :aria-label="`${group.minMinutes} to ${group.maxMinutes} minutes per PR`">
+            <span
+              class="range-bar deck-grow"
+              :style="{ 'left': `${group.minMinutes / axisMax * 100}%`, 'width': `${(group.maxMinutes - group.minMinutes) / axisMax * 100}%`, '--i': index }"
+            />
+          </span>
+          <span class="deck-num text-right text-[34px] deck-fade" :style="{ '--i': index }">{{ group.minMinutes }}–{{ group.maxMinutes }} min</span>
+        </li>
+      </ul>
+      <p class="deck-source pt-4 text-right">
+        Estimated minutes to find the change, make it, check it and open the PR
       </p>
-      <p class="m-0 text-right">
-        <strong class="block font-mono text-[40px] font-semibold text-highlighted">{{ timeValue(minHours) }}–{{ timeValue(maxHours) }}</strong>
-        <span class="text-[25px] text-toned">At A${{ illustrativeHourlyRateAUD }}/h, before build and upkeep</span>
+    </figure>
+    <div class="totals deck-rise" :style="{ '--i': 3 }">
+      <p>
+        <strong class="deck-num text-[96px] text-[var(--deck-factory)]">{{ minHours }}–{{ maxHours }} h</strong>
+        <span class="deck-label ml-5">of PR prep across {{ merged }} merges</span>
       </p>
-    </figcaption>
-  </figure>
+      <p class="text-right">
+        <strong class="deck-num block text-[52px]">{{ timeValue(minHours) }}–{{ timeValue(maxHours) }}</strong>
+        <span class="deck-source">At A${{ illustrativeHourlyRateAUD }}/h, before build and upkeep</span>
+      </p>
+    </div>
+  </div>
 </template>
+
+<style scoped>
+.work-row {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 560px 190px;
+  align-items: center;
+  gap: 40px;
+}
+
+.range {
+  position: relative;
+  display: block;
+  height: 32px;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(90deg, var(--deck-track) 0 1px, transparent 1px 20%),
+    linear-gradient(var(--deck-track), var(--deck-track)) center / 100% 2px no-repeat;
+}
+
+.range-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 6px;
+  background: var(--deck-factory);
+  transform-origin: left;
+}
+
+.totals {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+</style>

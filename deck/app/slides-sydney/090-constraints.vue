@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
 
-const runnerMemory = [
-  { label: 'Configured container limits', gib: 164, color: 'bg-error/75' },
-  { label: 'Installed RAM', gib: 60, color: 'bg-primary/75' },
-]
+const installedGiB = 60
+const limitsGiB = 164
+const overGiB = limitsGiB - installedGiB
 const workflow = '      max-parallel: 1\n      matrix:'
 
 defineSlide({
   title: 'The runner ran out of memory',
-  chapter: 'Issues I ran into',
+  chapter: 'What broke at scale',
   loop: 'factory',
   notes: `11:30 → 12:15
 
@@ -32,30 +31,101 @@ EVIDENCE.md E14. Nuxt SEO #753, lines 117–118.`,
   <DeckHeading size="md">
     The runner ran out of memory
   </DeckHeading>
-  <div class="grid grid-cols-[1.45fr_1fr] items-center gap-20">
-    <figure class="m-0">
-      <figcaption class="mb-6 text-[35px] font-semibold">
-        Memory on the earlier CI runner
+  <div class="grid gap-16">
+    <figure class="m-0 deck-rise" aria-label="The earlier CI runner had 60 GiB installed. Container limits added up to 164 GiB.">
+      <figcaption class="mb-8 flex items-baseline justify-between">
+        <span class="deck-label">Memory on the earlier CI runner</span>
+        <span class="deck-source">Configured container limits against installed RAM</span>
       </figcaption>
-      <ul class="space-y-8">
-        <li v-for="row in runnerMemory" :key="row.label">
-          <div class="mb-2 flex items-baseline justify-between gap-8 text-[31px]">
-            <span>{{ row.label }}</span><strong class="font-mono">{{ row.gib }} GiB</strong>
-          </div>
-          <div class="h-9 overflow-hidden bg-elevated" aria-hidden="true">
-            <div class="h-full" :class="row.color" :style="{ width: `${row.gib / 164 * 100}%` }" />
-          </div>
-        </li>
-      </ul>
+      <div class="memory" aria-hidden="true">
+        <span class="installed deck-grow" :style="{ width: `${installedGiB / limitsGiB * 100}%` }">
+          <b class="deck-num">{{ installedGiB }} GiB</b>
+          <span>installed RAM</span>
+        </span>
+        <span class="over deck-grow" :style="{ 'width': `${overGiB / limitsGiB * 100}%`, '--i': 3 }">
+          <b class="deck-num">+{{ overGiB }} GiB</b>
+          <span>promised to containers, not installed</span>
+        </span>
+      </div>
+      <div class="scale deck-axis" aria-hidden="true">
+        <span>0</span>
+        <span :style="{ left: `${installedGiB / limitsGiB * 100}%` }">{{ installedGiB }}</span>
+        <span class="right-0">{{ limitsGiB }} GiB of limits</span>
+      </div>
     </figure>
-    <div>
-      <p class="mb-5 text-[35px] font-semibold">
+    <div class="fix deck-rise" :style="{ '--i': 2 }">
+      <p class="text-[40px] font-semibold text-highlighted">
         One heavy build at a time
+        <span class="deck-label block font-normal">Nuxt SEO PR #753. The runner also checks free memory before it takes a job.</span>
       </p>
       <DeckSnippet :code="workflow" lang="yaml" path=".github/workflows/nuxt-dx-budget.yml" :start-line="117" :focus="[117]" />
-      <p class="mt-4 text-[26px] text-toned">
-        Nuxt SEO PR #753
-      </p>
     </div>
   </div>
 </template>
+
+<style scoped>
+.memory {
+  display: flex;
+  gap: 4px;
+  height: 150px;
+}
+
+.memory > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 32px;
+  border-radius: 14px;
+  color: var(--ui-text-toned);
+  font-size: 26px;
+  line-height: 1.2;
+  transform-origin: left;
+}
+
+.memory b {
+  font-size: 52px;
+}
+
+.installed {
+  background: color-mix(in oklab, var(--deck-factory) 30%, transparent);
+  box-shadow: inset 0 0 0 2px var(--deck-factory);
+}
+
+.installed b {
+  color: var(--ui-text-highlighted);
+}
+
+.over {
+  background:
+    repeating-linear-gradient(135deg, color-mix(in oklab, var(--deck-fail) 22%, transparent) 0 14px, transparent 14px 28px),
+    color-mix(in oklab, var(--deck-fail) 8%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--deck-fail) 70%, transparent);
+}
+
+.over b {
+  color: var(--deck-fail);
+}
+
+.scale {
+  position: relative;
+  height: 32px;
+  margin-top: 14px;
+}
+
+.scale span {
+  position: absolute;
+  top: 0;
+}
+
+.scale span:nth-child(2) {
+  transform: translateX(-50%);
+}
+
+.fix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+}
+</style>

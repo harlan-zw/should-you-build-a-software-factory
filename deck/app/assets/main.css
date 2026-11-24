@@ -1,11 +1,31 @@
 @import '../../layers/design-system/css/global.css';
 
-/* Deck stage: a fixed 1920x1080 canvas scaled to the window. DESIGN.md "Layout". */
+/*
+  Deck system. One 1920x1080 canvas, one type scale, one panel, one flow,
+  one chart vocabulary. Violet marks the factory's work. Amber marks a
+  person's decision. Red and green appear only for failed and passed checks.
+*/
 :root {
   --deck-w: 1920px;
   --deck-h: 1080px;
-  --deck-pad-y: 80px;
+  --deck-pad-y: 72px;
   --deck-pad-x: 112px;
+
+  --deck-fs-meta: 24px;
+  --deck-fs-small: 28px;
+  --deck-fs-body: 34px;
+  --deck-fs-lead: 44px;
+  --deck-fs-stat: 72px;
+  --deck-fs-hero: 156px;
+
+  --deck-radius: 20px;
+  --deck-factory: var(--ui-color-primary-300);
+  --deck-factory-ink: var(--ui-color-primary-200);
+  --deck-human: oklch(81% 0.13 70);
+  --deck-fail: var(--ui-color-error-400);
+  --deck-pass: var(--ui-color-success-400);
+  --deck-track: color-mix(in oklab, var(--ui-border) 70%, transparent);
+  --deck-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 html,
@@ -14,31 +34,31 @@ body {
   overflow: hidden;
 }
 
+/* Slide frame. The heading sits at the top. The one thing below it centres
+   in the space left above the footer. */
 .deck-slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   width: var(--deck-w);
   height: var(--deck-h);
-  padding: var(--deck-pad-y) var(--deck-pad-x);
-  position: relative;
+  padding: var(--deck-pad-y) var(--deck-pad-x) calc(var(--deck-pad-y) + 24px);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  font-size: 34px;
-  line-height: 1.5;
   color: var(--ui-text);
+  font-size: var(--deck-fs-body);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
 }
 
-/* The body holds whatever the slide renders. Title stays at the top; the
-   one thing below it centres in the space left above the footer. */
 .deck-body {
   position: relative;
-  flex: 1;
-  min-height: 0;
   display: flex;
+  flex: 1;
   flex-direction: column;
+  min-height: 0;
 }
 
-.deck-slide[data-layout='default'] .deck-body > .deck-head + :not(.deck-thennow),
-.deck-slide[data-layout='default'] .deck-body > .deck-thennow + * {
+.deck-slide[data-layout='default'] .deck-body > .deck-head + * {
   margin-top: auto;
 }
 
@@ -46,998 +66,260 @@ body {
   margin-bottom: auto;
 }
 
+.deck-slide[data-layout='hero'] {
+  padding-bottom: var(--deck-pad-y);
+}
+
 .deck-slide[data-layout='hero'] .deck-body {
   justify-content: center;
 }
 
 .deck-slide[data-layout='center'] .deck-body {
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   text-align: center;
 }
 
-.deck-slide:has(.deck-section-line) > :is(.deck-footer, .deck-progress) {
-  display: none;
-}
-
-.deck-caption {
-  font-size: 24px;
-  color: var(--ui-text-muted);
-  margin-bottom: 16px;
+/* Heading. A number in a title is the claim, so it takes the factory colour. */
+.deck-head {
+  margin-bottom: 40px;
 }
 
 .deck-title {
-  font-family: var(--font-display);
-  font-weight: var(--wght-title);
-  font-stretch: var(--wdth-heading);
-  letter-spacing: var(--tracking-tight);
-  line-height: 1.1;
-  font-size: 88px;
   color: var(--ui-text-highlighted);
+  font-family: var(--font-display);
+  font-size: 88px;
+  font-stretch: var(--wdth-heading);
+  font-weight: var(--wght-title);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.06;
   text-wrap: balance;
 }
 
 .deck-title[data-size='xl'] {
-  font-size: 128px;
+  font-size: 132px;
 }
 
 .deck-title[data-size='md'] {
   font-size: 64px;
 }
 
+.deck-title em {
+  color: var(--deck-factory);
+  font-style: normal;
+}
+
 .deck-sub {
-  font-size: 36px;
+  margin-top: 14px;
   color: var(--ui-text-muted);
-  margin-top: 16px;
+  font-size: var(--deck-fs-small);
 }
 
-.deck-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin-top: 48px;
-  font-size: 38px;
-}
-
-.deck-list li {
-  display: flex;
-  gap: 24px;
-  align-items: baseline;
-}
-
-.deck-list .n {
-  font-family: var(--font-mono);
-  color: var(--ui-text-dimmed);
-  font-size: 30px;
-  min-width: 1.5em;
-}
-
-.deck-list .itch {
-  color: var(--ui-error);
-}
-
-.deck-list .fix {
-  color: var(--ui-success);
-}
-
-.deck-line {
-  font-family: var(--font-display);
-  font-weight: var(--wght-emphasis);
-  font-size: 48px;
-  color: var(--ui-text-highlighted);
-  text-wrap: balance;
-}
-
-.deck-hidden {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 400ms var(--ease-standard),
-    transform 400ms var(--ease-standard);
-}
-
-.deck-shown {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 400ms var(--ease-standard),
-    transform 400ms var(--ease-standard);
-}
-
+/* Footer: the current act, where it sits in the talk, and the slide number. */
 .deck-footer {
   position: absolute;
-  left: var(--deck-pad-x);
   right: var(--deck-pad-x);
   bottom: 40px;
+  left: var(--deck-pad-x);
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 360px minmax(0, 1fr) auto;
   align-items: center;
-  font-family: var(--font-mono);
-  font-size: 20px;
-  color: var(--ui-text-dimmed);
-}
-
-.deck-footer > :last-child {
-  text-align: right;
-}
-
-/* Itch and fix blocks. The only places red and green appear. DESIGN.md gate 4. */
-.deck-itch,
-.deck-fix {
-  position: relative;
-  display: grid;
-  grid-template-columns: 20px 1fr;
-  column-gap: 24px;
-  align-items: start;
-  padding: 24px 28px;
-  border-radius: 12px;
-  border: 1px solid var(--ui-border);
-  background: var(--ui-bg-muted);
-  font-size: 34px;
-  line-height: 1.3;
-  overflow: hidden;
-}
-
-.deck-itch {
-  color: var(--ui-text-highlighted);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ui-error) 45%, var(--ui-border));
-}
-
-.deck-itch::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(60% 90% at 0% 50%, color-mix(in oklch, var(--ui-error) 22%, transparent), transparent 70%);
-}
-
-.deck-itch-mark,
-.deck-fix-mark {
-  position: relative;
-  display: block;
-  width: 20px;
-  height: 20px;
-  margin-top: 12px;
-  border-radius: 999px;
-}
-
-.deck-itch-mark {
-  background: var(--ui-error);
-  box-shadow: 0 0 0 6px color-mix(in oklab, var(--ui-error) 25%, transparent);
-}
-
-.deck-itch-body,
-.deck-fix-body {
-  position: relative;
-}
-
-.deck-itch-receipt {
-  position: relative;
-  grid-column: 2;
-  margin-top: 8px;
-  font-family: var(--font-mono);
-  font-size: 22px;
-  color: var(--ui-text-muted);
-}
-
-.deck-itch[data-resolved] {
-  opacity: 0.38;
-  box-shadow: none;
-  transition: opacity 400ms var(--ease-standard);
-}
-
-.deck-itch[data-resolved] .deck-itch-body {
-  text-decoration: line-through;
-  text-decoration-color: color-mix(in oklab, var(--ui-error) 70%, transparent);
-  text-decoration-thickness: 3px;
-}
-
-.deck-itch[data-resolved]::before {
-  opacity: 0;
-}
-
-.deck-fix {
-  color: var(--ui-text-highlighted);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ui-success) 45%, var(--ui-border));
-}
-
-.deck-fix::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(60% 90% at 0% 50%, color-mix(in oklch, var(--ui-success) 18%, transparent), transparent 70%);
-}
-
-.deck-fix-mark {
-  background: var(--ui-success);
-  box-shadow: 0 0 0 6px color-mix(in oklab, var(--ui-success) 25%, transparent);
-}
-
-.deck-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* Fix lines, frames, words, timeline */
-.deck-fix-lines {
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-mono);
-  font-size: 24px;
-  line-height: 1.6;
-  color: var(--ui-text-muted);
-}
-
-.deck-frame {
-  flex: 1;
-  min-height: 0;
-  border: 1px solid var(--ui-border);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--ui-bg-muted);
-}
-
-.deck-frame iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #fff;
-}
-
-.deck-frame-empty {
-  height: 100%;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 16px;
-  font-family: var(--font-mono);
-  font-size: 26px;
-  color: var(--ui-text-dimmed);
-  background-image: repeating-linear-gradient(135deg, transparent 0 22px, color-mix(in oklab, var(--ui-border) 60%, transparent) 22px 23px);
-}
-
-.deck-words {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin-top: 56px;
-}
-
-.deck-word {
-  border: 1px solid var(--ui-border);
-  border-radius: 12px;
-  padding: 32px 28px;
-  min-height: 360px;
-  background: var(--ui-bg-muted);
-}
-
-.deck-word-term {
-  font-family: var(--font-display);
-  font-weight: var(--wght-title);
-  font-size: 48px;
-  letter-spacing: var(--tracking-tight);
-  color: var(--ui-text-highlighted);
-  margin-bottom: 16px;
-}
-
-.deck-word-def {
-  font-size: 28px;
-  line-height: 1.4;
-  color: var(--ui-text-muted);
-}
-
-.deck-timeline {
-  position: relative;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: 24px;
-  margin-top: 120px;
-  padding-top: 40px;
-}
-
-.deck-timeline-rule {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 2px;
-  background: var(--ui-border);
-}
-
-.deck-timeline-item {
-  position: relative;
-}
-
-.deck-timeline-dot {
-  position: absolute;
-  top: -49px;
-  left: 0;
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  background: #8b5cf6;
-  box-shadow: 0 0 0 6px color-mix(in oklab, #8b5cf6 25%, transparent);
-}
-
-.deck-timeline-label {
-  font-family: var(--font-mono);
-  font-size: 26px;
-  color: var(--ui-text-highlighted);
-}
-
-.deck-timeline-date {
-  font-size: 24px;
-  color: var(--ui-text-muted);
-  margin-top: 6px;
-}
-
-.deck-glossary {
-  max-height: 600px;
-  font-family: var(--font-mono);
-  font-size: 19px;
-  line-height: 1.5;
-  color: var(--ui-text-muted);
-  white-space: pre-wrap;
-  border: 1px solid var(--ui-border);
-  border-radius: 12px;
-  padding: 24px;
-  background: var(--ui-bg-muted);
-  overflow: hidden;
-}
-
-/* Code browser */
-.deck-code {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 380px 1fr;
-  grid-template-rows: 1fr auto;
-  gap: 0 16px;
-  border: 1px solid var(--ui-border);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--ui-bg-muted);
-  font-family: var(--font-mono);
-  font-size: 19px;
-  line-height: 1.5;
-}
-
-.deck-code-tree {
-  overflow: auto;
-  padding: 16px 8px;
-  border-right: 1px solid var(--ui-border);
-}
-
-.deck-tree {
-  list-style: none;
-  margin: 0;
-  padding-left: 18px;
-}
-
-.deck-tree button {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 2px 8px;
-  border-radius: 6px;
-  color: var(--ui-text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.deck-tree-dir {
-  color: var(--ui-text);
-}
-
-.deck-tree-dir[data-open] {
-  color: var(--ui-text-highlighted);
-}
-
-.deck-tree-file[data-active] {
-  background: color-mix(in oklab, #8b5cf6 25%, transparent);
-  color: var(--ui-text-highlighted);
-}
-
-.deck-code-file {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.deck-code-path {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 20px;
-  border-bottom: 1px solid var(--ui-border);
-  color: var(--ui-text-muted);
-  font-size: 18px;
-}
-
-.deck-code-body {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  padding: 12px 0;
-  /* Fade cut lines at the top and bottom. Long lines wrap. */
-  mask-image: linear-gradient(to bottom, transparent, black 34px, black calc(100% - 34px), transparent);
-}
-
-.deck-code-body pre {
-  margin: 0;
-  font: inherit;
-}
-
-.deck-code-line {
-  display: grid;
-  grid-template-columns: 3.5em minmax(0, 1fr);
-  padding: 0 20px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  transition: opacity 0.3s ease, filter 0.3s ease;
-}
-
-.deck-code-line[data-hit] {
-  background: color-mix(in oklab, var(--ui-primary) 14%, transparent);
-  box-shadow: inset 4px 0 0 var(--ui-primary);
-}
-
-/* A line with a diagnostic is an error, and reads as one. */
-.deck-code-line[data-hit][data-diag] {
-  background: color-mix(in oklab, #ef4444 16%, transparent);
-  box-shadow: inset 4px 0 0 var(--ui-error);
-}
-
-/* Editor diagnostics: a wavy underline on the offending line, the message under it. */
-.deck-code-squiggle { text-decoration: underline wavy var(--ui-error, #f87171); text-underline-offset: 6px; text-decoration-thickness: 2px; }
-.deck-code-diag { grid-column: 2; display: block; margin: 6px 0 10px; padding: 10px 14px; border-radius: 8px; border: 1px solid color-mix(in oklab, #ef4444 40%, transparent); background: color-mix(in oklab, #ef4444 12%, transparent); color: var(--ui-error, #f87171); white-space: normal; font-size: 0.85em; }
-.deck-code-body[data-dim]:has([data-hit]) .deck-code-line[data-diag]:not([data-hit]) { opacity: 1; filter: none; }
-
-/* When a line is the point, the rest steps back a little. */
-.deck-code-body[data-dim]:has([data-hit]) .deck-code-line:not([data-hit]) {
-  opacity: 0.42;
-  filter: blur(0.6px);
-}
-
-.deck-code-n {
-  display: inline-block;
-  color: var(--ui-text-dimmed);
-  user-select: none;
-}
-
-.deck-code-marks {
-  grid-column: 1 / -1;
-  display: flex;
-  gap: 12px;
-  padding: 12px 16px;
-  border-top: 1px solid var(--ui-border);
-  overflow-x: auto;
-}
-
-.deck-code-marks button {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px 8px 12px;
-  border: 1px solid var(--ui-border);
-  border-radius: 8px;
-  font-size: 20px;
-  color: var(--ui-text-muted);
-}
-
-.deck-code-marks button[data-active='true'] {
-  border-color: #8b5cf6;
-  color: var(--ui-text-highlighted);
-}
-
-.deck-code-mark-icon {
-  width: 24px;
-  height: 24px;
-  flex: none;
-}
-
-.deck-tab {
-  font-family: var(--font-mono);
-  font-size: 20px;
-  padding: 8px 16px;
-  border: 1px solid var(--ui-border);
-  border-radius: 8px;
-  color: var(--ui-text-muted);
-}
-
-.deck-tab[data-active] {
-  color: var(--ui-text-highlighted);
-  border-color: #8b5cf6;
-}
-
-/* Loop map: nested half-rings. One ring lit, the rest recede. */
-.deck-loopmap {
-  width: 100%;
-  height: auto;
-  max-height: 620px;
-  font-family: var(--font-mono);
-}
-
-.lm-ring {
-  fill: none;
-  stroke: var(--ui-bg-elevated);
-  stroke-linecap: butt;
-}
-
-.lm-ring[data-tone='idle'] {
-  stroke: var(--ui-bg-accented);
-}
-
-.lm-ring[data-tone='on'] {
-  stroke: color-mix(in oklab, #8b5cf6 55%, var(--ui-bg-muted));
-}
-
-.lm-ring[data-outer][data-tone='on'] {
-  stroke: color-mix(in oklab, #f59e0b 50%, var(--ui-bg-muted));
-}
-
-.lm-ring[data-tone='off'] {
-  stroke: var(--ui-bg-muted);
-}
-
-.lm-ring-label {
-  font-family: var(--font-display);
-  font-weight: 680;
-  font-size: 34px;
-  fill: var(--ui-text-dimmed);
-}
-
-.lm-ring-label[data-tone='on'] {
-  fill: var(--ui-text-highlighted);
-}
-
-.lm-ring-label[data-tone='idle'] {
-  fill: var(--ui-text-muted);
-}
-
-.lm-base {
-  stroke: var(--ui-border);
-  stroke-width: 2;
-}
-
-.lm-caption {
-  font-size: 22px;
-  fill: var(--ui-text-dimmed);
-}
-
-.lm-caption[data-tone='on'] {
-  fill: var(--ui-text-highlighted);
-}
-
-/* Footer strip: flat pills, one lit, same height as the footer text. */
-.deck-loopstrip {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.deck-loopstrip-rings {
-  width: 128px;
-  height: 64px;
-  margin: -18px 0;
-  overflow: visible;
-}
-
-.deck-loopstrip-label {
-  font-family: var(--font-mono);
-  font-size: 18px;
-  line-height: 1;
-  color: var(--ui-text-highlighted);
-}
-
-.deck-loopstrip-label[data-outer] {
-  color: #f59e0b;
-}
-
-.deck-loopstrip-ring {
-  cursor: pointer;
-}
-
-.deck-loopstrip-ring:hover .lm-ring-progress,
-.deck-loopstrip-ring:hover .lm-ring {
-  filter: brightness(1.35);
-}
-
-.lm-ring-progress[data-tone='off'] {
-  stroke: color-mix(in oklab, #8b5cf6 30%, var(--ui-bg-muted));
-}
-
-.lm-ring-progress[data-outer][data-tone='off'] {
-  stroke: color-mix(in oklab, #f59e0b 28%, var(--ui-bg-muted));
-}
-
-/* Talk progress: a hairline along the bottom edge of the stage. */
-.deck-progress {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 3px;
-  background: #8b5cf6;
-  transition: width 300ms ease;
-}
-
-/* Flow: one row of stages, hairline links, the lit stage is the only colour. */
-.deck-flow {
-  display: flex;
-  align-items: flex-start;
-  margin-top: 96px;
-}
-
-.deck-flow-stage {
-  flex: 1 1 0;
-  min-width: 0;
-  border: 1px solid var(--ui-border);
-  border-radius: 14px;
-  padding: 22px 20px;
-  background: var(--ui-bg-muted);
-  opacity: 0.45;
-}
-
-.deck-flow-stage[data-tone='done'] {
-  opacity: 0.8;
-}
-
-.deck-flow-stage[data-tone='on'] {
-  opacity: 1;
-  border-color: #8b5cf6;
-  background: color-mix(in oklab, #8b5cf6 22%, var(--ui-bg-muted));
-}
-
-.deck-flow-label {
-  font-family: var(--font-display);
-  font-weight: 680;
-  font-size: 34px;
-  letter-spacing: var(--tracking-tight);
-  color: var(--ui-text-highlighted);
-}
-
-.deck-flow-states {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 14px;
-}
-
-.deck-flow-state {
-  font-family: var(--font-mono);
-  font-size: 18px;
-  line-height: 1.35;
-  color: var(--ui-text-muted);
-}
-
-.deck-flow-link {
-  flex: 0 0 36px;
-  height: 2px;
-  margin-top: 46px;
-  background: var(--ui-border);
-}
-
-.deck-flow-link[data-tone='done'] {
-  background: #8b5cf6;
-}
-
-/* Terminal and source figures */
-.deck-terminal {
-  flex: 1;
-  min-height: 0;
-  border: 1px solid var(--ui-border);
-  border-radius: 12px;
-  overflow: hidden;
-  background: #0f0d17;
-  padding: 16px;
-}
-
-.deck-terminal-host,
-.deck-terminal-host .xterm {
-  height: 100%;
-}
-
-.deck-source {
-  margin: 24px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1;
-  min-height: 0;
-}
-
-.deck-source img {
-  max-height: 560px;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-  border-radius: 12px;
-  border: 1px solid var(--ui-border);
-}
-
-.deck-source img[data-light] {
-  background: #fbf8f1;
-}
-
-.deck-source figcaption {
-  font-family: var(--font-mono);
-  font-size: 20px;
-  color: var(--ui-text-dimmed);
-}
-
-.deck-count {
-  margin-left: auto;
-  font-family: var(--font-display);
-  font-weight: var(--wght-numeral);
-  font-variant-numeric: tabular-nums;
-  font-size: 44px;
-  color: #c4b5fd;
-  min-width: 2.5em;
-  text-align: right;
-}
-
-.deck-terminal .xterm-viewport,
-.deck-terminal .xterm-screen {
-  background: #0f0d17 !important;
-}
-
-/* Pull request card: the real thing, verbatim. */
-.deck-pr {
-  border: 1px solid var(--ui-border);
-  border-radius: 14px;
-  padding: 24px 28px;
-  background: var(--ui-bg-muted);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-.deck-pr[data-tone='itch'] {
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ui-error) 45%, var(--ui-border));
-}
-
-.deck-pr[data-tone='fix'] {
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ui-success) 45%, var(--ui-border));
-}
-
-.deck-pr-head {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 20px;
-  color: var(--ui-text-muted);
-}
-
-.deck-pr-state[data-state='merged'] {
-  color: #c4b5fd;
-}
-
-.deck-pr-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--wght-heading);
-  font-size: 34px;
-  line-height: 1.2;
-  color: var(--ui-text-highlighted);
-}
-
-.deck-pr-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  font-family: var(--font-mono);
-  font-size: 20px;
-  color: var(--ui-text-muted);
-}
-
-.deck-pr-add {
-  color: var(--ui-success);
-  font-weight: 500;
-}
-
-.deck-pr-del {
-  color: var(--ui-error);
-  font-weight: 500;
-}
-
-.deck-pr-label {
-  padding: 2px 10px;
-  border: 1px solid var(--ui-border);
-  border-radius: 999px;
-  font-size: 17px;
-}
-
-.deck-pr-body {
-  margin: 4px 0 0;
-  font-family: var(--font-mono);
-  font-size: 20px;
-  line-height: 1.45;
-  color: var(--ui-text);
-  white-space: pre-wrap;
-  overflow: hidden;
-  max-height: 9.5em;
-}
-
-.deck-pr-review {
-  margin: 0;
-  padding: 12px 18px;
-  border-left: 3px solid var(--ui-error);
-  font-size: 22px;
-  line-height: 1.4;
-  color: var(--ui-text);
-}
-
-.deck-prs {
-  display: grid;
-  gap: 24px;
-  margin-top: 32px;
-  flex: 1;
-  min-height: 0;
-  align-content: start;
-}
-
-.deck-prs[data-count='2'] {
-  grid-template-columns: 1fr 1fr;
-}
-
-/* Then and now: the outer story, one line under a chapter title. */
-.deck-thennow {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 6px 20px;
-  margin-top: 8px;
-  font-size: 26px;
-  color: var(--ui-text-muted);
-}
-
-.deck-thennow-k {
-  font-family: var(--font-mono);
-  font-size: 20px;
-  color: var(--ui-text-dimmed);
-  padding-top: 4px;
-}
-
-.deck-table {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 40px;
-  font-size: 32px;
-}
-
-.deck-table-head,
-.deck-table-row {
-  display: grid;
-  grid-template-columns: 260px 1fr 1fr;
   gap: 32px;
-  align-items: baseline;
-}
-
-.deck-table-head {
+  color: var(--ui-text-dimmed);
   font-family: var(--font-mono);
   font-size: 20px;
-  color: var(--ui-text-dimmed);
-  padding: 0 24px;
 }
 
-.deck-table-row {
-  padding: 16px 24px;
-  border: 1px solid var(--ui-border);
-  border-radius: 12px;
-  background: var(--ui-bg-muted);
+.deck-footer-act {
+  color: var(--ui-text-toned);
 }
 
-.deck-table-loop {
-  font-family: var(--font-display);
-  font-weight: var(--wght-title);
-  color: var(--ui-text-highlighted);
-}
-
-.deck-table-then {
-  color: var(--ui-text-muted);
-}
-
-.deck-table-now {
-  color: var(--ui-text-highlighted);
-}
-
-.deck-monday {
-  margin-top: 18px;
-  font-size: 26px;
-  color: var(--ui-text-highlighted);
-}
-
-.deck-table-row,
-.deck-table-head {
-  grid-template-columns: minmax(150px, 0.5fr) 1fr 1fr;
-}
-
-.deck-prs .deck-frame {
-  min-height: 640px;
-}
-
-/* Repo cards: the projects the talk recommends. */
-.deck-frame-popout {
-  font-size: 30px;
-  color: var(--ui-text-highlighted);
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
-
-.deck-repos {
-  display: grid;
-  gap: 24px;
-  margin-top: 40px;
-  align-content: start;
-}
-
-.deck-repos[data-count='2'] {
-  grid-template-columns: 1fr 1fr;
-}
-
-.deck-repos[data-count='3'],
-.deck-repos[data-count='4'] {
-  grid-template-columns: 1fr 1fr;
-}
-
-.deck-repo {
+.deck-acts {
   display: flex;
-  gap: 24px;
-  align-items: flex-start;
-  border: 1px solid var(--ui-border);
-  border-radius: 14px;
-  padding: 24px 28px;
-  background: var(--ui-bg-muted);
-  color: inherit;
-  text-decoration: none;
-  min-width: 0;
+  gap: 6px;
 }
 
-.deck-repo-avatar {
-  width: 72px;
-  height: 72px;
-  border-radius: 12px;
-  flex: none;
-}
-
-.deck-repo-text {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-.deck-repo-name {
-  font-family: var(--font-mono);
-  font-size: 30px;
-  color: var(--ui-text-highlighted);
-}
-
-.deck-repo-owner {
-  color: var(--ui-text-dimmed);
-}
-
-.deck-repo-desc {
-  margin: 0;
-  font-size: 24px;
-  line-height: 1.35;
-  color: var(--ui-text-muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+.deck-acts li {
+  flex: 1 1 0;
+  height: 4px;
   overflow: hidden;
+  border-radius: 2px;
+  background: var(--deck-track);
 }
 
-.deck-repo-meta {
-  display: flex;
-  gap: 20px;
-  font-family: var(--font-mono);
-  font-size: 20px;
-  color: var(--ui-text-dimmed);
+.deck-acts span {
+  display: block;
+  height: 100%;
+  background: color-mix(in oklab, var(--deck-factory) 55%, transparent);
+  transform-origin: left;
+}
+
+.deck-acts li[data-current] span {
+  background: var(--deck-factory);
+}
+
+/* Primitives sit in a layer, so a Tailwind utility on a slide can override them.
+   Layout rules above stay unlayered: a stray m-0 must not undo the centring. */
+@layer components {
+  .deck-panel {
+    border: 1px solid var(--ui-border);
+    border-radius: var(--deck-radius);
+    background: color-mix(in oklab, var(--ui-bg-elevated) 72%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--ui-text) 7%, transparent),
+      0 28px 56px -32px rgb(0 0 0 / 0.65);
+  }
+
+  .deck-source {
+    color: var(--ui-text-dimmed);
+    font-family: var(--font-mono);
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .deck-source a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--ui-border-accented);
+    text-underline-offset: 0.25em;
+  }
+
+  .deck-label {
+    color: var(--ui-text-toned);
+    font-size: var(--deck-fs-small);
+    line-height: 1.3;
+  }
+
+  .deck-num {
+    color: var(--ui-text-highlighted);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .deck-link {
+    color: var(--deck-factory);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  .deck-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px;
+    border: 1px solid var(--ui-border);
+    border-radius: 999px;
+    background: var(--ui-bg-elevated);
+    color: var(--ui-text-toned);
+    font-family: var(--font-mono);
+    font-size: 22px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  /* Bars share one track, one radius, one fill. Factory work is violet. */
+  .deck-bar {
+    position: relative;
+    height: 28px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--deck-track);
+  }
+
+  .deck-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--deck-factory);
+    transform-origin: left;
+  }
+
+  .deck-axis {
+    color: var(--ui-text-dimmed);
+    font-family: var(--font-mono);
+    font-size: 20px;
+  }
+
+  /* Figures inside SVG charts. */
+  .deck-chart text {
+    fill: var(--ui-text-dimmed);
+    font-family: var(--font-mono);
+    font-size: 22px;
+  }
+
+  .deck-chart .deck-grid {
+    stroke: var(--deck-track);
+    stroke-width: 1;
+  }
+}
+
+/* Motion. One entrance per slide: the heading, then the content, in order.
+   Charts draw their own marks. Reduced motion keeps every slide static. */
+@media (prefers-reduced-motion: no-preference) {
+  .deck-head,
+  .deck-rise {
+    animation: deck-rise 700ms var(--deck-ease) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 140ms);
+  }
+
+  .deck-head {
+    --i: -1;
+  }
+
+  .deck-grow {
+    animation: deck-grow 1100ms var(--deck-ease) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 300ms);
+  }
+
+  .deck-grow-y {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: deck-grow-y 1100ms var(--deck-ease) both;
+    animation-delay: calc(var(--i, 0) * 12ms + 300ms);
+  }
+
+  .deck-draw {
+    stroke-dasharray: 1;
+    animation: deck-draw 1800ms var(--deck-ease) both;
+    animation-delay: calc(var(--i, 0) * 160ms + 300ms);
+  }
+
+  .deck-fade {
+    animation: deck-fade 900ms var(--deck-ease) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 900ms);
+  }
+}
+
+@keyframes deck-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes deck-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes deck-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes deck-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes deck-fade {
+  from {
+    opacity: 0;
+  }
 }

@@ -1,45 +1,72 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
+import snapshot from '../../../data/factory/agent-2026-11-24.json'
 
 const factoryRepo = 'https://github.com/harlan-zw/harlan-agent-kit/tree/main/packages/harlan-github-agent'
+const opened = snapshot.days.map(day => day.opened)
 
 defineSlide({
   title: 'Pick one job. Make its result checkable.',
+  layout: 'hero',
   notes: `16:10 → 16:55
 
 Face the audience. Pause with the resources on screen so people can photograph them.
 
 Say
-Pick one job you already do. Run it with one agent and make its result checkable. That’s where I’d start. The QR takes you to the factory source.`,
+Pick one job you already do. Run it with one agent and make its result checkable. That’s where I’d start. The QR takes you to the factory source.
+
+If asked
+The ridges are the pull requests the factory opened each day, 15 August to 23 November.`,
 })
 </script>
 
 <template>
-  <DeckHeading size="md">
-    Pick one job. Make its result checkable.
-  </DeckHeading>
-  <div class="mx-auto grid w-full max-w-[1460px] grid-cols-[1fr_auto] items-center gap-20">
-    <div class="grid gap-7">
-      <div class="flex items-center gap-8">
+  <UiRangeTerrain class="absolute inset-0 opacity-70" :series="opened" sun="dawn" :ridges="4" :columns="96" :height="420" :animate="false" fill />
+  <div class="close">
+    <div class="grid gap-12">
+      <DeckHeading>
+        Pick one job.<br><em>Make its result checkable.</em>
+      </DeckHeading>
+      <div class="flex items-center gap-8 deck-rise" :style="{ '--i': 1 }">
         <img src="/harlan.png" alt="" class="size-28 rounded-full">
         <div>
-          <p class="text-[53px] font-semibold text-highlighted">
+          <p class="text-[48px] font-semibold leading-tight text-highlighted">
             Harlan Wilton
           </p>
-          <p class="text-[36px] text-toned">
+          <p class="deck-label">
             Open-source developer · Nuxt core team
           </p>
         </div>
       </div>
-      <div class="grid gap-3 text-[33px]">
-        <a href="https://harlanzw.com/" target="_blank" rel="noopener noreferrer" class="w-fit text-primary">harlanzw.com</a>
-        <a href="https://bsky.app/profile/harlanzw.com" target="_blank" rel="noopener noreferrer" class="w-fit">Bluesky · @harlanzw.com</a>
-        <a href="https://x.com/harlan_zw" target="_blank" rel="noopener noreferrer" class="w-fit">X · @harlan_zw</a>
-      </div>
+      <ul class="flex flex-wrap gap-4 deck-rise" :style="{ '--i': 2 }">
+        <li><a href="https://harlanzw.com/" target="_blank" rel="noopener noreferrer" class="deck-pill text-[26px] text-[var(--deck-factory)]">harlanzw.com</a></li>
+        <li><a href="https://bsky.app/profile/harlanzw.com" target="_blank" rel="noopener noreferrer" class="deck-pill text-[26px]">Bluesky · @harlanzw.com</a></li>
+        <li><a href="https://x.com/harlan_zw" target="_blank" rel="noopener noreferrer" class="deck-pill text-[26px]">X · @harlan_zw</a></li>
+      </ul>
     </div>
-    <a :href="factoryRepo" target="_blank" rel="noopener noreferrer" class="grid justify-items-center gap-5">
-      <img src="/sources/sydney/factory-repo-qr.svg" alt="QR code for the Harlan GitHub Agent source on GitHub" class="size-[420px] rounded-xl bg-white">
-      <span class="text-[36px] font-semibold text-highlighted">Harlan GitHub Agent source</span>
+    <a :href="factoryRepo" target="_blank" rel="noopener noreferrer" class="source deck-panel deck-rise" :style="{ '--i': 3 }">
+      <img src="/sources/sydney/factory-repo-qr.svg" alt="QR code for the Harlan GitHub Agent source on GitHub" class="size-[360px] rounded-xl bg-[white]">
+      <span class="text-[32px] font-semibold text-highlighted">Harlan GitHub Agent source</span>
+      <span class="deck-source">github.com/harlan-zw/harlan-agent-kit</span>
     </a>
   </div>
 </template>
+
+<style scoped>
+.close {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 80px;
+  margin-bottom: 180px;
+}
+
+.source {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 32px 32px 28px;
+  text-decoration: none;
+}
+</style>

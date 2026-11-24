@@ -7,14 +7,14 @@ const route = useRoute()
 const presenter = computed(() => route.path.startsWith('/presenter/'))
 const boardUrl = computed(() => {
   const url = config.public.feedbackUrl
-  return /^https?:\/\//i.test(url) && URL.canParse(url) ? new URL('/board/', url).href : ''
+  return /^https?:\/\//i.test(url) && URL.canParse(url) ? new URL('/board/', url) : null
 })
 const showRecording = ref(false)
 const videoFailed = ref(false)
 
 defineSlide({
   title: 'Where did your issue get to?',
-  chapter: 'Audience feedback',
+  chapter: 'Should you build one?',
   notes: `15:10 → 16:10
 
 Start the minute as the slide opens. Use the list or select one issue. Keep the suggestion text hidden.
@@ -39,14 +39,19 @@ https://github.com/harlan-zw/melbjs-clone/pull/114`,
   <DeckHeading size="md">
     Where did your issue get to?
   </DeckHeading>
-  <div class="flex min-h-0 flex-1 flex-col gap-5 pb-10">
-    <iframe
-      v-if="boardUrl && !presenter && !showRecording"
-      :src="boardUrl"
-      title="Live Sydney submissions"
-      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
-      class="min-h-0 w-full flex-1 rounded-xl border border-default"
-    />
+  <div class="demo">
+    <div v-if="boardUrl && !presenter && !showRecording" class="board deck-panel deck-rise">
+      <div class="board-bar">
+        <span class="live" aria-hidden="true" />
+        <span>{{ boardUrl.host }}{{ boardUrl.pathname }}</span>
+      </div>
+      <iframe
+        :src="boardUrl.href"
+        title="Live Sydney submissions"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+        class="min-h-0 w-full flex-1"
+      />
+    </div>
     <p v-else-if="presenter" class="m-auto text-[36px] text-toned">
       Live board on stage. Use the stage window to pick an issue or play the recorded example.
     </p>
@@ -58,23 +63,23 @@ https://github.com/harlan-zw/melbjs-clone/pull/114`,
       muted
       playsinline
       aria-label="Silent recording tracing the MelbJS Papyrus suggestion to merged PR 114"
-      class="mx-auto aspect-video h-full max-h-[650px] rounded-xl border border-default"
+      class="deck-panel mx-auto aspect-video h-full max-h-[640px]"
       @error="videoFailed = true"
     />
-    <div v-else class="grid min-h-0 flex-1 grid-cols-[1fr_1.25fr] items-center gap-12">
-      <div>
-        <p class="mb-6 text-[43px] font-semibold">
+    <div v-else class="grid min-h-0 flex-1 grid-cols-[1fr_1.25fr] items-center gap-14">
+      <div class="grid gap-6">
+        <p class="text-[48px] font-semibold text-highlighted">
           “make all fonts papyrus”
         </p>
-        <p class="mb-6 text-[36px] text-highlighted">
-          Issue #87 → merged PR #114
+        <p class="deck-label">
+          MelbJS issue #87 → merged PR #114
         </p>
         <img src="/sources/sydney/melbjs-merged-pr.png" alt="GitHub shows MelbJS PR 114 merged" width="1010" height="99" class="w-full rounded-lg">
       </div>
-      <img src="/sources/sydney/melbjs-at-merge.png" alt="MelbJS site rendered from the merge commit for the Papyrus request" width="1080" height="670" class="w-full rounded-xl border border-default">
+      <DeckShot src="/sources/sydney/melbjs-at-merge.png" alt="MelbJS site rendered from the merge commit for the Papyrus request" :width="1080" :height="670" url="The site at the merge commit" />
     </div>
-    <div v-if="!presenter" class="flex flex-wrap gap-x-10 gap-y-2 text-[27px]">
-      <a v-if="boardUrl" :href="boardUrl" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-8">Open the Sydney board</a>
+    <div v-if="!presenter" class="flex flex-wrap gap-x-10 gap-y-2 text-[26px]">
+      <a v-if="boardUrl" :href="boardUrl.href" target="_blank" rel="noopener noreferrer" class="deck-link">Open the Sydney board</a>
       <button
         v-if="boardUrl || !showRecording"
         type="button"
@@ -87,3 +92,55 @@ https://github.com/harlan-zw/melbjs-clone/pull/114`,
     </div>
   </div>
 </template>
+
+<style scoped>
+.demo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 0;
+  margin-top: 0 !important;
+}
+
+.board {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.board-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--ui-border);
+  background: var(--ui-bg-muted);
+  color: var(--ui-text-dimmed);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.live {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--deck-pass);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--deck-pass) 25%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live {
+    animation: live-pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes live-pulse {
+  50% {
+    box-shadow: 0 0 0 8px color-mix(in oklab, var(--deck-pass) 0%, transparent);
+  }
+}
+</style>
