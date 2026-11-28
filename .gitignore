@@ -1,0 +1,53 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Keep the frozen package files used as source evidence.
+!/data/trees/logging-sep-2026/nuxt-wide-events/dist/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Skilld references (recreated by `skilld install`)
+.skilld
+
+# Nuxt deck
+.nuxt
+.output
+.nuxt-sydney
+.output-sydney
+.nuxt-typecheck
+
+# PR Lens writes its previews here. They are rebuilt on demand.
+.pr-lens/
+
+# Historical drafts and snapshots stay local.
+/legacy/
+
+# Credentials stay outside the repository.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+/deploy/.artifacts/

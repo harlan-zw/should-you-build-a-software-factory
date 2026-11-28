@@ -1,0 +1,17 @@
+minimumReleaseAgeExcludePrune: true
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 262800
+
+trustPolicyExclude:
+  # semver@6.3.1 is an old transitive pin whose provenance pnpm reads as a downgrade.
+  - semver@6.3.1
+
+shellEmulator: true
+
+overrides:
+  vue: 3.5.42
+
+allowBuilds:
+  esbuild: true
+  maplibre-gl: false
+  vue-demi: true

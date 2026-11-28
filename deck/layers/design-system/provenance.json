@@ -1,0 +1,47 @@
+{
+  "source": "harlan-zw/nuxtseo.com",
+  "revision": "08ea0d4e4cb6627c0c6bce83c2c6f35e86004864",
+  "copied": "2026-09-09",
+  "files": [
+    {
+      "path": "nuxt.config.ts",
+      "sha256": "1452004f8ede10a5756a0f83255c33200899a2d6be2905d3e653e0db1c277d83"
+    },
+    {
+      "path": "app/app.config.ts",
+      "sha256": "69a51587f51be8775ca470af6ec2e7e9f9029143862b457a711de8e6c769d816"
+    },
+    {
+      "path": "css/global.css",
+      "sha256": "f474994a56f4f84f22aeb9f37df816ed72b2393b18087daaa97976adc424e0bb"
+    },
+    {
+      "path": "shared/rangi.ts",
+      "sha256": "355b2b14ea77d37ffde48201c09cf8682a717bbf21ee72bc37fd4523b7fcc6de"
+    },
+    {
+      "path": "app/components/brand/UiRangeTerrain.vue",
+      "sha256": "23a8423202d10a3c532f725fe1a1b8676f75a6f4d485da8d002fbb8d414df0c5"
+    },
+    {
+      "path": "app/components/brand/range-glyphs.ts",
+      "sha256": "37cf0efffed0c8be224cd5b5b3efb57d7061266795ab7ded50f41db136769527"
+    },
+    {
+      "path": "app/components/element/UiAtmosphere.vue",
+      "sha256": "c618db408370540d401fa3c1a6da96bc03b0274d261b8d52aec0551dc1a5a5a5"
+    },
+    {
+      "path": "shared/icons/index.ts",
+      "sha256": "cbc72643a1950d95eb1e1571caff6526a7cb1861b43072967dab392c04ee62e7"
+    },
+    {
+      "path": "shared/icons/registry.ts",
+      "sha256": "5ae2e02e986a2cb6b62d19622cefc261f5f1c357e3ffa4bb6d0efe1a9478f3e8"
+    },
+    {
+      "path": "shared/icons/ui-slots.ts",
+      "sha256": "f9b15c188242b0d981ae269eac64538914eab9f18fefdddc4b16fbf3749e4e8e"
+    }
+  ]
+}
