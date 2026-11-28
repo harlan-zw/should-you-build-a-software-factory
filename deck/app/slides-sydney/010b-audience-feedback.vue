@@ -9,9 +9,15 @@ const feedbackUrl = computed(() => {
 })
 const qrSrc = '/qr.svg'
 
+const steps = [
+  { title: 'Scan the code', detail: 'Or type the address below it' },
+  { title: 'Suggest one small change', detail: 'It becomes a public GitHub issue' },
+  { title: 'Keep your issue number', detail: 'We check where it got to at the end' },
+]
+
 defineSlide({
   title: 'Shall we try it?',
-  chapter: 'Audience feedback',
+  chapter: 'Why I built it',
   notes: `0:45 → 1:25
 
 Point to the form. Say the URL and leave time for people to scan. The QR stays up through the issue counts.
@@ -34,19 +40,85 @@ https://ai-engineer.harlanzw.com/`,
   <DeckHeading size="md">
     Shall we try it?
   </DeckHeading>
-  <div v-if="feedbackUrl" class="grid grid-cols-2 items-center gap-16">
-    <div class="grid justify-items-center gap-5">
-      <div class="w-fit rounded-xl bg-white p-10">
-        <img :src="qrSrc" :alt="`QR code for ${feedbackUrl.href}`" class="size-[410px] invert">
-      </div>
-      <a :href="feedbackUrl.href" target="_blank" rel="noopener noreferrer" class="font-mono text-[34px] text-primary underline underline-offset-8">{{ feedbackUrl.hostname }}</a>
-      <p class="text-[31px] text-toned">
-        Keep your issue number.
-      </p>
+  <div v-if="feedbackUrl" class="try">
+    <div class="grid justify-items-start gap-8 deck-rise">
+      <a :href="feedbackUrl.href" target="_blank" rel="noopener noreferrer" class="qr" :aria-label="`Open ${feedbackUrl.hostname}`">
+        <img :src="qrSrc" :alt="`QR code for ${feedbackUrl.href}`" width="400" height="400">
+      </a>
+      <a :href="feedbackUrl.href" target="_blank" rel="noopener noreferrer" class="deck-link font-mono text-[36px]">{{ feedbackUrl.hostname }}</a>
     </div>
-    <img src="/sources/sydney/feedback-form.png" alt="The Sydney demo's suggestion form, with a page section and a change to suggest" width="438" height="539" class="mx-auto h-[610px] w-auto rounded-xl">
+    <ol class="grid gap-10">
+      <li v-for="(step, index) in steps" :key="step.title" class="step deck-rise" :style="{ '--i': index + 1 }">
+        <b aria-hidden="true">{{ index + 1 }}</b>
+        <span>
+          <strong>{{ step.title }}</strong>
+          <span class="deck-label block">{{ step.detail }}</span>
+        </span>
+      </li>
+    </ol>
+    <DeckShot
+      src="/sources/sydney/feedback-form.png"
+      alt="The Sydney demo's suggestion form, with a page section and a change to suggest"
+      :width="438"
+      :height="539"
+      :url="feedbackUrl.hostname"
+      class="deck-rise w-[460px]"
+      :style="{ '--i': 4 }"
+    />
   </div>
   <p v-else class="text-muted">
     Live submissions are unavailable.
   </p>
 </template>
+
+<style scoped>
+.try {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 80px;
+}
+
+.qr {
+  display: block;
+  padding: 28px;
+  border-radius: var(--deck-radius);
+  /* A QR code needs a white quiet zone on any theme. */
+  background: white;
+  box-shadow: 0 0 0 10px color-mix(in oklab, var(--deck-human) 30%, transparent);
+}
+
+.qr img {
+  display: block;
+  width: 400px;
+  height: 400px;
+  filter: invert(1);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.step b {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--deck-human) 16%, transparent);
+  box-shadow: inset 0 0 0 2px var(--deck-human);
+  color: var(--deck-human);
+  font-family: var(--font-mono);
+  font-size: 30px;
+}
+
+.step strong {
+  display: block;
+  color: var(--ui-text-highlighted);
+  font-size: 42px;
+  line-height: 1.2;
+}
+</style>

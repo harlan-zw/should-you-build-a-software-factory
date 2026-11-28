@@ -1,26 +1,35 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
 
+/** Regions of the 1766x447 capture, in percent, with what each one tells me. */
+const marks = [
+  { n: 1, box: { left: 7.8, top: 26.5, width: 17.4, height: 13 }, title: 'Status first', detail: 'Ready, with a score' },
+  { n: 2, box: { left: 7.8, top: 44, width: 24.5, height: 13 }, title: 'The exact commit', detail: 'New commits get a fresh Review' },
+  { n: 3, box: { left: 7.8, top: 61, width: 29, height: 13 }, title: 'What can wait', detail: 'Follow-ups stay folded' },
+  { n: 4, box: { left: 7.8, top: 79, width: 79, height: 13 }, title: 'Who merges', detail: 'A person. Rerun or stop from a comment' },
+]
+
 defineSlide({
   title: 'What I see before I merge',
-  chapter: 'What broke and what I changed',
+  chapter: 'How I run it',
   loop: 'review',
-  notes: `4:50 → 6:00
+  notes: `6:10 → 7:20
 
-Read the fixed finding. Then point to READY and the human decision.
+Walk the four marks top to bottom. Finish on “a person merges”.
 
 Say
-On this Nuxt SEO PR, Review found a failed read that exposed internal request details. A separate Repair agent gave it a plain retry message. A fresh Review checked the repaired commit.
+Every PR gets one Review comment, and it opens with a status line. Ready, ninety-four out of a hundred. It names the commit it checked, so new commits get a fresh Review. Follow-ups that don’t block merge stay folded. And the last line says it plainly: a person merges. I can rerun or stop Review with a comment.
 
-I can see which commit passed. I still review most PRs. When I have more than I can read, I cap new work.
+I still review most PRs. When I have more than I can read, I cap new work.
 
 The tests also have to prove something.
 
 If asked
-The screenshot shows a score of 95 for that Review. A human merge decision is still required. Changes to the head get a fresh Review.
+A clean merge from the base branch keeps the earlier Review. When Review finds a blocking issue, a separate Repair agent fixes it and a fresh Review checks the repaired commit. Fixed findings show struck through. This comment format shipped on 24 November 2026, and the factory rewrote its open comments to match.
 
 Sources
-Saved Nuxt SEO #655 Review. Harlan Agent Kit Review and Repair workflow.`,
+https://github.com/unjs/unhead/pull/1104, captured 24 November 2026.
+Harlan Agent Kit #756 and #763.`,
 })
 </script>
 
@@ -28,17 +37,77 @@ Saved Nuxt SEO #655 Review. Harlan Agent Kit Review and Repair workflow.`,
   <DeckHeading size="md">
     What I see before I merge
   </DeckHeading>
-  <figure class="mx-auto grid w-full max-w-[1530px] gap-6">
-    <img
-      src="/sources/trust-ideas/pr-ready-review.png"
-      alt="Saved GitHub Review marked READY at 95 out of 100 after Repair. The comment says a human merge decision is still required."
-      width="1830"
-      height="624"
-      class="w-full rounded-xl border border-default"
+  <div class="grid gap-10">
+    <DeckShot
+      src="/sources/sydney/unhead-1104-review.png"
+      alt="Harlan Agent Kit Review comment on Unhead pull request 1104. It reads: Ready, 94 out of 100. No issues found in d424b95. 2 follow-ups, none block merge. Automated review, not Harlan's; a person merges."
+      :width="1766"
+      :height="447"
+      url="github.com/unjs/unhead/pull/1104"
+      class="deck-rise"
     >
-    <figcaption class="text-[40px] text-highlighted">
-      Repair replaced internal details with a retry message.
-      <span class="block text-[29px] text-toned">Nuxt SEO #655 · Fresh Review checked the repaired commit.</span>
-    </figcaption>
-  </figure>
+      <span
+        v-for="mark in marks"
+        :key="mark.n"
+        class="mark deck-fade"
+        :style="{ 'left': `${mark.box.left}%`, 'top': `${mark.box.top}%`, 'width': `${mark.box.width}%`, 'height': `${mark.box.height}%`, '--i': mark.n }"
+        aria-hidden="true"
+      >
+        <b>{{ mark.n }}</b>
+      </span>
+    </DeckShot>
+    <ol class="grid grid-cols-4 gap-8">
+      <li v-for="mark in marks" :key="mark.n" class="callout deck-rise" :style="{ '--i': mark.n + 1 }">
+        <b aria-hidden="true">{{ mark.n }}</b>
+        <span>
+          <strong>{{ mark.title }}</strong>
+          <span class="deck-label block">{{ mark.detail }}</span>
+        </span>
+      </li>
+    </ol>
+  </div>
 </template>
+
+<style scoped>
+.mark {
+  position: absolute;
+  border: 3px solid var(--deck-human);
+  border-radius: 10px;
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--deck-human) 14%, transparent);
+}
+
+.mark b,
+.callout b {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--deck-human);
+  color: var(--ui-bg);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.mark b {
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  transform: translateY(-50%);
+}
+
+.callout {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.callout strong {
+  display: block;
+  color: var(--ui-text-highlighted);
+  font-size: 34px;
+  line-height: 1.2;
+}
+</style>

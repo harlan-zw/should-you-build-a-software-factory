@@ -59,90 +59,142 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
 </script>
 
 <template>
+  <SydneyFeedbackQr class="deck-fade" />
   <DeckHeading size="md">
     What I maintain
   </DeckHeading>
   <div class="portfolio">
-    <SydneyFeedbackQr />
     <div class="profile-and-chart">
-      <div class="profile">
-        <div class="portrait">
-          <img src="/harlan.png" alt="" width="256" height="256">
-        </div>
-        <p class="mt-8 text-[46px] font-semibold leading-tight">
+      <div class="profile deck-rise">
+        <img src="/harlan.png" alt="" width="240" height="240" class="portrait">
+        <p class="mt-7 text-[46px] font-semibold leading-tight text-highlighted">
           Harlan Wilton
         </p>
+        <p class="deck-label">
+          Nuxt core team
+        </p>
       </div>
-      <figure class="download-chart">
-        <figcaption class="chart-caption">
-          <span>30-day npm downloads</span>
-          <span>20 Oct to 18 Nov 2026</span>
+      <figure class="m-0 min-w-0 deck-rise" :style="{ '--i': 1 }">
+        <figcaption class="mb-6 flex items-baseline justify-between">
+          <span class="deck-label">npm downloads in 30 days</span>
+          <span class="deck-source">20 Oct to 18 Nov 2026</span>
         </figcaption>
-        <ul class="chart-rows">
-          <li v-for="row in rows" :key="row.name" class="chart-row" :class="{ 'chart-total': !row.repo }">
+        <ul class="grid gap-5">
+          <li v-for="(row, index) in rows" :key="row.name" class="chart-row" :class="{ 'chart-other': !row.repo }">
             <a v-if="row.repo" :href="`https://github.com/${row.repo}`" target="_blank" rel="noopener noreferrer" class="project">
               <img :src="`/sources/sydney/${row.logo}`" width="48" height="48" alt="">
               <span>{{ row.name }}</span>
             </a>
-            <span v-else class="project other-packages">
+            <span v-else class="project whitespace-nowrap pl-[66px] text-[28px] text-toned">
               {{ row.packageCount }} more packages
             </span>
-            <div class="bar-track" aria-hidden="true">
-              <span class="bar" :style="{ width: `${row.downloads / chartMax * 100}%` }" />
+            <div class="deck-bar" aria-hidden="true">
+              <span class="deck-grow" :style="{ 'width': `${row.downloads / chartMax * 100}%`, '--i': index }" />
             </div>
-            <span class="value" :title="`${exactDownloads.format(row.downloads)} downloads across ${row.packageCount} npm ${row.packageCount === 1 ? 'package' : 'packages'}`">
+            <span class="deck-num text-right text-[38px]" :title="`${exactDownloads.format(row.downloads)} downloads across ${row.packageCount} npm ${row.packageCount === 1 ? 'package' : 'packages'}`">
               {{ formatDownloads.format(row.downloads) }}
             </span>
           </li>
         </ul>
-        <div class="chart-row chart-axis" aria-hidden="true">
+        <div class="chart-row mt-4" aria-hidden="true">
           <span />
-          <div class="flex justify-between">
+          <div class="deck-axis flex justify-between">
             <span v-for="tick in ticks" :key="tick">{{ formatDownloads.format(tick) }}</span>
           </div>
         </div>
       </figure>
     </div>
-    <section class="site-section" aria-label="Sites I run">
-      <ul class="site-list">
-        <li v-for="site in sites" :key="site.domain">
-          <a :href="`https://${site.domain}`" target="_blank" rel="noopener noreferrer" class="site-link">
-            <img :src="`/sources/sydney/${site.logo}`" width="48" height="48" alt="">
-            <span>
-              <strong>{{ site.name }}</strong>
-              <span class="site-domain">{{ site.domain }}</span>
-            </span>
-          </a>
-        </li>
-      </ul>
-    </section>
+    <ul class="sites deck-rise" :style="{ '--i': 3 }" aria-label="Sites I run">
+      <li v-for="site in sites" :key="site.domain">
+        <a :href="`https://${site.domain}`" target="_blank" rel="noopener noreferrer" class="site deck-panel">
+          <img :src="`/sources/sydney/${site.logo}`" width="52" height="52" alt="">
+          <span>
+            <strong>{{ site.name }}</strong>
+            <span class="deck-source block">{{ site.domain }}</span>
+          </span>
+        </a>
+      </li>
+    </ul>
   </div>
 </template>
 
 <style scoped>
-.portfolio { display: grid; gap: 48px; }
-.profile-and-chart { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 104px; align-items: center; }
-.portrait { width: 256px; }
-.portrait img { display: block; width: 256px; height: 256px; border-radius: 50%; object-fit: cover; }
-.download-chart { margin: 0; min-width: 0; }
-.chart-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 18px; color: var(--ui-text-toned); font-size: 29px; }
-.chart-caption span + span { font-size: 24px; }
-.chart-row { display: grid; grid-template-columns: 325px minmax(0, 1fr) 112px; gap: 22px; align-items: center; }
-.chart-rows { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
-.project { display: flex; align-items: center; gap: 16px; color: var(--ui-text-highlighted); font-size: 31px; font-weight: 620; text-decoration: none; }
-.project:hover:is(a), .site-link:hover strong { text-decoration: underline; text-underline-offset: .2em; }
-.project img { flex: 0 0 48px; object-fit: contain; }
-.other-packages { padding-left: 48px; font-size: 29px; white-space: nowrap; }
-.bar-track { height: 24px; background: var(--ui-bg-elevated); }
-.bar { display: block; height: 100%; background: var(--ui-color-primary-300); }
-.chart-total { padding-top: 10px; border-top: 1px solid var(--ui-border); }
-.chart-total .bar { background: var(--ui-color-primary-500); }
-.value { color: var(--ui-text-highlighted); font-family: var(--font-mono); font-size: 33px; text-align: right; }
-.chart-axis { margin-top: 10px; color: var(--ui-text-toned); font-family: var(--font-mono); font-size: 20px; }
-.site-section { padding-top: 27px; border-top: 1px solid var(--ui-border); }
-.site-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 0; margin: 0; list-style: none; }
-.site-link { display: flex; align-items: center; gap: 16px; text-decoration: none; }
-.site-link img { flex: 0 0 48px; object-fit: contain; color-scheme: dark; }
-.site-link strong { display: block; color: var(--ui-text-highlighted); font-size: 29px; font-weight: 620; line-height: 1.25; }
-.site-domain { display: block; margin-top: 3px; color: var(--ui-text-toned); font-size: 23px; line-height: 1.25; }
+.portfolio {
+  position: relative;
+  display: grid;
+  gap: 56px;
+}
+
+.profile-and-chart {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: center;
+  gap: 96px;
+}
+
+.portrait {
+  display: block;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 8px color-mix(in oklab, var(--deck-factory) 20%, transparent);
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr) 120px;
+  align-items: center;
+  gap: 24px;
+}
+
+.chart-other {
+  padding-top: 20px;
+  border-top: 1px solid var(--ui-border);
+}
+
+.chart-other .deck-bar > span {
+  background: color-mix(in oklab, var(--deck-factory) 55%, transparent);
+}
+
+.project {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--ui-text-highlighted);
+  font-size: 32px;
+  font-weight: 620;
+  text-decoration: none;
+}
+
+.project img {
+  flex: 0 0 48px;
+  object-fit: contain;
+}
+
+.sites {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.site {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 26px;
+  text-decoration: none;
+}
+
+.site img {
+  flex: 0 0 52px;
+  object-fit: contain;
+}
+
+.site strong {
+  display: block;
+  color: var(--ui-text-highlighted);
+  font-size: 30px;
+  line-height: 1.2;
+}
 </style>

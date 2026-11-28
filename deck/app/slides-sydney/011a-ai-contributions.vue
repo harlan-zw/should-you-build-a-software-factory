@@ -62,63 +62,71 @@ https://github.com/harlan-zw/brundlefly`,
 </script>
 
 <template>
+  <SydneyFeedbackQr class="deck-fade" />
   <DeckHeading size="md">
     Open source for AI agents
   </DeckHeading>
-  <figure class="contributions">
-    <SydneyFeedbackQr />
-    <ul class="project-grid">
-      <li v-for="project in projects" :key="project.name">
-        <a :href="project.href" target="_blank" rel="noopener noreferrer" class="project">
-          <img :src="`/sources/sydney/${project.mark}`" width="112" height="112" alt="">
-          <div>
+  <figure class="relative m-0">
+    <ul class="grid grid-cols-2 gap-7">
+      <li v-for="(project, index) in projects" :key="project.name" class="deck-rise" :style="{ '--i': index }">
+        <a :href="project.href" target="_blank" rel="noopener noreferrer" class="project deck-panel" :data-lead="index === 0 || undefined">
+          <img :src="`/sources/sydney/${project.mark}`" width="120" height="120" alt="">
+          <div class="min-w-0">
             <h2>{{ project.name }}</h2>
-            <p class="project-summary">
+            <p class="deck-label mt-2">
               {{ project.summary }}
             </p>
-            <dl class="project-stats">
-              <div>
+            <dl class="mt-5 flex flex-wrap gap-3">
+              <div class="deck-pill">
                 <dt class="sr-only">
                   GitHub stars
                 </dt>
-                <dd>{{ number.format(project.stars) }} stars</dd>
+                <dd><UIcon name="i-lucide-star" class="size-5 align-[-3px]" aria-hidden="true" /> {{ number.format(project.stars) }}</dd>
               </div>
-              <div v-if="project.downloads">
+              <div v-if="project.downloads" class="deck-pill">
                 <dt class="sr-only">
-                  30-day npm downloads
+                  npm downloads in 30 days
                 </dt>
-                <dd>{{ compact.format(project.downloads) }} npm downloads</dd>
+                <dd><UIcon name="i-lucide-download" class="size-5 align-[-3px]" aria-hidden="true" /> {{ compact.format(project.downloads) }} a month</dd>
               </div>
             </dl>
           </div>
         </a>
       </li>
     </ul>
-    <figcaption>
-      GitHub stars on 19 Nov · npm downloads from 20 Oct to 18 Nov 2026
+    <figcaption class="deck-source mt-7">
+      GitHub stars on 19 Nov · npm downloads 20 Oct to 18 Nov 2026
     </figcaption>
   </figure>
 </template>
 
 <style scoped>
-.contributions { margin: 0; }
-.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0; margin: 0; list-style: none; }
 .project {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-columns: 120px minmax(0, 1fr);
   align-items: center;
-  gap: 25px;
-  min-height: 223px;
-  padding: 26px;
-  border: 1px solid var(--ui-border);
-  border-radius: 14px;
-  background: var(--ui-bg-elevated);
+  gap: 32px;
+  min-height: 250px;
+  padding: 34px 36px;
   text-decoration: none;
 }
-.project:hover h2 { text-decoration: underline; text-underline-offset: .2em; }
-.project img { width: 112px; height: 112px; border-radius: 14px; object-fit: contain; }
-.project h2 { color: var(--ui-text-highlighted); font-size: 39px; font-weight: 650; line-height: 1.15; }
-.project-summary { margin-top: 11px; font-size: 29px; line-height: 1.3; }
-.project-stats { display: flex; flex-wrap: wrap; column-gap: 19px; margin: 14px 0 0; color: var(--ui-text-toned); font: 23px var(--font-mono); }
-.contributions figcaption { margin-top: 16px; color: var(--ui-text-toned); font-size: 23px; }
+
+.project[data-lead] {
+  border-color: color-mix(in oklab, var(--deck-factory) 50%, var(--ui-border));
+}
+
+.project img {
+  width: 120px;
+  height: 120px;
+  border-radius: 24px;
+  object-fit: contain;
+}
+
+.project h2 {
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 650;
+  line-height: 1.1;
+}
 </style>

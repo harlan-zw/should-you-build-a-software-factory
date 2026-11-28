@@ -3,8 +3,8 @@ import { defineSlide } from '#imports'
 
 const format = new Intl.NumberFormat('en-AU')
 const jobMinutes = [
-  { label: 'Hosted', value: 16_929, color: 'bg-primary/35' },
-  { label: 'Self-hosted', value: 31_313, color: 'bg-primary/80' },
+  { label: 'GitHub-hosted', value: 16_929, tone: 'color-mix(in oklab, var(--deck-factory) 40%, transparent)' },
+  { label: 'Self-hosted', value: 31_313, tone: 'var(--deck-factory)' },
 ]
 const totalMinutes = jobMinutes.reduce((sum, runner) => sum + runner.value, 0)
 const hogwild = { jobMinutes: 110_700, githubHostedEquivalentUsd: 777.11 }
@@ -12,9 +12,9 @@ const usd = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'USD',
 
 defineSlide({
   title: 'The CI bill took off',
-  chapter: 'Issues I ran into',
+  chapter: 'What broke at scale',
   loop: 'factory',
-  notes: `10:40 → 11:30
+  notes: `12:45 → 13:35
 
 Point to the Hogwild numbers. Then show the shared install.
 
@@ -37,67 +37,108 @@ Hogwild status snapshot supplied on 20 November 2026. Calculation checked agains
   <DeckHeading size="md">
     The CI bill took off
   </DeckHeading>
-  <div class="mx-auto grid w-full max-w-[1540px] gap-12">
-    <figure class="m-0 border-b border-default pb-8">
-      <figcaption class="mb-4 text-[27px] text-toned">
-        Hogwild runner history · 2 Jun to 20 Nov
-      </figcaption>
-      <dl class="grid grid-cols-2 gap-8">
-        <div class="grid gap-1">
-          <dt class="text-[30px] text-toned">
-            Self-hosted job minutes
-          </dt>
-          <dd class="order-first font-mono text-[68px] font-semibold leading-none text-highlighted">
-            {{ format.format(hogwild.jobMinutes) }}
-          </dd>
-        </div>
-        <div class="grid gap-1">
-          <dt class="text-[30px] text-toned">
-            Equivalent GitHub-hosted Linux cost
-          </dt>
-          <dd class="order-first font-mono text-[68px] font-semibold leading-none text-primary">
-            US{{ usd.format(hogwild.githubHostedEquivalentUsd) }}
-          </dd>
-        </div>
-      </dl>
-    </figure>
-    <div class="grid grid-cols-[1.1fr_1fr] items-start gap-16">
+  <div class="grid gap-14">
+    <dl class="hero deck-rise">
+      <div>
+        <dt class="deck-label">
+          Job minutes on Hogwild
+        </dt>
+        <dd class="deck-num text-[132px]">
+          {{ format.format(hogwild.jobMinutes) }}
+        </dd>
+      </div>
+      <div class="hero-equals" aria-hidden="true">
+        =
+      </div>
+      <div>
+        <dt class="deck-label">
+          At GitHub-hosted Linux rates
+        </dt>
+        <dd class="deck-num text-[132px] text-[var(--deck-factory)]">
+          US{{ usd.format(hogwild.githubHostedEquivalentUsd) }}
+        </dd>
+      </div>
+    </dl>
+    <p class="deck-source -mt-8 deck-rise" :style="{ '--i': 1 }">
+      Hogwild runner ledger · 2 Jun to 20 Nov 2026 · excludes allowances, hardware and power
+    </p>
+    <div class="detail deck-rise" :style="{ '--i': 2 }">
       <figure class="m-0">
-        <figcaption class="mb-3 text-[26px] text-toned">
-          August job minutes · five repos
+        <figcaption class="deck-label mb-5">
+          August job minutes, five repos
         </figcaption>
-        <dl class="mb-4 grid grid-cols-2 gap-8">
+        <div class="split" aria-hidden="true">
+          <span v-for="runner in jobMinutes" :key="runner.label" class="deck-grow" :style="{ width: `${runner.value / totalMinutes * 100}%`, background: runner.tone }" />
+        </div>
+        <dl class="mt-5 grid grid-cols-2 gap-8">
           <div v-for="runner in jobMinutes" :key="runner.label">
-            <dt class="text-[26px] text-toned">
+            <dt class="deck-label">
               {{ runner.label }}
             </dt>
-            <dd class="font-mono text-[38px] font-semibold">
+            <dd class="deck-num text-[44px]">
               {{ format.format(runner.value) }}
             </dd>
           </div>
         </dl>
-        <div class="flex h-6 overflow-hidden bg-elevated" aria-hidden="true">
-          <span
-            v-for="runner in jobMinutes"
-            :key="runner.label"
-            :class="runner.color"
-            :style="{ width: `${runner.value / totalMinutes * 100}%` }"
-          />
-        </div>
       </figure>
-      <div class="border-l border-default pl-10">
-        <p class="m-0 text-[26px] text-toned">
+      <div class="fix deck-panel">
+        <p class="deck-source">
           Nuxt SEO PR #359
         </p>
-        <p class="mb-4 mt-3 text-[36px] font-semibold">
+        <p class="mt-2 text-[40px] font-semibold text-highlighted">
           One install per PR
         </p>
-        <div class="flex items-center gap-4 text-[27px]">
-          <code class="font-mono text-primary">pnpm install</code>
-          <UIcon name="i-lucide-arrow-right" class="size-8 shrink-0 text-primary" aria-hidden="true" />
+        <div class="mt-5 flex items-center gap-5 text-[30px]">
+          <code class="deck-pill text-[26px] text-[var(--deck-factory)]">pnpm install</code>
+          <DeckFlowLink />
           <span>Tests and type checks</span>
         </div>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.hero {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: end;
+  gap: 56px;
+}
+
+.hero dd {
+  margin-top: 12px;
+}
+
+.hero-equals {
+  padding-bottom: 20px;
+  color: var(--ui-text-dimmed);
+  font-family: var(--font-mono);
+  font-size: 96px;
+  line-height: 1;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 80px;
+  padding-top: 48px;
+  border-top: 1px solid var(--ui-border);
+}
+
+.split {
+  display: flex;
+  gap: 4px;
+  height: 36px;
+}
+
+.split span {
+  border-radius: 6px;
+  transform-origin: left;
+}
+
+.fix {
+  padding: 36px 40px;
+}
+</style>

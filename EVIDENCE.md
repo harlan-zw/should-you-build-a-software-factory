@@ -14,3 +14,16 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - The earlier CI host had 60 GiB of RAM. Container limits added up to 164 GiB.
 - The recorded Nuxt SEO deploy peak was 10.7 GiB.
 - Nuxt SEO PR #753 limits heavy matrix builds to one at a time. [Workflow change](https://github.com/harlan-zw/nuxtseo.com/pull/753)
+
+## Factory snapshot, 24 November 2026
+
+- `data/factory/agent-2026-11-24.json` holds aggregates only. It covers 15 August to 23 November 2026, UTC.
+- Openings and merges come from the Journal. An opening is a published issue work or baseline repair PR. A merge reads the PR's current revision.
+- The same query reproduces the earlier snapshot at its 19 November cutoff: 584 openings, 546 matched PRs, and 509 merges.
+- Daily fixes, conflicts, and findings come from Stats. Per-step run counts come from the Stats work table.
+- Payback counts agent turns from 17 November, when turn tracking started. Prices are API list rates checked on 17 November.
+- The Review comment on slide 14 is Unhead PR #1104, captured on 24 November after the Status line change. [Unhead #1104](https://github.com/unjs/unhead/pull/1104)
+- `mergedBySource` splits the 531 merges by where the work started. A merge counts for a routine when a routine Candidate names its pull request. The 105 GitHub issues had 52 issues filed by Harlan, 46 by other people, and 7 by the agent. The 59 base-branch repairs fixed a broken main branch before other work.
+- Routine runs count runs scheduled from 15 August to 23 November. Sentry ran as its own routine before the daily check-in took it over.
+- Claude Code `/ship` and scheduled task behaviour on slide 11 comes from the Claude Code docs, read on 24 November. [/ship and /steward](https://code.claude.com/docs/en/ship-command) · [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks)
+- `findingScores` counts Review findings from runs completed 29 September to 23 November. Impact scoring started on 29 September. Each finding counts once per PR, by fingerprint or summary, at its latest score. Findings above 80 block a merge under the Review contract. Review checked 3,148 PRs, not only factory PRs: 1,891 had a finding, and 327 had one above 80. Harlan chose 31 follow-ups for Repair.

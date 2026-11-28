@@ -20,10 +20,10 @@ Should you build a software factory? Well, I did. I wanted to open GitHub and ge
     <DeckHeading>
       Should You Build a<br>Software Factory?
     </DeckHeading>
-    <p class="mt-5 text-[48px] text-muted">
+    <p class="deck-rise -mt-4 text-[48px] text-muted" :style="{ '--i': 1 }">
       Tales from an Open-Source Maintainer
     </p>
-    <div class="mt-10 flex items-center gap-6 text-[30px]">
+    <div class="deck-rise mt-12 flex items-center gap-6 text-[30px]" :style="{ '--i': 2 }">
       <img src="/harlan.png" alt="" class="size-16 rounded-full">
       <p>Harlan Wilton · AI Engineer Sydney</p>
     </div>

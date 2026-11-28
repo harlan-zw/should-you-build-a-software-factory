@@ -1,16 +1,34 @@
 <script setup lang="ts">
+import type { DeckFlowStep } from '~/components/DeckFlow.vue'
 import { defineSlide } from '#imports'
+import snapshot from '../../../data/factory/agent-2026-11-24.json'
+
+const number = new Intl.NumberFormat('en-AU')
+const { work, pullRequests } = snapshot
+
+const steps: DeckFlowStep[] = [
+  { icon: 'i-simple-icons-github', title: 'Queue', detail: 'Triage your GitHub issue', owner: 'factory', stat: { value: number.format(work.issueTriage.runs), label: 'triage runs' } },
+  { icon: 'i-lucide-git-branch', title: 'Code', detail: 'Edit in its own worktree', owner: 'factory', stat: { value: number.format(work.issueWork.runs), label: 'issue work runs' } },
+  { icon: 'i-lucide-clipboard-check', title: 'Review ↔ Repair', detail: 'Check, fix, check again', owner: 'factory', stat: { value: number.format(work.review.runs), label: 'Review runs' } },
+  { icon: 'i-lucide-git-merge', title: 'I decide', detail: 'Merge or wait', owner: 'me', stat: { value: number.format(pullRequests.merged), label: 'merged' } },
+]
 
 defineSlide({
   title: 'From your issue to my merge decision',
-  chapter: 'Audience feedback',
+  chapter: 'Should you build one?',
   loop: 'factory',
-  notes: `14:10 → 15:10
+  notes: `16:15 → 17:15
 
 Trace the four steps once. Advance to the live board after the workflow.
 
 Say
-Your suggestion starts in GitHub. The queue needs a triage decision first. If it’s ready, the factory gives the agent its own checkout. Review can send findings back for Repair. I decide what merges. Now let’s see which of those steps actually happened for an issue from this room.`,
+Your suggestion starts in GitHub. The queue needs a triage decision first. If it’s ready, the factory gives the agent its own checkout. Review can send findings back for Repair. I decide what merges. Now let’s see which of those steps actually happened for an issue from this room.
+
+If asked
+The counts under each step come from Harlan GitHub Agent Stats and the Journal, 15 August to 23 November. Each has its own unit. One issue can need several triage runs, and one PR can need several Reviews.
+
+Sources
+data/factory/agent-2026-11-24.json`,
 })
 </script>
 
@@ -18,35 +36,10 @@ Your suggestion starts in GitHub. The queue needs a triage decision first. If it
   <DeckHeading size="md">
     From your issue to my merge decision
   </DeckHeading>
-  <ol class="grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-center gap-8 text-center" aria-label="An audience suggestion enters GitHub, gets triaged, and moves through an isolated checkout and Review before a human merge decision">
-    <li class="grid justify-items-center gap-5">
-      <UIcon name="i-simple-icons-github" class="size-24 text-highlighted" aria-hidden="true" />
-      <strong class="text-[36px]">Queue</strong>
-      <span class="text-[28px] text-toned">Triage the GitHub issue</span>
-    </li>
-    <li aria-hidden="true">
-      <UIcon name="i-lucide-arrow-right" class="size-10 text-primary" />
-    </li>
-    <li class="grid justify-items-center gap-5">
-      <UIcon name="i-lucide-git-branch" class="size-24 text-highlighted" aria-hidden="true" />
-      <strong class="text-[36px]">Code</strong>
-      <span class="text-[28px] text-toned">Edit in a worktree</span>
-    </li>
-    <li aria-hidden="true">
-      <UIcon name="i-lucide-arrow-right" class="size-10 text-primary" />
-    </li>
-    <li class="grid justify-items-center gap-5">
-      <UIcon name="i-lucide-clipboard-check" class="size-24 text-highlighted" aria-hidden="true" />
-      <strong class="text-[36px]">Review ↔ Repair</strong>
-      <span class="text-[28px] text-toned">Check the repaired PR</span>
-    </li>
-    <li aria-hidden="true">
-      <UIcon name="i-lucide-arrow-right" class="size-10 text-primary" />
-    </li>
-    <li class="grid justify-items-center gap-5">
-      <UIcon name="i-lucide-git-merge" class="size-24 text-primary" aria-hidden="true" />
-      <strong class="text-[36px]">I decide</strong>
-      <span class="text-[28px] text-toned">Merge or wait</span>
-    </li>
-  </ol>
+  <div class="grid gap-8">
+    <DeckFlow :steps label="An audience suggestion enters GitHub, gets triaged, and moves through an isolated checkout and Review before a human merge decision" />
+    <p class="deck-source deck-rise" :style="{ '--i': 5 }">
+      Harlan GitHub Agent Stats and Journal · 15 Aug to 23 Nov 2026 · each count has its own unit
+    </p>
+  </div>
 </template>

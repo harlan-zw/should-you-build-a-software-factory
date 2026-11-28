@@ -1,10 +1,17 @@
 <script setup lang="ts">
+import type { DeckFlowStep } from '~/components/DeckFlow.vue'
 import { defineSlide } from '#imports'
+
+const steps: DeckFlowStep[] = [
+  { icon: 'i-lucide-circle-dot', title: 'Issues', detail: 'I choose what to take on', owner: 'me' },
+  { icon: 'i-lucide-git-pull-request', title: 'Pull requests', detail: 'The factory prepares and checks the change', owner: 'factory' },
+  { icon: 'i-lucide-git-merge', title: 'Merge decision', detail: 'I decide what ships', owner: 'me' },
+]
 
 defineSlide({
   title: 'My GitHub workflow',
-  chapter: 'What broke and what I changed',
-  notes: `4:15 → 4:50
+  chapter: 'How I run it',
+  notes: `5:35 → 6:10
 
 Point to the maintainer decisions on either side of the agent.
 
@@ -17,27 +24,5 @@ I start with the issues. I decide which ones to take on. The factory takes a rea
   <DeckHeading size="md">
     My GitHub workflow
   </DeckHeading>
-  <ol class="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-12 text-center">
-    <li class="grid justify-items-center gap-5">
-      <UIcon name="i-lucide-circle-dot" class="size-24 text-primary" aria-hidden="true" />
-      <strong class="text-[40px]">Issues</strong>
-      <span class="text-[30px] text-toned">I choose what to take on</span>
-    </li>
-    <li aria-hidden="true">
-      <UIcon name="i-lucide-arrow-right" class="size-12 text-toned" />
-    </li>
-    <li class="grid justify-items-center gap-5">
-      <UIcon name="i-lucide-git-pull-request" class="size-24 text-highlighted" aria-hidden="true" />
-      <strong class="text-[40px]">Pull requests</strong>
-      <span class="text-[30px] text-toned">The factory prepares the change</span>
-    </li>
-    <li aria-hidden="true">
-      <UIcon name="i-lucide-arrow-right" class="size-12 text-toned" />
-    </li>
-    <li class="grid justify-items-center gap-5">
-      <UIcon name="i-lucide-git-merge" class="size-24 text-primary" aria-hidden="true" />
-      <strong class="text-[40px]">Merge decision</strong>
-      <span class="text-[30px] text-toned">I decide what ships</span>
-    </li>
-  </ol>
+  <DeckFlow :steps label="I choose the issues. The factory prepares the pull request. I decide what merges." />
 </template>
