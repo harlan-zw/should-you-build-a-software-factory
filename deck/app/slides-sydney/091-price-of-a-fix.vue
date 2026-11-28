@@ -15,16 +15,21 @@ const quietFindings = Math.round((findingScores.distinct - findingScores.blockin
 const liveSources = new Set(['daily-checkin', 'ci-review', 'sentry-checkin'])
 const liveFixes = mergedBySource.filter(item => liveSources.has(item.source)).reduce((sum, item) => sum + item.merged, 0)
 
-const gatePoints = [
-  { icon: 'i-lucide-clock', title: 'Slower merges', detail: 'Every PR waits on Review and Repair' },
-  { icon: 'i-lucide-volume-2', title: `${quietFindings}% non-blocking`, detail: 'Easy to get sidetracked by noise' },
-  { icon: 'i-lucide-circle-help', title: 'Speculative bugs', detail: 'Pay up front for issues that may never hit' },
+type Owner = 'neutral' | 'factory' | 'human'
+interface FlowNode { icon: string, label: string, owner: Owner }
+
+const gateFlow: FlowNode[] = [
+  { icon: 'i-lucide-git-pull-request', label: 'PR', owner: 'neutral' },
+  { icon: 'i-lucide-clipboard-check', label: 'Review', owner: 'factory' },
+  { icon: 'i-lucide-wrench', label: 'Repair', owner: 'factory' },
+  { icon: 'i-lucide-clipboard-check', label: 'Review', owner: 'factory' },
+  { icon: 'i-lucide-git-merge', label: 'Merge', owner: 'neutral' },
 ]
 
-const recoverPoints = [
-  { icon: 'i-lucide-zap', title: 'Ship fast', detail: 'No pre-merge review queue' },
-  { icon: 'i-lucide-eye', title: 'Test and review it live', detail: 'Our best skill as humans, on real production' },
-  { icon: 'i-lucide-radar', title: `${liveFixes} live fixes merged`, detail: 'Daily check-ins, Sentry, and CI patch real bugs' },
+const liveFlow: FlowNode[] = [
+  { icon: 'i-lucide-git-merge', label: 'Merge', owner: 'neutral' },
+  { icon: 'i-lucide-eye', label: 'Test live', owner: 'human' },
+  { icon: 'i-lucide-radar', label: 'Monitor & fix', owner: 'factory' },
 ]
 
 defineSlide({
@@ -33,7 +38,7 @@ defineSlide({
   loop: 'factory',
   notes: `14:20 → 15:10
 
-Point to 88% on the left, then 7% on the right. Pause on testing and reviewing live.
+Point to the 88% gate row across the top, then the shorter 7% live row and the amber Test live step below.
 
 Say
 CI and memory have meters. Pricing quality is a deeper engineering question.
@@ -57,157 +62,157 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md. Harlan GitHub Agent Payback 
 <template>
   <DeckHeading size="md">
     Prevent before merge, or fix it live?
-    <template #sub>
-      What is the review tax worth when your live factory can patch bugs fast?
-    </template>
   </DeckHeading>
   <div class="grid gap-10">
-    <div class="tradeoff">
-      <section class="side deck-panel deck-rise" data-gate>
-        <div class="side-head">
-          <span class="deck-pill gate-pill">Gate every PR</span>
-          <p class="mt-4">
-            <b class="deck-num text-[92px] text-[var(--deck-human)]">{{ gateShare }}%</b>
-            <span class="deck-label ml-4">of factory quota</span>
-          </p>
-          <span class="quota-track" aria-hidden="true">
-            <span class="quota-fill gate-fill deck-grow" :style="{ width: `${gateShare}%` }" />
-          </span>
+    <div class="lanes">
+      <section class="lane deck-rise" :aria-label="`Gate every PR: ${gateShare}% of factory quota`">
+        <div class="stat">
+          <b class="deck-num text-[116px] text-[var(--deck-factory)]">{{ gateShare }}%</b>
+          <span class="deck-label block mt-2">of factory quota</span>
         </div>
-        <ul class="grid gap-6">
-          <li v-for="(point, index) in gatePoints" :key="point.title" class="point deck-rise" :style="{ '--i': index + 1 }">
-            <span class="point-icon" aria-hidden="true"><UIcon :name="point.icon" /></span>
-            <span>
-              <strong class="block text-[32px] leading-tight text-highlighted">{{ point.title }}</strong>
-              <span class="deck-label block">{{ point.detail }}</span>
-            </span>
-          </li>
-        </ul>
+        <div class="lane-body">
+          <ol class="chain">
+            <template v-for="(node, index) in gateFlow" :key="`${node.label}-${index}`">
+              <li v-if="index" class="chain-link deck-fade" :style="{ '--i': index }" aria-hidden="true">
+                <DeckFlowLink />
+              </li>
+              <li class="node deck-panel deck-rise" :data-owner="node.owner" :style="{ '--i': index }">
+                <UIcon :name="node.icon" class="node-icon" aria-hidden="true" />
+                <span>{{ node.label }}</span>
+              </li>
+            </template>
+          </ol>
+          <span class="bar-track" aria-hidden="true">
+            <span class="bar-fill deck-grow" :style="{ width: `${gateShare}%` }" />
+          </span>
+          <p class="deck-label">
+            {{ quietFindings }}% non-blocking findings · slower merges
+          </p>
+        </div>
       </section>
-      <div class="vs deck-num deck-fade" :style="{ '--i': 2 }" aria-hidden="true">
-        vs
-      </div>
-      <section class="side deck-panel deck-rise" :style="{ '--i': 2 }" data-recover>
-        <div class="side-head">
-          <span class="deck-pill recover-pill">Ship &amp; recover live</span>
-          <p class="mt-4">
-            <b class="deck-num text-[92px] text-[var(--deck-factory)]">{{ recoverShare }}%</b>
-            <span class="deck-label ml-4">of factory quota</span>
-          </p>
-          <span class="quota-track" aria-hidden="true">
-            <span class="quota-fill recover-fill deck-grow" :style="{ 'width': `${recoverShare}%`, '--i': 2 }" />
-          </span>
+
+      <section class="lane deck-rise" :style="{ '--i': 3 }" :aria-label="`Ship and recover live: ${recoverShare}% of factory quota`">
+        <div class="stat">
+          <b class="deck-num text-[116px] text-[var(--deck-human)]">{{ recoverShare }}%</b>
+          <span class="deck-label block mt-2">of factory quota</span>
         </div>
-        <ul class="grid gap-6">
-          <li v-for="(point, index) in recoverPoints" :key="point.title" class="point deck-rise" :style="{ '--i': index + 3 }">
-            <span class="point-icon" aria-hidden="true"><UIcon :name="point.icon" /></span>
-            <span>
-              <strong class="block text-[32px] leading-tight text-highlighted">{{ point.title }}</strong>
-              <span class="deck-label block">{{ point.detail }}</span>
-            </span>
-          </li>
-        </ul>
+        <div class="lane-body">
+          <ol class="chain">
+            <template v-for="(node, index) in liveFlow" :key="node.label">
+              <li v-if="index" class="chain-link deck-fade" :style="{ '--i': index + 3 }" aria-hidden="true">
+                <DeckFlowLink />
+              </li>
+              <li class="node deck-panel deck-rise" :data-owner="node.owner" :style="{ '--i': index + 3 }">
+                <UIcon :name="node.icon" class="node-icon" aria-hidden="true" />
+                <span>{{ node.label }}</span>
+              </li>
+            </template>
+          </ol>
+          <span class="bar-track" aria-hidden="true">
+            <span class="bar-fill bar-live deck-grow" :style="{ 'width': `${recoverShare}%`, '--i': 4 }" />
+          </span>
+          <p class="deck-label">
+            Human eyes on production · {{ liveFixes }} live fixes merged
+          </p>
+        </div>
       </section>
     </div>
+
     <p class="deck-source deck-rise" :style="{ '--i': 6 }">
-      Quota share: Payback, 17 to 24 Nov 2026 (Review + Repair {{ gateShare }}% · routines + fixes {{ recoverShare }}%) · {{ liveFixes }} live fixes merged, Aug to Nov
+      Payback quota share, 17 to 24 Nov 2026 · {{ liveFixes }} merged fixes from daily check-ins, Sentry and CI
     </p>
   </div>
 </template>
 
 <style scoped>
-.tradeoff {
+.lanes {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: stretch;
-  gap: 32px;
+  border-block: 1px solid var(--ui-border);
 }
 
-.vs {
-  align-self: center;
-  color: var(--ui-text-dimmed);
-  font-size: 40px;
+.lane {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  padding: 48px 0;
 }
 
-.side {
+.lane + .lane {
+  border-top: 1px solid var(--ui-border);
+}
+
+.lane-body {
+  display: grid;
+  gap: 24px;
+}
+
+.chain {
   display: flex;
-  flex-direction: column;
-  gap: 36px;
-  padding: 40px 44px;
+  align-items: center;
 }
 
-.side[data-gate] {
-  border-color: color-mix(in oklab, var(--deck-human) 45%, var(--ui-border));
+.chain-link {
+  display: flex;
+  flex-shrink: 0;
 }
 
-.side[data-recover] {
-  border-color: color-mix(in oklab, var(--deck-factory) 45%, var(--ui-border));
+.node {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 26px;
+  color: var(--ui-text-highlighted);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
-.side-head {
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--ui-border);
+.node-icon {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  color: var(--ui-text-muted);
 }
 
-.gate-pill {
-  border-color: color-mix(in oklab, var(--deck-human) 50%, var(--ui-border));
-  color: var(--deck-human);
-  font-size: 24px;
-}
-
-.recover-pill {
+.node[data-owner='factory'] {
   border-color: color-mix(in oklab, var(--deck-factory) 50%, var(--ui-border));
-  color: var(--deck-factory);
-  font-size: 24px;
+  background: color-mix(in oklab, var(--deck-factory) 10%, color-mix(in oklab, var(--ui-bg-elevated) 72%, transparent));
 }
 
-.quota-track {
+.node[data-owner='factory'] .node-icon {
+  color: var(--deck-factory);
+}
+
+.node[data-owner='human'] {
+  border-color: var(--deck-human);
+  background: color-mix(in oklab, var(--deck-human) 14%, color-mix(in oklab, var(--ui-bg-elevated) 72%, transparent));
+  box-shadow: 0 0 36px -8px color-mix(in oklab, var(--deck-human) 55%, transparent);
+  color: var(--deck-human);
+}
+
+.node[data-owner='human'] .node-icon {
+  color: var(--deck-human);
+}
+
+.bar-track {
   display: block;
-  height: 16px;
-  margin-top: 20px;
+  height: 18px;
   overflow: hidden;
   border-radius: 999px;
   background: var(--deck-track);
 }
 
-.quota-fill {
+.bar-fill {
   display: block;
   height: 100%;
   border-radius: 999px;
+  background: var(--deck-factory);
   transform-origin: left;
 }
 
-.gate-fill {
+.bar-live {
   background: var(--deck-human);
-}
-
-.recover-fill {
-  background: var(--deck-factory);
-}
-
-.point {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-}
-
-.point-icon {
-  display: grid;
-  flex: 0 0 56px;
-  place-items: center;
-  height: 56px;
-  margin-top: 2px;
-  border-radius: 14px;
-  font-size: 28px;
-}
-
-.side[data-gate] .point-icon {
-  background: color-mix(in oklab, var(--deck-human) 14%, transparent);
-  color: var(--deck-human);
-}
-
-.side[data-recover] .point-icon {
-  background: color-mix(in oklab, var(--deck-factory) 15%, transparent);
-  color: var(--deck-factory);
 }
 </style>

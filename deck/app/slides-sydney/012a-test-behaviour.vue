@@ -8,7 +8,7 @@ const behaviourCheck = boundaryCall!.replace('// Good\n', '')
 
 defineSlide({
   title: 'The tests passed without proving much',
-  chapter: 'How I run it',
+  chapter: 'How it works',
   loop: 'code',
   notes: `8:05 → 9:05
 

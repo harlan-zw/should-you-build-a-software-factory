@@ -33,6 +33,8 @@ Because I can’t price every bug, I keep the factory’s records in SQLite and 
 
 I used saved PRs to replay a dependency rule. Four of my twenty-four PRs qualified for the auto-merge label. They still need fresh Review.
 
+So after all of that, should you actually build one?
+
 If asked
 Without the split, none of the 32 would qualify. With it, 4 to 21 of the 24 owned PRs could qualify. The low figure keeps non-version edits. The high figure assumes the agent follows the new scope. The replay assumes direct lockfile dependencies follow the manifests.
 

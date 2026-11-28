@@ -45,7 +45,7 @@ const daily = [
 
 defineSlide({
   title: '531 confirmed merges since August',
-  chapter: 'Was it worth it?',
+  chapter: 'How it works',
   loop: 'review',
   notes: `2:50 → 3:30
 

@@ -9,7 +9,7 @@ const order = [
 
 defineSlide({
   title: 'Run the checks on the combined change',
-  chapter: 'How I run it',
+  chapter: 'How it works',
   loop: 'review',
   notes: `9:05 → 10:05
 
