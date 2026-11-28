@@ -61,6 +61,7 @@
       "agentTurns": 1705,
       "estimatedUsd": 793.19
     },
+    "routinesEstimatedUsd": 52.27,
     "roles": [
       { "role": "issue_work", "label": "Bug fix PR", "unit": "merged PR", "agentTurns": 31, "useful": 23, "estimatedUsd": 16.87, "costPerUsefulUsd": 0.73, "breakEvenMinutes": 0.29 },
       { "role": "review_fix", "label": "PR fix after Review", "unit": "useful fix", "agentTurns": 346, "useful": 150, "estimatedUsd": 127.73, "costPerUsefulUsd": 0.85, "breakEvenMinutes": 0.34 },

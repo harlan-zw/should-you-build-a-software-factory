@@ -2,255 +2,212 @@
 import { defineSlide } from '#imports'
 import snapshot from '../../../data/factory/agent-2026-11-24.json'
 
-const { payback } = snapshot
-const monthlyPlan = payback.illustrativeMonthlyPlanUsd
-const windowPlan = monthlyPlan * payback.windowDays / 30
-
+const { payback, findingScores, mergedBySource } = snapshot
 const byRole = new Map(payback.roles.map(role => [role.role, role]))
-const issueWork = byRole.get('issue_work')!
-const reviewFix = byRole.get('review_fix')!
-const conflict = byRole.get('conflict_resolution')!
 const review = byRole.get('adversarial_review')!
+const repair = byRole.get('review_fix')!
+const issueWork = byRole.get('issue_work')!
 
-const shareOf = (usd: number) => usd / payback.estimatedUsd
-const pct = (usd: number) => Math.round(shareOf(usd) * 100)
-const centsPerOutcome = (role: typeof issueWork) => `${Math.round(shareOf(role.estimatedUsd) * windowPlan / role.useful! * 100)}¢`
+const gateShare = Math.round((review.estimatedUsd + repair.estimatedUsd) / payback.estimatedUsd * 100)
+const recoverShare = Math.round((payback.routinesEstimatedUsd + issueWork.estimatedUsd) / payback.estimatedUsd * 100)
+const quietFindings = Math.round((findingScores.distinct - findingScores.blocking) / findingScores.distinct * 100)
 
-const reviewShare = pct(review.estimatedUsd)
-const repairShare = pct(reviewFix.estimatedUsd)
-const conflictShare = pct(conflict.estimatedUsd)
-const issueShare = pct(issueWork.estimatedUsd)
-const otherShare = 100 - reviewShare - repairShare - conflictShare - issueShare
+const liveSources = new Set(['daily-checkin', 'ci-review', 'sentry-checkin'])
+const liveFixes = mergedBySource.filter(item => liveSources.has(item.source)).reduce((sum, item) => sum + item.merged, 0)
 
-const reviewMonthly = Math.round(shareOf(review.estimatedUsd) * monthlyPlan)
+const gatePoints = [
+  { icon: 'i-lucide-clock', title: 'Slower merges', detail: 'Every PR waits on Review and Repair' },
+  { icon: 'i-lucide-volume-2', title: `${quietFindings}% non-blocking`, detail: 'Easy to get sidetracked by noise' },
+  { icon: 'i-lucide-circle-help', title: 'Speculative bugs', detail: 'Pay up front for issues that may never hit' },
+]
 
-const slices = [
-  { key: 'review', label: 'Review', share: reviewShare, detail: `US$${reviewMonthly}/mo`, tone: 'var(--deck-human)', primary: true },
-  { key: 'repair', label: 'Repair', share: repairShare, detail: `${repairShare}%`, tone: 'var(--deck-factory)', primary: false },
-  { key: 'other', label: 'Routines', share: otherShare, detail: `${otherShare}%`, tone: 'color-mix(in oklab, var(--deck-factory) 62%, transparent)', primary: false },
-  { key: 'conflict', label: 'Conflicts', share: conflictShare, detail: `${conflictShare}%`, tone: 'color-mix(in oklab, var(--deck-factory) 40%, transparent)', primary: false },
-  { key: 'issue', label: 'Bug fixes', share: issueShare, detail: `${issueShare}%`, tone: 'color-mix(in oklab, var(--deck-factory) 22%, transparent)', primary: false },
-] as const
-
-const equations = [
-  {
-    icon: 'i-lucide-git-pull-request',
-    label: 'Bug fix PR',
-    cost: centsPerOutcome(issueWork),
-    unit: 'per merged PR',
-    meta: `${issueShare}% of plan · ${issueWork.useful} merged`,
-    amber: false,
-  },
-  {
-    icon: 'i-lucide-wrench',
-    label: 'PR fix after Review',
-    cost: centsPerOutcome(reviewFix),
-    unit: 'per PR fix',
-    meta: `${repairShare}% of plan · ${reviewFix.useful} fixes`,
-    amber: false,
-  },
-  {
-    icon: 'i-lucide-bug',
-    label: 'Bug caught in Review',
-    cost: `US$${reviewMonthly}/mo`,
-    unit: 'no priced outcome',
-    meta: `${reviewShare}% of plan · Measure first`,
-    amber: true,
-  },
-] as const
+const recoverPoints = [
+  { icon: 'i-lucide-zap', title: 'Ship fast', detail: 'No pre-merge review queue' },
+  { icon: 'i-lucide-eye', title: 'Test and review it live', detail: 'Our best skill as humans, on real production' },
+  { icon: 'i-lucide-radar', title: `${liveFixes} live fixes merged`, detail: 'Daily check-ins, Sentry, and CI patch real bugs' },
+]
 
 defineSlide({
-  title: 'What is a bug fix worth?',
+  title: 'Prevent before merge, or fix it live?',
   chapter: 'What broke at scale',
   loop: 'factory',
   notes: `14:20 → 15:10
 
-Point to the amber Review slice of the bar, then scan left to right across the three equations.
+Point to 88% on the left, then 7% on the right. Pause on testing and reviewing live.
 
 Say
-CI and memory have meters. Pricing the work itself is harder.
+CI and memory have meters. Pricing quality is a deeper engineering question.
 
-I run on flat monthly plans, not API billing. Take an illustrative two hundred and fifty US dollars a month, split by where the quota actually goes.
+Eighty-eight percent of my factory quota goes to gating PRs before merge: Review and Repair. Every commit waits, ninety-four percent of findings never block, and it is easy to get sidetracked by noise.
 
-A merged bug fix PR works out to about five cents. A PR fix after Review is about five cents too. Meanwhile, Review eats seventy-six percent of the plan, roughly a hundred and ninety dollars a month, and Payback has no outcome for it.
+Meanwhile, my live monitors and bug fixes take seven percent of quota and already merged three hundred and seven fixes from site health, Sentry, and CI.
 
-The hard question is what the result is worth. Stop one broken release and Review pays for a month. Catch a nit and it saves nothing. Fix a bug I would never have touched and five cents still buys nothing. Add hardware, CI, and weeks building the factory, and ROI turns into guesswork.
+We forget our most important skill as humans: actually testing and reviewing software once it goes live. On a breaking release, pre-merge Review pays for itself. Everywhere else, shipping fast, reviewing it live, and letting the factory patch real bugs may beat paying the review tax up front.
 
-So I log turns and outcomes in SQLite and cut waste instead.
+I can't put one price on a prevented bug, so I track waste in SQLite instead.
 
 If asked
-Quota share comes from the 17 to 24 November UTC Payback window: 2,448 turns, 1,940 with usage, US$1,044.69 at 17 November API list rates. Pro-rating US$250/month across 8 days gives US$66.67, or about 5 cents per merged bug fix PR (23 merged) and 5 cents per PR fix after Review (150 useful). Settled outcomes were read on 28 November. Review returns MeasureFirst because the Journal cannot price a bug that never shipped.
+Quota share comes from the 17 to 24 November UTC Payback window (US$1,044.69 API list equivalent across 1,940 turns with usage; subscription billing is separate). Review (US$793.19) plus Repair (US$127.73) is 88%. Routines (US$52.27) plus issue work (US$16.87) is 7%. Conflict resolution, baseline repair, and triage make up the remaining 5%. Live fixes count merged PRs from daily check-ins (163), CI review (103), and Sentry (41) from 15 August to 23 November.
 
 Sources
-data/factory/agent-2026-11-24.json and EVIDENCE.md. Harlan GitHub Agent Payback.`,
+data/factory/agent-2026-11-24.json and EVIDENCE.md. Harlan GitHub Agent Payback and Journal.`,
 })
 </script>
 
 <template>
   <DeckHeading size="md">
-    What is a bug fix worth?
+    Prevent before merge, or fix it live?
     <template #sub>
-      Illustrative US${{ monthlyPlan }}/mo flat plans · split by actual quota share
+      What is the review tax worth when your live factory can patch bugs fast?
     </template>
   </DeckHeading>
-  <div class="grid gap-14">
-    <figure class="m-0 deck-rise" :aria-label="`Share of an illustrative US$${monthlyPlan} monthly plan: ${reviewShare}% Review, ${repairShare}% Repair, ${otherShare}% routines, ${conflictShare}% conflicts, ${issueShare}% bug fixes.`">
-      <div class="quota-bar" aria-hidden="true">
-        <span
-          v-for="(slice, index) in slices"
-          :key="slice.key"
-          class="slice deck-grow"
-          :data-primary="slice.primary || undefined"
-          :style="{ 'width': `${slice.share}%`, '--slice': slice.tone, '--i': index * 1.5 }"
-        >
-          <template v-if="slice.primary">
-            <b class="deck-num text-[52px]">{{ slice.share }}% Review</b>
-            <span>US${{ reviewMonthly }}/mo of flat plan</span>
-          </template>
-          <template v-else-if="slice.share >= 10">
-            <b class="deck-num text-[34px]">{{ slice.share }}%</b>
-            <span>{{ slice.label }}</span>
-          </template>
-        </span>
+  <div class="grid gap-10">
+    <div class="tradeoff">
+      <section class="side deck-panel deck-rise" data-gate>
+        <div class="side-head">
+          <span class="deck-pill gate-pill">Gate every PR</span>
+          <p class="mt-4">
+            <b class="deck-num text-[92px] text-[var(--deck-human)]">{{ gateShare }}%</b>
+            <span class="deck-label ml-4">of factory quota</span>
+          </p>
+          <span class="quota-track" aria-hidden="true">
+            <span class="quota-fill gate-fill deck-grow" :style="{ width: `${gateShare}%` }" />
+          </span>
+        </div>
+        <ul class="grid gap-6">
+          <li v-for="(point, index) in gatePoints" :key="point.title" class="point deck-rise" :style="{ '--i': index + 1 }">
+            <span class="point-icon" aria-hidden="true"><UIcon :name="point.icon" /></span>
+            <span>
+              <strong class="block text-[32px] leading-tight text-highlighted">{{ point.title }}</strong>
+              <span class="deck-label block">{{ point.detail }}</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+      <div class="vs deck-num deck-fade" :style="{ '--i': 2 }" aria-hidden="true">
+        vs
       </div>
-      <ul class="legend deck-source mt-5">
-        <li v-for="slice in slices" :key="slice.key" class="flex items-center gap-3">
-          <i class="swatch" :style="{ background: slice.tone }" aria-hidden="true" />
-          <span :class="slice.primary ? 'text-[var(--deck-human)]' : ''">{{ slice.label }} {{ slice.share }}%</span>
-        </li>
-      </ul>
-    </figure>
-    <ol class="equations">
-      <li
-        v-for="(item, index) in equations"
-        :key="item.label"
-        class="eq deck-panel deck-rise"
-        :data-amber="item.amber || undefined"
-        :style="{ '--i': index + 3 }"
-      >
-        <div class="flex items-center gap-4">
-          <span class="eq-icon" aria-hidden="true"><UIcon :name="item.icon" /></span>
-          <strong class="text-[32px] leading-tight text-highlighted">{{ item.label }}</strong>
+      <section class="side deck-panel deck-rise" :style="{ '--i': 2 }" data-recover>
+        <div class="side-head">
+          <span class="deck-pill recover-pill">Ship &amp; recover live</span>
+          <p class="mt-4">
+            <b class="deck-num text-[92px] text-[var(--deck-factory)]">{{ recoverShare }}%</b>
+            <span class="deck-label ml-4">of factory quota</span>
+          </p>
+          <span class="quota-track" aria-hidden="true">
+            <span class="quota-fill recover-fill deck-grow" :style="{ 'width': `${recoverShare}%`, '--i': 2 }" />
+          </span>
         </div>
-        <div class="eq-math" :aria-label="`${item.label}: ${item.cost} cost, unknown value`">
-          <b class="deck-num eq-cost">{{ item.cost }}</b>
-          <DeckFlowLink />
-          <b class="deck-num eq-worth">?</b>
-        </div>
-        <p class="deck-source">
-          {{ item.meta }}
-        </p>
-      </li>
-    </ol>
-    <p class="deck-source -mt-4 deck-rise" :style="{ '--i': 7 }">
-      Payback quota share, 17 to 24 Nov 2026 · hardware, CI and build time sit outside the plan
+        <ul class="grid gap-6">
+          <li v-for="(point, index) in recoverPoints" :key="point.title" class="point deck-rise" :style="{ '--i': index + 3 }">
+            <span class="point-icon" aria-hidden="true"><UIcon :name="point.icon" /></span>
+            <span>
+              <strong class="block text-[32px] leading-tight text-highlighted">{{ point.title }}</strong>
+              <span class="deck-label block">{{ point.detail }}</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+    </div>
+    <p class="deck-source deck-rise" :style="{ '--i': 6 }">
+      Quota share: Payback, 17 to 24 Nov 2026 (Review + Repair {{ gateShare }}% · routines + fixes {{ recoverShare }}%) · {{ liveFixes }} live fixes merged, Aug to Nov
     </p>
   </div>
 </template>
 
 <style scoped>
-.quota-bar {
-  display: flex;
-  gap: 6px;
-  height: 144px;
+.tradeoff {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 32px;
 }
 
-.slice {
+.vs {
+  align-self: center;
+  color: var(--ui-text-dimmed);
+  font-size: 40px;
+}
+
+.side {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  min-width: 0;
-  padding: 0 24px;
-  overflow: hidden;
-  border-radius: 14px;
-  background: color-mix(in oklab, var(--slice) 28%, transparent);
-  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--slice) 65%, transparent);
-  color: var(--ui-text-toned);
+  gap: 36px;
+  padding: 40px 44px;
+}
+
+.side[data-gate] {
+  border-color: color-mix(in oklab, var(--deck-human) 45%, var(--ui-border));
+}
+
+.side[data-recover] {
+  border-color: color-mix(in oklab, var(--deck-factory) 45%, var(--ui-border));
+}
+
+.side-head {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.gate-pill {
+  border-color: color-mix(in oklab, var(--deck-human) 50%, var(--ui-border));
+  color: var(--deck-human);
   font-size: 24px;
-  line-height: 1.2;
-  white-space: nowrap;
+}
+
+.recover-pill {
+  border-color: color-mix(in oklab, var(--deck-factory) 50%, var(--ui-border));
+  color: var(--deck-factory);
+  font-size: 24px;
+}
+
+.quota-track {
+  display: block;
+  height: 16px;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--deck-track);
+}
+
+.quota-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
   transform-origin: left;
 }
 
-.slice[data-primary] {
-  padding: 0 36px;
-  background:
-    repeating-linear-gradient(135deg, color-mix(in oklab, var(--deck-human) 16%, transparent) 0 14px, transparent 14px 28px),
-    color-mix(in oklab, var(--deck-human) 10%, transparent);
-  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--deck-human) 75%, transparent);
+.gate-fill {
+  background: var(--deck-human);
 }
 
-.slice[data-primary] b {
-  color: var(--deck-human);
+.recover-fill {
+  background: var(--deck-factory);
 }
 
-.legend {
+.point {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 40px;
+  align-items: flex-start;
+  gap: 20px;
 }
 
-.swatch {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-}
-
-.equations {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-}
-
-.eq {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  padding: 36px 40px;
-}
-
-.eq[data-amber] {
-  border-color: color-mix(in oklab, var(--deck-human) 50%, var(--ui-border));
-  background: color-mix(in oklab, var(--deck-human) 6%, color-mix(in oklab, var(--ui-bg-elevated) 72%, transparent));
-}
-
-.eq-icon {
+.point-icon {
   display: grid;
   flex: 0 0 56px;
   place-items: center;
   height: 56px;
+  margin-top: 2px;
   border-radius: 14px;
-  background: color-mix(in oklab, var(--deck-factory) 15%, transparent);
-  color: var(--deck-factory);
   font-size: 28px;
 }
 
-.eq[data-amber] .eq-icon {
-  background: color-mix(in oklab, var(--deck-human) 16%, transparent);
+.side[data-gate] .point-icon {
+  background: color-mix(in oklab, var(--deck-human) 14%, transparent);
   color: var(--deck-human);
 }
 
-.eq-math {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.eq-cost {
+.side[data-recover] .point-icon {
+  background: color-mix(in oklab, var(--deck-factory) 15%, transparent);
   color: var(--deck-factory);
-  font-size: 64px;
-}
-
-.eq[data-amber] .eq-cost {
-  color: var(--deck-human);
-  font-size: 54px;
-}
-
-.eq-worth {
-  color: var(--deck-human);
-  font-size: 76px;
 }
 </style>
