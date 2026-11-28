@@ -19,6 +19,8 @@ The earlier runner had sixty gibibytes of RAM. Container ceilings added up to a 
 
 Now I run one heavy build at a time. The runner also checks available memory before it accepts more work.
 
+Hardware and CI have meters. Quantifying whether the work itself pays back is harder.
+
 If asked
 The recorded Nuxt SEO deploy peak was 10.7 GiB. The chart shows configured limits and installed RAM.
 
