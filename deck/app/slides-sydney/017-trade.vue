@@ -8,10 +8,18 @@ import sample from '../../../data/factory/sydney-time-sample.json'
 const byRole = new Map(snapshot.payback.roles.map(role => [role.role, role]))
 const gateShare = Math.round((byRole.get('adversarial_review')!.estimatedUsd + byRole.get('review_fix')!.estimatedUsd) / snapshot.payback.estimatedUsd * 100)
 
-// Speed: how long a PR waits when I merge it, against the factory merging its own.
-const hours = (minutes: number) => Math.round(minutes / 6) / 10
-const myWait = hours(speed.groups.humanOne.p50Minutes)
-const factoryWait = speed.groups.autoMerged.p50Minutes
+// Speed: every gate a PR passes slows shipping. Median minutes from open to merge.
+function duration(minutes: number) {
+  return minutes < 120 ? `${minutes} min` : `${Math.round(minutes / 6) / 10} h`
+}
+const gates = [
+  { label: 'Factory merges it', owner: 'factory', minutes: speed.groups.autoMerged.p50Minutes },
+  { label: 'I merge it', owner: 'human', minutes: speed.groups.humanOne.p50Minutes },
+  { label: 'I merge it after Repair', owner: 'human', minutes: speed.groups.humanRepaired.p50Minutes },
+] as const
+// Log scale, so minutes and a day share one row of cells.
+const slowest = Math.max(...gates.map(gate => gate.minutes))
+const logShare = (minutes: number) => Math.log10(minutes + 1) / Math.log10(slowest + 1) * 100
 
 // Attention: PR prep I did not do, from the same sample as the time slide.
 const sampleSize = sample.groups.reduce((total, group) => total + group.count, 0)
@@ -22,7 +30,7 @@ function prepHours(bound: 'minMinutes' | 'maxMinutes') {
 
 const terms = [
   { owner: 'factory', word: 'Money', value: gateShare, unit: '%', detail: 'of factory quota checks work, so I read less' },
-  { owner: 'human', word: 'Speed', value: myWait, unit: 'h', detail: `median wait for a PR I merge. The factory's own: ${factoryWait} min` },
+  { owner: 'human', word: 'Speed', value: null, unit: '', detail: '' },
   { owner: 'human', word: 'Attention', value: `${prepHours('minMinutes')}–${prepHours('maxMinutes')}`, unit: 'h', detail: `of PR prep I didn't do, across ${snapshot.pullRequests.merged} merges` },
 ] as const
 
@@ -35,10 +43,10 @@ defineSlide({
 Read it as an equation, left to right. Money and speed go in; attention comes out.
 
 Say
-Here's my trade. I spend money: most of my quota goes on checking work, so I read less of it. I spend speed: a PR waits about eight hours for me, where the factory merges its own in minutes. And I get attention back: somewhere between eighty-five and a hundred and eighty hours of PR prep I didn't do. The rest of this talk is whether that trade was worth it.
+Here's my trade. I spend money: most of my quota goes on checking work, so I read less of it. I spend speed: every gate slows a fix down. The factory merges its own in minutes. When I merge, it waits about eight hours. After Repair rounds, about a day. And I get attention back: somewhere between eighty-five and a hundred and eighty hours of PR prep I didn't do. The rest of this talk is whether that trade was worth it.
 
 If asked
-Money is the 17 to 24 November Payback window, share of quota at API list price; I pay flat plans. Speed is public factory PRs, 15 August to 23 November, open to merge. Attention is the estimate from the thirty-PR sample on the time slide.
+Money is the 17 to 24 November Payback window, share of quota at API list price; I pay flat plans. Speed is public factory PRs, 15 August to 23 November, median open to merge. More Repair rounds also means bigger changes, so the last step is not all Review's cost. The weekly median shows no clear trend over time, so do not say it got slower over the months. Attention is the estimate from the thirty-PR sample on the time slide.
 
 Sources
 data/factory/agent-2026-11-24.json, data/factory/speed-2026-11-23.json, data/factory/sydney-time-sample.json. EVIDENCE.md E21.`,
@@ -54,7 +62,17 @@ data/factory/agent-2026-11-24.json, data/factory/speed-2026-11-23.json, data/fac
           <span class="swatch" :class="term.owner === 'factory' ? 'deck-tex' : ''" :data-d="term.owner === 'factory' ? 2 : undefined" aria-hidden="true" />
           {{ term.word }}
         </span>
-        <DeckStat size="lg" :value="term.value" :unit="term.unit" :owner="term.owner">
+        <ol v-if="term.word === 'Speed'" class="gates">
+          <li v-for="gate in gates" :key="gate.label">
+            <span class="gate-label">{{ gate.label }}</span>
+            <DeckCellBar :value="logShare(gate.minutes)" :max="100" :cells="14" :owner="gate.owner" :label="`${gate.label}: ${duration(gate.minutes)}`" />
+            <b class="gate-value">{{ duration(gate.minutes) }}</b>
+          </li>
+          <li class="deck-label">
+            Median wait from PR open to merge. Log scale
+          </li>
+        </ol>
+        <DeckStat v-else size="lg" :value="term.value!" :unit="term.unit" :owner="term.owner">
           {{ term.detail }}
         </DeckStat>
       </div>
@@ -103,6 +121,35 @@ data/factory/agent-2026-11-24.json, data/factory/speed-2026-11-23.json, data/fac
 
 .term[data-owner='human'] .swatch {
   background: var(--tone);
+}
+
+.gates {
+  display: grid;
+  gap: var(--deck-s-4);
+}
+
+.gates li:not(.deck-label) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--deck-s-1) var(--deck-s-3);
+  --cell-h: 22px;
+  --cell-gap: 4px;
+}
+
+.gate-label {
+  grid-column: 1 / -1;
+  color: var(--ui-text-toned);
+  font-size: var(--deck-fs-small);
+}
+
+.gate-value {
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-display);
+  font-size: var(--deck-fs-lead);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .op {
