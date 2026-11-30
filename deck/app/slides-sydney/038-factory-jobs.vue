@@ -17,7 +17,7 @@ defineSlide({
   title: 'What I see before I merge',
   chapter: 'What I bought',
   loop: 'review',
-  notes: `5:35 → 6:45
+  notes: `6:00 → 7:10
 
 Walk the four marks top to bottom. Finish on “a person merges”. The phones now ask: would you block this merge? The tally fills in the corner.
 

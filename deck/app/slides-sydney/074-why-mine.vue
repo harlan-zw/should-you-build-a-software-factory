@@ -20,7 +20,7 @@ const controls = [
 defineSlide({
   title: 'Why I built my own anyway',
   chapter: 'Your call',
-  notes: `16:25 → 17:05
+  notes: `16:50 → 17:30
 
 DRAFT: rewrite these reasons in your own words.
 

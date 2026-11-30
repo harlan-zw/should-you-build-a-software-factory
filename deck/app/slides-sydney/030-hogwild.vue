@@ -21,7 +21,7 @@ defineSlide({
   layout: 'center',
   chapter: 'What I bought',
   loop: 'factory',
-  notes: `2:50 → 3:10
+  notes: `3:15 → 3:35
 
 Point down the inputs, then across to Hogwild and the merge-ready PR.
 
