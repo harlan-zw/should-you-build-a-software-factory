@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { Question } from '../../shared/room'
+import type { Question } from '#shared/room'
 import { computed } from 'vue'
+import { percentOf } from '#shared/room'
 import { useRoom } from '~/composables/useRoom'
-import { percentOf } from '../../shared/room'
 
 /**
  * Live Block vs Fold tally for the room's vote on one Review finding.

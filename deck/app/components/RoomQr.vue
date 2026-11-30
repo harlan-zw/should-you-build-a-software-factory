@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Question } from '../../shared/room'
+import type { Question } from '#shared/room'
 import { computed } from 'vue'
 import { useRuntimeConfig } from '#imports'
 import { useRoom } from '~/composables/useRoom'

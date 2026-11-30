@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { Question, Split } from '../../shared/room'
+import type { Question, Split } from '#shared/room'
 import { computed } from 'vue'
+import { BUCKETS } from '#shared/room'
 import { useRoom } from '~/composables/useRoom'
-import { BUCKETS } from '../../shared/room'
 
 /**
  * The room's average budget split, live. `actual` adds the speaker's own

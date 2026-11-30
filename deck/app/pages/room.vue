@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { Bucket, Factory, Role, Split, Vote } from '../../shared/room'
+import type { Bucket, Factory, Role, Split, Vote } from '#shared/room'
 import { useLocalStorage } from '@vueuse/core'
 import { useHead } from 'nuxt/app'
 import { computed, ref, shallowRef } from 'vue'
+import { BUCKETS, EVEN_SPLIT, FACTORIES, rebalance, ROLES, VOTES } from '#shared/room'
 import { roomErrorMessage, useRoomState } from '~/composables/useRoom'
-import { BUCKETS, EVEN_SPLIT, FACTORIES, rebalance, ROLES, VOTES } from '../../shared/room'
 
 /**
  * The audience's phone page. Three taps and five sliders, then a waiting

@@ -1,9 +1,9 @@
 import type { MaybeRefOrGetter } from 'vue'
-import type { Question, RoomState } from '../../shared/room'
+import type { Question, RoomState } from '#shared/room'
 import { useIntervalFn, useSessionStorage } from '@vueuse/core'
 import { useRoute } from 'nuxt/app'
 import { onMounted, ref, shallowRef, toValue } from 'vue'
-import { isStageRoute } from '../../shared/room'
+import { isStageRoute } from '#shared/room'
 
 /** The plain message from an API error, for display. */
 export function roomErrorMessage(error: unknown): string {
