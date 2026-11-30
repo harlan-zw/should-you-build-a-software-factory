@@ -8,7 +8,7 @@ defineSlide({
   title: 'Should you build one?',
   layout: 'hero',
   chapter: 'Your call',
-  notes: `15:25 → 15:30
+  notes: `15:40 → 15:45
 
 Pause. Now answer the title question.
 

@@ -36,7 +36,7 @@ defineSlide({
   title: 'Prevent before merge, or fix it live?',
   chapter: 'Moving the money',
   loop: 'factory',
-  notes: `13:15 → 14:05
+  notes: `13:30 → 14:20
 
 Point to the 88% gate row across the top, then the shorter 7% live row and the amber Test live step below.
 

@@ -10,7 +10,7 @@ const verdicts = [
 defineSlide({
   title: 'Should you build one?',
   chapter: 'Your call',
-  notes: `16:50 → 17:45
+  notes: `17:05 → 18:00
 
 Give the verdict in three beats. Then return to the issue the audience sent.
 

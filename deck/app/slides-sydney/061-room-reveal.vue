@@ -16,7 +16,7 @@ const actual = { review, repair, live, issue, hold: 100 - review - repair - live
 defineSlide({
   title: 'You vs me',
   chapter: 'Moving the money',
-  notes: `12:45 → 13:15
+  notes: `13:00 → 13:30
 
 Let the bars land. Read the room's pre-merge share, then mine. Then split by who runs a factory.
 

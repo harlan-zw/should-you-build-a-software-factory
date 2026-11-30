@@ -24,7 +24,7 @@ defineSlide({
   title: 'Replay a rule before it ships',
   chapter: 'Moving the money',
   loop: 'factory',
-  notes: `14:45 → 15:25
+  notes: `15:00 → 15:40
 
 Point to SQLite, then Payback. Finish on the replay result.
 

@@ -34,7 +34,7 @@ const bars = rows.map((row) => {
 defineSlide({
   title: 'Every PR waits on me',
   chapter: 'Moving the money',
-  notes: `14:05 → 14:45
+  notes: `14:20 → 15:00
 
 Point to the top bar, then the bottom one. Finish on "speed is a budget".
 

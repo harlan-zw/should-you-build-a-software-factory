@@ -18,7 +18,7 @@ defineSlide({
   title: 'The CI bill took off',
   chapter: 'What it cost',
   loop: 'factory',
-  notes: `11:10 → 12:00
+  notes: `11:25 → 12:15
 
 Point to the Hogwild numbers. Then show the shared install.
 

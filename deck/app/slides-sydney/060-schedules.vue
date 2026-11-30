@@ -12,7 +12,7 @@ const max = Math.max(...sources.map(source => source.merged))
 defineSlide({
   title: '367 of 531 merges started on a schedule',
   chapter: 'Moving the money',
-  notes: `12:00 → 12:45
+  notes: `12:15 → 13:00
 
 Point to the violet rows, then the grey ones. Finish on the CI review issue.
 

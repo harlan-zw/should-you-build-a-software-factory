@@ -13,7 +13,7 @@ defineSlide({
   title: 'Run the checks on the combined change',
   chapter: 'What I bought',
   loop: 'review',
-  notes: `8:15 → 9:15
+  notes: `8:30 → 9:30
 
 Trace the two PRs into the same file. Read the rebase comment.
 
