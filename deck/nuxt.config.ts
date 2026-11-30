@@ -13,6 +13,8 @@ export default defineNuxtConfig({
   css: [resolve(here, 'app/assets/main.css')],
   alias: { '#design/rangi': resolve(designSystem, 'shared/rangi.ts') },
   deck: { slidesDir: resolve(here, 'app/slides-sydney') },
+  // Bundle every icon the slides use, so nothing is fetched from Iconify on stage.
+  icon: { clientBundle: { scan: true } },
   runtimeConfig: {
     roomStageKey: '',
     public: {

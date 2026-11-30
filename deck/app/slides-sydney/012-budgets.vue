@@ -9,11 +9,12 @@ const findWork = payback.routinesEstimatedUsd + byRole.get('issue_work')!.estima
 const gateShare = Math.round(gate / payback.estimatedUsd * 100)
 const findShare = Math.round(findWork / payback.estimatedUsd * 100)
 
+// Money is the factory's spend. Attention and speed are a person's, so they are amber.
 const budgets = [
-  { icon: 'i-lucide-coins', title: 'Money', detail: 'Tokens, plans, CI minutes, hardware' },
-  { icon: 'i-lucide-brain', title: 'Attention', detail: 'My review time and merge calls' },
-  { icon: 'i-lucide-timer', title: 'Speed', detail: 'How long a fix waits before it ships' },
-]
+  { owner: 'factory', title: 'Money', detail: 'Tokens, plans, CI minutes, hardware' },
+  { owner: 'human', title: 'Attention', detail: 'My review time and merge calls' },
+  { owner: 'human', title: 'Speed', detail: 'How long a fix waits before it ships' },
+] as const
 
 defineSlide({
   title: 'A software factory is a capital allocation problem',
@@ -39,21 +40,20 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md.`,
   <DeckHeading size="md">
     A software factory is a<br>capital allocation problem
   </DeckHeading>
-  <div class="grid gap-12">
-    <div class="hook deck-panel deck-rise">
-      <div class="share">
-        <b class="deck-num text-[var(--deck-factory)]">{{ gateShare }}%</b>
-        <span class="deck-label">of last week's quota checked work before I merged it</span>
-      </div>
-      <div class="share">
-        <b class="deck-num text-[var(--deck-human)]">{{ findShare }}%</b>
-        <span class="deck-label">found the work in the first place</span>
-      </div>
+  <div class="grid gap-[var(--deck-s-7)]">
+    <div class="hook">
+      <DeckStat class="deck-rise" size="lg" :value="gateShare" unit="%" label="Review + Repair · share of quota" :share="gateShare">
+        checked work before I merged it
+      </DeckStat>
+      <DeckStat class="deck-rise" :style="{ '--i': 1 }" size="lg" :value="findShare" unit="%" label="Routines + issue work · share of quota" :share="findShare">
+        found the work in the first place
+      </DeckStat>
     </div>
     <ul class="budgets">
-      <li v-for="(budget, index) in budgets" :key="budget.title" class="budget deck-panel deck-rise" :style="{ '--i': index + 1 }">
-        <UIcon :name="budget.icon" class="budget-icon" aria-hidden="true" />
-        <strong>{{ budget.title }}</strong>
+      <li v-for="(budget, index) in budgets" :key="budget.title" class="budget deck-rise" :style="{ '--i': index + 2 }">
+        <DeckChip :owner="budget.owner" class="deck-t-lead">
+          {{ budget.title }}
+        </DeckChip>
         <span class="deck-label">{{ budget.detail }}</span>
       </li>
     </ul>
@@ -64,52 +64,18 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md.`,
 .hook {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 64px;
-  padding: 40px 48px;
-}
-
-.share {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
-
-.share b {
-  font-size: 120px;
-  line-height: 1;
-}
-
-.share .deck-label {
-  font-size: 32px;
-  text-wrap: balance;
+  gap: var(--deck-s-8);
 }
 
 .budgets {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  gap: var(--deck-s-5);
 }
 
 .budget {
   display: grid;
-  gap: 12px;
-  padding: 36px 40px;
-}
-
-.budget-icon {
-  color: var(--deck-factory);
-  font-size: 56px;
-}
-
-.budget strong {
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: 52px;
-  font-weight: 650;
-  line-height: 1.1;
-}
-
-.budget .deck-label {
-  font-size: 28px;
+  justify-items: start;
+  gap: var(--deck-s-3);
 }
 </style>

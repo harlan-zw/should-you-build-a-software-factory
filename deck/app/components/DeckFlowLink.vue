@@ -1,22 +1,29 @@
 <script setup lang="ts">
-/** The moving dashes between two steps: work travelling through the factory. */
+/**
+ * Work travelling between two steps: a row of factory cells that steps one
+ * cell at a time, ending in a solid cell. Stepped, never eased.
+ */
 const { direction = 'right' } = defineProps<{ direction?: 'right' | 'left' | 'down' }>()
 </script>
 
 <template>
   <span class="link" :data-direction="direction" aria-hidden="true">
-    <span class="link-dash" />
+    <span class="link-cells" />
+    <span class="link-end" />
   </span>
 </template>
 
 <style scoped>
 .link {
+  --cell: 8px;
   position: relative;
-  display: block;
+  display: flex;
   flex: 0 0 72px;
+  align-items: center;
   align-self: center;
+  gap: var(--cell);
   width: 72px;
-  height: 4px;
+  height: 12px;
 }
 
 .link[data-direction='left'] {
@@ -24,63 +31,53 @@ const { direction = 'right' } = defineProps<{ direction?: 'right' | 'left' | 'do
 }
 
 .link[data-direction='down'] {
-  width: 4px;
-  height: 56px;
   flex-basis: 56px;
+  flex-direction: column;
   justify-self: center;
+  width: 12px;
+  height: 56px;
 }
 
-.link-dash {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg, var(--deck-factory) 0 10px, transparent 10px 22px);
-  opacity: 0.75;
-  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+.link-cells {
+  flex: 1;
+  align-self: stretch;
+  margin-block: 2px;
+  background: repeating-linear-gradient(90deg, var(--deck-factory) 0 var(--cell), transparent var(--cell) calc(var(--cell) * 2));
+  opacity: 0.6;
 }
 
-.link[data-direction='down'] .link-dash {
-  background: repeating-linear-gradient(180deg, var(--deck-factory) 0 10px, transparent 10px 22px);
-  mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+.link[data-direction='down'] .link-cells {
+  margin-block: 0;
+  margin-inline: 2px;
+  background: repeating-linear-gradient(180deg, var(--deck-factory) 0 var(--cell), transparent var(--cell) calc(var(--cell) * 2));
 }
 
-.link::after {
-  position: absolute;
-  top: 50%;
-  right: 4px;
-  width: 16px;
-  height: 16px;
-  border-top: 4px solid var(--deck-factory);
-  border-right: 4px solid var(--deck-factory);
-  content: '';
-  transform: translateY(-50%) rotate(45deg);
-}
-
-.link[data-direction='down']::after {
-  top: auto;
-  right: 50%;
-  bottom: 4px;
-  transform: translateX(50%) rotate(135deg);
+.link-end {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: var(--deck-factory);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .link-dash {
-    animation: link-dash 1.4s linear infinite;
+  .link-cells {
+    animation: link-step 1.2s steps(2) infinite;
   }
 
-  .link[data-direction='down'] .link-dash {
-    animation-name: link-dash-down;
-  }
-}
-
-@keyframes link-dash {
-  to {
-    background-position: 22px 0;
+  .link[data-direction='down'] .link-cells {
+    animation-name: link-step-down;
   }
 }
 
-@keyframes link-dash-down {
+@keyframes link-step {
   to {
-    background-position: 0 22px;
+    background-position: calc(var(--cell) * 2) 0;
+  }
+}
+
+@keyframes link-step-down {
+  to {
+    background-position: 0 calc(var(--cell) * 2);
   }
 }
 </style>

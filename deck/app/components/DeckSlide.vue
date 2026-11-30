@@ -15,7 +15,8 @@ interface Act { name: string, first: number, last: number }
 
 /** Consecutive slides that share a chapter form one act of the talk. */
 const acts = slides.reduce<Act[]>((list, { meta }) => {
-  if (!meta.chapter)
+  // Spare slides sit after the close and are not part of the talk's progress.
+  if (!meta.chapter || meta.chapter === 'Spare')
     return list
   const previous = list.at(-1)
   if (previous?.name === meta.chapter && previous.last === meta.index - 1)
@@ -43,11 +44,11 @@ provideDeckClicks(toRef(props, 'click'))
     <div class="deck-body">
       <Slide v-if="Slide" :key="meta.id" />
     </div>
-    <footer v-if="footer && act && meta.layout !== 'hero'" class="deck-footer">
-      <span class="deck-footer-act">{{ act.name }}</span>
+    <footer v-if="footer && act && meta.layout !== 'hero'" class="deck-footer" data-owner="factory">
+      <span class="deck-footer-act"><DeckGate class="deck-footer-mark" />{{ act.name }}</span>
       <ol class="deck-acts" :aria-label="`Part ${acts.indexOf(act) + 1} of ${acts.length}`">
         <li v-for="a in acts" :key="a.first" :style="{ flexGrow: a.last - a.first + 1 }" :data-current="a === act || undefined">
-          <span :style="{ transform: `scaleX(${progress(a)})` }" />
+          <span class="deck-tex" :data-d="a === act ? 3 : 1" :style="{ transform: `scaleX(${progress(a)})` }" />
         </li>
       </ol>
       <span>{{ meta.index }} / {{ total }}</span>
