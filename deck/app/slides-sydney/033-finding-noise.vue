@@ -40,12 +40,12 @@ defineSlide({
   title: '94% of findings never block a merge',
   chapter: 'What I bought',
   loop: 'review',
-  notes: `7:10 → 7:55
+  notes: `5:05 → 5:50
 
 Recall the room's block vote from the last slide. Then point to the grey mass, then the line at 80.
 
 Say
-Review checked over three thousand PRs and raised over ten thousand findings. That's more than I can read. So every finding gets an impact score, and one line decides. I drew that line at eighty. Above it blocks the merge and goes to Repair. Everything else folds into follow-ups. Ninety-four percent of findings never block a merge. Only one PR in ten had something that did. If you take one rule home, take that one. Filtering Review noise helps, as long as the tests themselves prove something.
+Review checked over three thousand PRs and raised over ten thousand findings. That's more than I can read. So every finding gets an impact score, and one line decides. I drew that line at eighty. Above it blocks the merge and goes to Repair. Everything else folds into follow-ups. Ninety-four percent of findings never block a merge. Only one PR in ten had something that did. Filtering Review noise helps, as long as the tests themselves prove something.
 
 If asked
 Scores pile up from 75 to 79, just under the line. 1,891 of the 3,148 PRs had at least one finding, and 327 had one above 80. Follow-ups can still be real fixes that wait. I sent 31 of them to Repair anyway. Impact scoring started on 29 September, so earlier findings are left out. Each finding counts once per PR, at its latest score.

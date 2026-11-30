@@ -16,12 +16,12 @@ const actual = { review, repair, live, issue, hold: 100 - review - repair - live
 defineSlide({
   title: 'You vs me',
   chapter: 'Moving the money',
-  notes: `13:25 → 13:55
+  notes: `11:00 → 12:00
 
 Let the bars land. Read the room's pre-merge share, then mine. Then split by who runs a factory.
 
 Say
-Here's how you split it. And here's me: three quarters on Review alone. People who already run a factory put [read the number] on the gate. I put almost nine in ten dollars there. So was that the right call?
+Here's how you split it. And here's me: three quarters on Review alone. People who already run a factory put [read the number] on the gate. I put almost nine in ten dollars there. Here's the evidence against me.
 
 If asked
 My "keep it" row is conflict resolution, baseline repair and triage. That money was spent, not held back. My split is the 17 to 24 November Payback window.

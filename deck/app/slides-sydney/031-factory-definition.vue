@@ -17,7 +17,7 @@ defineSlide({
   title: 'From an issue to my merge decision',
   chapter: 'What I bought',
   loop: 'factory',
-  notes: `5:00 → 6:00
+  notes: `3:15 → 4:05
 
 Trace the four steps once. Finish on "I decide".
 

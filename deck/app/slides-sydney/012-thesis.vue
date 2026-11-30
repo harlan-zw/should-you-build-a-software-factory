@@ -2,7 +2,7 @@
 import { defineSlide } from '#imports'
 
 defineSlide({
-  title: 'Software factory = ship more, with less of your attention',
+  title: 'Shipped up, your attention down',
   layout: 'hero',
   chapter: 'The question',
   notes: `0:20 → 0:35
@@ -15,15 +15,44 @@ That's the talk. A software factory lets you ship more, with less of your attent
 </script>
 
 <template>
-  <DeckHeading size="xl">
-    Software factory =<br>ship more, with less of <span class="attention">your attention</span>
-  </DeckHeading>
+  <div class="thesis">
+    <p class="line deck-rise">
+      <span class="arrow" aria-label="Up">↑</span> shipped
+    </p>
+    <p class="line attention deck-rise" :style="{ '--i': 1 }">
+      <span class="arrow" aria-label="Down">↓</span> your attention
+    </p>
+  </div>
 </template>
 
 <style scoped>
-/* Attention is a person's budget, so it takes the amber used across the talk. */
-.attention {
+.thesis {
+  display: grid;
+  gap: var(--deck-s-3);
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--deck-s-5);
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-display);
+  font-size: var(--deck-fs-hero);
+  font-stretch: var(--wdth-heading);
+  font-weight: var(--wght-title);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+}
+
+/* The arrows carry the colour language: violet is what the factory does, amber is a person's budget. */
+.arrow {
+  color: var(--deck-factory);
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+.attention,
+.attention .arrow {
   color: var(--deck-human);
-  white-space: nowrap;
 }
 </style>

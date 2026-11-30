@@ -21,12 +21,12 @@ defineSlide({
   layout: 'center',
   chapter: 'What I bought',
   loop: 'factory',
-  notes: `3:15 → 3:35
+  notes: `2:55 → 3:15
 
 Point down the inputs, then across to Hogwild and the merge-ready PR.
 
 Say
-GitHub issues and PRs are one input. The rest come from scheduled checks: site health, Sentry errors, failing CI, and dependency updates. A home server runs the factory and CI. Codex, Claude Code, and GLM handle the work. I decide what ships. That's what I bought. Here's what came back.
+GitHub issues and PRs are one input. The rest come from scheduled checks: site health, Sentry errors, failing CI, and dependency updates. A home server runs the factory and CI. Codex, Claude Code, and GLM handle the work. I decide what ships. That's what I bought. Here's how it runs.
 
 Sources
 EVIDENCE.md E14–E16. Routine names from the Harlan GitHub Agent configuration.`,

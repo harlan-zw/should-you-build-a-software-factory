@@ -10,9 +10,9 @@ const verdicts = [
 defineSlide({
   title: 'Should you build one?',
   chapter: 'Your call',
-  notes: `17:30 → 18:25
+  notes: `15:55 → 16:50
 
-Give the verdict in three beats. Then return to the issue the audience sent.
+Give the verdict in three beats.
 
 Say
 I'd start with a scheduled task in a tool I already use. Pick something I do often enough to know what a good result looks like.

@@ -10,7 +10,7 @@ defineSlide({
   title: 'The tests passed without proving much',
   chapter: 'What I bought',
   loop: 'code',
-  notes: `7:55 → 8:55
+  notes: `5:50 → 6:50
 
 Point to the unit-tests Skill, then compare both tests. Finish on the lint rule.
 
@@ -19,7 +19,7 @@ I kept seeing tests that passed while the behaviour could still be wrong.
 
 The left test looks for a function name in the source. It would pass even if the function accepted a path it should reject. The right test calls the function and checks the result. That's what I mean by checkable. I asked for this in a shared skill and added a lint rule.
 
-What happens when two checked changes touch the same code?
+So what did all of that ship?
 
 Sources
 Saved examples in no-test-file-reads.md and EVIDENCE.md E17.

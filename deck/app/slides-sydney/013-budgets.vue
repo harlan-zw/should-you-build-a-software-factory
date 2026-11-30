@@ -17,7 +17,7 @@ defineSlide({
 Point down the three words. Pause on the last two.
 
 Say
-Three budgets. Money: tokens, plans, CI minutes, hardware. I spend it to buy back two things I can't scale. My attention, and how fast a fix ships. The question is where to put the money.
+Three budgets. Money: tokens, plans, CI minutes, hardware. Attention: my review time and merge calls. Speed: how long a fix waits before it ships. You spend two to buy one.
 
 If asked
 Violet marks what the factory spends. Amber marks what only a person can spend. That colour rule holds for the whole talk.`,

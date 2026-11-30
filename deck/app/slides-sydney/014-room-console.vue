@@ -17,7 +17,7 @@ defineSlide({
 Point to the QR. Say the address. Leave time to scan. The count under the QR fills in live.
 
 Say
-Before I show you where my money went, where would you put yours? Scan this, tap your role, and split a thousand dollars across the jobs a factory can do. No sign-in, no free text. I'll show you how the room split it next to mine.
+Before I show you my split, where would you put yours? Scan this, tap your role, and split a thousand dollars across five jobs: checking every PR before merge, fixing what that check finds, fixing bugs in production, working the issue queue, or keeping the money. No sign-in, no free text. I'll show you the room next to mine.
 
 At the count
 Read the number of phones. Don't mention the split yet. That's the payoff later.

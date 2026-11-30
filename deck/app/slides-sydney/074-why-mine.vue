@@ -18,16 +18,14 @@ const controls = [
 ]
 
 defineSlide({
-  title: 'Why I built my own anyway',
+  title: 'What only my workflow needed',
   chapter: 'Your call',
-  notes: `16:50 → 17:30
-
-DRAFT: rewrite these reasons in your own words.
+  notes: `15:15 → 15:55
 
 Point to the model list, then the four controls.
 
 Say
-So why build my own? Two reasons. I want to choose the model for each job, and switch when a better one ships. Review runs on a different model from the work. And I want control over everything the factory writes in public, because some of it posts under my account. So here is how I would decide.
+This is the part that's shaped like me. I choose the model for each job, and Review runs on a different model from the work. And I control everything the factory writes in public, because some of it posts under my account. Your factory would need different parts. Build only the ones shaped like you.
 
 If asked
 Each provider sets a model per role. The controller supports Codex and OpenCode, and OpenCode reaches GLM through the Z.ai coding plan. I also wanted this to fit GitHub, run on hardware I own, and use subscriptions I already pay for.
@@ -39,7 +37,7 @@ Harlan GitHub Agent status, read 24 November 2026. Harlan Agent Kit #754 and #75
 
 <template>
   <DeckHeading size="md">
-    Why I built my own anyway
+    What only my workflow needed
   </DeckHeading>
   <div class="reasons">
     <section class="reason deck-panel deck-rise">

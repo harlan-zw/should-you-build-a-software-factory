@@ -28,8 +28,11 @@ function prepHours(bound: 'minMinutes' | 'maxMinutes') {
   return Math.round(minutes / sampleSize * snapshot.pullRequests.merged / 60 / 5) * 5
 }
 
+// Money total for one week, at API list price. I pay flat plans.
+const weekUsd = Math.round(snapshot.payback.estimatedUsd)
+
 const terms = [
-  { owner: 'factory', word: 'Money', value: gateShare, unit: '%', detail: 'of factory quota checks work, so I read less' },
+  { owner: 'factory', word: 'Money', value: gateShare, unit: '%', detail: `of factory quota checks work, so I read less. About US$${weekUsd.toLocaleString('en')} a week at list price; I pay flat plans` },
   { owner: 'human', word: 'Speed', value: null, unit: '', detail: '' },
   { owner: 'human', word: 'Attention', value: `${prepHours('minMinutes')}–${prepHours('maxMinutes')}`, unit: 'h', detail: `of PR prep I didn't do, across ${snapshot.pullRequests.merged} merges` },
 ] as const
@@ -37,13 +40,13 @@ const terms = [
 defineSlide({
   title: 'Money and speed for attention',
   layout: 'hero',
-  chapter: 'The question',
-  notes: `1:55 → 2:20
+  chapter: 'Moving the money',
+  notes: `13:35 → 14:30
 
-Read it as an equation, left to right. Money and speed go in; attention comes out.
+The payoff. Read it as an equation, left to right. Money and speed go in; attention comes out.
 
 Say
-Here's my trade. I spend money: most of my quota goes on checking work, so I read less of it. I spend speed: every gate slows a fix down. The factory merges its own in minutes. When I merge, it waits about eight hours. After Repair rounds, about a day. And I get attention back: somewhere between eighty-five and a hundred and eighty hours of PR prep I didn't do. The rest of this talk is whether that trade was worth it.
+Here's my whole ledger. I spend money: about a thousand dollars a week at list price, and most of my quota goes on checking work, so I read less of it. I spend speed: every gate slows a fix down. The factory merges its own in minutes. When I merge, it waits about eight hours. After Repair rounds, about a day. And I get attention back: somewhere between eighty-five and a hundred and eighty hours of PR prep I didn't do. That's the ledger. So should you build one?
 
 If asked
 Money is the 17 to 24 November Payback window, share of quota at API list price; I pay flat plans. Speed is public factory PRs, 15 August to 23 November, median open to merge. More Repair rounds also means bigger changes, so the last step is not all Review's cost. The weekly median shows no clear trend over time, so do not say it got slower over the months. Attention is the estimate from the thirty-PR sample on the time slide.

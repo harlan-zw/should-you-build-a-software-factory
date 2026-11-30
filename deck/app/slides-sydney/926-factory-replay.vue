@@ -22,9 +22,9 @@ const replay = { eligible: 4, owned: 24, replayed: 32 }
 
 defineSlide({
   title: 'Replay a rule before it ships',
-  chapter: 'Moving the money',
+  chapter: 'Spare',
   loop: 'factory',
-  notes: `15:25 → 16:05
+  notes: `Spare. Cut from the main run on 1 December 2026 after the flow review. Kept for its visual.
 
 Point to SQLite, then Payback. Finish on the replay result.
 

@@ -33,8 +33,8 @@ const bars = rows.map((row) => {
 
 defineSlide({
   title: 'Every PR waits on me',
-  chapter: 'Moving the money',
-  notes: `14:45 → 15:25
+  chapter: 'Spare',
+  notes: `Spare. Cut from the main run on 1 December 2026 after the flow review. Kept for its visual.
 
 Point to the top bar, then the bottom one. Finish on "speed is a budget".
 

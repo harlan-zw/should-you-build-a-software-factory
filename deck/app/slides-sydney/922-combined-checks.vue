@@ -11,9 +11,9 @@ const order: DeckStep[] = [
 
 defineSlide({
   title: 'Run the checks on the combined change',
-  chapter: 'What I bought',
+  chapter: 'Spare',
   loop: 'review',
-  notes: `8:55 → 9:55
+  notes: `Spare. Cut from the main run on 1 December 2026 after the flow review. Kept for its visual.
 
 Trace the two PRs into the same file. Read the rebase comment.
 

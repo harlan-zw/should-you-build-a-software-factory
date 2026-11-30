@@ -4,13 +4,13 @@ import { defineSlide } from '#imports'
 defineSlide({
   title: 'I built a software factory to scale my attention, at the price of speed and money',
   layout: 'hero',
-  chapter: 'The question',
-  notes: `1:40 → 1:55
+  chapter: 'My problem',
+  notes: `2:35 → 2:55
 
-Say the line. It opens everything that follows: my problem, what I bought, what it cost.
+Say the line, then the second line. It turns the problem into the plan for the rest of the talk.
 
 Say
-So that's the frame. I built a software factory to scale my attention, and I pay for it in speed and money. Here's the trade.`,
+So I built a software factory to scale my attention, and I pay for it in speed and money. It's built around how I work. Yours would look different. Here's what I built.`,
 })
 </script>
 

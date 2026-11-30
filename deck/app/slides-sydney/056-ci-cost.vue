@@ -18,7 +18,7 @@ defineSlide({
   title: 'The CI bill took off',
   chapter: 'What it cost',
   loop: 'factory',
-  notes: `11:50 → 12:40
+  notes: `10:10 → 11:00
 
 Point to the Hogwild numbers. Then show the shared install.
 
@@ -27,7 +27,7 @@ My GitHub Actions bill jumped. I moved jobs to my desktop, then Hogwild. Hogwild
 
 I cut repeated work too. Nuxt SEO’s PR checks share one dependency install. Then two heavy builds peaked together and the runner ran out of memory, so now heavy builds run one at a time.
 
-Those are the costs with meters. So where did the money actually go?
+Those are the costs with meters. So where did the money go? First, where did you put yours?
 
 If asked
 The bill I remember was about US$100. The August chart samples five repositories and both self-hosted machines. August is undercounted. The Hogwild runner ledger covers 2 June to the 20 November snapshot. It recorded 110,700 job minutes. The dashboard rounds each job up before pricing it at US$0.006 per minute. The US$777.11 estimate excludes included minutes, public repo allowances, hardware, and power. At the time of the snapshot, 3 jobs were running and 10 were queued. The shared install describes the workflow change. Memory: the earlier runner had 60 GiB of RAM and container ceilings added up to 164 GiB. The recorded Nuxt SEO deploy peak was 10.7 GiB (E14, Nuxt SEO #753). The memory chart is a spare slide at the end.

@@ -8,12 +8,16 @@ const opened = snapshot.days.map(day => day.opened)
 defineSlide({
   title: 'Pick one job. Make its return checkable.',
   layout: 'hero',
-  notes: `18:25 → 19:10
+  notes: `16:50 → 17:50
 
 Face the audience. Pause with the resources on screen so people can photograph them.
 
 Say
-Pick one job you already do. Run it with one agent and make its return checkable. That's where I'd start. A daily job that reads Sentry and failing CI is a good first one. And if you add Review, only let findings above a line block. The QR takes you to the factory source.
+Three budgets. I spent money and speed to buy attention. Almost nine in ten dollars went on the gate. My merges wait about eight hours. I got back eighty-five to a hundred and eighty hours.
+
+Don't copy my factory. Find where your attention goes. Use the tools for the generic jobs, and build only what's shaped like you.
+
+So pick one job you already do. Run it with one agent and make its return checkable. A daily job that reads Sentry and failing CI is a good first one. And if you add Review, only let findings above a line block. The QR takes you to the factory source.
 
 If asked
 The ridges are the pull requests the factory opened each day, 15 August to 23 November.`,
