@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Owner } from '~/utils/owner'
 import { defineSlide } from '#imports'
-import snapshot from '../../../data/factory/agent-2026-11-24.json'
+import snapshot from '../../../data/factory/agent-2026-11-30.json'
 
 const { payback, findingScores, mergedBySource } = snapshot
 const byRole = new Map(payback.roles.map(role => [role.role, role]))
@@ -38,12 +38,12 @@ defineSlide({
   loop: 'factory',
   notes: `12:45 → 13:35
 
-Point to the 88% gate row across the top, then the shorter 7% live row and the amber Test live step below.
+Point to the 86% gate row across the top, then the shorter 9% live row and the amber Test live step below.
 
 Say
-Eighty-eight percent of my spend at list price goes to gating PRs before merge: Review and Repair. Every commit waits, ninety-four percent of findings never block, and it is easy to get sidetracked by noise.
+Eighty-six percent of my spend at list price goes to gating PRs before merge: Review and Repair. Every commit waits, ninety-three percent of findings never block, and it is easy to get sidetracked by noise.
 
-Meanwhile, my scheduled routines and issue work take seven percent of that spend.
+Meanwhile, my scheduled routines and issue work take nine percent of that spend.
 
 Now a longer count. Since August, check-ins, Sentry and CI review merged three hundred and seven fixes.
 
@@ -52,10 +52,10 @@ So I'd allocate by risk. Where a rollback is expensive, gate before merge: a lib
 So here's my whole ledger.
 
 If asked
-The 88% and 7% are 17 to 24 November. The 94% is 29 September to 23 November. The 307 fixes are three months, 15 August to 23 November. Don't put them in one sentence. The spend share comes from the 17 to 24 November UTC Payback window (US$1,044.69 API list equivalent across 1,940 turns with usage; API list price; I pay flat plans). Review (US$793.19) plus Repair (US$127.73) is 88%. Routines (US$52.27) plus issue work (US$16.87) is 7%. Conflict resolution, baseline repair, and triage make up the remaining 5%. The 307 count merged PRs from daily check-ins (163), CI review (103), and Sentry (41) from 15 August to 23 November. CI review fixes failing and flaky checks, not production bugs.
+The 86% and 9% are 17 to 29 November. The 93% is 29 September to 29 November. The 307 fixes are three and a half months, 15 August to 29 November. Don't put them in one sentence. The spend share comes from the 17 to 29 November UTC Payback window (US$1,479.88 API list equivalent across 2,732 turns with usage; API list price; I pay flat plans). Review (US$1,106.37) plus Repair (US$164.66) is 86%. Routines (US$100.62) plus issue work (US$37.95) is 9%. Conflict resolution, baseline repair, and triage make up the remaining 5% (4.75%; the room reveal bars round it to 4%). The 307 count merged PRs from daily check-ins (163), CI review (103), and Sentry (41) from 15 August to 29 November. CI review fixes failing and flaky checks, not production bugs.
 
 Sources
-data/factory/agent-2026-11-24.json and EVIDENCE.md E22. Harlan GitHub Agent Payback and Journal.`,
+data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Payback and Journal.`,
 })
 </script>
 
@@ -84,7 +84,7 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md E22. Harlan GitHub Agent Payb
           </ol>
           <DeckCellBar :value="gateShare" :max="100" :cells="25" owner="factory" :label="`${gateShare}% of list-price spend`" />
           <p class="deck-label">
-            {{ quietFindings }}% non-blocking findings, 29 Sep to 23 Nov · slower merges
+            {{ quietFindings }}% non-blocking findings, 29 Sep to 29 Nov · slower merges
           </p>
         </div>
       </section>
@@ -115,7 +115,7 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md E22. Harlan GitHub Agent Payb
     </div>
 
     <p class="deck-source deck-rise" :style="{ '--i': 6 }">
-      Payback list-price spend, 17 to 24 Nov 2026 · findings 29 Sep to 23 Nov · {{ liveFixes }} merged fixes 15 Aug to 23 Nov
+      Payback list-price spend, 17 to 29 Nov 2026 · findings 29 Sep to 29 Nov · {{ liveFixes }} merged fixes 15 Aug to 29 Nov
     </p>
   </div>
 </template>

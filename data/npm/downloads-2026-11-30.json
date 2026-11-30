@@ -1,0 +1,342 @@
+{
+  "from": "2026-10-31",
+  "to": "2026-11-29",
+  "maintainer": "harlan_zw",
+  "fetchedAt": "2026-11-30T16:36:34.631Z",
+  "projects": [
+    {
+      "name": "Unhead",
+      "repo": "unjs/unhead",
+      "logo": "unhead.svg",
+      "packages": [
+        "unhead"
+      ]
+    },
+    {
+      "name": "Nuxt",
+      "repo": "nuxt/nuxt",
+      "logo": "nuxt.svg",
+      "packages": [
+        "nuxt"
+      ]
+    },
+    {
+      "name": "Nuxt SEO",
+      "repo": "harlan-zw/nuxt-seo",
+      "logo": "nuxt-seo.png",
+      "packages": [
+        "@nuxtjs/robots",
+        "@nuxtjs/sitemap",
+        "nuxt-ai-ready",
+        "nuxt-link-checker",
+        "nuxt-og-image",
+        "nuxt-schema-org",
+        "nuxt-seo-utils",
+        "nuxt-site-config",
+        "nuxt-skew-protection"
+      ]
+    }
+  ],
+  "repositories": {
+    "antfu/vite-plugin-windicss": {
+      "@windicss/config": 311683,
+      "@windicss/plugin-utils": 319706,
+      "rollup-plugin-windicss": 327,
+      "vite-plugin-windicss": 314425
+    },
+    "antfu/windicss-runtime-dom": {
+      "windicss-runtime-dom": 1779
+    },
+    "harlan-zw/changelogd": {
+      "changelogd": 44
+    },
+    "harlan-zw/eslint-plugin-harlanzw": {
+      "eslint-plugin-harlanzw": 15642
+    },
+    "harlan-zw/eslint-worker-pool": {
+      "eslint-worker-pool": 28
+    },
+    "harlan-zw/gscdump": {
+      "@gscdump/analysis": 17250,
+      "@gscdump/cli": 7835,
+      "@gscdump/cloudflare": 15374,
+      "@gscdump/contracts": 20433,
+      "@gscdump/db": 45,
+      "@gscdump/devframe": 11739,
+      "@gscdump/engine": 19079,
+      "@gscdump/engine-duckdb-node": 75,
+      "@gscdump/engine-duckdb-wasm": 14688,
+      "@gscdump/engine-gsc-api": 17911,
+      "@gscdump/engine-sqlite": 9111,
+      "@gscdump/engine-wasm": 32,
+      "@gscdump/lakehouse": 18531,
+      "@gscdump/mcp": 50,
+      "@gscdump/nuxt": 121,
+      "@gscdump/nuxt-analytics": 147,
+      "@gscdump/query": 38,
+      "@gscdump/sdk": 16762,
+      "gscdump": 19547
+    },
+    "harlan-zw/harlan-nuxt": {
+      "@harlan-zw/comark-content": 10003,
+      "@harlan-zw/jev": 8213,
+      "@harlan-zw/mcp-oauth": 49,
+      "@harlan-zw/nuxt-cf-jobs": 8674,
+      "@harlan-zw/nuxt-checkin": 9459,
+      "@harlan-zw/nuxt-cloudflare": 10943,
+      "@harlan-zw/nuxt-domain-events": 7884,
+      "@harlan-zw/nuxt-dx": 9500,
+      "@harlan-zw/nuxt-github-sponsors": 6646,
+      "@harlan-zw/nuxt-jev": 7351,
+      "@harlan-zw/nuxt-sentry": 9479,
+      "@harlan-zw/nuxt-use-query": 8790,
+      "@harlan-zw/nuxt-wide-events": 9121
+    },
+    "harlan-zw/make-og-image": {
+      "make-og-image": 23
+    },
+    "harlan-zw/mdream": {
+      "@mdream/action": 786,
+      "@mdream/crawl": 2147,
+      "@mdream/js": 345710,
+      "@mdream/llms-db": 99,
+      "@mdream/nuxt": 1113,
+      "@mdream/rust-android-arm-eabi": 7875,
+      "@mdream/rust-android-arm64": 7923,
+      "@mdream/rust-darwin-arm64": 20089,
+      "@mdream/rust-darwin-x64": 8748,
+      "@mdream/rust-freebsd-x64": 7881,
+      "@mdream/rust-linux-arm-gnueabihf": 7902,
+      "@mdream/rust-linux-arm64-gnu": 17310,
+      "@mdream/rust-linux-arm64-musl": 13849,
+      "@mdream/rust-linux-x64-gnu": 340176,
+      "@mdream/rust-linux-x64-musl": 141998,
+      "@mdream/rust-wasm32-wasi": 9748,
+      "@mdream/rust-win32-arm64-msvc": 7963,
+      "@mdream/rust-win32-x64-msvc": 20516,
+      "@mdream/vite": 813,
+      "mdream": 404277
+    },
+    "harlan-zw/nuxt-ai-ready": {
+      "nuxt-ai-ready": 233109
+    },
+    "harlan-zw/nuxt-delay-hydration": {
+      "nuxt-delay-hydration": 67346
+    },
+    "harlan-zw/nuxt-hedge": {
+      "nuxt-hedge": 59
+    },
+    "harlan-zw/nuxt-link-checker": {
+      "nuxt-link-checker": 744912
+    },
+    "harlan-zw/nuxt-schema-org": {
+      "nuxt-schema-org": 1058321
+    },
+    "harlan-zw/nuxt-seo": {
+      "@nuxtjs/seo": 687020,
+      "nuxtseo-devtools-host": 27963,
+      "nuxtseo-layer-devtools": 153936,
+      "nuxtseo-shared": 1660134
+    },
+    "harlan-zw/nuxt-seo-experiments": {
+      "nuxt-seo-experiments": 14051
+    },
+    "harlan-zw/nuxt-seo-kit": {
+      "nuxt-seo-kit": 4982,
+      "nuxt-seo-kit-layer": 75,
+      "nuxt-seo-kit-module": 104,
+      "nuxt-seo-kit-utils": 17
+    },
+    "harlan-zw/nuxt-seo-ui": {
+      "nuxt-seo-ui": 631
+    },
+    "harlan-zw/nuxt-seo-utils": {
+      "nuxt-seo-utils": 758552
+    },
+    "harlan-zw/nuxt-site-config": {
+      "nuxt-site-config": 2113843,
+      "nuxt-site-config-kit": 2103325,
+      "site-config-stack": 2111699
+    },
+    "harlan-zw/nuxt-skew-protection": {
+      "nuxt-skew-protection": 227202
+    },
+    "harlan-zw/nuxt-use-query": {
+      "nuxt-use-query": 117
+    },
+    "harlan-zw/nuxt-webpack-optimisations": {
+      "nuxt-webpack-optimisations": 3732
+    },
+    "harlan-zw/nuxtseo.com": {
+      "@nuxtseo/cli": 1758,
+      "@nuxtseo/design-system": 6788,
+      "@nuxtseo/pro-indexing": 5658,
+      "@nuxtseo/pro-shell": 5913,
+      "@nuxtseo/protocol": 1928,
+      "@nuxtseo/sdk": 1833
+    },
+    "harlan-zw/packrup": {
+      "packrup": 1822794
+    },
+    "harlan-zw/ripast": {
+      "@ripast/cli": 43,
+      "@ripast/core": 45,
+      "@ripast/vue": 40
+    },
+    "harlan-zw/ripide": {
+      "ripide": 2098,
+      "ripide-api": 2100,
+      "ripide-tsrx": 353,
+      "ripide-vue": 367
+    },
+    "harlan-zw/schema-org-graph-js": {
+      "schema-org-graph-js": 274
+    },
+    "harlan-zw/unlighthouse": {
+      "@unlighthouse/cli": 568010,
+      "@unlighthouse/client": 571383,
+      "@unlighthouse/contracts": 977,
+      "@unlighthouse/core": 571046,
+      "@unlighthouse/lighthouse-runtime": 339,
+      "@unlighthouse/mcp": 723,
+      "@unlighthouse/server": 569971,
+      "@unlighthouse/ui": 219,
+      "@unrouted/preset-unrouted": 123,
+      "unlighthouse": 172293,
+      "unlighthouse-ci": 3680,
+      "unlighthouse-puppeteer": 148
+    },
+    "harlan-zw/unrouted": {
+      "@unrouted/core": 56738,
+      "@unrouted/fetch": 56576,
+      "@unrouted/plugins": 56780,
+      "@unrouted/preset-api": 56569,
+      "@unrouted/preset-node": 56658,
+      "@unrouted/test-kit": 169
+    },
+    "harlan-zw/vue-cli-plugin-import-components": {
+      "vue-cli-plugin-import-components": 341
+    },
+    "harlan-zw/which-nuxt": {
+      "which-nuxt": 5651
+    },
+    "harlan-zw/zhead": {
+      "@zhead/schema": 66977,
+      "@zhead/schema-raw": 13143,
+      "@zhead/schema-vue": 33038,
+      "@zhead/validation": 64,
+      "@zhead/vue": 187,
+      "@zhead/zod": 201,
+      "zhead": 3719244
+    },
+    "nuxt-modules/og-image": {
+      "nuxt-og-image": 1046690
+    },
+    "nuxt-modules/robots": {
+      "@nuxtjs/robots": 1484542
+    },
+    "nuxt-modules/sitemap": {
+      "@nuxtjs/sitemap": 1711623,
+      "sitemapd": 972950
+    },
+    "nuxt-seo-pro/nuxt-ai-search": {
+      "nuxt-ai-search": 49
+    },
+    "nuxt/content": {
+      "harlan-zw-nuxt-content-v3-fork": 28
+    },
+    "nuxt/nuxt": {
+      "nuxt": 14168043
+    },
+    "nuxt/scripts": {
+      "@nuxt/scripts": 1557863,
+      "@nuxt/scripts-cli": 244,
+      "@nuxt/scripts-devtools": 336
+    },
+    "skilld-dev/retriv": {
+      "retriv": 1085
+    },
+    "skilld-dev/skilld": {
+      "skilld": 11539,
+      "skilld-cli-darwin-arm64": 757,
+      "skilld-cli-darwin-x64": 604,
+      "skilld-cli-linux-arm64-gnu": 3287,
+      "skilld-cli-linux-arm64-musl": 602,
+      "skilld-cli-linux-x64-gnu": 6927,
+      "skilld-cli-linux-x64-musl": 1790,
+      "skilld-cli-win32-arm64-msvc": 638,
+      "skilld-cli-win32-x64-msvc": 721,
+      "skilld-harness": 841,
+      "skilld-protocol": 1070,
+      "skilld-sdk": 777
+    },
+    "unjs/unhead": {
+      "@unhead/addons": 307846,
+      "@unhead/angular": 2081,
+      "@unhead/bundler": 13922979,
+      "@unhead/cli": 4674,
+      "@unhead/dom": 2621152,
+      "@unhead/eslint-plugin": 15319,
+      "@unhead/react": 957347,
+      "@unhead/schema": 3902109,
+      "@unhead/schema-org": 301046,
+      "@unhead/scripts": 91,
+      "@unhead/shared": 2431569,
+      "@unhead/solid-js": 5937,
+      "@unhead/ssr": 1160888,
+      "@unhead/svelte": 2779,
+      "@unhead/vue": 28072072,
+      "unhead": 29870787
+    },
+    "unlinked": {
+      "@harlanzw/nuxt-kit-extras": 982,
+      "@windicss/plugin-icons": 331,
+      "@windicss/vitepress-theme": 109,
+      "mdream-action": 27,
+      "mdream-crawl": 32,
+      "ngx-unhead": 50,
+      "nuxt-cf-jobs": 102,
+      "nuxt-mycelium": 34,
+      "nuxt-mycleium": 31
+    },
+    "voorjaar/vue-windicss-preprocess": {
+      "vue-windicss-preprocess": 56
+    },
+    "vueuse/schema-org": {
+      "@unhead/schema-org-vue": 6429,
+      "vue-schema-org": 21,
+      "vue-schema-org-integrations": 20
+    },
+    "windicss/doc-utils": {
+      "@windicss/shared-components": 77
+    },
+    "windicss/gridsome-plugin-windicss": {
+      "gridsome-plugin-windicss": 105
+    },
+    "windicss/nuxt-windicss": {
+      "nuxt-windicss": 19659
+    },
+    "windicss/plugins": {
+      "@windicss/plugin-animations": 5801,
+      "@windicss/plugin-heropatterns": 105,
+      "@windicss/plugin-interaction-variants": 4846,
+      "@windicss/plugin-question-mark": 4059,
+      "@windicss/plugin-scrollbar": 9886
+    },
+    "windicss/svelte-windicss-preprocess": {
+      "svelte-windicss-preprocess": 1960
+    },
+    "windicss/vue-cli-plugin-windicss": {
+      "vue-cli-plugin-windicss": 1071
+    },
+    "windicss/windicss": {
+      "windicss": 330360
+    },
+    "windicss/windicss-analysis": {
+      "windicss-analysis": 23101
+    },
+    "windicss/windicss-webpack-plugin": {
+      "windicss-webpack-plugin": 25522
+    }
+  }
+}

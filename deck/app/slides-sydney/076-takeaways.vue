@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
+import snapshot from '../../../data/factory/agent-2026-11-30.json'
+
+const fromRoutines = snapshot.mergedBySource.filter(source => source.routine).reduce((sum, source) => sum + source.merged, 0)
 
 const verdicts = [
-  { title: 'Start with a scheduled task.', detail: 'In a tool you already use, on work where you know a good result.', evidence: '367 of 531 merges started on a schedule' },
+  { title: 'Start with a scheduled task.', detail: 'In a tool you already use, on work where you know a good result.', evidence: `${fromRoutines} of ${snapshot.pullRequests.merged} merges started on a schedule` },
   { title: 'Build around a workflow you trust.', detail: 'When the same handoffs repeat every week.', evidence: 'One Review comment, a person merges' },
   { title: 'Leave room to fix the factory.', detail: 'Keep developer time or an agent slot free for when it breaks.', evidence: '18 failed runs, US$777 of CI at hosted rates' },
 ]

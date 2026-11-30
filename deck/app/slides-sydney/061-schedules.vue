@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import snapshot from '../../../data/factory/agent-2026-11-24.json'
+import snapshot from '../../../data/factory/agent-2026-11-30.json'
 import routines from '../../../data/trees/today/.github/routines.yml?raw'
 
 const schedule = routines.split('\n').slice(9).join('\n')
@@ -10,20 +10,20 @@ const fromRoutines = sources.filter(source => source.routine).reduce((sum, sourc
 const max = Math.max(...sources.map(source => source.merged))
 
 defineSlide({
-  title: '367 of 531 merges started on a schedule',
+  title: '379 of 547 merges started on a schedule',
   chapter: 'Moving the money',
   notes: `12:00 → 12:45
 
 Point to the violet rows, then the grey ones. Finish on the CI review issue.
 
 Say
-I built this for the issue queue. Most of what merged never started as a GitHub issue. Three hundred and sixty-seven of the five hundred and thirty-one merges started from a scheduled check. The daily check-in runs at eight forty Sydney time and reads site health and Sentry errors. Propose means a finding can become work in GitHub. CI review filed the Unlighthouse issue you saw earlier. The cheap jobs found most of the work. The expensive gate did not.
+I built this for the issue queue. Most of what merged never started as a GitHub issue. Three hundred and seventy-nine of the five hundred and forty-seven merges started from a scheduled check. The daily check-in runs at eight forty Sydney time and reads site health and Sentry errors. Propose means a finding can become work in GitHub. CI review filed the Unlighthouse issue you saw earlier. The cheap jobs found most of the work. The expensive gate did not.
 
 If asked
-GitHub issues gave 105 merges: 52 I filed, 46 from other people, and 7 the agent filed. 59 more repaired a broken main branch before other work. Sentry ran as its own routine before it moved into the daily check-in. From 15 August to 23 November, routines ran 1,604 times and proposed 540 candidate issues. Report mode records findings without opening work. The controller supports Codex and OpenCode. Leaving it for months is a design goal.
+GitHub issues gave 107 merges: 53 I filed, 47 from other people, and 7 the agent filed. 61 more repaired a broken main branch before other work. Sentry ran as its own routine before it moved into the daily check-in. From 15 August to 29 November, routines ran 1,708 times and proposed 573 candidate issues. Report mode records findings without opening work. The controller supports Codex and OpenCode. Leaving it for months is a design goal.
 
 Sources
-data/factory/agent-2026-11-24.json and EVIDENCE.md E22. Journal candidates matched to merged PRs.
+data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Journal candidates matched to merged PRs.
 https://github.com/harlan-zw/harlan-agent-kit/blob/main/.github/routines.yml
 https://github.com/harlan-zw/unlighthouse/issues/456`,
 })
@@ -37,7 +37,7 @@ https://github.com/harlan-zw/unlighthouse/issues/456`,
     <figure class="m-0 min-w-0 deck-rise">
       <figcaption class="caption">
         <span class="deck-eyebrow">Where each merged PR started</span>
-        <span class="deck-source">15 Aug to 23 Nov 2026</span>
+        <span class="deck-source">15 Aug to 29 Nov 2026</span>
       </figcaption>
       <ul class="sources">
         <li v-for="source in sources" :key="source.source" class="source">

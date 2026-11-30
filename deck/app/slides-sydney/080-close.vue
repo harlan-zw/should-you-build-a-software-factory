@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import snapshot from '../../../data/factory/agent-2026-11-24.json'
+import snapshot from '../../../data/factory/agent-2026-11-30.json'
 
 const factoryRepo = 'https://github.com/harlan-zw/harlan-agent-kit/tree/main/packages/harlan-github-agent'
 const opened = snapshot.days.map(day => day.opened)
@@ -13,14 +13,14 @@ defineSlide({
 Face the audience. Pause with the resources on screen so people can photograph them.
 
 Say
-Three budgets. I spent money and speed to buy attention. Almost nine in ten dollars went on the gate. A one-commit PR I merge waits about eight hours. I got back eighty-five to a hundred and eighty hours.
+Three budgets. I spent money and speed to buy attention. More than eight in ten dollars went on the gate. A one-commit PR I merge waits about eight hours. I got back eighty-five to a hundred and eighty-five hours.
 
 Don't copy my factory. Find where your attention goes. Use the tools for the generic jobs, and build only what's shaped like you.
 
 So pick one job you already do. Run it with one agent and make its return checkable. A daily job that reads Sentry and failing CI is a good first one. And if you add Review, only let findings above a line block. The QR takes you to the factory source.
 
 If asked
-The ridges are the pull requests the factory opened each day, 15 August to 23 November.`,
+The ridges are the pull requests the factory opened each day, 15 August to 29 November.`,
 })
 </script>
 

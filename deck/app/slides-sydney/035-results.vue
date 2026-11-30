@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import snapshot from '../../../data/factory/agent-2026-11-24.json'
+import snapshot from '../../../data/factory/agent-2026-11-30.json'
 
 const number = new Intl.NumberFormat('en-AU')
 const days = snapshot.days
 const last = days.at(-1)!
 
-/** Seven-day columns from 15 August. The last column holds the three days left over. */
+/** Seven-day columns from 15 August. The last column holds the days left over. */
 const week = 7
 function weekly(key: 'merged') {
   return Array.from({ length: Math.ceil(days.length / week) }, (_, index) => days.slice(index * week, index * week + week).reduce((total, day) => total + day[key], 0))
@@ -34,7 +34,7 @@ const daily = [
 const dailyRows = 16
 
 defineSlide({
-  title: '531 confirmed merges since August',
+  title: '547 confirmed merges since August',
   chapter: 'What I bought',
   loop: 'review',
   notes: `6:50 → 7:30
@@ -42,13 +42,13 @@ defineSlide({
 Sweep across the weekly columns, then point to the three daily totals.
 
 Say
-My factory records confirmed five hundred and thirty-one merges. The factory pushed over a thousand fixes after Review and resolved nearly four hundred conflicts. What work did that take off my plate?
+My factory records confirmed five hundred and forty-seven merges. The factory pushed over a thousand fixes after Review and resolved over four hundred conflicts. What work did that take off my plate?
 
 If asked
-Everything on this slide reads one snapshot: 15 August to 23 November 2026, UTC, read from the Journal and Stats on 24 November. 571 of the 609 openings had a matched PR number. Stats counts 760 PRs changed, 7,649 Review runs, and 2,759 blocking findings. That findings count adds up each Review run, so a finding that survives a re-Review counts again. The 10,249 on the "94% of findings" slide counts every scored finding once per PR, from 29 September. One PR can need several fixes. Each small chart shows daily counts on its own scale. Fixes and findings peak on 23 September. Conflict resolutions peak on 9 September.
+Everything on this slide reads one snapshot: 15 August to 29 November 2026, UTC, read from the Journal and Stats on 1 December. 603 of the 641 openings had a matched PR number. Stats counts 807 PRs changed, 8,107 Review runs, and 2,921 blocking findings. That findings count adds up each Review run, so a finding that survives a re-Review counts again. The 11,710 on the "93% of findings" slide counts every scored finding once per PR, from 29 September. One PR can need several fixes. Each small chart shows daily counts on its own scale. Fixes and findings peak on 23 September. Conflict resolutions peak on 9 September.
 
 Sources
-data/factory/agent-2026-11-24.json and EVIDENCE.md E22. Harlan GitHub Agent Journal and Stats.`,
+data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Journal and Stats.`,
 })
 </script>
 
@@ -101,7 +101,7 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md E22. Harlan GitHub Agent Jour
     </div>
   </div>
   <p class="deck-source deck-rise mt-[var(--deck-s-6)]" :style="{ '--i': 6 }">
-    Harlan GitHub Agent Journal and Stats · 15 Aug to {{ dateTicks.at(-1)!.label }} 2026, UTC · read 24 Nov
+    Harlan GitHub Agent Journal and Stats · 15 Aug to {{ dateTicks.at(-1)!.label }} 2026, UTC · read 1 Dec
   </p>
 </template>
 

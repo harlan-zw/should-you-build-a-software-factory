@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import snapshot from '../../../data/factory/agent-2026-11-24.json'
+import snapshot from '../../../data/factory/agent-2026-11-30.json'
 
 const { findingScores } = snapshot
 const number = new Intl.NumberFormat('en-AU')
@@ -37,7 +37,7 @@ const ticks = [0, 20, 40, 60, 80, 100].map(score => ({ score, left: edge(score) 
 const lineLeft = edge(line)
 
 defineSlide({
-  title: '94% of findings never block a merge',
+  title: '93% of findings never block a merge',
   chapter: 'What I bought',
   loop: 'review',
   notes: `5:05 → 5:50
@@ -45,13 +45,13 @@ defineSlide({
 Recall the room's block vote from the last slide. Then point to the grey mass, then the line at 80.
 
 Say
-Review checked over three thousand PRs and raised over ten thousand findings. That's more than I can read. So every finding gets an impact score, and one line decides. I drew that line at eighty. Above it blocks the merge and goes to Repair. Everything else folds into follow-ups. Ninety-four percent of findings never block a merge. Only one PR in ten had something that did. Filtering Review noise helps, as long as the tests themselves prove something.
+Review checked over three thousand PRs and raised over eleven thousand findings. That's more than I can read. So every finding gets an impact score, and one line decides. I drew that line at eighty. Above it blocks the merge and goes to Repair. Everything else folds into follow-ups. Ninety-three percent of findings never block a merge. Only about one PR in nine had something that did. Filtering Review noise helps, as long as the tests themselves prove something.
 
 If asked
-Scores pile up from 75 to 79, just under the line. 1,891 of the 3,148 PRs had at least one finding, and 327 had one above 80. Follow-ups can still be real fixes that wait. I sent 31 of them to Repair anyway. Impact scoring started on 29 September, so earlier findings are left out. Each finding counts once per PR, at its latest score. Review checks PRs from every author, not only the factory's. The 2,759 on the "531 confirmed merges" slide is a different count: blocking findings, counted again on each Review run, since 15 August.
+Scores pile up from 75 to 79, just under the line. 2,099 of the 3,415 PRs had at least one finding, and 378 had one above 80. Follow-ups can still be real fixes that wait. I sent 31 of them to Repair anyway. Impact scoring started on 29 September, so earlier findings are left out. Each finding counts once per PR, at its latest score. Review checks PRs from every author, not only the factory's. The 2,921 on the "547 confirmed merges" slide is a different count: blocking findings, counted again on each Review run, since 15 August.
 
 Sources
-data/factory/agent-2026-11-24.json and EVIDENCE.md E22. Harlan GitHub Agent Review runs. The 80 line comes from the Review contract in Harlan Agent Kit.`,
+data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Review runs. The 80 line comes from the Review contract in Harlan Agent Kit.`,
 })
 </script>
 
@@ -98,7 +98,7 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md E22. Harlan GitHub Agent Revi
       </div>
     </div>
     <p class="deck-source deck-rise" :style="{ '--i': 4 }">
-      Review runs, 29 Sep to 23 Nov 2026 · five-point bins · each finding counted once per PR, at its latest score
+      Review runs, 29 Sep to 29 Nov 2026 · five-point bins · each finding counted once per PR, at its latest score
     </p>
   </div>
 </template>

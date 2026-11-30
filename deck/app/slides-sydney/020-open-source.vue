@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import snapshot from '../../../data/npm/sydney-downloads.json'
+import snapshot from '../../../data/npm/downloads-2026-11-30.json'
 
 const chartMax = 30_000_000
 const ticks = [0, 10_000_000, 20_000_000, chartMax]
 const formatDownloads = new Intl.NumberFormat('en-AU', { notation: 'compact', maximumFractionDigits: 1 })
 const exactDownloads = new Intl.NumberFormat('en-AU')
+const rangeDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+const range = `${rangeDate.format(new Date(snapshot.from))} to ${rangeDate.format(new Date(snapshot.to))} ${snapshot.to.slice(0, 4)}`
 
 const repositories: Record<string, Record<string, number>> = snapshot.repositories
 const downloadsByPackage = new Map(Object.values(repositories).flatMap(packages => Object.entries(packages)))
@@ -47,7 +49,7 @@ defineSlide({
 The room console QR stays in the corner for latecomers. Point to Unhead, then the products below. Say one number.
 
 Say
-Unhead drew almost twenty-eight million npm downloads in a month. These projects all send work back to my GitHub queue.
+Unhead drew almost thirty million npm downloads in a month. These projects all send work back to my GitHub queue.
 
 If asked
 Nuxt SEO sums nine modules and excludes the bundle. npm counts repeat installs, CI, and shared dependencies.
@@ -77,7 +79,7 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
       <figure class="m-0 min-w-0 deck-rise" :style="{ '--i': 1 }">
         <figcaption class="caption">
           <span class="deck-eyebrow">npm downloads in 30 days</span>
-          <span class="deck-source">20 Oct to 18 Nov 2026</span>
+          <span class="deck-source">{{ range }}</span>
         </figcaption>
         <ul class="chart">
           <li v-for="(row, index) in rows" :key="row.name" class="chart-row" :class="{ 'chart-other': !row.repo }">
