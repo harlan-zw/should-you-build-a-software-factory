@@ -10,10 +10,11 @@ const followUps = findingScores.distinct - findingScores.blocking
 const quietShare = Math.round(followUps / findingScores.distinct * 100)
 const blockedShare = Math.round(findingScores.pullRequestsBlocked / findingScores.pullRequestsReviewed * 100)
 
-const plot = { left: 60, right: 1690, top: 70, bottom: 430 }
 /** Five-point bins: 0 to 5, 6 to 10, and so on, so the 80 line falls on a bin edge. */
 const binCount = 20
-const step = (plot.right - plot.left) / binCount
+/** Plot height in px. Bar heights snap to the 6px texture tile, so the dither never clips. */
+const plotHeight = 360
+const tile = 6
 const bins = Array.from({ length: binCount }, (_, index) => {
   const low = index === 0 ? 0 : index * 5 + 1
   const high = (index + 1) * 5
@@ -23,9 +24,17 @@ const bins = Array.from({ length: binCount }, (_, index) => {
   return { index, low, high, count, blocks: low > line }
 })
 const peak = Math.max(...bins.map(bin => bin.count))
-const bars = bins.map(bin => ({ ...bin, x: plot.left + bin.index * step + 4, height: bin.count / peak * (plot.bottom - plot.top), y: plot.bottom - bin.count / peak * (plot.bottom - plot.top) }))
-const lineX = plot.left + line / 5 * step
-const ticks = [0, 20, 40, 60, 80, 100].map(score => ({ score, x: plot.left + score / 5 * step }))
+const bars = bins.map(bin => ({ ...bin, height: bin.count ? Math.max(tile, Math.round(bin.count / peak * plotHeight / tile) * tile) : 0 }))
+/** A score on a bin edge, as a CSS left offset across columns that sit `--gap` apart. */
+function edge(score: number) {
+  if (score <= 0)
+    return '0%'
+  if (score >= 100)
+    return '100%'
+  return `calc(${score / 5} * (100% + var(--gap)) / ${binCount} - var(--gap) / 2)`
+}
+const ticks = [0, 20, 40, 60, 80, 100].map(score => ({ score, left: edge(score) }))
+const lineLeft = edge(line)
 
 defineSlide({
   title: '94% of findings never block a merge',
@@ -50,142 +59,185 @@ data/factory/agent-2026-11-24.json. Harlan GitHub Agent Review runs. The 80 line
   <DeckHeading size="md">
     <em>{{ quietShare }}%</em> of findings never block a merge
   </DeckHeading>
-  <div class="grid gap-10">
-    <figure class="m-0 deck-rise">
-      <svg viewBox="0 0 1700 500" class="deck-chart block w-full overflow-visible" role="img" :aria-label="`${number.format(findingScores.distinct)} distinct Review findings by impact score. ${number.format(followUps)} scored ${line} or below and became follow-ups. ${number.format(findingScores.blocking)} scored above ${line} and blocked the merge.`">
-        <line :x1="plot.left" :x2="plot.right" :y1="plot.bottom" :y2="plot.bottom" class="deck-grid" />
-        <rect
-          v-for="bar in bars"
-          :key="bar.index"
-          :x="bar.x"
-          :y="bar.y"
-          :width="step - 8"
-          :height="bar.height"
-          rx="4"
-          class="deck-grow-y"
-          :class="bar.blocks ? 'bar-block' : 'bar-quiet'"
-          :style="{ '--i': bar.index * 4 }"
-        />
-        <line :x1="lineX" :x2="lineX" :y1="plot.top - 40" :y2="plot.bottom + 8" class="cut deck-fade" />
-        <text :x="lineX - 18" :y="plot.top - 14" text-anchor="end" class="label-quiet deck-fade">
-          <tspan class="label-value">{{ number.format(followUps) }}</tspan> follow-ups
-        </text>
-        <text :x="lineX + 18" :y="plot.top - 14" class="label-block deck-fade">
-          <tspan class="label-value">{{ number.format(findingScores.blocking) }}</tspan> block
-        </text>
-        <text v-for="tick in ticks" :key="tick.score" :x="tick.x" y="470" text-anchor="middle">{{ tick.score }}</text>
-        <text :x="plot.right" y="500" text-anchor="end">impact score</text>
-      </svg>
+  <div class="grid gap-[var(--deck-s-6)]">
+    <figure class="chart deck-rise" :style="{ '--plot-h': `${plotHeight}px` }">
+      <div class="plot" role="img" :aria-label="`${number.format(findingScores.distinct)} distinct Review findings by impact score. ${number.format(followUps)} scored ${line} or below and became follow-ups. ${number.format(findingScores.blocking)} scored above ${line} and blocked the merge.`">
+        <span v-for="bar in bars" :key="bar.index" class="col">
+          <span
+            class="bar deck-tex deck-grow-y"
+            :data-d="bar.blocks ? undefined : 1"
+            :data-blocks="bar.blocks || undefined"
+            :style="{ 'height': `${bar.height}px`, '--i': bar.index * 4 }"
+          />
+        </span>
+        <span class="cut deck-fade" :style="{ left: lineLeft }" aria-hidden="true">
+          <span class="cut-label" data-side="quiet"><b>{{ number.format(followUps) }}</b> follow-ups</span>
+          <span class="cut-label" data-side="block"><b>{{ number.format(findingScores.blocking) }}</b> block</span>
+        </span>
+      </div>
+      <div class="ticks deck-axis" aria-hidden="true">
+        <span v-for="tick in ticks" :key="tick.score" :data-line="tick.score === line || undefined" :style="{ left: tick.left }">{{ tick.score }}</span>
+      </div>
+      <figcaption class="deck-axis text-right">
+        impact score
+      </figcaption>
     </figure>
     <div class="stats deck-rise" :style="{ '--i': 3 }">
-      <dl>
-        <div>
-          <dt class="deck-label">
-            PRs reviewed
-          </dt>
-          <dd class="deck-num text-[52px]">
-            {{ number.format(findingScores.pullRequestsReviewed) }}
-          </dd>
-        </div>
-        <div>
-          <dt class="deck-label">
-            Distinct findings
-          </dt>
-          <dd class="deck-num text-[52px]">
-            {{ number.format(findingScores.distinct) }}
-          </dd>
-        </div>
-        <div>
-          <dt class="deck-label">
-            Blocked PRs
-          </dt>
-          <dd class="deck-num text-[52px] text-[var(--deck-factory)]">
-            {{ blockedShare }}%
-          </dd>
-        </div>
-        <div>
-          <dt class="deck-label">
-            Sent to Repair
-          </dt>
-          <dd class="deck-num text-[52px] text-[var(--deck-human)]">
-            {{ findingScores.followUpsChosenForRepair }}
-          </dd>
-        </div>
-      </dl>
-      <p class="rule deck-panel">
-        <strong>One line through the noise.</strong>
-        Above {{ line }} goes to Repair. The rest folds into follow-ups.
-      </p>
+      <div class="figures">
+        <DeckStat size="sm" label="PRs reviewed" :value="number.format(findingScores.pullRequestsReviewed)" />
+        <DeckStat size="sm" label="Distinct findings" :value="number.format(findingScores.distinct)" />
+        <DeckStat size="sm" label="Blocked PRs" :value="blockedShare" unit="%" />
+        <DeckStat size="sm" label="Sent to Repair" :value="findingScores.followUpsChosenForRepair" class="chosen" />
+      </div>
+      <div class="rule">
+        <DeckOwnerMark owner="human" :size="32" />
+        <p>
+          <strong>One line through the noise.</strong>
+          Above {{ line }} goes to Repair. The rest folds into follow-ups.
+        </p>
+      </div>
     </div>
-    <p class="deck-source -mt-4 deck-rise" :style="{ '--i': 4 }">
+    <p class="deck-source deck-rise" :style="{ '--i': 4 }">
       Review runs, 29 Sep to 23 Nov 2026 · five-point bins · each finding counted once per PR, at its latest score
     </p>
   </div>
 </template>
 
 <style scoped>
-.bar-quiet {
-  fill: var(--ui-color-neutral-600);
+.chart {
+  --gap: var(--deck-s-1);
+  margin: 0;
+  padding-top: var(--deck-s-8);
 }
 
-.bar-block {
-  fill: var(--deck-factory);
+.plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--gap);
+  height: var(--plot-h);
+  border-bottom: 1px solid var(--deck-track);
 }
 
+.col {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+
+/* Every finding is the factory's work, so every bar wears the texture.
+   Folded findings are ░. Blocking findings are solid █. */
+.bar {
+  display: block;
+  width: 100%;
+}
+
+/* The line a person drew. Flat amber, the one hero on the slide. */
 .cut {
-  stroke: var(--deck-human);
-  stroke-dasharray: 8 8;
-  stroke-width: 3;
+  position: absolute;
+  top: calc(var(--deck-s-8) * -1);
+  bottom: calc(var(--deck-s-2) * -1);
+  width: 4px;
+  margin-left: -2px;
+  background: var(--deck-human);
 }
 
-.deck-chart .label-quiet,
-.deck-chart .label-block {
-  font-family: var(--font-sans);
-  font-size: 30px;
+.cut-label {
+  position: absolute;
+  top: 0;
+  color: var(--ui-text-toned);
+  font-size: var(--deck-fs-body);
+  line-height: 1;
+  white-space: nowrap;
 }
 
-.deck-chart .label-quiet {
-  fill: var(--ui-text-toned);
-}
-
-.deck-chart .label-block {
-  fill: var(--deck-factory);
-}
-
-.deck-chart .label-value {
+.cut-label b {
+  color: var(--ui-text-highlighted);
   font-family: var(--font-mono);
-  font-size: 40px;
+  font-size: var(--deck-fs-lead);
+  font-weight: 600;
+}
+
+.cut-label[data-side='quiet'] {
+  right: var(--deck-s-4);
+}
+
+.cut-label[data-side='block'] {
+  left: var(--deck-s-4);
+  color: var(--deck-factory);
+}
+
+.cut-label[data-side='block'] b {
+  color: inherit;
+}
+
+.ticks {
+  position: relative;
+  height: var(--deck-s-6);
+  margin-top: var(--deck-s-3);
+}
+
+.ticks span {
+  position: absolute;
+  top: 0;
+  translate: -50% 0;
+}
+
+.ticks span:first-child {
+  translate: 0 0;
+}
+
+.ticks span:last-child {
+  translate: -100% 0;
+}
+
+.ticks span[data-line] {
+  color: var(--deck-human);
   font-weight: 600;
 }
 
 .stats {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
-  gap: 56px;
+  gap: var(--deck-s-7);
 }
 
-.stats dl {
+.figures {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(4, max-content);
+  gap: var(--deck-s-6);
 }
 
-.stats dd {
-  margin-top: 8px;
+.figures :deep(.deck-eyebrow) {
+  white-space: nowrap;
+}
+
+/* A person chose these 31, so the figure is amber. */
+.chosen :deep(.deck-fig) {
+  color: var(--deck-human);
 }
 
 .rule {
-  padding: 26px 32px;
-  border-color: color-mix(in oklab, var(--deck-human) 45%, var(--ui-border));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--deck-s-4);
+  padding-left: var(--deck-s-6);
+  border-left: 1px solid var(--ui-border);
   color: var(--ui-text-toned);
-  font-size: 30px;
+  font-size: var(--deck-fs-small);
   line-height: 1.3;
 }
 
 .rule strong {
   display: block;
-  color: var(--deck-human);
-  font-size: 34px;
+  margin-bottom: var(--deck-s-1);
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-display);
+  font-size: var(--deck-fs-lead);
+  font-weight: var(--wght-title);
+  line-height: 1.12;
 }
 </style>

@@ -14,9 +14,9 @@ const waste = [
 ].sort((a, b) => b.wastedPercent - a.wastedPercent)
 
 const steps = [
-  { icon: 'i-lucide-database', title: 'SQLite Journal', detail: 'Every turn, task and outcome' },
-  { icon: 'i-lucide-chart-no-axes-column', title: 'Stats and Payback', detail: 'What each kind of work returned' },
-  { icon: 'i-lucide-history', title: 'Replay past PRs', detail: 'Test a rule on saved cases' },
+  { title: 'SQLite Journal', detail: 'Every turn, task and outcome' },
+  { title: 'Stats and Payback', detail: 'What each kind of work returned' },
+  { title: 'Replay past PRs', detail: 'Test a rule on saved cases' },
 ]
 const replay = { eligible: 4, owned: 24, replayed: 32 }
 
@@ -55,14 +55,14 @@ Archived architecture: /factory/index.html?theme=dark&present=1#view=work`,
   <DeckHeading size="md">
     Replay a rule before it ships
   </DeckHeading>
-  <div class="grid gap-12">
+  <div class="grid gap-[var(--deck-s-7)]">
     <ol class="pipeline" aria-label="The Journal feeds Stats and Payback, which feed replays of past PRs">
       <template v-for="(step, index) in steps" :key="step.title">
         <li v-if="index" class="flex deck-fade" :style="{ '--i': index }" aria-hidden="true">
           <DeckFlowLink />
         </li>
-        <li class="step deck-panel deck-rise" :style="{ '--i': index }">
-          <span class="step-icon"><UIcon :name="step.icon" /></span>
+        <li class="step deck-rise" :style="{ '--i': index }">
+          <DeckOwnerMark owner="factory" :size="32" />
           <span>
             <strong>{{ step.title }}</strong>
             <span class="deck-source block">{{ step.detail }}</span>
@@ -72,41 +72,38 @@ Archived architecture: /factory/index.html?theme=dark&present=1#view=work`,
     </ol>
     <div class="evidence">
       <figure class="m-0 min-w-0 deck-rise" :style="{ '--i': 3 }">
-        <figcaption class="deck-label mb-7">
+        <figcaption class="deck-eyebrow">
           Agent turns with no useful outcome
         </figcaption>
-        <dl class="grid gap-7">
-          <div v-for="(item, index) in waste" :key="item.label" class="waste-row">
+        <dl class="waste">
+          <div v-for="item in waste" :key="item.label" class="waste-row">
             <dt>
-              <strong class="block text-[34px] text-highlighted">{{ item.label }}</strong>
-              <span class="deck-source">{{ number.format(item.agentTurns) }} turns</span>
+              <strong>{{ item.label }}</strong>
+              <span class="deck-source block">{{ number.format(item.agentTurns) }} turns</span>
             </dt>
-            <dd class="flex items-center gap-6">
-              <span class="deck-bar flex-1" aria-hidden="true">
-                <span class="deck-grow waste" :style="{ 'width': `${item.wastedPercent}%`, '--i': index + 4 }" />
-              </span>
-              <b class="deck-num w-[130px] text-right text-[52px]">{{ item.wastedPercent }}%</b>
+            <dd class="waste-bar">
+              <DeckCellBar :value="item.wastedPercent" :max="100" :cells="10" owner="factory" :label="`${item.label}: ${item.wastedPercent}% of turns wasted`" />
+              <b class="deck-fig">{{ item.wastedPercent }}<small>%</small></b>
             </dd>
           </div>
         </dl>
-        <p class="deck-source mt-6">
+        <p class="deck-source">
           Payback · {{ paybackWindow }} · tracking began 17 Nov
         </p>
       </figure>
       <figure class="replay deck-rise" :style="{ '--i': 4 }">
-        <figcaption class="deck-label">
+        <figcaption class="deck-eyebrow">
           Separate major upgrades, then replay
         </figcaption>
-        <ol class="dots" :aria-label="`${replay.eligible} of ${replay.owned} owned PRs eligible for the auto-merge label`">
-          <li v-for="n in replay.owned" :key="n" :data-on="n <= replay.eligible || undefined" class="deck-fade" :style="{ '--i': n * 0.25 }" />
+        <ol class="cells" :aria-label="`${replay.eligible} of ${replay.owned} owned PRs eligible for the auto-merge label`">
+          <li v-for="n in replay.owned" :key="n" :class="n <= replay.eligible ? 'deck-tex' : undefined" :data-on="n <= replay.eligible || undefined" />
         </ol>
-        <p class="mt-6">
-          <strong class="deck-num text-[72px] text-[var(--deck-factory)]">{{ replay.eligible }} of {{ replay.owned }}</strong>
-          <span class="deck-label block">owned PRs eligible for the auto-merge label · {{ replay.replayed }} replayed</span>
-        </p>
+        <DeckStat :value="`${replay.eligible} of ${replay.owned}`">
+          owned PRs eligible for the auto-merge label · {{ replay.replayed }} replayed
+        </DeckStat>
       </figure>
     </div>
-    <p class="deck-source -mt-4 deck-rise" :style="{ '--i': 6 }">
+    <p class="deck-source deck-rise" :style="{ '--i': 6 }">
       Review: {{ number.format(payback.review.agentTurns) }} turns, {{ usd.format(payback.review.estimatedUsd) }} at API list rates · subscription billing is separate
     </p>
   </div>
@@ -115,73 +112,105 @@ Archived architecture: /factory/index.html?theme=dark&present=1#view=work`,
 <style scoped>
 .pipeline {
   display: flex;
-  align-items: stretch;
+  align-items: center;
+  padding-block: var(--deck-s-5);
+  border-block: 1px solid var(--ui-border);
+}
+
+.pipeline > li[aria-hidden] {
+  margin-inline: var(--deck-s-3);
 }
 
 .step {
   display: flex;
   flex: 1 1 0;
   align-items: center;
-  gap: 22px;
-  padding: 24px 28px;
+  gap: var(--deck-s-3);
 }
 
 .step strong {
+  display: block;
   color: var(--ui-text-highlighted);
-  font-size: 34px;
+  font-family: var(--font-display);
+  font-size: var(--deck-fs-body);
+  font-weight: var(--wght-title);
   line-height: 1.2;
-}
-
-.step-icon {
-  display: grid;
-  flex: 0 0 72px;
-  place-items: center;
-  height: 72px;
-  border-radius: 18px;
-  background: color-mix(in oklab, var(--deck-factory) 15%, transparent);
-  color: var(--deck-factory);
-  font-size: 38px;
 }
 
 .evidence {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 80px;
+  gap: var(--deck-s-8);
+}
+
+.evidence figure {
+  display: grid;
+  align-content: start;
+  gap: var(--deck-s-5);
+}
+
+.waste {
+  display: grid;
+  gap: var(--deck-s-5);
 }
 
 .waste-row {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: 360px minmax(0, 1fr);
   align-items: center;
-  gap: 32px;
+  gap: var(--deck-s-5);
 }
 
-.waste {
-  background: var(--deck-fail) !important;
+.waste-row strong {
+  color: var(--ui-text-highlighted);
+  font-size: var(--deck-fs-body);
 }
 
-.replay {
+.waste-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  align-items: center;
+  gap: var(--deck-s-4);
+}
+
+.waste-bar .deck-fig {
+  font-size: var(--deck-fs-card);
+  text-align: right;
+}
+
+.waste-bar :deep(.cell-bar) {
+  --cell-h: 28px;
+  --cell-gap: 5px;
+}
+
+.evidence .replay {
   margin: 0;
-  padding-left: 64px;
+  padding-left: var(--deck-s-7);
   border-left: 1px solid var(--ui-border);
 }
 
-.dots {
+.cells {
   display: grid;
-  grid-template-columns: repeat(12, 36px);
-  gap: 14px;
-  margin-top: 28px;
+  grid-template-columns: repeat(12, 32px);
+  gap: var(--deck-s-2);
 }
 
-.dots li {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--deck-track);
+.cells li {
+  position: relative;
+  aspect-ratio: 1;
 }
 
-.dots li[data-on] {
-  background: var(--deck-factory);
-  box-shadow: 0 0 18px -2px color-mix(in oklab, var(--deck-factory) 80%, transparent);
+.cells li:not([data-on])::after {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--deck-dot);
+  height: var(--deck-dot);
+  background: var(--ui-border-accented);
+  content: '';
+  translate: -50% -50%;
+}
+
+.cells li:not([data-on]) {
+  box-shadow: inset 0 0 0 1px var(--deck-track);
 }
 </style>

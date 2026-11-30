@@ -22,7 +22,7 @@ const lines = computed(() => highlightLines(code.trimEnd(), lang).map((html, i) 
 <template>
   <figure class="snippet deck-panel" :data-tone="tone">
     <figcaption class="snippet-tab">
-      <UIcon v-if="tone" :name="tone === 'pass' ? 'i-lucide-circle-check' : 'i-lucide-circle-x'" class="snippet-tone size-[26px] shrink-0" aria-hidden="true" />
+      <span v-if="tone" class="snippet-tone" aria-hidden="true" />
       <span>{{ path }}</span>
       <span v-if="caption" class="sr-only">. {{ caption }}</span>
     </figcaption>
@@ -31,49 +31,61 @@ const lines = computed(() => highlightLines(code.trimEnd(), lang).map((html, i) 
 </template>
 
 <style scoped>
+/* A code window. A failing or passing example carries one flat red or green
+   cell in its tab and on its focus line. Without a tone the focus is plain ink. */
 .snippet {
+  --snippet-tone: var(--ui-text-toned);
   min-width: 0;
   margin: 0;
   overflow: hidden;
   text-align: left;
 }
 
+.snippet[data-tone='fail'] {
+  --snippet-tone: var(--deck-fail);
+}
+
+.snippet[data-tone='pass'] {
+  --snippet-tone: var(--deck-pass);
+}
+
 .snippet-tab {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px 26px;
+  gap: var(--deck-s-2);
+  padding: var(--deck-s-3) var(--deck-s-4);
   border-bottom: 1px solid var(--ui-border);
   background: var(--ui-bg-muted);
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: var(--deck-fs-meta);
   line-height: 1.2;
 }
 
-.snippet[data-tone='fail'] .snippet-tone {
-  color: var(--deck-fail);
-}
-
-.snippet[data-tone='pass'] .snippet-tone {
-  color: var(--deck-pass);
+.snippet-tone {
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+  background: var(--snippet-tone);
 }
 
 pre {
   max-height: 520px;
   margin: 0;
-  padding: 22px 0;
+  padding: var(--deck-s-4) 0;
   overflow: auto;
-  font: 28px/1.6 var(--font-mono);
+  font-family: var(--font-mono);
+  font-size: var(--snippet-fs, var(--deck-fs-small));
   font-variant-ligatures: none;
+  line-height: 1.6;
 }
 
 .snippet-line {
   display: grid;
   grid-template-columns: 3ch minmax(0, 1fr);
-  column-gap: 22px;
+  column-gap: var(--deck-s-4);
   min-height: 1.6em;
-  padding: 0 26px;
+  padding: 0 var(--deck-s-4);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -85,8 +97,8 @@ pre {
 }
 
 .snippet-line[data-focus] {
-  background: color-mix(in oklab, var(--deck-factory) 14%, transparent);
-  box-shadow: inset 4px 0 0 var(--deck-factory);
+  background: color-mix(in oklab, var(--snippet-tone) 12%, transparent);
+  box-shadow: inset 4px 0 0 var(--snippet-tone);
 }
 
 pre:focus-visible {

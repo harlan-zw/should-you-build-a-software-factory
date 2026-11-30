@@ -2,11 +2,15 @@
 import { defineSlide } from '#imports'
 
 const format = new Intl.NumberFormat('en-AU')
+// CI minutes are factory spend, so both runners wear the texture: hosted ░, self-hosted solid.
 const jobMinutes = [
-  { label: 'GitHub-hosted', value: 16_929, tone: 'color-mix(in oklab, var(--deck-factory) 40%, transparent)' },
-  { label: 'Self-hosted', value: 31_313, tone: 'var(--deck-factory)' },
+  { label: 'GitHub-hosted', value: 16_929, d: 1 },
+  { label: 'Self-hosted', value: 31_313, d: undefined },
 ]
 const totalMinutes = jobMinutes.reduce((sum, runner) => sum + runner.value, 0)
+/** One row of cells. Each runner gets its share of the cells. */
+const cellCount = 20
+const runnerCells = jobMinutes.map(runner => ({ ...runner, cells: Math.round(runner.value / totalMinutes * cellCount) }))
 const hogwild = { jobMinutes: 110_700, githubHostedEquivalentUsd: 777.11 }
 const usd = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol' })
 
@@ -39,59 +43,40 @@ Hogwild status snapshot supplied on 20 November 2026. Calculation checked agains
   <DeckHeading size="md">
     The CI bill took off
   </DeckHeading>
-  <div class="grid gap-14">
-    <dl class="hero deck-rise">
-      <div>
-        <dt class="deck-label">
-          Job minutes on Hogwild
-        </dt>
-        <dd class="deck-num text-[132px]">
-          {{ format.format(hogwild.jobMinutes) }}
-        </dd>
+  <div class="grid gap-[var(--deck-s-7)]">
+    <div class="grid gap-[var(--deck-s-4)]">
+      <div class="hero deck-rise">
+        <DeckStat size="xl" label="Job minutes on Hogwild" :value="format.format(hogwild.jobMinutes)" />
+        <span class="hero-equals" aria-label="equals">=</span>
+        <DeckStat size="xl" label="At GitHub-hosted Linux rates" :value="`US${usd.format(hogwild.githubHostedEquivalentUsd)}`" />
       </div>
-      <div class="hero-equals" aria-hidden="true">
-        =
-      </div>
-      <div>
-        <dt class="deck-label">
-          At GitHub-hosted Linux rates
-        </dt>
-        <dd class="deck-num text-[132px] text-[var(--deck-factory)]">
-          US{{ usd.format(hogwild.githubHostedEquivalentUsd) }}
-        </dd>
-      </div>
-    </dl>
-    <p class="deck-source -mt-8 deck-rise" :style="{ '--i': 1 }">
-      Hogwild runner ledger · 2 Jun to 20 Nov 2026 · excludes allowances, hardware and power
-    </p>
+      <p class="deck-source deck-rise" :style="{ '--i': 1 }">
+        Hogwild runner ledger · 2 Jun to 20 Nov 2026 · excludes allowances, hardware and power
+      </p>
+    </div>
     <div class="detail deck-rise" :style="{ '--i': 2 }">
-      <figure class="m-0">
-        <figcaption class="deck-label mb-5">
+      <figure class="m-0 grid gap-[var(--deck-s-4)]">
+        <figcaption class="deck-label">
           August job minutes, five repos
         </figcaption>
-        <div class="split" aria-hidden="true">
-          <span v-for="runner in jobMinutes" :key="runner.label" class="deck-grow" :style="{ width: `${runner.value / totalMinutes * 100}%`, background: runner.tone }" />
+        <div class="split" :style="{ '--cols': runnerCells.map(runner => `${runner.cells}fr`).join(' ') }">
+          <span v-for="runner in runnerCells" :key="runner.label" class="segment" :style="{ '--cells': runner.cells }" aria-hidden="true">
+            <span v-for="cell in runner.cells" :key="cell" class="cell deck-tex deck-rise" :data-d="runner.d" :style="{ '--i': cell * 0.15 + 2 }" />
+          </span>
+          <DeckStat v-for="runner in runnerCells" :key="runner.label" size="sm" :label="runner.label" :value="format.format(runner.value)" :data-d="runner.d ?? 4" />
         </div>
-        <dl class="mt-5 grid grid-cols-2 gap-8">
-          <div v-for="runner in jobMinutes" :key="runner.label">
-            <dt class="deck-label">
-              {{ runner.label }}
-            </dt>
-            <dd class="deck-num text-[44px]">
-              {{ format.format(runner.value) }}
-            </dd>
-          </div>
-        </dl>
       </figure>
-      <div class="fix deck-panel">
-        <p class="deck-source">
+      <div class="fix">
+        <p class="deck-eyebrow">
           Nuxt SEO PR #359
         </p>
-        <p class="mt-2 text-[40px] font-semibold text-highlighted">
+        <p class="deck-card-title">
           One install per PR
         </p>
-        <div class="mt-5 flex items-center gap-5 text-[30px]">
-          <code class="deck-pill text-[26px] text-[var(--deck-factory)]">pnpm install</code>
+        <div class="flow">
+          <DeckChip owner="factory" mono>
+            pnpm install
+          </DeckChip>
           <DeckFlowLink />
           <span>Tests and type checks</span>
         </div>
@@ -102,21 +87,16 @@ Hogwild status snapshot supplied on 20 November 2026. Calculation checked agains
 
 <style scoped>
 .hero {
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
-  align-items: end;
-  gap: 56px;
-}
-
-.hero dd {
-  margin-top: 12px;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--deck-s-7);
 }
 
 .hero-equals {
-  padding-bottom: 20px;
+  padding-bottom: var(--deck-s-4);
   color: var(--ui-text-dimmed);
   font-family: var(--font-mono);
-  font-size: 96px;
+  font-size: var(--deck-fs-stat);
   line-height: 1;
 }
 
@@ -124,23 +104,63 @@ Hogwild status snapshot supplied on 20 November 2026. Calculation checked agains
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 80px;
-  padding-top: 48px;
+  gap: var(--deck-s-8);
+  padding-top: var(--deck-s-6);
   border-top: 1px solid var(--ui-border);
 }
 
+/* Two runners in one row of cells. Each figure sits under its own segment. */
 .split {
-  display: flex;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: var(--cols);
+  column-gap: var(--deck-s-2);
+  row-gap: var(--deck-s-4);
+}
+
+.segment {
+  display: grid;
+  grid-template-columns: repeat(var(--cells), minmax(0, 1fr));
+  gap: var(--deck-s-1);
   height: 36px;
 }
 
-.split span {
-  border-radius: 6px;
-  transform-origin: left;
+.cell {
+  display: block;
+}
+
+/* The stat label carries the same cell as its segment. */
+.split :deep(.deck-eyebrow) {
+  display: flex;
+  align-items: center;
+  gap: var(--deck-s-2);
+  white-space: nowrap;
+}
+
+.split [data-d] :deep(.deck-eyebrow)::before {
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+  background: var(--deck-factory);
+  content: '';
+}
+
+.split [data-d='1'] :deep(.deck-eyebrow)::before {
+  background: repeating-conic-gradient(var(--deck-factory) 0 25%, transparent 0 100%) 0 0 / calc(var(--deck-dot) * 2) calc(var(--deck-dot) * 2);
 }
 
 .fix {
-  padding: 36px 40px;
+  display: grid;
+  gap: var(--deck-s-3);
+  padding-left: var(--deck-s-7);
+  border-left: 1px solid var(--ui-border);
+}
+
+.flow {
+  display: flex;
+  align-items: center;
+  gap: var(--deck-s-4);
+  margin-top: var(--deck-s-2);
+  color: var(--ui-text-toned);
+  font-size: var(--deck-fs-small);
 }
 </style>

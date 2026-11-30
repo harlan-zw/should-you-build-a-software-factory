@@ -51,7 +51,7 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md.`,
     </div>
     <ul class="budgets">
       <li v-for="(budget, index) in budgets" :key="budget.title" class="budget deck-rise" :style="{ '--i': index + 2 }">
-        <DeckChip :owner="budget.owner" class="deck-t-lead">
+        <DeckChip :owner="budget.owner" size="lead">
           {{ budget.title }}
         </DeckChip>
         <span class="deck-label">{{ budget.detail }}</span>

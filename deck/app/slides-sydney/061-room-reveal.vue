@@ -38,7 +38,7 @@ data/factory/agent-2026-11-24.json. Room responses from this session only.`,
   <DeckHeading size="md">
     You vs me
   </DeckHeading>
-  <div class="grid gap-6">
+  <div class="grid gap-[var(--deck-s-4)]">
     <RoomBudgetBars :actual by-factory open="closed" class="deck-rise" />
     <p class="deck-source deck-rise" :style="{ '--i': 2 }">
       Me: share of factory quota, 17 to 24 Nov 2026 · my last row is conflicts, baseline repair and triage

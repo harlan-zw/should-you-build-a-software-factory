@@ -11,10 +11,10 @@ const roles = [
 ]
 
 const controls = [
-  { icon: 'i-lucide-folder-git-2', text: 'Agents only edit a checkout' },
-  { icon: 'i-lucide-shield-check', text: 'The controller makes every GitHub write' },
-  { icon: 'i-lucide-message-square-text', text: 'One comment format, private details removed' },
-  { icon: 'i-lucide-chart-no-axes-column', text: 'Every turn recorded and priced' },
+  { text: 'Agents only edit a checkout' },
+  { text: 'The controller makes every GitHub write' },
+  { text: 'One comment format, private details removed' },
+  { text: 'Every turn recorded and priced' },
 ]
 
 defineSlide({
@@ -43,12 +43,16 @@ Harlan GitHub Agent status, read 24 November 2026. Harlan Agent Kit #754 and #75
   </DeckHeading>
   <div class="reasons">
     <section class="reason deck-panel deck-rise">
-      <h2>Any model, per job</h2>
+      <h2 class="deck-card-title">
+        Any model, per job
+      </h2>
       <dl class="roles">
         <div v-for="item in roles" :key="item.role">
           <dt>{{ item.role }}</dt>
-          <dd class="deck-pill" :data-review="item.role === 'Review' || undefined">
-            {{ item.model }}
+          <dd>
+            <DeckChip class="model" owner="neutral" mono>
+              {{ item.model }}
+            </DeckChip>
           </dd>
         </div>
       </dl>
@@ -57,10 +61,12 @@ Harlan GitHub Agent status, read 24 November 2026. Harlan Agent Kit #754 and #75
       </p>
     </section>
     <section class="reason deck-panel deck-rise" :style="{ '--i': 1 }">
-      <h2>Control over what ships</h2>
-      <ul class="grid gap-6">
+      <h2 class="deck-card-title">
+        Control over what ships
+      </h2>
+      <ul class="controls">
         <li v-for="item in controls" :key="item.text" class="control">
-          <span class="control-icon"><UIcon :name="item.icon" aria-hidden="true" /></span>
+          <DeckOwnerMark owner="factory" :size="28" />
           {{ item.text }}
         </li>
       </ul>
@@ -75,70 +81,55 @@ Harlan GitHub Agent status, read 24 November 2026. Harlan Agent Kit #754 and #75
 .reasons {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px;
+  gap: var(--deck-s-6);
 }
 
 .reason {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--deck-s-5);
   min-height: 600px;
-  padding: 48px;
+  padding: var(--deck-s-7);
 }
 
-.reason h2 {
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: 52px;
-  font-weight: 650;
-  line-height: 1.1;
+.reason .deck-card-title {
+  font-size: var(--deck-fs-card);
 }
 
 .roles {
   display: grid;
-  gap: 14px;
+  gap: var(--deck-s-2);
 }
 
 .roles div {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding-bottom: 14px;
+  gap: var(--deck-s-4);
+  padding-bottom: var(--deck-s-2);
   border-bottom: 1px solid var(--ui-border);
-  font-size: 32px;
+  font-size: var(--deck-fs-body);
 }
 
 .roles dt {
   color: var(--ui-text-highlighted);
 }
 
-.roles dd {
-  font-size: 24px;
+.roles .model {
+  font-size: var(--deck-fs-meta);
 }
 
-.roles dd[data-review] {
-  border-color: color-mix(in oklab, var(--deck-factory) 60%, var(--ui-border));
-  color: var(--deck-factory);
+.controls {
+  display: grid;
+  gap: var(--deck-s-4);
 }
 
 .control {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: var(--deck-s-4);
   color: var(--ui-text-highlighted);
-  font-size: 34px;
+  font-size: var(--deck-fs-body);
   line-height: 1.25;
-}
-
-.control-icon {
-  display: grid;
-  flex: 0 0 68px;
-  place-items: center;
-  height: 68px;
-  border-radius: 18px;
-  background: color-mix(in oklab, var(--deck-factory) 15%, transparent);
-  color: var(--deck-factory);
-  font-size: 36px;
 }
 </style>

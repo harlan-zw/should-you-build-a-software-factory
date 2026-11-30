@@ -34,27 +34,32 @@ https://code.claude.com/docs/en/routines`,
   <DeckHeading size="md">
     Start with what your tools already ship
   </DeckHeading>
-  <figure class="m-0 grid gap-8">
-    <div class="row head deck-source deck-rise">
+  <figure class="m-0 grid gap-[var(--deck-s-4)]">
+    <div class="row head deck-eyebrow deck-rise">
       <span>What my factory does</span>
       <span />
       <span>Claude Code, today</span>
     </div>
-    <ul class="grid gap-4">
+    <ul class="rows">
       <li v-for="(item, index) in jobs" :key="item.job" class="row deck-rise" :style="{ '--i': index + 1 }">
-        <span class="job deck-panel">{{ item.job }}</span>
+        <span class="job">
+          <DeckOwnerMark owner="factory" :size="28" />
+          {{ item.job }}
+        </span>
         <DeckFlowLink class="deck-fade" :style="{ '--i': index + 1 }" />
-        <span class="tool deck-panel">
-          <code class="deck-pill">{{ item.tool }}</code>
+        <span class="tool">
+          <DeckChip class="tool-chip" owner="neutral" mono>{{ item.tool }}</DeckChip>
           <span>{{ item.how }}</span>
         </span>
       </li>
-      <li class="row deck-rise" :style="{ '--i': 7 }">
-        <span class="job deck-panel" data-human>Merge decision</span>
-        <DeckFlowLink class="deck-fade" :style="{ '--i': 7 }" />
-        <span class="tool deck-panel" data-human>
-          <UIcon name="i-lucide-user" class="size-7 shrink-0" aria-hidden="true" />
-          <span>Still yours</span>
+      <li class="row deck-rise" :style="{ '--i': 7 }" data-owner="human">
+        <span class="job">
+          <DeckOwnerMark owner="human" :size="28" />
+          Merge decision
+        </span>
+        <span />
+        <span class="tool">
+          <DeckChip class="tool-chip" owner="human">Still yours</DeckChip>
         </span>
       </li>
     </ul>
@@ -65,25 +70,28 @@ https://code.claude.com/docs/en/routines`,
 </template>
 
 <style scoped>
+.rows {
+  border-top: 1px solid var(--ui-border);
+}
+
 .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1.25fr);
   align-items: center;
-  gap: 16px;
+  gap: var(--deck-s-4);
 }
 
-.head {
-  padding-inline: 28px;
+.rows .row {
+  min-height: 92px;
+  border-bottom: 1px solid var(--ui-border);
 }
 
 .job,
 .tool {
   display: flex;
   align-items: center;
-  gap: 20px;
-  min-height: 84px;
-  padding: 14px 28px;
-  font-size: 32px;
+  gap: var(--deck-s-4);
+  font-size: var(--deck-fs-body);
   line-height: 1.2;
 }
 
@@ -96,13 +104,11 @@ https://code.claude.com/docs/en/routines`,
   color: var(--ui-text-toned);
 }
 
-.tool code {
-  color: var(--deck-factory);
-  font-size: 26px;
+.tool .tool-chip {
+  font-size: var(--deck-fs-small);
 }
 
-[data-human] {
-  border-color: color-mix(in oklab, var(--deck-human) 45%, var(--ui-border));
+.row[data-owner='human'] .job {
   color: var(--deck-human);
 }
 </style>

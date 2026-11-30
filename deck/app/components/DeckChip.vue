@@ -6,11 +6,11 @@ import type { Owner } from '~/utils/owner'
  * person's chip is flat amber, neutral chips show a faint swatch. Replaces
  * the rounded pill.
  */
-const { owner = 'neutral', mono = false } = defineProps<{ owner?: Owner, mono?: boolean }>()
+const { owner = 'neutral', mono = false, size = 'meta' } = defineProps<{ owner?: Owner, mono?: boolean, size?: 'meta' | 'small' | 'body' | 'lead' }>()
 </script>
 
 <template>
-  <span class="chip" :data-owner="owner" :data-mono="mono || undefined">
+  <span class="chip" :data-owner="owner" :data-mono="mono || undefined" :style="{ '--chip-fs': `var(--deck-fs-${size})` }">
     <span class="swatch" :class="owner === 'factory' ? 'deck-tex' : ''" :data-d="owner === 'factory' ? 2 : undefined" aria-hidden="true" />
     <span class="text"><slot /></span>
   </span>
@@ -25,7 +25,7 @@ const { owner = 'neutral', mono = false } = defineProps<{ owner?: Owner, mono?: 
   border: 1px solid color-mix(in oklab, var(--tone) 40%, var(--ui-border));
   border-radius: var(--deck-radius-chip);
   color: var(--ui-text-toned);
-  font-size: var(--deck-fs-meta);
+  font-size: var(--chip-fs);
   line-height: 1.2;
   white-space: nowrap;
 }

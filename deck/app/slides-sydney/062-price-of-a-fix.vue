@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Owner } from '~/utils/owner'
 import { defineSlide } from '#imports'
 import snapshot from '../../../data/factory/agent-2026-11-24.json'
 
@@ -15,21 +16,20 @@ const quietFindings = Math.round((findingScores.distinct - findingScores.blockin
 const liveSources = new Set(['daily-checkin', 'ci-review', 'sentry-checkin'])
 const liveFixes = mergedBySource.filter(item => liveSources.has(item.source)).reduce((sum, item) => sum + item.merged, 0)
 
-type Owner = 'neutral' | 'factory' | 'human'
-interface FlowNode { icon: string, label: string, owner: Owner }
+interface FlowNode { label: string, owner: Owner }
 
 const gateFlow: FlowNode[] = [
-  { icon: 'i-lucide-git-pull-request', label: 'PR', owner: 'neutral' },
-  { icon: 'i-lucide-clipboard-check', label: 'Review', owner: 'factory' },
-  { icon: 'i-lucide-wrench', label: 'Repair', owner: 'factory' },
-  { icon: 'i-lucide-clipboard-check', label: 'Review', owner: 'factory' },
-  { icon: 'i-lucide-git-merge', label: 'Merge', owner: 'neutral' },
+  { label: 'PR', owner: 'neutral' },
+  { label: 'Review', owner: 'factory' },
+  { label: 'Repair', owner: 'factory' },
+  { label: 'Review', owner: 'factory' },
+  { label: 'Merge', owner: 'neutral' },
 ]
 
 const liveFlow: FlowNode[] = [
-  { icon: 'i-lucide-git-merge', label: 'Merge', owner: 'neutral' },
-  { icon: 'i-lucide-eye', label: 'Test live', owner: 'human' },
-  { icon: 'i-lucide-radar', label: 'Monitor & fix', owner: 'factory' },
+  { label: 'Merge', owner: 'neutral' },
+  { label: 'Test live', owner: 'human' },
+  { label: 'Monitor & fix', owner: 'factory' },
 ]
 
 defineSlide({
@@ -61,28 +61,26 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md. Harlan GitHub Agent Payback 
   <DeckHeading size="md">
     Prevent before merge, or fix it live?
   </DeckHeading>
-  <div class="grid gap-10">
+  <div class="grid gap-[var(--deck-s-6)]">
     <div class="lanes">
       <section class="lane deck-rise" :aria-label="`Gate every PR: ${gateShare}% of factory quota`">
-        <div class="stat">
-          <b class="deck-num text-[116px] text-[var(--deck-factory)]">{{ gateShare }}%</b>
-          <span class="deck-label block mt-2">of factory quota</span>
-        </div>
+        <DeckStat size="lg" :value="gateShare" unit="%">
+          of factory quota
+        </DeckStat>
         <div class="lane-body">
           <ol class="chain">
             <template v-for="(node, index) in gateFlow" :key="`${node.label}-${index}`">
               <li v-if="index" class="chain-link deck-fade" :style="{ '--i': index }" aria-hidden="true">
                 <DeckFlowLink />
               </li>
-              <li class="node deck-panel deck-rise" :data-owner="node.owner" :style="{ '--i': index }">
-                <UIcon :name="node.icon" class="node-icon" aria-hidden="true" />
-                <span>{{ node.label }}</span>
+              <li class="deck-rise" :style="{ '--i': index }">
+                <DeckChip class="node" :owner="node.owner">
+                  {{ node.label }}
+                </DeckChip>
               </li>
             </template>
           </ol>
-          <span class="bar-track" aria-hidden="true">
-            <span class="bar-fill deck-grow" :style="{ width: `${gateShare}%` }" />
-          </span>
+          <DeckCellBar :value="gateShare" :max="100" :cells="25" owner="factory" :label="`${gateShare}% of factory quota`" />
           <p class="deck-label">
             {{ quietFindings }}% non-blocking findings · slower merges
           </p>
@@ -90,25 +88,23 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md. Harlan GitHub Agent Payback 
       </section>
 
       <section class="lane deck-rise" :style="{ '--i': 3 }" :aria-label="`Ship and recover live: ${recoverShare}% of factory quota`">
-        <div class="stat">
-          <b class="deck-num text-[116px] text-[var(--deck-human)]">{{ recoverShare }}%</b>
-          <span class="deck-label block mt-2">of factory quota</span>
-        </div>
+        <DeckStat size="lg" :value="recoverShare" unit="%">
+          of factory quota
+        </DeckStat>
         <div class="lane-body">
           <ol class="chain">
             <template v-for="(node, index) in liveFlow" :key="node.label">
               <li v-if="index" class="chain-link deck-fade" :style="{ '--i': index + 3 }" aria-hidden="true">
                 <DeckFlowLink />
               </li>
-              <li class="node deck-panel deck-rise" :data-owner="node.owner" :style="{ '--i': index + 3 }">
-                <UIcon :name="node.icon" class="node-icon" aria-hidden="true" />
-                <span>{{ node.label }}</span>
+              <li class="deck-rise" :style="{ '--i': index + 3 }">
+                <DeckChip class="node" :owner="node.owner">
+                  {{ node.label }}
+                </DeckChip>
               </li>
             </template>
           </ol>
-          <span class="bar-track" aria-hidden="true">
-            <span class="bar-fill bar-live deck-grow" :style="{ 'width': `${recoverShare}%`, '--i': 4 }" />
-          </span>
+          <DeckCellBar :value="recoverShare" :max="100" :cells="25" owner="factory" :label="`${recoverShare}% of factory quota`" />
           <p class="deck-label">
             Human eyes on production · {{ liveFixes }} live fixes merged
           </p>
@@ -132,8 +128,8 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md. Harlan GitHub Agent Payback 
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
   align-items: center;
-  gap: 56px;
-  padding: 48px 0;
+  gap: var(--deck-s-7);
+  padding-block: var(--deck-s-6);
 }
 
 .lane + .lane {
@@ -142,7 +138,11 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md. Harlan GitHub Agent Payback 
 
 .lane-body {
   display: grid;
-  gap: 24px;
+  gap: var(--deck-s-4);
+}
+
+.lane-body :deep(.cell-bar) {
+  --cell-h: 20px;
 }
 
 .chain {
@@ -155,62 +155,13 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md. Harlan GitHub Agent Payback 
   flex-shrink: 0;
 }
 
-.node {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 26px;
+.chain .node {
+  padding-block: var(--deck-s-2);
+  padding-inline: var(--deck-s-2) var(--deck-s-4);
+  font-size: var(--deck-fs-body);
+}
+
+.chain .node:not([data-owner='human']) {
   color: var(--ui-text-highlighted);
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
-.node-icon {
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  color: var(--ui-text-muted);
-}
-
-.node[data-owner='factory'] {
-  border-color: color-mix(in oklab, var(--deck-factory) 50%, var(--ui-border));
-  background: color-mix(in oklab, var(--deck-factory) 10%, color-mix(in oklab, var(--ui-bg-elevated) 72%, transparent));
-}
-
-.node[data-owner='factory'] .node-icon {
-  color: var(--deck-factory);
-}
-
-.node[data-owner='human'] {
-  border-color: var(--deck-human);
-  background: color-mix(in oklab, var(--deck-human) 14%, color-mix(in oklab, var(--ui-bg-elevated) 72%, transparent));
-  box-shadow: 0 0 36px -8px color-mix(in oklab, var(--deck-human) 55%, transparent);
-  color: var(--deck-human);
-}
-
-.node[data-owner='human'] .node-icon {
-  color: var(--deck-human);
-}
-
-.bar-track {
-  display: block;
-  height: 18px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--deck-track);
-}
-
-.bar-fill {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--deck-factory);
-  transform-origin: left;
-}
-
-.bar-live {
-  background: var(--deck-human);
 }
 </style>

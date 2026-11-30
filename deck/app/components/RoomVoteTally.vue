@@ -6,7 +6,8 @@ import { useRoom } from '~/composables/useRoom'
 
 /**
  * Live Block vs Fold tally for the room's vote on one Review finding.
- * `compact` is a small chip; the slide positions it.
+ * `compact` is a small chip; the slide positions it. Both sides are the
+ * room's votes, so both are plain ink: two cell bars, one per side.
  */
 const { open, compact = false } = defineProps<{
   question: 'block'
@@ -20,38 +21,36 @@ const blockPct = computed(() => percentOf(votes.value.block, votes.value.count))
 const foldPct = computed(() => percentOf(votes.value.fold, votes.value.count))
 const countLabel = computed(() => votes.value.count ? `${votes.value.count} ${votes.value.count === 1 ? 'vote' : 'votes'}` : 'No votes yet')
 const show = (pct: number | null) => pct === null ? '–' : `${pct}%`
+
+const sides = computed(() => [
+  { id: 'block', label: 'Block the merge', short: 'Block', votes: votes.value.block, pct: blockPct.value },
+  { id: 'fold', label: 'Fold it, non-blocking', short: 'Fold', votes: votes.value.fold, pct: foldPct.value },
+])
+const max = computed(() => Math.max(1, votes.value.count))
 </script>
 
 <template>
-  <div v-if="compact" class="chip deck-panel" aria-live="polite">
-    <strong class="chip-title">Would you block it?</strong>
-    <span class="chip-line">
-      <span class="tone-block">Block {{ show(blockPct) }}</span> · <span class="tone-fold">Fold {{ show(foldPct) }}</span>
+  <div v-if="compact" class="chip" aria-live="polite">
+    <span class="chip-head">
+      <strong class="chip-title">Would you block it?</strong>
+      <span class="chip-count">{{ countLabel }}</span>
     </span>
-    <span class="split split-thin" aria-hidden="true">
-      <span class="split-block" :style="{ flexGrow: votes.block }" />
-      <span class="split-fold" :style="{ flexGrow: votes.fold }" />
+    <span v-for="side in sides" :key="side.id" class="chip-row">
+      <span class="chip-name">{{ side.short }}</span>
+      <DeckCellBar class="chip-cells" :value="side.votes" :max :cells="10" owner="room" :label="`${side.short}: ${show(side.pct)}`" />
+      <span class="chip-pct">{{ show(side.pct) }}</span>
     </span>
-    <span class="chip-count">{{ countLabel }}</span>
     <span v-if="stageError" class="warn">{{ stageError }}</span>
   </div>
   <div v-else class="tally" aria-live="polite">
-    <div class="sides">
-      <div class="side tone-block">
-        <b class="deck-num big" :data-empty="blockPct === null || undefined">{{ show(blockPct) }}</b>
-        <span class="side-label">Block the merge</span>
-        <span class="side-count">{{ votes.block }}</span>
-      </div>
-      <div class="side tone-fold">
-        <b class="deck-num big" :data-empty="foldPct === null || undefined">{{ show(foldPct) }}</b>
-        <span class="side-label">Fold it, non-blocking</span>
-        <span class="side-count">{{ votes.fold }}</span>
-      </div>
+    <div v-for="side in sides" :key="side.id" class="side">
+      <span class="side-head">
+        <span class="side-label">{{ side.label }}</span>
+        <span class="side-count">{{ side.votes }}</span>
+      </span>
+      <DeckCellBar class="side-cells" :value="side.votes" :max :cells="20" owner="room" :label="`${side.label}: ${show(side.pct)}`" />
+      <b class="deck-fig big" :data-empty="side.pct === null || undefined">{{ show(side.pct) }}</b>
     </div>
-    <span class="split" aria-hidden="true">
-      <span class="split-block" :style="{ flexGrow: votes.block }" />
-      <span class="split-fold" :style="{ flexGrow: votes.fold }" />
-    </span>
     <p class="foot">
       <span>{{ countLabel }}</span>
       <span v-if="stageError" class="warn">{{ stageError }}</span>
@@ -60,42 +59,33 @@ const show = (pct: number | null) => pct === null ? '–' : `${pct}%`
 </template>
 
 <style scoped>
-.tone-block {
-  --tone: var(--deck-human);
-}
-
-.tone-fold {
-  --tone: var(--deck-factory);
+/* The room is plain ink: outlined cells with a dot field, as in RoomBudgetBars.
+   These override DeckCellBar's solid fill. */
+.tally .side :deep(.cell-bar .cell.full),
+.tally .side :deep(.cell-bar .cell.part),
+.chip .chip-row :deep(.cell-bar .cell.full),
+.chip .chip-row :deep(.cell-bar .cell.part) {
+  box-shadow: inset 0 0 0 2px var(--ui-text-highlighted);
+  background: radial-gradient(circle, var(--ui-text-highlighted) 1.5px, transparent 2px) center / 6px 6px;
 }
 
 .tally {
   display: grid;
-  gap: 32px;
-}
-
-.sides {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--deck-s-5) var(--deck-s-6);
 }
 
 .side {
   display: grid;
-  gap: 12px;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
 }
 
-.side.tone-fold {
-  justify-items: end;
-  text-align: right;
-}
-
-.big {
-  color: var(--tone);
-  font-size: 156px;
-}
-
-.big[data-empty] {
-  color: var(--ui-text-dimmed);
+.side-head {
+  display: grid;
+  gap: var(--deck-s-1);
 }
 
 .side-label {
@@ -108,83 +98,92 @@ const show = (pct: number | null) => pct === null ? '–' : `${pct}%`
 .side-count {
   color: var(--ui-text-dimmed);
   font-family: var(--font-mono);
-  font-size: 24px;
+  font-size: var(--deck-fs-meta);
 }
 
-.split {
-  display: flex;
-  height: 28px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--deck-track);
+.side-cells {
+  --cell-h: 48px;
+  --cell-gap: 8px;
 }
 
-.split-thin {
-  height: 8px;
+.big {
+  min-width: 3.2ch;
+  font-size: var(--deck-fs-stat-lg);
+  text-align: right;
 }
 
-.split > span {
-  flex-basis: 0;
-  transition: flex-grow 700ms var(--deck-ease);
-}
-
-.split-block {
-  background: var(--deck-human);
-}
-
-.split-fold {
-  background: var(--deck-factory);
+.big[data-empty] {
+  color: var(--ui-text-dimmed);
 }
 
 .foot,
 .chip-count {
   display: flex;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--deck-s-4);
   color: var(--ui-text-dimmed);
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: var(--deck-fs-meta);
+}
+
+.foot {
+  grid-column: 1 / -1;
 }
 
 .chip {
   display: grid;
-  gap: 10px;
-  width: 460px;
-  padding: 20px 24px;
+  gap: var(--deck-s-2);
+  width: 500px;
+  padding: var(--deck-s-3) var(--deck-s-4);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--deck-radius-chip);
+  background: var(--ui-bg);
+}
+
+.chip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--deck-s-3);
+  white-space: nowrap;
 }
 
 .chip-title {
   color: var(--ui-text-highlighted);
-  font-family: var(--font-sans);
-  font-size: 28px;
+  font-family: var(--font-display);
+  font-size: var(--deck-fs-small);
+  font-weight: var(--wght-title);
   line-height: 1.2;
 }
 
-.chip-line {
-  color: var(--ui-text-dimmed);
+.chip-row {
+  display: grid;
+  grid-template-columns: 4.5ch minmax(0, 1fr) 4.5ch;
+  align-items: center;
+  gap: var(--deck-s-3);
+  color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: 24px;
+  font-size: var(--deck-fs-meta);
   line-height: 1.2;
 }
 
-.chip-line .tone-block,
-.chip-line .tone-fold {
-  color: var(--tone);
+.chip-pct {
+  color: var(--ui-text-highlighted);
+  text-align: right;
+}
+
+.chip-cells {
+  --cell-h: 20px;
+  --cell-gap: 5px;
 }
 
 .chip-count {
-  font-size: 20px;
+  font-size: var(--deck-fs-caption);
 }
 
 .warn {
   color: var(--deck-fail);
   font-family: var(--font-mono);
-  font-size: 20px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .split > span {
-    transition: none;
-  }
+  font-size: var(--deck-fs-caption);
 }
 </style>

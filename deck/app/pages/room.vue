@@ -122,7 +122,7 @@ const view = computed(() => {
 <template>
   <div class="room">
     <main class="room-main">
-      <p class="eyebrow">
+      <p class="deck-eyebrow">
         Should you build a software factory?
       </p>
 
@@ -135,24 +135,30 @@ const view = computed(() => {
 
       <section v-else-if="view === 'steps' && step._tag === 'Role'" class="screen">
         <p class="step-count">
+          <DeckCellBar class="step-cells" :value="1" :max="3" :cells="3" owner="room" aria-hidden="true" />
           Step 1 of 3
         </p>
         <h1>What is your role?</h1>
         <div class="choices">
           <button v-for="role in ROLES" :key="role.id" type="button" class="choice" @click="chooseRole(role.id)">
-            {{ role.label }}
+            <DeckChip owner="room" class="choice-chip">
+              {{ role.label }}
+            </DeckChip>
           </button>
         </div>
       </section>
 
       <section v-else-if="view === 'steps' && step._tag === 'Factory'" class="screen">
         <p class="step-count">
+          <DeckCellBar class="step-cells" :value="2" :max="3" :cells="3" owner="room" aria-hidden="true" />
           Step 2 of 3
         </p>
         <h1>Do you run a software factory?</h1>
         <div class="choices">
           <button v-for="factory in FACTORIES" :key="factory.id" type="button" class="choice" @click="chooseFactory(factory.id)">
-            {{ factory.label }}
+            <DeckChip owner="room" class="choice-chip">
+              {{ factory.label }}
+            </DeckChip>
           </button>
         </div>
         <button type="button" class="link" @click="back">
@@ -162,6 +168,7 @@ const view = computed(() => {
 
       <section v-else-if="view === 'steps' && step._tag === 'Split'" class="screen">
         <p class="step-count">
+          <DeckCellBar class="step-cells" :value="3" :max="3" :cells="3" owner="room" aria-hidden="true" />
           Step 3 of 3
         </p>
         <h1>You have US{{ usd.format(BUDGET_USD) }} for agents. Where does it go?</h1>
@@ -180,17 +187,20 @@ const view = computed(() => {
             <p class="slider-detail">
               {{ bucket.detail }}
             </p>
-            <input
-              type="range"
-              class="range"
-              min="0"
-              max="100"
-              step="1"
-              :value="split[bucket.id]"
-              :aria-label="`${bucket.label}, percent of budget`"
-              :aria-valuetext="`${split[bucket.id]} percent, ${usd.format(BUDGET_USD * split[bucket.id] / 100)}`"
-              @input="move(bucket.id, ($event.target as HTMLInputElement).valueAsNumber)"
-            >
+            <span class="slider-track">
+              <DeckCellBar class="slider-cells" :value="split[bucket.id]" :max="100" :cells="20" owner="room" aria-hidden="true" />
+              <input
+                type="range"
+                class="range"
+                min="0"
+                max="100"
+                step="1"
+                :value="split[bucket.id]"
+                :aria-label="`${bucket.label}, percent of budget`"
+                :aria-valuetext="`${split[bucket.id]} percent, ${usd.format(BUDGET_USD * split[bucket.id] / 100)}`"
+                @input="move(bucket.id, ($event.target as HTMLInputElement).valueAsNumber)"
+              >
+            </span>
           </li>
         </ul>
         <p v-if="sendError" class="error" role="alert">
@@ -233,7 +243,9 @@ const view = computed(() => {
             :disabled="sending"
             @click="submitVote(vote.id)"
           >
-            {{ vote.label }}
+            <DeckChip owner="room" class="choice-chip">
+              {{ vote.label }}
+            </DeckChip>
           </button>
         </div>
         <p v-if="sendError" class="error" role="alert">
@@ -266,93 +278,131 @@ const view = computed(() => {
 </template>
 
 <style scoped>
+/* The phone page speaks the deck's language at phone size: the same type
+   tokens, remapped once here, and the room drawn in plain ink. */
 .room {
+  --deck-fs-caption: 13px;
+  --deck-fs-meta: 14px;
+  --deck-fs-small: 16px;
+  --deck-fs-body: 18px;
+  --deck-fs-lead: 20px;
+  --deck-fs-card: 24px;
+  --deck-fs-heading: 28px;
+  --deck-dot: 2px;
+
   height: 100dvh;
   overflow-y: auto;
   background: var(--ui-bg);
   color: var(--ui-text);
+  font-size: var(--deck-fs-body);
   font-variant-numeric: tabular-nums;
 }
 
 .room-main {
   display: grid;
-  gap: 20px;
+  gap: var(--deck-s-4);
   max-width: 560px;
   margin: 0 auto;
-  padding: 24px 16px 48px;
+  padding: var(--deck-s-4) var(--deck-s-3) 48px;
 }
 
-.eyebrow {
-  color: var(--ui-text-dimmed);
-  font-family: var(--font-mono);
-  font-size: 13px;
+.room .deck-eyebrow {
+  font-size: var(--deck-fs-caption);
 }
 
 .screen {
   display: grid;
-  gap: 16px;
+  gap: var(--deck-s-3);
 }
 
 h1 {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: var(--deck-fs-heading);
+  font-stretch: var(--wdth-heading);
   font-weight: var(--wght-title);
   line-height: 1.15;
   text-wrap: balance;
 }
 
 .step-count {
-  color: var(--deck-human);
+  display: flex;
+  align-items: center;
+  gap: var(--deck-s-2);
+  color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--deck-fs-meta);
+}
+
+.step-cells {
+  --cell-h: 12px;
+  --cell-gap: 4px;
+
+  width: 48px;
 }
 
 .hint {
   color: var(--ui-text-muted);
-  font-size: 16px;
+  font-size: var(--deck-fs-small);
 }
 
 .choices {
   display: grid;
-  gap: 12px;
+  gap: var(--deck-s-2);
 }
 
-.choice,
-.primary {
-  min-height: 64px;
-  padding: 16px 20px;
-  border: 1px solid var(--ui-border-accented);
-  border-radius: 14px;
-  background: var(--ui-bg-elevated);
-  color: var(--ui-text-highlighted);
-  font-size: 20px;
-  font-weight: 600;
+/* A choice is a room chip, stretched to a big tap target. */
+.choice {
+  display: block;
+  width: 100%;
+  padding: 0;
   text-align: left;
   touch-action: manipulation;
 }
 
-.choice:active {
-  border-color: var(--deck-human);
+.choice .choice-chip {
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  gap: var(--deck-s-3);
+  padding: var(--deck-s-3) var(--deck-s-4) var(--deck-s-3) var(--deck-s-3);
+  border-color: var(--ui-border-accented);
+  background: var(--ui-bg-elevated);
+  color: var(--ui-text-highlighted);
+  font-size: var(--deck-fs-lead);
+  font-weight: 600;
+  white-space: normal;
 }
 
-.choice[aria-pressed='true'] {
-  border-color: var(--deck-human);
-  background: color-mix(in oklab, var(--deck-human) 18%, var(--ui-bg-elevated));
-  color: var(--deck-human);
+.choice:active .choice-chip,
+.choice:focus-visible .choice-chip {
+  border-color: var(--ui-text-highlighted);
 }
 
-.choice[data-vote='fold'][aria-pressed='true'] {
-  border-color: var(--deck-factory);
-  background: color-mix(in oklab, var(--deck-factory) 18%, var(--ui-bg-elevated));
-  color: var(--deck-factory);
+.choice:focus-visible {
+  outline: none;
+}
+
+/* Your choice fills the cell: ink, never a third accent. */
+.choice[aria-pressed='true'] .choice-chip {
+  border-color: var(--ui-text-highlighted);
+  box-shadow: inset 0 0 0 1px var(--ui-text-highlighted);
+}
+
+.choice[aria-pressed='true'] .choice-chip :deep(.swatch) {
+  background: var(--ui-text-highlighted);
 }
 
 .primary {
-  border-color: transparent;
-  background: var(--deck-factory);
+  min-height: 64px;
+  padding: var(--deck-s-3) var(--deck-s-4);
+  border-radius: var(--deck-radius-chip);
+  background: var(--ui-text-highlighted);
   color: var(--ui-bg);
+  font-size: var(--deck-fs-lead);
+  font-weight: 600;
   text-align: center;
+  touch-action: manipulation;
 }
 
 .primary:disabled,
@@ -362,104 +412,167 @@ h1 {
 
 .link {
   justify-self: start;
-  padding: 12px 0;
+  padding: var(--deck-s-2) 0;
   color: var(--ui-text-muted);
-  font-size: 16px;
+  font-size: var(--deck-fs-small);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
 .sliders {
   display: grid;
-  gap: 22px;
+  gap: var(--deck-s-4);
 }
 
 .slider {
   display: grid;
-  gap: 8px;
-  padding-bottom: 6px;
+  gap: var(--deck-s-1);
 }
 
 .slider-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--deck-s-2);
 }
 
 .slider-name {
   color: var(--ui-text-highlighted);
-  font-size: 18px;
+  font-size: var(--deck-fs-body);
   font-weight: 600;
 }
 
 .slider-value {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--deck-s-1);
   font-family: var(--font-mono);
   white-space: nowrap;
 }
 
 .slider-value b {
-  color: var(--deck-factory);
-  font-size: 20px;
+  color: var(--ui-text-highlighted);
+  font-size: var(--deck-fs-lead);
 }
 
 .slider-value span {
   color: var(--ui-text-dimmed);
-  font-size: 14px;
-}
-
-.range {
-  width: 100%;
-  height: 36px;
-  margin: 0;
-  accent-color: var(--deck-factory);
-  touch-action: pan-y;
-  cursor: pointer;
+  font-size: var(--deck-fs-meta);
 }
 
 .slider-detail {
   color: var(--ui-text-muted);
-  font-size: 14px;
+  font-size: var(--deck-fs-meta);
   line-height: 1.35;
+}
+
+/* The slider is a cell bar with the native range on top, so touch, keyboard
+   and screen readers keep working. The thumb is one solid ink cell. */
+.slider-track {
+  --thumb-w: 22px;
+
+  position: relative;
+  display: block;
+  height: 44px;
+}
+
+.slider-cells {
+  --cell-h: 22px;
+  --cell-gap: 3px;
+
+  position: absolute;
+  top: 50%;
+  right: calc(var(--thumb-w) / 2);
+  left: calc(var(--thumb-w) / 2);
+  translate: 0 -50%;
+}
+
+/* Room cells are outlined ink with a dot field, as on the stage. */
+.slider-track :deep(.cell-bar .cell.full),
+.slider-track :deep(.cell-bar .cell.part),
+.step-count :deep(.cell-bar .cell.full) {
+  box-shadow: inset 0 0 0 2px var(--ui-text-highlighted);
+  background: radial-gradient(circle, var(--ui-text-highlighted) 1px, transparent 1.5px) center / 4px 4px;
+}
+
+.range {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  touch-action: pan-y;
+  cursor: pointer;
+  appearance: none;
+}
+
+.range:focus-visible {
+  outline: 2px solid var(--ui-text-highlighted);
+  outline-offset: 2px;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.range::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.range::-webkit-slider-thumb {
+  width: var(--thumb-w);
+  height: 44px;
+  border: 3px solid var(--ui-bg);
+  border-radius: 0;
+  background: var(--ui-text-highlighted);
+  appearance: none;
+}
+
+.range::-moz-range-thumb {
+  width: var(--thumb-w);
+  height: 44px;
+  border: 3px solid var(--ui-bg);
+  border-radius: 0;
+  background: var(--ui-text-highlighted);
 }
 
 .finding {
   display: grid;
-  gap: 10px;
-  padding: 18px;
+  gap: var(--deck-s-2);
+  padding: var(--deck-s-3);
   border: 1px solid var(--ui-border);
-  border-radius: 14px;
+  border-radius: var(--deck-radius-chip);
   background: var(--ui-bg-elevated);
-  font-size: 17px;
+  font-size: var(--deck-fs-body);
 }
 
 .finding-where {
   color: var(--ui-text-dimmed);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--deck-fs-caption);
 }
 
 .finding-status {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--deck-s-1);
 }
 
 .finding-status code {
   padding: 2px 6px;
-  border-radius: 6px;
+  border-radius: var(--deck-radius-chip);
   background: var(--ui-bg-accented);
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: var(--deck-fs-small);
 }
 
+/* A passed check: green, the one place it is allowed. */
 .dot {
   width: 14px;
   height: 14px;
-  border-radius: 50%;
   background: var(--deck-pass);
 }
 
@@ -469,6 +582,6 @@ h1 {
 
 .error {
   color: var(--deck-fail);
-  font-size: 16px;
+  font-size: var(--deck-fs-small);
 }
 </style>

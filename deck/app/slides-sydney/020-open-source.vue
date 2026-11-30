@@ -67,7 +67,7 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
     <div class="profile-and-chart">
       <div class="profile deck-rise">
         <img src="/harlan.png" alt="" width="240" height="240" class="portrait">
-        <p class="mt-7 text-[46px] font-semibold leading-tight text-highlighted">
+        <p class="deck-card-title name">
           Harlan Wilton
         </p>
         <p class="deck-label">
@@ -75,28 +75,34 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
         </p>
       </div>
       <figure class="m-0 min-w-0 deck-rise" :style="{ '--i': 1 }">
-        <figcaption class="mb-6 flex items-baseline justify-between">
-          <span class="deck-label">npm downloads in 30 days</span>
+        <figcaption class="caption">
+          <span class="deck-eyebrow">npm downloads in 30 days</span>
           <span class="deck-source">20 Oct to 18 Nov 2026</span>
         </figcaption>
-        <ul class="grid gap-5">
+        <ul class="chart">
           <li v-for="(row, index) in rows" :key="row.name" class="chart-row" :class="{ 'chart-other': !row.repo }">
             <a v-if="row.repo" :href="`https://github.com/${row.repo}`" target="_blank" rel="noopener noreferrer" class="project">
               <img :src="`/sources/sydney/${row.logo}`" width="48" height="48" alt="">
               <span>{{ row.name }}</span>
             </a>
-            <span v-else class="project whitespace-nowrap pl-[66px] text-[28px] text-toned">
+            <span v-else class="project project-other">
               {{ row.packageCount }} more packages
             </span>
-            <div class="deck-bar" aria-hidden="true">
-              <span class="deck-grow" :style="{ 'width': `${row.downloads / chartMax * 100}%`, '--i': index }" />
-            </div>
-            <span class="deck-num text-right text-[38px]" :title="`${exactDownloads.format(row.downloads)} downloads across ${row.packageCount} npm ${row.packageCount === 1 ? 'package' : 'packages'}`">
+            <DeckCellBar
+              class="deck-grow"
+              :style="{ '--i': index }"
+              owner="neutral"
+              :value="row.downloads"
+              :max="chartMax"
+              :cells="30"
+              :label="`${formatDownloads.format(row.downloads)} npm downloads`"
+            />
+            <span class="deck-fig figure" :title="`${exactDownloads.format(row.downloads)} downloads across ${row.packageCount} npm ${row.packageCount === 1 ? 'package' : 'packages'}`">
               {{ formatDownloads.format(row.downloads) }}
             </span>
           </li>
         </ul>
-        <div class="chart-row mt-4" aria-hidden="true">
+        <div class="chart-row axis" aria-hidden="true">
           <span />
           <div class="deck-axis flex justify-between">
             <span v-for="tick in ticks" :key="tick">{{ formatDownloads.format(tick) }}</span>
@@ -122,14 +128,14 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
 .portfolio {
   position: relative;
   display: grid;
-  gap: 56px;
+  gap: var(--deck-s-7);
 }
 
 .profile-and-chart {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
   align-items: center;
-  gap: 96px;
+  gap: var(--deck-s-8);
 }
 
 .portrait {
@@ -138,33 +144,66 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
   height: 240px;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 0 8px color-mix(in oklab, var(--deck-factory) 20%, transparent);
+}
+
+.name {
+  margin-top: var(--deck-s-5);
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--deck-s-4);
+}
+
+.chart {
+  display: grid;
+  gap: var(--deck-s-4);
 }
 
 .chart-row {
   display: grid;
-  grid-template-columns: 380px minmax(0, 1fr) 120px;
+  grid-template-columns: 380px minmax(0, 1fr) 140px;
   align-items: center;
-  gap: 24px;
+  gap: var(--deck-s-4);
+}
+
+/* Downloads are not the factory's work, so the bars carry no owner colour. */
+.chart-row :deep(.cell-bar) {
+  --cell-h: 20px;
+  --cell-gap: 5px;
 }
 
 .chart-other {
-  padding-top: 20px;
+  padding-top: var(--deck-s-4);
   border-top: 1px solid var(--ui-border);
 }
 
-.chart-other .deck-bar > span {
-  background: color-mix(in oklab, var(--deck-factory) 55%, transparent);
+.chart-other :deep(.cell-bar) {
+  opacity: 0.6;
+}
+
+.axis {
+  margin-top: var(--deck-s-3);
 }
 
 .project {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: var(--deck-s-3);
   color: var(--ui-text-highlighted);
-  font-size: 32px;
+  font-size: var(--deck-fs-body);
   font-weight: 620;
   text-decoration: none;
+}
+
+.project-other {
+  padding-left: calc(48px + var(--deck-s-3));
+  color: var(--ui-text-toned);
+  font-size: var(--deck-fs-small);
+  font-weight: 400;
+  white-space: nowrap;
 }
 
 .project img {
@@ -172,17 +211,22 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
   object-fit: contain;
 }
 
+.figure {
+  font-size: var(--deck-fs-lead);
+  text-align: right;
+}
+
 .sites {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: var(--deck-s-4);
 }
 
 .site {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 22px 26px;
+  gap: var(--deck-s-4);
+  padding: var(--deck-s-4) var(--deck-s-5);
   text-decoration: none;
 }
 
@@ -194,7 +238,7 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
 .site strong {
   display: block;
   color: var(--ui-text-highlighted);
-  font-size: 30px;
+  font-size: var(--deck-fs-body);
   line-height: 1.2;
 }
 </style>

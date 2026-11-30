@@ -59,6 +59,13 @@ const items = computed(() => Array.from({ length: cells }, (_, i) => {
   background: var(--tone);
 }
 
+/* The room is plain ink: outlined cells, never filled. */
+.cell-bar[data-owner='room'] .cell.full,
+.cell-bar[data-owner='room'] .cell.part {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--tone);
+}
+
 .cell.empty::after {
   position: absolute;
   inset: 50% auto auto 50%;

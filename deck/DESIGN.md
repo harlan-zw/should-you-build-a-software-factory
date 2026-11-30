@@ -6,7 +6,7 @@ One 1920×1080 canvas. One texture atom. Two owners.
 
 - **The cell is the atom.** The ░ ▒ ▓ █ terrain cell, at four densities. Charts, progress and marks are drawn from cells.
 - **Violet texture is the factory's work.** Anything the factory did wears the dither (`.deck-tex`).
-- **Amber means one thing: a person decided.** It is always flat, never textured. It never fills a chart, a heading or a decoration.
+- **Amber means one thing: a person decided.** It is always flat, never textured. A chart uses it only for data that is a person's decision, such as PRs merged by hand. It never fills a heading or a decoration.
 - **The room is plain ink.** The audience is drawn as outlined cells or single dots, never a third accent colour.
 - **Neutral data has no owner.** It uses toned text colour. Do not colour data violet just because it looks nice.
 - **Motion steps.** Density rises one cell at a time. Entrances use `deck-rise` and `deck-fade`; bars use `deck-grow`.
@@ -19,8 +19,8 @@ One 1920×1080 canvas. One texture atom. Two owners.
 | Space | `--deck-s-1` to `--deck-s-8`: 8, 12, 16, 24, 32, 40, 56, 80 |
 | Radius | `--deck-radius` 20 (panels), `--deck-radius-chip` 6 (chips). Cells are square |
 | Colour | `--deck-factory` violet, `--deck-human` amber, `--deck-track`, `--deck-pass`, `--deck-fail` |
-| Owner | `data-owner="factory | human | room | neutral"` sets `--tone` |
-| Texture | `.deck-tex` with `data-d="1|2|3"` (░ ▒ ▓), no `data-d` is █. Dot size `--deck-dot` |
+| Owner | `data-owner` set to `factory`, `human`, `room` or `neutral` sets `--tone` |
+| Texture | `.deck-tex` with `data-d` 1, 2 or 3 (░ ▒ ▓); no `data-d` is █. Dot size `--deck-dot` |
 
 Text classes: `.deck-eyebrow` (mono account line), `.deck-fig` (display numerals), `.deck-label`, `.deck-source`, `.deck-card-title`, `.deck-t-*` (one per scale step).
 
@@ -35,6 +35,7 @@ Text classes: `.deck-eyebrow` (mono account line), `.deck-fig` (display numerals
 | `DeckQr` | Every QR code, with a four-module quiet zone | A QR without white around it |
 | `DeckGate` | The talk mark (footer, favicon) | Decoration |
 | `.deck-corner` | A chip pinned top right beside the heading | Per-slide `top: -8px` copies |
+| `.deck-quote` | Quotes from comments, docs and Skills | Per-slide quote styles |
 
 ## Signature moments
 

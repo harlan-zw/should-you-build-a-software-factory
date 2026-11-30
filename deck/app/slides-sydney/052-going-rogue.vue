@@ -35,16 +35,18 @@ Unlighthouse #456. Service Incident, 22 October 2026. createIssueWorktreeManager
       class="deck-rise"
     />
     <DeckFlowLink class="deck-fade" :style="{ '--i': 1 }" />
-    <div class="journal deck-panel deck-rise" :style="{ '--i': 2 }">
-      <p class="deck-source">
-        Service journal · 22 Oct 2026
-      </p>
-      <blockquote class="quote">
-        “The agent changed HEAD. Agents must not commit or rewrite history.”
-      </blockquote>
+    <div class="journal deck-rise" :style="{ '--i': 2 }">
+      <figure class="deck-quote">
+        <blockquote>
+          “The agent changed HEAD. Agents must not commit or rewrite history.”
+        </blockquote>
+        <figcaption class="deck-eyebrow">
+          Service journal · 22 Oct 2026
+        </figcaption>
+      </figure>
       <div class="outcome">
         <span class="stop">
-          <UIcon name="i-lucide-octagon-x" class="size-8" aria-hidden="true" />
+          <span class="stop-cell" aria-hidden="true" />
           Action Required
         </span>
         <span class="deck-label">No PR published</span>
@@ -58,43 +60,44 @@ Unlighthouse #456. Service Incident, 22 October 2026. createIssueWorktreeManager
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 24px;
+  gap: var(--deck-s-4);
 }
 
 .journal {
   display: grid;
-  gap: 32px;
-  padding: 48px;
-  border-color: color-mix(in oklab, var(--deck-fail) 45%, var(--ui-border));
-}
-
-.quote {
-  margin: 0;
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: 46px;
-  font-weight: 650;
-  line-height: 1.15;
+  gap: var(--deck-s-6);
+  padding-left: var(--deck-s-4);
 }
 
 .outcome {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 24px;
-  padding-top: 28px;
+  gap: var(--deck-s-4);
+  padding-top: var(--deck-s-5);
   border-top: 1px solid var(--ui-border);
 }
 
+/* A failed check: the chip shape with one flat red cell. Red, because the controller
+   stopped it; no person has decided anything yet. */
 .stop {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 20px;
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--deck-fail) 16%, transparent);
+  gap: var(--deck-s-2);
+  padding: 6px var(--deck-s-3) 6px 6px;
+  border: 1px solid var(--deck-fail);
+  border-radius: var(--deck-radius-chip);
   color: var(--deck-fail);
-  font-size: 30px;
-  font-weight: 650;
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-small);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.stop-cell {
+  display: block;
+  width: 1.1em;
+  height: 1.1em;
+  background: var(--deck-fail);
 }
 </style>

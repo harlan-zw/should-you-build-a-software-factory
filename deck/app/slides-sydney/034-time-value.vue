@@ -19,7 +19,18 @@ const timeValue = (hours: number) => `A$${money.format(hours * illustrativeHourl
 
 const axisMax = 50
 const axisTicks = [0, 10, 20, 30, 40, 50]
-const share = (count: number) => `${Math.round(count / sampleSize * 100)}%`
+const share = (count: number) => Math.round(count / sampleSize * 100)
+
+/** The minutes axis as cells, two minutes each. A cell inside the range is solid; a cell it only touches carries the overlap as density. */
+const minutesPerCell = 2
+const cellCount = axisMax / minutesPerCell
+function rangeCells(min: number, max: number) {
+  return Array.from({ length: cellCount }, (_, index) => {
+    const from = index * minutesPerCell
+    const overlap = Math.max(0, Math.min(max, from + minutesPerCell) - Math.max(min, from)) / minutesPerCell
+    return overlap >= 0.999 ? 4 : overlap > 0.66 ? 3 : overlap > 0.33 ? 2 : overlap > 0.08 ? 1 : 0
+  })
+}
 
 defineSlide({
   title: 'What work did the factory take on?',
@@ -46,48 +57,50 @@ Harlan GitHub Agent Journal and original published PR changes. Public examples: 
       {{ sampleSize }} PRs sampled from the first {{ sampledFromMergedPullRequests }} merges · mix applied to all {{ merged }}
     </template>
   </DeckHeading>
-  <div class="grid gap-14">
+  <div class="grid gap-[var(--deck-s-6)]">
     <figure class="m-0 deck-rise">
-      <div class="work-row deck-source pb-4">
+      <div class="work-row head deck-source">
         <span>Share of sample</span>
         <span>Work the factory did</span>
-        <div class="flex justify-between" aria-hidden="true">
-          <span v-for="tick in axisTicks" :key="tick">{{ tick }}</span>
+        <div class="cells ticks" aria-hidden="true">
+          <span v-for="tick in axisTicks" :key="tick" :data-edge="tick === 0 ? 'start' : tick === axisMax ? 'end' : undefined" :style="{ gridColumn: tick === axisMax ? cellCount : tick / minutesPerCell + 1 }">{{ tick }}</span>
         </div>
         <span class="text-right">Per PR</span>
       </div>
-      <ul class="divide-y divide-default border-y border-default">
-        <li v-for="(group, index) in groups" :key="group.label" class="work-row py-7">
-          <span class="flex items-baseline gap-3">
-            <b class="deck-num text-[52px]">{{ share(group.count) }}</b>
+      <ul class="rows">
+        <li v-for="(group, index) in groups" :key="group.label" class="work-row">
+          <span class="share">
+            <DeckStat size="sm" :value="share(group.count)" unit="%" />
             <span class="deck-source">{{ group.count }} of {{ sampleSize }}</span>
           </span>
           <span>
-            <strong class="block text-[38px] leading-tight text-highlighted">{{ group.label }}</strong>
+            <strong class="deck-card-title block">{{ group.label }}</strong>
             <a :href="group.exampleUrl" target="_blank" rel="noopener noreferrer" class="deck-label hover:underline">{{ group.example }}</a>
           </span>
-          <span class="range" :aria-label="`${group.minMinutes} to ${group.maxMinutes} minutes per PR`">
+          <span class="cells deck-fade" role="img" :aria-label="`${group.minMinutes} to ${group.maxMinutes} minutes per PR`" :style="{ '--i': index }">
             <span
-              class="range-bar deck-grow"
-              :style="{ 'left': `${group.minMinutes / axisMax * 100}%`, 'width': `${(group.maxMinutes - group.minMinutes) / axisMax * 100}%`, '--i': index }"
+              v-for="(d, cell) in rangeCells(group.minMinutes, group.maxMinutes)"
+              :key="cell"
+              class="cell"
+              :class="d ? 'deck-tex' : 'empty'"
+              :data-d="d && d < 4 ? d : undefined"
             />
           </span>
-          <span class="deck-num text-right text-[34px] deck-fade" :style="{ '--i': index }">{{ group.minMinutes }}–{{ group.maxMinutes }} min</span>
+          <span class="deck-num deck-t-body text-right deck-fade" :style="{ '--i': index }">{{ group.minMinutes }}–{{ group.maxMinutes }} min</span>
         </li>
       </ul>
-      <p class="deck-source pt-4 text-right">
+      <p class="deck-source pt-[var(--deck-s-3)] text-right">
         Estimated minutes to find the change, make it, check it and open the PR
       </p>
     </figure>
     <div class="totals deck-rise" :style="{ '--i': 3 }">
-      <p>
-        <strong class="deck-num text-[96px] text-[var(--deck-factory)]">{{ minHours }}–{{ maxHours }} h</strong>
-        <span class="deck-label ml-5">of PR prep across {{ merged }} merges</span>
+      <p class="hours">
+        <DeckStat size="lg" :value="`${minHours}–${maxHours}`" unit="h" />
+        <span class="deck-label">of PR prep across {{ merged }} merges</span>
       </p>
-      <p class="text-right">
-        <strong class="deck-num block text-[52px]">{{ timeValue(minHours) }}–{{ timeValue(maxHours) }}</strong>
-        <span class="deck-source">At A${{ illustrativeHourlyRateAUD }}/h, before build and upkeep</span>
-      </p>
+      <DeckStat class="money" size="sm" :value="`${timeValue(minHours)}–${timeValue(maxHours)}`" owner="neutral">
+        At A${{ illustrativeHourlyRateAUD }}/h, before build and upkeep
+      </DeckStat>
     </div>
   </div>
 </template>
@@ -95,34 +108,82 @@ Harlan GitHub Agent Journal and original published PR changes. Public examples: 
 <style scoped>
 .work-row {
   display: grid;
-  grid-template-columns: 250px minmax(0, 1fr) 560px 190px;
+  grid-template-columns: 220px minmax(0, 1fr) 640px 190px;
   align-items: center;
-  gap: 40px;
+  gap: var(--deck-s-6);
 }
 
-.range {
+.work-row.head {
+  padding-bottom: var(--deck-s-3);
+}
+
+.rows > .work-row {
+  padding-block: var(--deck-s-4);
+  border-top: 1px solid var(--ui-border);
+}
+
+.rows > .work-row:last-child {
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.share {
+  display: flex;
+  align-items: baseline;
+  gap: var(--deck-s-2);
+}
+
+/* Two minutes per cell, 0 to 50. Empty cells keep a dot, so the scale stays visible. */
+.cells {
+  display: grid;
+  grid-template-columns: repeat(25, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.cell {
   position: relative;
   display: block;
-  height: 32px;
-  border-radius: 6px;
-  background:
-    repeating-linear-gradient(90deg, var(--deck-track) 0 1px, transparent 1px 20%),
-    linear-gradient(var(--deck-track), var(--deck-track)) center / 100% 2px no-repeat;
+  aspect-ratio: 1;
 }
 
-.range-bar {
+.cell.empty::after {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  border-radius: 6px;
-  background: var(--deck-factory);
-  transform-origin: left;
+  inset: 50% auto auto 50%;
+  width: var(--deck-dot);
+  height: var(--deck-dot);
+  background: var(--ui-border-accented);
+  content: '';
+  translate: -50% -50%;
+}
+
+.ticks > span {
+  grid-row: 1;
+  translate: -50% 0;
+}
+
+.ticks > span[data-edge='start'] {
+  translate: none;
+}
+
+.ticks > span[data-edge='end'] {
+  justify-self: end;
+  translate: none;
 }
 
 .totals {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 40px;
+  gap: var(--deck-s-6);
+}
+
+.hours {
+  display: flex;
+  align-items: baseline;
+  gap: var(--deck-s-4);
+}
+
+.totals .money {
+  justify-items: end;
+  text-align: right;
 }
 </style>

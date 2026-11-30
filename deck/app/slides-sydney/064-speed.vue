@@ -53,20 +53,17 @@ data/factory/speed-2026-11-23.json and EVIDENCE.md E21.`,
   <DeckHeading size="md">
     Every PR waits on me
   </DeckHeading>
-  <div class="grid gap-12">
-    <ol class="grid gap-10">
+  <div class="grid gap-[var(--deck-s-7)]">
+    <ol class="rows">
       <li v-for="(bar, index) in bars" :key="bar.key" class="row deck-rise" :style="{ '--i': index }">
         <span class="row-label">
-          <strong>{{ bar.label }}</strong>
+          <strong class="deck-card-title">{{ bar.label }}</strong>
           <span class="deck-label block">{{ bar.detail }} · {{ bar.count }} PRs</span>
         </span>
-        <span class="track" aria-hidden="true">
-          <span class="fill deck-grow" :data-owner="bar.owner" :style="{ 'width': `${bar.width}%`, '--i': index }" />
-        </span>
-        <span class="value">
-          <b class="deck-num">{{ bar.p50 }}</b>
-          <span class="deck-label block">p90 {{ bar.p90 }}</span>
-        </span>
+        <DeckCellBar :value="bar.width" :max="100" :cells="16" :owner="bar.owner" :label="`${bar.label}: median ${bar.p50}, log scale`" />
+        <DeckStat size="sm" :value="bar.p50">
+          p90 {{ bar.p90 }}
+        </DeckStat>
       </li>
     </ol>
     <p class="deck-source deck-rise" :style="{ '--i': 4 }">
@@ -76,44 +73,24 @@ data/factory/speed-2026-11-23.json and EVIDENCE.md E21.`,
 </template>
 
 <style scoped>
-.row {
+.rows {
   display: grid;
-  grid-template-columns: 560px minmax(0, 1fr) 260px;
-  align-items: center;
-  gap: 40px;
+  gap: var(--deck-s-7);
 }
 
-.row-label strong {
-  color: var(--ui-text-highlighted);
-  font-size: 40px;
-  font-weight: 650;
+.row {
+  display: grid;
+  grid-template-columns: 700px minmax(0, 1fr) 240px;
+  align-items: center;
+  gap: var(--deck-s-6);
 }
 
 .row-label .deck-label {
-  font-size: 26px;
+  margin-top: var(--deck-s-1);
 }
 
-.track {
-  height: 56px;
-  border-radius: 14px;
-  background: color-mix(in oklab, var(--ui-text-muted) 12%, transparent);
-  overflow: hidden;
-}
-
-.fill {
-  display: block;
-  height: 100%;
-  border-radius: 14px;
-  background: var(--deck-human);
-}
-
-.fill[data-owner='factory'] {
-  background: var(--deck-factory);
-}
-
-.value b {
-  color: var(--ui-text-highlighted);
-  font-size: 64px;
-  line-height: 1;
+.row :deep(.cell-bar) {
+  --cell-h: 40px;
+  --cell-gap: 8px;
 }
 </style>

@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import type { DeckStep } from '~/components/DeckSteps.vue'
 import { defineSlide } from '#imports'
 
-const steps = [
-  { title: 'Tap your role', detail: 'And whether you run a factory' },
-  { title: 'Split US$1,000', detail: 'Review, Repair, live fixes, issue work, or keep it' },
-  { title: 'Keep the page open', detail: 'I ask one more question later' },
+// The audience acts at every step, so each mark is the room's outlined cell.
+const steps: DeckStep[] = [
+  { title: 'Tap your role', detail: 'And whether you run a factory', owner: 'room' },
+  { title: 'Split US$1,000', detail: 'Review, Repair, live fixes, issue work, or keep it', owner: 'room' },
+  { title: 'Keep the page open', detail: 'I ask one more question later', owner: 'room' },
 ]
 
 defineSlide({
@@ -33,17 +35,9 @@ Say: "I'll just show you mine." Skip the room overlay on the reveal slide.`,
     Where would you spend it?
   </DeckHeading>
   <div class="room">
-    <RoomQr open="budget" class="deck-rise" />
-    <ol class="grid gap-10">
-      <li v-for="(step, index) in steps" :key="step.title" class="step deck-rise" :style="{ '--i': index + 1 }">
-        <b aria-hidden="true">{{ index + 1 }}</b>
-        <span>
-          <strong>{{ step.title }}</strong>
-          <span class="deck-label block">{{ step.detail }}</span>
-        </span>
-      </li>
-    </ol>
-    <RoomBudgetBars class="deck-rise w-[620px]" :style="{ '--i': 4 }" />
+    <RoomQr open="budget" :size="300" class="deck-rise" />
+    <DeckSteps :steps />
+    <RoomBudgetBars class="deck-rise w-[620px]" :dots="false" :style="{ '--i': 4 }" />
   </div>
 </template>
 
@@ -52,38 +46,6 @@ Say: "I'll just show you mine." Skip the room overlay on the reveal slide.`,
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 72px;
-}
-
-.step {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  align-items: start;
-  gap: 24px;
-}
-
-.step b {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: color-mix(in oklab, var(--deck-human) 16%, transparent);
-  box-shadow: inset 0 0 0 2px var(--deck-human);
-  color: var(--deck-human);
-  font-family: var(--font-mono);
-  font-size: 30px;
-}
-
-.step strong {
-  display: block;
-  color: var(--ui-text-highlighted);
-  font-size: 44px;
-  font-weight: 650;
-  line-height: 1.15;
-}
-
-.step .deck-label {
-  font-size: 28px;
+  gap: var(--deck-s-7);
 }
 </style>

@@ -8,12 +8,23 @@ import { useRoom } from '~/composables/useRoom'
  * The room's average budget split, live. `actual` adds the speaker's own
  * split beside it. `byFactory` splits the room into those who run a
  * factory and those who don't. Shows only real answers.
+ *
+ * Room as pixels: the room is plain ink. Its cells are outlined, and one
+ * dot stands for each phone. The speaker's split is his decision, so it
+ * is flat amber. Runs a factory is the denser ink; no factory is outline only.
  */
-const { actual, byFactory = false, open } = defineProps<{
+const { actual, byFactory = false, open, dots = true } = defineProps<{
   actual?: Split
   byFactory?: boolean
   open?: Question
+  /** Draws one dot per response in the foot. Off where another dot field already counts the room. */
+  dots?: boolean
 }>()
+
+/** Each cell is 5% of the budget. */
+const CELLS = 20
+/** Past this, the field stops growing and the count carries the rest. */
+const MAX_DOTS = 240
 
 interface Series { id: string, label: string, legend: string, tone: 'me' | 'room' | 'room-dim', split: Split | null }
 
@@ -37,6 +48,13 @@ const series = computed<Series[]>(() => {
   }
   return list
 })
+
+/** One dot per phone. By factory, the dense dots run a factory and the rings do not. */
+const field = computed(() => {
+  const runs = byFactory ? (summary.value?.byFactory.runs.count ?? 0) : count.value
+  const total = Math.min(count.value, MAX_DOTS)
+  return Array.from({ length: total }, (_, index) => index < runs ? 'room' as const : 'room-dim' as const)
+})
 </script>
 
 <template>
@@ -52,20 +70,30 @@ const series = computed<Series[]>(() => {
         <span class="rows">
           <span v-for="item in series" :key="item.id" class="row" :data-tone="item.tone">
             <span class="row-label">{{ item.label }}</span>
-            <span class="track" aria-hidden="true">
-              <span class="fill" :style="{ width: `${item.split?.[bucket.id] ?? 0}%` }" />
-            </span>
-            <span class="row-value deck-num">{{ item.split ? `${item.split[bucket.id]}%` : '–' }}</span>
+            <DeckCellBar
+              class="cells"
+              :value="item.split?.[bucket.id] ?? 0"
+              :max="100"
+              :cells="CELLS"
+              :owner="item.tone === 'me' ? 'human' : 'room'"
+              :label="`${item.label}: ${item.split ? `${item.split[bucket.id]}%` : 'no answers'}`"
+            />
+            <span class="row-value">{{ item.split ? `${item.split[bucket.id]}%` : '–' }}</span>
           </span>
           <span v-if="!series.length" class="row" data-tone="empty">
-            <span class="track" aria-hidden="true" />
+            <DeckCellBar class="cells" :value="0" :max="100" :cells="CELLS" owner="room" label="No room data yet" />
           </span>
         </span>
       </li>
     </ul>
-    <p class="foot">
-      <span v-if="count">{{ count }} {{ count === 1 ? 'response' : 'responses' }}</span>
-      <span v-else>No room data yet</span>
+    <p class="foot" aria-live="polite">
+      <span class="count">
+        <span v-if="dots && field.length" class="field" aria-hidden="true">
+          <i v-for="(tone, index) in field" :key="index" :data-tone="tone" />
+        </span>
+        <span v-if="count">{{ count }} {{ count === 1 ? 'response' : 'responses' }}</span>
+        <span v-else>No room data yet</span>
+      </span>
       <span v-if="stageError" class="warn">{{ stageError }}</span>
     </p>
   </figure>
@@ -75,7 +103,7 @@ const series = computed<Series[]>(() => {
 .budget {
   container-type: inline-size;
   display: grid;
-  gap: 24px;
+  gap: var(--deck-s-4);
   min-width: 0;
   margin: 0;
 }
@@ -83,58 +111,57 @@ const series = computed<Series[]>(() => {
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 32px;
+  gap: var(--deck-s-2) var(--deck-s-5);
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: var(--deck-fs-meta);
 }
 
 .legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--deck-s-2);
 }
 
+/* The legend swatch is one cell, drawn like the row's cells. */
 .legend-item i {
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  background: var(--tone);
+  width: 22px;
+  height: 22px;
 }
 
 .buckets {
   display: grid;
-  gap: 22px;
+  gap: var(--deck-s-4);
 }
 
 .bucket {
   display: grid;
   grid-template-columns: 330px minmax(0, 1fr);
   align-items: center;
-  gap: 32px;
+  gap: var(--deck-s-5);
 }
 
 .bucket-name {
   color: var(--ui-text-highlighted);
-  font-size: 30px;
+  font-size: var(--deck-fs-body);
   font-weight: 600;
   line-height: 1.15;
 }
 
 .rows {
   display: grid;
-  gap: 8px;
+  gap: var(--deck-s-1);
 }
 
 .row {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) 84px;
+  grid-template-columns: 150px minmax(0, 1fr) 96px;
   align-items: center;
-  gap: 18px;
+  gap: var(--deck-s-4);
 }
 
 .buckets[data-solo] .row {
-  grid-template-columns: minmax(0, 1fr) 84px;
+  grid-template-columns: minmax(0, 1fr) 96px;
 }
 
 .buckets[data-solo] .row-label {
@@ -148,52 +175,88 @@ const series = computed<Series[]>(() => {
 .row-label {
   color: var(--ui-text-muted);
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: var(--deck-fs-caption);
   white-space: nowrap;
 }
 
-.track {
-  display: block;
-  height: 22px;
-  overflow: hidden;
-  border-radius: 6px;
-  background: var(--deck-track);
-}
-
-.fill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--tone);
-  transition: width 700ms var(--deck-ease);
+.cells {
+  --cell-h: 26px;
+  --cell-gap: 6px;
 }
 
 .row-value {
-  color: var(--tone);
-  font-size: 28px;
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-small);
+  font-weight: 600;
+  line-height: 1;
   text-align: right;
 }
 
-[data-tone='me'] {
-  --tone: var(--deck-factory);
+.row[data-tone='me'] .row-label,
+.row[data-tone='me'] .row-value {
+  color: var(--deck-human);
 }
 
-[data-tone='room'] {
-  --tone: var(--deck-human);
+.row[data-tone='room-dim'] .row-value {
+  color: var(--ui-text-toned);
 }
 
-[data-tone='room-dim'] {
-  --tone: color-mix(in oklab, var(--deck-human) 50%, var(--ui-text-dimmed));
+/* The room is plain ink: outlined cells. Runs a factory holds a dot field,
+   no factory is the outline alone. These override DeckCellBar's solid fill. */
+.row[data-tone='room'] :deep(.cell-bar .cell.full),
+.row[data-tone='room'] :deep(.cell-bar .cell.part),
+.legend-item[data-tone='room'] i {
+  box-shadow: inset 0 0 0 2px var(--ui-text-highlighted);
+  background: radial-gradient(circle, var(--ui-text-highlighted) 1.5px, transparent 2px) center / 6px 6px;
+}
+
+.row[data-tone='room-dim'] :deep(.cell-bar .cell.full),
+.row[data-tone='room-dim'] :deep(.cell-bar .cell.part),
+.legend-item[data-tone='room-dim'] i {
+  box-shadow: inset 0 0 0 2px var(--ui-text-toned);
+  background: transparent;
+}
+
+.legend-item[data-tone='me'] i {
+  background: var(--deck-human);
 }
 
 .foot {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
-  color: var(--ui-text-dimmed);
+  gap: var(--deck-s-2) var(--deck-s-4);
+  color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: var(--deck-fs-meta);
+}
+
+.count {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--deck-s-2) var(--deck-s-3);
+}
+
+/* Room as pixels: one dot per phone. */
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 1000px;
+}
+
+.field i {
+  width: 10px;
+  height: 10px;
+  background: var(--ui-text-highlighted);
+}
+
+.field i[data-tone='room-dim'] {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--ui-text-toned);
 }
 
 .warn {
@@ -204,26 +267,29 @@ const series = computed<Series[]>(() => {
 @container (width < 900px) {
   .bucket {
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+    gap: var(--deck-s-1);
   }
 
   .bucket-name {
-    font-size: 26px;
+    font-size: var(--deck-fs-small);
   }
 
   .row {
-    grid-template-columns: 110px minmax(0, 1fr) 72px;
-    gap: 14px;
+    grid-template-columns: 110px minmax(0, 1fr) 80px;
+    gap: var(--deck-s-3);
   }
 
   .buckets[data-solo] .row {
-    grid-template-columns: minmax(0, 1fr) 72px;
+    grid-template-columns: minmax(0, 1fr) 80px;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .fill {
-    transition: none;
+  .cells {
+    --cell-h: 22px;
+    --cell-gap: 4px;
+  }
+
+  .field {
+    max-width: 100%;
   }
 }
 </style>

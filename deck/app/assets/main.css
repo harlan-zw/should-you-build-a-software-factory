@@ -433,6 +433,33 @@ body {
     text-wrap: balance;
   }
 
+  /* A quote: display face at card size, with a mono source line under it. */
+  .deck-quote {
+    display: grid;
+    gap: var(--deck-s-3);
+    margin: 0;
+    padding-top: var(--deck-s-6);
+    border-top: 1px solid var(--ui-border);
+  }
+
+  .deck-quote blockquote {
+    margin: 0;
+    color: var(--ui-text-highlighted);
+    font-family: var(--font-display);
+    font-size: var(--deck-fs-card);
+    font-weight: var(--wght-title);
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.15;
+    text-indent: -0.4em;
+    text-wrap: balance;
+  }
+
+  .deck-quote-source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--deck-s-2);
+  }
+
   /* A chip pinned to the top right of the slide body, beside the heading. */
   .deck-corner {
     position: absolute;

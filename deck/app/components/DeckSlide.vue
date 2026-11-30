@@ -6,7 +6,8 @@ import { provideDeckClicks } from '~/composables/useDeckClicks'
 
 const props = defineProps<{ meta: SlideMeta, click: number, footer?: boolean }>()
 
-const total = slides.length
+// The talk's length: spare slides after the close are not counted.
+const total = slides.filter(s => s.meta.chapter !== 'Spare').length
 
 const components = new Map(slides.map(s => [s.meta.id, defineAsyncComponent(s.component)]))
 const Slide = computed(() => components.get(props.meta.id))

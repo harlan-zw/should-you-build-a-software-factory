@@ -35,30 +35,32 @@ https://github.com/harlan-zw/unlighthouse/issues/456`,
   </DeckHeading>
   <div class="schedule">
     <figure class="m-0 min-w-0 deck-rise">
-      <figcaption class="mb-6 flex items-baseline justify-between">
-        <span class="deck-label">Where each merged PR started</span>
+      <figcaption class="caption">
+        <span class="deck-eyebrow">Where each merged PR started</span>
         <span class="deck-source">15 Aug to 23 Nov 2026</span>
       </figcaption>
-      <ul class="grid gap-3">
-        <li v-for="(source, index) in sources" :key="source.source" class="source" :data-routine="source.routine || undefined">
+      <ul class="sources">
+        <li v-for="source in sources" :key="source.source" class="source">
           <span class="min-w-0">
             <strong>{{ source.label }}</strong>
             <span class="deck-source block truncate">{{ source.detail }}</span>
           </span>
-          <span class="deck-bar" aria-hidden="true">
-            <span class="deck-grow" :style="{ 'width': `${source.merged / max * 100}%`, '--i': index }" />
-          </span>
-          <b class="deck-num text-right text-[36px]">{{ source.merged }}</b>
+          <DeckCellBar :value="source.merged" :max="max" :cells="16" :owner="source.routine ? 'factory' : 'neutral'" :label="`${source.label}: ${source.merged} merges`" />
+          <b class="deck-fig">{{ source.merged }}</b>
         </li>
       </ul>
-      <p class="legend deck-source">
-        <span><i data-routine /> Scheduled routine</span>
-        <span><i /> GitHub or repair</span>
+      <p class="legend">
+        <DeckChip owner="factory">
+          Scheduled routine
+        </DeckChip>
+        <DeckChip owner="neutral">
+          GitHub or repair
+        </DeckChip>
       </p>
     </figure>
-    <div class="grid gap-5 deck-rise" :style="{ '--i': 1 }">
+    <div class="side deck-rise" :style="{ '--i': 1 }">
       <p class="deck-label">
-        Daily check-in · <span class="deck-num text-[30px] text-[var(--deck-factory)]">08:40</span> Sydney
+        Daily check-in · <span class="time">08:40</span> Sydney
       </p>
       <DeckSnippet :code="schedule" lang="yaml" path=".github/routines.yml" :start-line="10" :focus="[14, 16]" caption="Saved schedule for a daily check-in in propose mode" />
       <p class="deck-label">
@@ -74,54 +76,62 @@ https://github.com/harlan-zw/unlighthouse/issues/456`,
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
-  gap: 80px;
+  gap: var(--deck-s-8);
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--deck-s-4);
+}
+
+.sources {
+  display: grid;
+  gap: var(--deck-s-3);
 }
 
 .source {
   display: grid;
-  grid-template-columns: 330px minmax(0, 1fr) 72px;
+  grid-template-columns: 330px minmax(0, 1fr) 96px;
   align-items: center;
-  gap: 20px;
+  gap: var(--deck-s-4);
 }
 
 .source strong {
   color: var(--ui-text-highlighted);
-  font-size: 28px;
+  font-size: var(--deck-fs-small);
   line-height: 1.2;
 }
 
-.source .deck-bar > span {
-  background: var(--ui-color-neutral-500);
+.source .deck-fig {
+  font-size: var(--deck-fs-lead);
+  text-align: right;
 }
 
-.source[data-routine] .deck-bar > span {
-  background: var(--deck-factory);
-}
-
-.schedule :deep(pre) {
-  font-size: 24px;
+.source :deep(.cell-bar) {
+  --cell-h: 22px;
+  --cell-gap: 5px;
 }
 
 .legend {
   display: flex;
-  gap: 32px;
-  margin-top: 20px;
+  gap: var(--deck-s-4);
+  margin-top: var(--deck-s-4);
 }
 
-.legend span {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.side {
+  display: grid;
+  gap: var(--deck-s-4);
 }
 
-.legend i {
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  background: var(--ui-color-neutral-500);
+.time {
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-small);
 }
 
-.legend i[data-routine] {
-  background: var(--deck-factory);
+.schedule :deep(pre) {
+  font-size: var(--deck-fs-meta);
 }
 </style>

@@ -2,9 +2,9 @@
 import { defineSlide } from '#imports'
 
 const verdicts = [
-  { icon: 'i-lucide-calendar-clock', title: 'Start with a scheduled task.', detail: 'In a tool you already use, on work where you know a good result.', evidence: '367 of 531 merges started on a schedule' },
-  { icon: 'i-lucide-workflow', title: 'Build around a workflow you trust.', detail: 'When the same handoffs repeat every week.', evidence: 'One Review comment, a person merges' },
-  { icon: 'i-lucide-wrench', title: 'Leave room to fix the factory.', detail: 'Keep developer time or an agent slot free for when it breaks.', evidence: '18 failed runs, a US$777 CI bill' },
+  { title: 'Start with a scheduled task.', detail: 'In a tool you already use, on work where you know a good result.', evidence: '367 of 531 merges started on a schedule' },
+  { title: 'Build around a workflow you trust.', detail: 'When the same handoffs repeat every week.', evidence: 'One Review comment, a person merges' },
+  { title: 'Leave room to fix the factory.', detail: 'Keep developer time or an agent slot free for when it breaks.', evidence: '18 failed runs, a US$777 CI bill' },
 ]
 
 defineSlide({
@@ -29,9 +29,10 @@ I'd also keep enough developer time or an agent slot free to fix the factory. Th
   </DeckHeading>
   <ol class="verdicts">
     <li v-for="(verdict, index) in verdicts" :key="verdict.title" class="verdict deck-panel deck-rise" :style="{ '--i': index }">
-      <span class="verdict-n deck-num" aria-hidden="true">{{ index + 1 }}</span>
-      <span class="verdict-icon"><UIcon :name="verdict.icon" aria-hidden="true" /></span>
-      <strong>{{ verdict.title }}</strong>
+      <span class="steps" aria-hidden="true">
+        <span v-for="n in verdicts.length" :key="n" class="step" :data-on="n <= index + 1 || undefined" />
+      </span>
+      <strong class="deck-card-title">{{ verdict.title }}</strong>
       <span class="deck-label">{{ verdict.detail }}</span>
       <span class="evidence deck-source">{{ verdict.evidence }}</span>
     </li>
@@ -42,58 +43,43 @@ I'd also keep enough developer time or an agent slot free to fix the factory. Th
 .verdicts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  gap: var(--deck-s-5);
 }
 
 .verdict {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--deck-s-4);
   min-height: 520px;
-  padding: 48px 44px;
-  overflow: hidden;
+  padding: var(--deck-s-7) var(--deck-s-6);
 }
 
-.verdict-n {
-  position: absolute;
-  right: 28px;
-  bottom: -36px;
-  color: color-mix(in oklab, var(--deck-factory) 14%, transparent);
-  font-size: 260px;
-  line-height: 1;
+/* Order drawn in ink cells: one cell per verdict, filled up to this one. */
+.steps {
+  display: flex;
+  gap: var(--deck-s-1);
+  margin-bottom: var(--deck-s-4);
 }
 
-.verdict-icon {
-  display: grid;
-  place-items: center;
-  width: 104px;
-  height: 104px;
-  margin-bottom: 20px;
-  border-radius: 26px;
-  background: color-mix(in oklab, var(--deck-factory) 15%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--deck-factory) 30%, transparent);
-  color: var(--deck-factory);
-  font-size: 56px;
+.step {
+  width: 28px;
+  height: 28px;
+  box-shadow: inset 0 0 0 2px var(--ui-border-accented);
 }
 
-.verdict strong {
-  position: relative;
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: 50px;
-  font-weight: 650;
-  line-height: 1.1;
-  text-wrap: balance;
+.step[data-on] {
+  background: var(--ui-text-highlighted);
+  box-shadow: none;
+}
+
+.verdict .deck-card-title {
+  font-size: var(--deck-fs-card);
 }
 
 .evidence {
-  position: relative;
+  min-height: calc(2 * 1.4em + var(--deck-s-4));
   margin-top: auto;
-}
-
-.verdict .deck-label {
-  position: relative;
-  font-size: 30px;
+  padding-top: var(--deck-s-4);
+  border-top: 1px solid var(--ui-border);
 }
 </style>
