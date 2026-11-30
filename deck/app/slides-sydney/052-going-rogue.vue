@@ -17,7 +17,7 @@ The controller checked it before staging the patch and stopped the publication. 
 That's one stop. Failed attempts need a limit of their own.
 
 Sources
-Unlighthouse #456. Service Incident, 22 October 2026. createIssueWorktreeManager.`,
+Unlighthouse #456. Service Incident, 22 October 2026. createIssueWorktreeManager. EVIDENCE.md E23.`,
 })
 </script>
 

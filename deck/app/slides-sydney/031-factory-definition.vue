@@ -25,7 +25,7 @@ Say
 Here's how it runs. An issue starts in GitHub. The queue needs a triage decision first. If it's ready, the factory gives the agent its own checkout. Review can send findings back for Repair. I decide what merges. Here's what I see at that last step.
 
 If asked
-The counts under each step come from Harlan GitHub Agent Stats and the Journal, 15 August to 23 November. Each has its own unit. One issue can need several triage runs, and one PR can need several Reviews.
+The counts under each step come from Harlan GitHub Agent Stats and the Journal, 15 August to 23 November. Each has its own unit. One issue can need several triage runs, and one PR can need several Reviews. The factory merges auto-merge-labelled, low-judgement PRs itself: 44 public PRs. A person merges everything else.
 
 Sources
 data/factory/agent-2026-11-24.json`,

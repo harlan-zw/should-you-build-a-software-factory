@@ -4,7 +4,7 @@ import snapshot from '../../../data/factory/agent-2026-11-24.json'
 import speed from '../../../data/factory/speed-2026-11-23.json'
 import sample from '../../../data/factory/sydney-time-sample.json'
 
-// Money: the share of factory quota that checks work so I read less.
+// Money: the share of list-price spend that checks work so I read less.
 const byRole = new Map(snapshot.payback.roles.map(role => [role.role, role]))
 const gateShare = Math.round((byRole.get('adversarial_review')!.estimatedUsd + byRole.get('review_fix')!.estimatedUsd) / snapshot.payback.estimatedUsd * 100)
 
@@ -14,8 +14,8 @@ function duration(minutes: number) {
 }
 const gates = [
   { label: 'Factory merges it', owner: 'factory', minutes: speed.groups.autoMerged.p50Minutes },
-  { label: 'I merge it', owner: 'human', minutes: speed.groups.humanOne.p50Minutes },
-  { label: 'I merge it after Repair', owner: 'human', minutes: speed.groups.humanRepaired.p50Minutes },
+  { label: 'I merge it, one commit', owner: 'human', minutes: speed.groups.humanOne.p50Minutes },
+  { label: 'I merge it after Repair or rework', owner: 'human', minutes: speed.groups.humanRepaired.p50Minutes },
 ] as const
 // Log scale, so minutes and a day share one row of cells.
 const slowest = Math.max(...gates.map(gate => gate.minutes))
@@ -28,11 +28,11 @@ function prepHours(bound: 'minMinutes' | 'maxMinutes') {
   return Math.round(minutes / sampleSize * snapshot.pullRequests.merged / 60 / 5) * 5
 }
 
-// Money total for one week, at API list price. I pay flat plans.
-const weekUsd = Math.round(snapshot.payback.estimatedUsd)
+// Money total for the 17 to 24 Nov Payback window, at API list price. I pay flat plans.
+const windowUsd = Math.round(snapshot.payback.estimatedUsd)
 
 const terms = [
-  { owner: 'factory', word: 'Money', value: gateShare, unit: '%', detail: `of factory quota checks work, so I read less. About US$${weekUsd.toLocaleString('en')} a week at list price; I pay flat plans` },
+  { owner: 'factory', word: 'Money', value: gateShare, unit: '%', detail: `of list-price spend checks work, so I read less. US$${windowUsd.toLocaleString('en')} at list price, 17 to 24 Nov; I pay flat plans` },
   { owner: 'human', word: 'Speed', value: null, unit: '', detail: '' },
   { owner: 'human', word: 'Attention', value: `${prepHours('minMinutes')}–${prepHours('maxMinutes')}`, unit: 'h', detail: `of PR prep I didn't do, across ${snapshot.pullRequests.merged} merges` },
 ] as const
@@ -46,13 +46,13 @@ defineSlide({
 The payoff. Read it as an equation, left to right. Money and speed go in; attention comes out.
 
 Say
-Here's my whole ledger. I spend money: about a thousand dollars a week at list price, and most of my quota goes on checking work, so I read less of it. I spend speed: every gate slows a fix down. The factory merges its own in minutes. When I merge, it waits about eight hours. After Repair rounds, about a day. And I get attention back: somewhere between eighty-five and a hundred and eighty hours of PR prep I didn't do. That's the ledger. So should you build one?
+Here's my whole ledger. I spend money: about a thousand dollars a week at list price, and most of that spend goes on checking work, so I read less of it. I spend speed: every gate slows a fix down. The factory merges its own in minutes. A one-commit PR I merge waits about eight hours. After Repair or rework, about a day. And I get attention back: somewhere between eighty-five and a hundred and eighty hours of PR prep I didn't do. That's the ledger. So should you build one?
 
 If asked
-Money is the 17 to 24 November Payback window, share of quota at API list price; I pay flat plans. Speed is public factory PRs, 15 August to 23 November, median open to merge. More Repair rounds also means bigger changes, so the last step is not all Review's cost. The weekly median shows no clear trend over time, so do not say it got slower over the months. Attention is the estimate from the thirty-PR sample on the time slide.
+Money is the 17 to 24 November Payback window, as a share of list-price spend. API list price; I pay flat plans. Speed is public factory PRs, 15 August to 23 November, median open to merge. The middle row is the 218 one-commit PRs I merged (7.9 hours). All 303 PRs I merged have a median of 11.7 hours. The last row is the 85 I merged after two or more commits (25 hours). More Repair rounds also means bigger changes, so the last step is not all Review's cost. The weekly median shows no clear trend over time, so do not say it got slower over the months. Attention is the estimate from the thirty-PR sample on the time slide.
 
 Sources
-data/factory/agent-2026-11-24.json, data/factory/speed-2026-11-23.json, data/factory/sydney-time-sample.json. EVIDENCE.md E21.`,
+data/factory/agent-2026-11-24.json, data/factory/speed-2026-11-23.json, data/factory/sydney-time-sample.json. EVIDENCE.md E21 and E22.`,
 })
 </script>
 
@@ -82,7 +82,7 @@ data/factory/agent-2026-11-24.json, data/factory/speed-2026-11-23.json, data/fac
     </template>
   </div>
   <p class="deck-source deck-rise" :style="{ '--i': 4 }">
-    Money: share of quota, 17 to 24 Nov · Speed: public factory PRs, open to merge, 15 Aug to 23 Nov · Attention: estimate from 30 sampled PRs
+    Money: share of list-price spend, 17 to 24 Nov · Speed: public factory PRs, open to merge, 15 Aug to 23 Nov · Attention: estimate from 30 sampled PRs
   </p>
 </template>
 

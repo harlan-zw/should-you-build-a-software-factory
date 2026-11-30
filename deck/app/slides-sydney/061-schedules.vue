@@ -20,10 +20,10 @@ Say
 I built this for the issue queue. Most of what merged never started as a GitHub issue. Three hundred and sixty-seven of the five hundred and thirty-one merges started from a scheduled check. The daily check-in runs at eight forty Sydney time and reads site health and Sentry errors. Propose means a finding can become work in GitHub. CI review filed the Unlighthouse issue you saw earlier. The cheap jobs found most of the work. The expensive gate did not.
 
 If asked
-GitHub issues gave 105 merges: 52 I filed, 46 from other people, and 7 the agent filed. 59 more repaired a broken main branch before other work. Sentry ran as its own routine before it moved into the daily check-in. From 15 August to 23 November, routines ran 1,606 times and proposed 540 candidate issues. Report mode records findings without opening work. The controller supports Codex and OpenCode. Leaving it for months is a design goal.
+GitHub issues gave 105 merges: 52 I filed, 46 from other people, and 7 the agent filed. 59 more repaired a broken main branch before other work. Sentry ran as its own routine before it moved into the daily check-in. From 15 August to 23 November, routines ran 1,604 times and proposed 540 candidate issues. Report mode records findings without opening work. The controller supports Codex and OpenCode. Leaving it for months is a design goal.
 
 Sources
-data/factory/agent-2026-11-24.json and EVIDENCE.md. Journal candidates matched to merged PRs.
+data/factory/agent-2026-11-24.json and EVIDENCE.md E22. Journal candidates matched to merged PRs.
 https://github.com/harlan-zw/harlan-agent-kit/blob/main/.github/routines.yml
 https://github.com/harlan-zw/unlighthouse/issues/456`,
 })

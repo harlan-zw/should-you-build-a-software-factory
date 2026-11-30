@@ -26,7 +26,7 @@ I limit retries and hand the issue back. An interrupted job is different. When a
 More runs also meant a bigger CI bill.
 
 Source
-Nuxt SEO Utils #138 and Harlan Agent Kit #145, #151, and #183.`,
+Nuxt SEO Utils #138 and Harlan Agent Kit #145, #151, and #183. EVIDENCE.md E24.`,
 })
 </script>
 

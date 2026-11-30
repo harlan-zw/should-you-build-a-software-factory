@@ -10,7 +10,7 @@ const review = share(byRole.get('adversarial_review')!.estimatedUsd)
 const repair = share(byRole.get('review_fix')!.estimatedUsd)
 const live = share(payback.routinesEstimatedUsd)
 const issue = share(byRole.get('issue_work')!.estimatedUsd)
-// Conflict resolution, baseline repair and triage. Spent, not held back.
+// My Live fixes row is all routine spend. My Don't spend row is conflicts, baseline repair and triage: spent, not held back.
 const actual = { review, repair, live, issue, hold: 100 - review - repair - live - issue }
 
 defineSlide({
@@ -24,7 +24,7 @@ Say
 Here's how you split it. And here's me: three quarters on Review alone. People who already run a factory put [read the number] on the gate. I put almost nine in ten dollars there. Here's the evidence against me.
 
 If asked
-My "keep it" row is conflict resolution, baseline repair and triage. That money was spent, not held back. My split is the 17 to 24 November Payback window.
+My "Live fixes" row is all routine spend: check-ins, Sentry and CI review, plus dependency updates and other checks. My "Don't spend" row is conflict resolution, baseline repair and triage. That money was spent, not held back. My split is the 17 to 24 November Payback window, as a share of list-price spend. API list price; I pay flat plans.
 
 If the console is down
 Show my bars only. Say: "Most people I ask guess under half."
@@ -41,7 +41,7 @@ data/factory/agent-2026-11-24.json. Room responses from this session only.`,
   <div class="grid gap-[var(--deck-s-4)]">
     <RoomBudgetBars :actual by-factory open="closed" class="deck-rise" />
     <p class="deck-source deck-rise" :style="{ '--i': 2 }">
-      Me: share of factory quota, 17 to 24 Nov 2026 · my last row is conflicts, baseline repair and triage
+      Me: share of list-price spend, 17 to 24 Nov 2026 · my Live fixes row is all routines, including dependency updates and other checks · my Don't spend row is conflicts, baseline repair and triage
     </p>
   </div>
 </template>

@@ -29,7 +29,7 @@ I still review most PRs. When I have more than I can read, I cap new work.
 That folded follow-ups section is doing a lot of work. On your phone: would you block this one, or fold it?
 
 If asked
-A clean merge from the base branch keeps the earlier Review. When Review finds a blocking issue, a separate Repair agent fixes it and a fresh Review checks the repaired commit. Fixed findings show struck through. This comment format shipped on 24 November 2026, and the factory rewrote its open comments to match.
+A clean merge from the base branch keeps the earlier Review. When Review finds a blocking issue, a separate Repair agent fixes it and a fresh Review checks the repaired commit. Fixed findings show struck through. This comment format shipped on 24 November 2026, and the factory rewrote its open comments to match. The factory merges auto-merge-labelled, low-judgement PRs itself: 44 public PRs. A person merges everything else.
 
 Sources
 https://github.com/unjs/unhead/pull/1104, captured 24 November 2026.

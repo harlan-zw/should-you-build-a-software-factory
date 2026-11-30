@@ -26,10 +26,13 @@ defineSlide({
 Point down the inputs, then across to Hogwild and the merge-ready PR.
 
 Say
-GitHub issues and PRs are one input. The rest come from scheduled checks: site health, Sentry errors, failing CI, and dependency updates. A home server runs the factory and CI. Codex, Claude Code, and GLM handle the work. I decide what ships. That's what I bought. Here's how it runs.
+GitHub issues and PRs are one input. The rest come from scheduled checks: site health, Sentry errors, failing CI, and dependency updates. A home server runs the factory and CI. Codex and GLM handle the factory's work, and I drive Claude Code myself. I decide what ships. That's what I bought. Here's how it runs.
+
+If asked
+The controller supports Codex and OpenCode, and OpenCode reaches GLM. Claude Code is not a factory provider. I use it directly, in terminals opened from the same dashboard.
 
 Sources
-EVIDENCE.md E14–E16. Routine names from the Harlan GitHub Agent configuration.`,
+EVIDENCE.md E15 and E16. Routine names from the Harlan GitHub Agent configuration.`,
 })
 </script>
 

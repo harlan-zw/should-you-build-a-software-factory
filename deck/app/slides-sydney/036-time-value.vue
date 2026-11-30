@@ -40,7 +40,7 @@ defineSlide({
 Point to the three kinds of work, then the hours at the bottom.
 
 Say
-I sampled thirty merged PRs, from dependency refreshes to a prerender fix across two runtimes. I estimated the time for each kind of work, then applied that mix across all the merges. That’s roughly eighty-five to a hundred and eighty hours of PR prep. That's the attention I bought. Here's what it cost.
+I sampled thirty merged PRs, from dependency refreshes to a duplicate robots tag fix across runtimes. I estimated the time for each kind of work, then applied that mix across all the merges. That’s roughly eighty-five to a hundred and eighty hours of PR prep. That's the attention I bought. Here's what it cost.
 
 If asked
 I drew the sample evenly through the first 509 merges, up to 19 November. I estimated time to find the change, make it, check it and open the PR. The estimate assumes the same mix holds for all 531 merges and that I would prepare each one by hand. I left out CI wait, human review, the merge decision and work after opening. Of the 531 merged PRs, the factory also published Review fixes on 92 and resolved conflicts on 30. A$100 per hour is an illustrative rate.

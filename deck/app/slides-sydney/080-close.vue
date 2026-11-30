@@ -13,7 +13,7 @@ defineSlide({
 Face the audience. Pause with the resources on screen so people can photograph them.
 
 Say
-Three budgets. I spent money and speed to buy attention. Almost nine in ten dollars went on the gate. My merges wait about eight hours. I got back eighty-five to a hundred and eighty hours.
+Three budgets. I spent money and speed to buy attention. Almost nine in ten dollars went on the gate. A one-commit PR I merge waits about eight hours. I got back eighty-five to a hundred and eighty hours.
 
 Don't copy my factory. Find where your attention goes. Use the tools for the generic jobs, and build only what's shaped like you.
 

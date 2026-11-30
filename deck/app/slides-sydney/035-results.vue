@@ -28,7 +28,7 @@ const dateTicks = ['2026-08-15', '2026-10-01', '2026-11-01', last.date].map(date
 const daily = [
   { label: 'Fixes pushed after Review', total: snapshot.stats.fixCommits, values: days.map(day => day.fixCommits) },
   { label: 'Conflicts resolved', total: snapshot.stats.conflictResolutions, values: days.map(day => day.conflictResolutions) },
-  { label: 'Review findings', total: snapshot.stats.reviewFindings, values: days.map(day => day.reviewFindings) },
+  { label: 'Blocking findings, per Review run', total: snapshot.stats.reviewFindings, values: days.map(day => day.reviewFindings) },
 ]
 /** Each small chart fills the same height: its own peak sets its own scale. */
 const dailyRows = 16
@@ -45,10 +45,10 @@ Say
 My factory records confirmed five hundred and thirty-one merges. The factory pushed over a thousand fixes after Review and resolved nearly four hundred conflicts. What work did that take off my plate?
 
 If asked
-Everything on this slide reads one snapshot: 15 August to 23 November 2026, UTC, read from the Journal and Stats on 24 November. 571 of the 609 openings had a matched PR number. Stats counts 760 PRs changed, 7,649 Review runs, and 2,759 findings. One PR can need several fixes. Each small chart shows daily counts on its own scale. Fixes and findings peak on 23 September. Conflict resolutions peak on 9 September.
+Everything on this slide reads one snapshot: 15 August to 23 November 2026, UTC, read from the Journal and Stats on 24 November. 571 of the 609 openings had a matched PR number. Stats counts 760 PRs changed, 7,649 Review runs, and 2,759 blocking findings. That findings count adds up each Review run, so a finding that survives a re-Review counts again. The 10,249 on the "94% of findings" slide counts every scored finding once per PR, from 29 September. One PR can need several fixes. Each small chart shows daily counts on its own scale. Fixes and findings peak on 23 September. Conflict resolutions peak on 9 September.
 
 Sources
-data/factory/agent-2026-11-24.json. Harlan GitHub Agent Journal and Stats.`,
+data/factory/agent-2026-11-24.json and EVIDENCE.md E22. Harlan GitHub Agent Journal and Stats.`,
 })
 </script>
 

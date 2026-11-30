@@ -22,7 +22,7 @@ The left test looks for a function name in the source. It would pass even if the
 So what did all of that ship?
 
 Sources
-Saved examples in no-test-file-reads.md and EVIDENCE.md E17.
+Saved examples in data/trees/talk-evidence/eslint/no-test-file-reads.md and EVIDENCE.md E17.
 https://github.com/harlan-zw/harlan-agent-kit/tree/main/harlan-agent-kit/skills/unit-tests`,
 })
 </script>

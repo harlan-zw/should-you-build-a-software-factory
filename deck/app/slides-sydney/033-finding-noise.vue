@@ -48,10 +48,10 @@ Say
 Review checked over three thousand PRs and raised over ten thousand findings. That's more than I can read. So every finding gets an impact score, and one line decides. I drew that line at eighty. Above it blocks the merge and goes to Repair. Everything else folds into follow-ups. Ninety-four percent of findings never block a merge. Only one PR in ten had something that did. Filtering Review noise helps, as long as the tests themselves prove something.
 
 If asked
-Scores pile up from 75 to 79, just under the line. 1,891 of the 3,148 PRs had at least one finding, and 327 had one above 80. Follow-ups can still be real fixes that wait. I sent 31 of them to Repair anyway. Impact scoring started on 29 September, so earlier findings are left out. Each finding counts once per PR, at its latest score.
+Scores pile up from 75 to 79, just under the line. 1,891 of the 3,148 PRs had at least one finding, and 327 had one above 80. Follow-ups can still be real fixes that wait. I sent 31 of them to Repair anyway. Impact scoring started on 29 September, so earlier findings are left out. Each finding counts once per PR, at its latest score. Review checks PRs from every author, not only the factory's. The 2,759 on the "531 confirmed merges" slide is a different count: blocking findings, counted again on each Review run, since 15 August.
 
 Sources
-data/factory/agent-2026-11-24.json. Harlan GitHub Agent Review runs. The 80 line comes from the Review contract in Harlan Agent Kit.`,
+data/factory/agent-2026-11-24.json and EVIDENCE.md E22. Harlan GitHub Agent Review runs. The 80 line comes from the Review contract in Harlan Agent Kit.`,
 })
 </script>
 
@@ -84,10 +84,10 @@ data/factory/agent-2026-11-24.json. Harlan GitHub Agent Review runs. The 80 line
     </figure>
     <div class="stats deck-rise" :style="{ '--i': 3 }">
       <div class="figures">
-        <DeckStat size="sm" label="PRs reviewed" :value="number.format(findingScores.pullRequestsReviewed)" />
-        <DeckStat size="sm" label="Distinct findings" :value="number.format(findingScores.distinct)" />
+        <DeckStat size="sm" label="PRs reviewed, all authors" :value="number.format(findingScores.pullRequestsReviewed)" />
+        <DeckStat size="sm" label="Distinct findings, scored" :value="number.format(findingScores.distinct)" />
         <DeckStat size="sm" label="Blocked PRs" :value="blockedShare" unit="%" />
-        <DeckStat size="sm" label="Sent to Repair" :value="findingScores.followUpsChosenForRepair" class="chosen" />
+        <DeckStat size="sm" label="Follow-ups I sent to Repair" :value="findingScores.followUpsChosenForRepair" class="chosen" />
       </div>
       <div class="rule">
         <DeckOwnerMark owner="human" :size="32" />
@@ -207,11 +207,14 @@ data/factory/agent-2026-11-24.json. Harlan GitHub Agent Review runs. The 80 line
 .figures {
   display: grid;
   grid-template-columns: repeat(4, max-content);
+  align-items: end;
   gap: var(--deck-s-6);
 }
 
+/* Labels name their scope, so they wrap to two balanced lines and the figures share one baseline. */
 .figures :deep(.deck-eyebrow) {
-  white-space: nowrap;
+  max-width: 12em;
+  text-wrap: balance;
 }
 
 /* A person chose these 31, so the figure is amber. */

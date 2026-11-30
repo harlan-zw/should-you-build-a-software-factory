@@ -41,19 +41,21 @@ defineSlide({
 Point to the 88% gate row across the top, then the shorter 7% live row and the amber Test live step below.
 
 Say
-Eighty-eight percent of my factory quota goes to gating PRs before merge: Review and Repair. Every commit waits, ninety-four percent of findings never block, and it is easy to get sidetracked by noise.
+Eighty-eight percent of my spend at list price goes to gating PRs before merge: Review and Repair. Every commit waits, ninety-four percent of findings never block, and it is easy to get sidetracked by noise.
 
-Meanwhile, my scheduled monitors and issue work take seven percent of quota. Since August, the live monitors alone merged three hundred and seven fixes from site health, Sentry, and CI.
+Meanwhile, my scheduled routines and issue work take seven percent of that spend.
+
+Now a longer count. Since August, check-ins, Sentry and CI review merged three hundred and seven fixes.
 
 So I'd allocate by risk. Where a rollback is expensive, gate before merge: a library release breaks other people's builds, and a ledger bug is a regulator letter. Where a rollback is cheap, like my sites, ship, test it live, and let the factory patch real bugs.
 
 So here's my whole ledger.
 
 If asked
-The 88% and 7% are one week. The 307 live fixes are three months, 15 August to 23 November. Don't put them in one sentence. Quota share comes from the 17 to 24 November UTC Payback window (US$1,044.69 API list equivalent across 1,940 turns with usage; subscription billing is separate). Review (US$793.19) plus Repair (US$127.73) is 88%. Routines (US$52.27) plus issue work (US$16.87) is 7%. Conflict resolution, baseline repair, and triage make up the remaining 5%. Live fixes count merged PRs from daily check-ins (163), CI review (103), and Sentry (41) from 15 August to 23 November.
+The 88% and 7% are 17 to 24 November. The 94% is 29 September to 23 November. The 307 fixes are three months, 15 August to 23 November. Don't put them in one sentence. The spend share comes from the 17 to 24 November UTC Payback window (US$1,044.69 API list equivalent across 1,940 turns with usage; API list price; I pay flat plans). Review (US$793.19) plus Repair (US$127.73) is 88%. Routines (US$52.27) plus issue work (US$16.87) is 7%. Conflict resolution, baseline repair, and triage make up the remaining 5%. The 307 count merged PRs from daily check-ins (163), CI review (103), and Sentry (41) from 15 August to 23 November. CI review fixes failing and flaky checks, not production bugs.
 
 Sources
-data/factory/agent-2026-11-24.json and EVIDENCE.md. Harlan GitHub Agent Payback and Journal.`,
+data/factory/agent-2026-11-24.json and EVIDENCE.md E22. Harlan GitHub Agent Payback and Journal.`,
 })
 </script>
 
@@ -63,9 +65,9 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md. Harlan GitHub Agent Payback 
   </DeckHeading>
   <div class="grid gap-[var(--deck-s-6)]">
     <div class="lanes">
-      <section class="lane deck-rise" :aria-label="`Gate every PR: ${gateShare}% of factory quota`">
+      <section class="lane deck-rise" :aria-label="`Gate every PR: ${gateShare}% of list-price spend`">
         <DeckStat size="lg" :value="gateShare" unit="%">
-          of factory quota
+          of list-price spend
         </DeckStat>
         <div class="lane-body">
           <ol class="chain">
@@ -80,16 +82,16 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md. Harlan GitHub Agent Payback 
               </li>
             </template>
           </ol>
-          <DeckCellBar :value="gateShare" :max="100" :cells="25" owner="factory" :label="`${gateShare}% of factory quota`" />
+          <DeckCellBar :value="gateShare" :max="100" :cells="25" owner="factory" :label="`${gateShare}% of list-price spend`" />
           <p class="deck-label">
-            {{ quietFindings }}% non-blocking findings · slower merges
+            {{ quietFindings }}% non-blocking findings, 29 Sep to 23 Nov · slower merges
           </p>
         </div>
       </section>
 
-      <section class="lane deck-rise" :style="{ '--i': 3 }" :aria-label="`Ship and recover live: ${recoverShare}% of factory quota`">
+      <section class="lane deck-rise" :style="{ '--i': 3 }" :aria-label="`Ship and recover live: ${recoverShare}% of list-price spend`">
         <DeckStat size="lg" :value="recoverShare" unit="%">
-          of factory quota
+          of list-price spend
         </DeckStat>
         <div class="lane-body">
           <ol class="chain">
@@ -104,16 +106,16 @@ data/factory/agent-2026-11-24.json and EVIDENCE.md. Harlan GitHub Agent Payback 
               </li>
             </template>
           </ol>
-          <DeckCellBar :value="recoverShare" :max="100" :cells="25" owner="factory" :label="`${recoverShare}% of factory quota`" />
+          <DeckCellBar :value="recoverShare" :max="100" :cells="25" owner="factory" :label="`${recoverShare}% of list-price spend`" />
           <p class="deck-label">
-            Human eyes on production · {{ liveFixes }} live fixes merged
+            Human eyes on production · {{ liveFixes }} fixes from check-ins, Sentry and CI review since 15 Aug
           </p>
         </div>
       </section>
     </div>
 
     <p class="deck-source deck-rise" :style="{ '--i': 6 }">
-      Payback quota share, 17 to 24 Nov 2026 · {{ liveFixes }} merged fixes from daily check-ins, Sentry and CI
+      Payback list-price spend, 17 to 24 Nov 2026 · findings 29 Sep to 23 Nov · {{ liveFixes }} merged fixes 15 Aug to 23 Nov
     </p>
   </div>
 </template>
