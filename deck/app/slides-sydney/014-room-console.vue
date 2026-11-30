@@ -14,13 +14,13 @@ defineSlide({
   chapter: 'The question',
   notes: `1:00 → 1:40
 
-Point to the QR. Say the address. Leave time to scan. The bars fill in live.
+Point to the QR. Say the address. Leave time to scan. The count under the QR fills in live.
 
 Say
 Before I show you where my money went, where would you put yours? Scan this, tap your role, and split a thousand dollars across the jobs a factory can do. No sign-in, no free text. I'll show you how the room split it next to mine.
 
-At the bars
-Read the response count. Don't comment on the split yet. That's the payoff later.
+At the count
+Read the number of phones. Don't mention the split yet. That's the payoff later.
 
 If asked
 Votes stay in memory on this laptop's server. Nothing is public. One answer per phone; a second answer replaces the first.
@@ -37,14 +37,13 @@ Say: "I'll just show you mine." Skip the room overlay on the reveal slide.`,
   <div class="room">
     <RoomQr open="budget" :size="300" class="deck-rise" />
     <DeckSteps :steps />
-    <RoomBudgetBars class="deck-rise w-[620px]" :dots="false" :style="{ '--i': 4 }" />
   </div>
 </template>
 
 <style scoped>
 .room {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: var(--deck-s-7);
 }
