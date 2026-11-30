@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { navigateTo } from 'nuxt/app'
+import { navigateTo, useRoute } from 'nuxt/app'
 
-await navigateTo('/1', { replace: true })
+// Keep the query, so `/?roomKey=...` reaches the stage.
+await navigateTo({ path: '/1', query: useRoute().query }, { replace: true })
 </script>
 
 <template>

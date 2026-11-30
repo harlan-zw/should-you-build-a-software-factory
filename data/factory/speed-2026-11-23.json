@@ -1,0 +1,51 @@
+{
+  "window": {
+    "from": "2026-08-15",
+    "to": "2026-11-23"
+  },
+  "scope": "Public repositories only. Factory-authored merged PRs from GitHub search, release PRs excluded. Open to merge, wall clock.",
+  "groups": {
+    "all": {
+      "label": "All factory PRs (no releases)",
+      "count": 350,
+      "p50Minutes": 463,
+      "p90Minutes": 13490
+    },
+    "oneCommit": {
+      "label": "One commit: no Repair round",
+      "count": 252,
+      "p50Minutes": 334,
+      "p90Minutes": 10501
+    },
+    "repaired": {
+      "label": "2+ commits: Repair or rework",
+      "count": 98,
+      "p50Minutes": 1267,
+      "p90Minutes": 22115
+    },
+    "autoMerged": {
+      "label": "Merged by the factory",
+      "count": 44,
+      "p50Minutes": 7,
+      "p90Minutes": 136
+    },
+    "humanMerged": {
+      "label": "Merged by me",
+      "count": 303,
+      "p50Minutes": 699,
+      "p90Minutes": 15890
+    },
+    "humanOne": {
+      "label": "Merged by me, one commit",
+      "count": 218,
+      "p50Minutes": 475,
+      "p90Minutes": 13490
+    },
+    "humanRepaired": {
+      "label": "Merged by me, 2+ commits",
+      "count": 85,
+      "p50Minutes": 1502,
+      "p90Minutes": 25123
+    }
+  }
+}

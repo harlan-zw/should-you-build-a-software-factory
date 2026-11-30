@@ -28,3 +28,12 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - Routine runs count runs scheduled from 15 August to 23 November. Sentry ran as its own routine before the daily check-in took it over.
 - Claude Code `/ship` and scheduled task behaviour on slide 25 comes from the Claude Code docs, read on 24 November. [/ship and /steward](https://code.claude.com/docs/en/ship-command) · [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks)
 - `findingScores` counts Review findings from runs completed 29 September to 23 November. Impact scoring started on 29 September. Each finding counts once per PR, by fingerprint or summary, at its latest score. Findings above 80 block a merge under the Review contract. Review checked 3,148 PRs, not only factory PRs: 1,891 had a finding, and 327 had one above 80. Harlan chose 31 follow-ups for Repair.
+
+## E21. Time from PR open to merge
+
+- `data/factory/speed-2026-11-23.json` holds open-to-merge times for factory-authored PRs merged from 15 August to 23 November 2026.
+- Source: GitHub search for merged PRs by `app/harlan-github-agent`, read on 1 December 2026, plus each PR's commit count and merger. Public repositories only: 370 PRs, 350 after release PRs are excluded. The Journal counts 531 merges, so private repositories are missing.
+- The factory merged 44 PRs itself: median 7 minutes, p90 2.3 hours. These carry the auto-merge label, which only low-judgement changes get, so they are smaller on average.
+- I merged 303: median 11.7 hours, p90 11 days.
+- One-commit PRs: median 5.6 hours. PRs with two or more commits: median 21.1 hours. Extra commits are a proxy for Repair rounds and conflict rework. Larger changes need more rounds, so this does not isolate the cost of Review.
+- Times are wall clock, including nights and weekends.
