@@ -40,6 +40,10 @@
   "payback": {
     "firstTurnAt": "2026-11-17T08:33:37.147Z",
     "ratesCheckedOn": "2026-11-17",
+    "outcomesReadOn": "2026-11-28",
+    "illustrativeMonthlyPlanUsd": 250,
+    "windowDays": 8,
+    "hourlyValueUsd": 150,
     "agentTurns": 2448,
     "inputTokens": 5446013878,
     "cachedInputTokens": 5247990272,
@@ -57,6 +61,13 @@
       "agentTurns": 1705,
       "estimatedUsd": 793.19
     },
+    "routinesEstimatedUsd": 52.27,
+    "roles": [
+      { "role": "issue_work", "label": "Bug fix PR", "unit": "merged PR", "agentTurns": 31, "useful": 23, "estimatedUsd": 16.87, "costPerUsefulUsd": 0.73, "breakEvenMinutes": 0.29 },
+      { "role": "review_fix", "label": "PR fix after Review", "unit": "useful fix", "agentTurns": 346, "useful": 150, "estimatedUsd": 127.73, "costPerUsefulUsd": 0.85, "breakEvenMinutes": 0.34 },
+      { "role": "conflict_resolution", "label": "Conflict resolution", "unit": "useful fix", "agentTurns": 179, "useful": 38, "estimatedUsd": 37.24, "costPerUsefulUsd": 0.98, "breakEvenMinutes": 0.39 },
+      { "role": "adversarial_review", "label": "Review", "unit": "caught bug", "agentTurns": 1705, "useful": null, "estimatedUsd": 793.19, "costPerUsefulUsd": null, "breakEvenMinutes": null }
+    ],
     "turnsWithUsage": 1940
   },
   "work": {

@@ -11,9 +11,9 @@ const marks = [
 
 defineSlide({
   title: 'What I see before I merge',
-  chapter: 'How I run it',
+  chapter: 'How it works',
   loop: 'review',
-  notes: `6:10 → 7:20
+  notes: `4:50 → 6:00
 
 Walk the four marks top to bottom. Finish on “a person merges”.
 
@@ -22,7 +22,7 @@ Every PR gets one Review comment, and it opens with a status line. Ready, ninety
 
 I still review most PRs. When I have more than I can read, I cap new work.
 
-The tests also have to prove something.
+That folded follow-ups section is doing a lot of work.
 
 If asked
 A clean merge from the base branch keeps the earlier Review. When Review finds a blocking issue, a separate Repair agent fixes it and a fresh Review checks the repaired commit. Fixed findings show struck through. This comment format shipped on 24 November 2026, and the factory rewrote its open comments to match.

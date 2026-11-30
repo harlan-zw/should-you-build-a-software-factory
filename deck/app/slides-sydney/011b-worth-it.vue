@@ -7,7 +7,7 @@ const merges = snapshot.days.map(day => day.merged)
 defineSlide({
   title: 'Was it worth it?',
   layout: 'hero',
-  chapter: 'Was it worth it?',
+  chapter: 'How it works',
   notes: `2:40 → 2:50
 
 Pause before showing the results.

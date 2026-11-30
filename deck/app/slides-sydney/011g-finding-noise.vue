@@ -29,14 +29,14 @@ const ticks = [0, 20, 40, 60, 80, 100].map(score => ({ score, x: plot.left + sco
 
 defineSlide({
   title: '94% of findings never block a merge',
-  chapter: 'How I run it',
+  chapter: 'How it works',
   loop: 'review',
-  notes: `7:20 → 8:05
+  notes: `6:00 → 6:45
 
 Point to the grey mass, then the line at 80.
 
 Say
-Review checked over three thousand PRs and raised over ten thousand findings. That's more than I can read. So every finding gets an impact score, and one line decides. Above eighty blocks the merge and goes to Repair. Everything else folds into follow-ups. Ninety-four percent of findings never block a merge. Only one PR in ten had something that did.
+Review checked over three thousand PRs and raised over ten thousand findings. That's more than I can read. So every finding gets an impact score, and one line decides. Above eighty blocks the merge and goes to Repair. Everything else folds into follow-ups. Ninety-four percent of findings never block a merge. Only one PR in ten had something that did. Filtering Review noise helps, as long as the tests themselves prove something.
 
 If asked
 Scores pile up from 75 to 79, just under the line. 1,891 of the 3,148 PRs had at least one finding, and 327 had one above 80. Follow-ups can still be real fixes that wait. I sent 31 of them to Repair anyway. Impact scoring started on 29 September, so earlier findings are left out. Each finding counts once per PR, at its latest score.
