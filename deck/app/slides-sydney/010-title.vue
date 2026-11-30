@@ -7,7 +7,7 @@ defineSlide({
   layout: 'hero',
   notes: `0:00 → 0:20
 
-Ask the title question. Pause. Go straight to the next slide for the hook.
+Ask the title question. Pause. Go straight to the next slide for the thesis.
 
 Say
 Should you build a software factory? I built one. It turned out to be a question about money.`,
@@ -15,7 +15,7 @@ Should you build a software factory? I built one. It turned out to be a question
 </script>
 
 <template>
-  <DeckRidge :series="series" sun="dusk" :ridges="4" :columns="96" :height="900" fill />
+  <DeckSkyline class="absolute inset-0" :series="series" />
   <div class="lockup">
     <DeckHeading size="xl">
       Should You Build a<br>Software Factory?
@@ -33,6 +33,7 @@ Should you build a software factory? I built one. It turned out to be a question
 <style scoped>
 .lockup {
   position: relative;
+  z-index: 1;
   display: grid;
   justify-items: start;
   margin-bottom: var(--deck-s-8);

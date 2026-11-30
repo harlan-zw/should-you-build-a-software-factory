@@ -41,7 +41,7 @@ Text classes: `.deck-eyebrow` (mono account line), `.deck-fig` (display numerals
 
 Each appears once, on the slide that earns it.
 
-- **Ridge** (title slide): the terrain with one amber cell on the summit.
+- **Skyline** (title slide): the title terrain as full-width stacks of cells, thinning to ░ at each tip like smoke, with one amber cell on the front summit.
 - **Rail** (pipeline slide): one work item steps along a cell rail, laps Review and Repair, stops at the amber gate.
 - **Cell histogram** (merges over time): columns of cells, remainder density on top, one amber line where a person decided.
 - **Room as pixels** (room console, reveal): one dot per phone.
