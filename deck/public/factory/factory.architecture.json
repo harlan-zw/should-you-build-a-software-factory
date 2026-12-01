@@ -355,8 +355,8 @@
         },
         {
           "path": "packages/harlan-github-agent/src/auto-merge-controller.ts",
-          "line": 97,
-          "end_line": 131
+          "line": 138,
+          "end_line": 175
         }
       ]
     },
