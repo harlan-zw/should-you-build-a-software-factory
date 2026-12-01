@@ -1,6 +1,6 @@
 /**
  * Monthly work in and work out for the repositories I maintain, from GitHub GraphQL search with the local `gh` login.
- * Work in: issues and PRs opened by other people. My own and the factory's issues (routines file many) do not count. Work out: PRs merged, and how long resolved PRs stayed open.
+ * Work in: issues and PRs opened by other people. PRs created: every PR opened, by anyone but automation bots. My own and the factory's issues (routines file many) do not count. Work out: PRs merged, and how long resolved PRs stayed open.
  * Automation bots (Renovate, Dependabot, github-actions) are left out everywhere, so dependency churn does not count.
  *
  *   node --experimental-strip-types scripts/refresh-pr-flow.ts --base data/github/issue-intake-2026-11.json \
@@ -29,6 +29,8 @@ export interface MonthFlow {
   month: string
   issuesOpened: number
   outsidePrsOpened: number
+  /** Every PR opened this month, by me, the factory or other people. */
+  prsOpened: number
   merged: { mine: number, factory: number, outside: number }
   closedUnmerged: number
   /** Hours from open to merge or close, for PRs resolved this month. */
@@ -132,9 +134,12 @@ async function main() {
   for (const { month, range } of monthsBetween(from, to)) {
     const issueQueries = queries(repos, `is:issue ${outside} created:${range}`)
     const prQueries = queries(repos, `is:pr ${outside} created:${range}`)
-    const counts = await graphqlSearchCounts([...issueQueries, ...prQueries])
-    const issuesOpened = counts.slice(0, issueQueries.length).reduce((sum, count) => sum + count, 0)
-    const outsidePrsOpened = counts.slice(issueQueries.length).reduce((sum, count) => sum + count, 0)
+    const allPrQueries = queries(repos, `is:pr ${notAutomation} created:${range}`)
+    const counts = await graphqlSearchCounts([...issueQueries, ...prQueries, ...allPrQueries])
+    const sum = (from: number, to: number) => counts.slice(from, to).reduce((total, count) => total + count, 0)
+    const issuesOpened = sum(0, issueQueries.length)
+    const outsidePrsOpened = sum(issueQueries.length, issueQueries.length + prQueries.length)
+    const prsOpened = sum(issueQueries.length + prQueries.length, counts.length)
 
     const closed = (await Promise.all(queries(repos, `is:pr is:closed closed:${range} ${notAutomation}`).map(closedPrs))).flat()
     const merged = { mine: 0, factory: 0, outside: 0 }
@@ -154,7 +159,7 @@ async function main() {
       else
         closedUnmerged++
     }
-    const row = { month, issuesOpened, outsidePrsOpened, merged, closedUnmerged, resolveHours: { all: stats(all), outside: stats(fromOutside) } }
+    const row = { month, issuesOpened, outsidePrsOpened, prsOpened, merged, closedUnmerged, resolveHours: { all: stats(all), outside: stats(fromOutside) } }
     console.error(JSON.stringify(row))
     flow.push(row)
   }

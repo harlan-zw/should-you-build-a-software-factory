@@ -64,7 +64,7 @@ defineSlide({
 This is the name introduction. Read the two roles like a CV, deadpan. Click for the money, and let the empty API bar land.
 
 Say
-I'm Harlan Wilton. Open-source developer: no money. Unhead alone drew almost thirty million npm downloads in a month. Struggling SaaS founder: less money. All of these send work back to my GitHub queue.
+I'm Harlan Wilton. Open-source developer: no money. Unhead alone drew almost thirty million npm downloads in a month. SaaS founder: less money. All of these send work back to my GitHub queue.
 [click] My Claude, ChatGPT and Antigravity plans come to about six hundred dollars a month. My budget for API prices is this. Flat plans only.
 
 If asked
@@ -129,7 +129,7 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
       </section>
       <section class="deck-rise" :style="{ '--i': 2 }">
         <header class="role-row">
-          <span class="role">Struggling SaaS founder</span>
+          <span class="role">SaaS founder</span>
           <span class="pay">less money</span>
         </header>
         <ul class="sites" aria-label="Sites I run">

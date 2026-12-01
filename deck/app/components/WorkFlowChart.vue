@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { Era, FlowMonth } from '#shared/work-flow'
-import { eras as allEras, eraAverage, flowMonths, merged, resolveHours, workIn } from '#shared/work-flow'
+import { eras as allEras, eraAverage, flowMonths, issues, leadTimeHours, prsCreated } from '#shared/work-flow'
 
 /**
- * Work in against work out, by month, for the repositories I maintain (EVIDENCE.md, pr-flow).
+ * Issues, PRs created and PR lead time, by month, for the repositories I maintain (EVIDENCE.md, pr-flow).
  * `until` is the last month shown. The talk reveals one era at a time, so each row scales to
  * the months on screen: every new era dwarfs the one before it.
  */
@@ -49,9 +49,9 @@ const count = new Intl.NumberFormat('en-AU', { maximumFractionDigits: 0 })
 const hours = new Intl.NumberFormat('en-AU', { maximumFractionDigits: 1 })
 
 const rows = [
-  { label: 'Work in: issues and PRs from other people, a month', value: workIn, kind: 'bars' as const, tone: () => 'neutral', format: (value: number) => count.format(value) },
-  { label: 'PRs merged a month', value: merged, kind: 'bars' as const, tone: (month: Month) => month.month >= factoryMonth ? 'factory' : 'human', format: (value: number) => count.format(value) },
-  { label: 'Median hours from open to merged or closed', value: resolveHours, kind: 'line' as const, tone: () => 'neutral', format: (value: number) => `${hours.format(value)}h` },
+  { label: 'Issues', value: issues, kind: 'bars' as const, tone: () => 'neutral', format: (value: number) => count.format(value) },
+  { label: 'PRs', value: prsCreated, kind: 'bars' as const, tone: (month: Month) => month.month >= factoryMonth ? 'factory' : 'human', format: (value: number) => count.format(value) },
+  { label: 'Lead time', value: leadTimeHours, kind: 'line' as const, tone: () => 'neutral', format: (value: number) => `${hours.format(value)}h` },
 ].map((row, rowIndex) => {
   const top = rowLabelSpace + rowIndex * (rowHeight + rowGap)
   const baseline = top + rowHeight
@@ -93,7 +93,7 @@ const markerLines = markers
 
 <template>
   <figure class="flow deck-chart deck-rise">
-    <svg :viewBox="`0 0 ${width} ${height}`" role="img" :aria-label="`Monthly work in, PRs merged and median hours to resolve, ${ticks[0]!.label} to ${ticks.at(-1)!.label}, with each era's average.`">
+    <svg :viewBox="`0 0 ${width} ${height}`" role="img" :aria-label="`Monthly issues, PRs created and median PR lead time, ${ticks[0]!.label} to ${ticks.at(-1)!.label}, with each era's average.`">
       <g v-for="row in rows" :key="row.label">
         <text class="row-label" :x="left" :y="row.top - 22">{{ row.label }}</text>
         <g v-for="tick in row.axis" :key="tick.value">

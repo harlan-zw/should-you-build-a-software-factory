@@ -42,6 +42,7 @@
       "month": "2025-01",
       "issuesOpened": 48,
       "outsidePrsOpened": 6,
+      "prsOpened": 37,
       "merged": {
         "mine": 25,
         "factory": 0,
@@ -65,6 +66,7 @@
       "month": "2025-02",
       "issuesOpened": 20,
       "outsidePrsOpened": 9,
+      "prsOpened": 37,
       "merged": {
         "mine": 26,
         "factory": 0,
@@ -88,6 +90,7 @@
       "month": "2025-03",
       "issuesOpened": 65,
       "outsidePrsOpened": 16,
+      "prsOpened": 40,
       "merged": {
         "mine": 21,
         "factory": 0,
@@ -111,6 +114,7 @@
       "month": "2025-04",
       "issuesOpened": 36,
       "outsidePrsOpened": 5,
+      "prsOpened": 7,
       "merged": {
         "mine": 1,
         "factory": 0,
@@ -134,6 +138,7 @@
       "month": "2025-05",
       "issuesOpened": 23,
       "outsidePrsOpened": 8,
+      "prsOpened": 12,
       "merged": {
         "mine": 3,
         "factory": 0,
@@ -157,6 +162,7 @@
       "month": "2025-06",
       "issuesOpened": 28,
       "outsidePrsOpened": 13,
+      "prsOpened": 24,
       "merged": {
         "mine": 5,
         "factory": 0,
@@ -180,6 +186,7 @@
       "month": "2025-07",
       "issuesOpened": 31,
       "outsidePrsOpened": 6,
+      "prsOpened": 12,
       "merged": {
         "mine": 6,
         "factory": 0,
@@ -203,6 +210,7 @@
       "month": "2025-08",
       "issuesOpened": 22,
       "outsidePrsOpened": 2,
+      "prsOpened": 3,
       "merged": {
         "mine": 1,
         "factory": 0,
@@ -226,6 +234,7 @@
       "month": "2025-09",
       "issuesOpened": 27,
       "outsidePrsOpened": 6,
+      "prsOpened": 9,
       "merged": {
         "mine": 3,
         "factory": 0,
@@ -249,6 +258,7 @@
       "month": "2025-10",
       "issuesOpened": 29,
       "outsidePrsOpened": 18,
+      "prsOpened": 35,
       "merged": {
         "mine": 10,
         "factory": 0,
@@ -272,6 +282,7 @@
       "month": "2025-11",
       "issuesOpened": 17,
       "outsidePrsOpened": 14,
+      "prsOpened": 22,
       "merged": {
         "mine": 2,
         "factory": 0,
@@ -295,6 +306,7 @@
       "month": "2025-12",
       "issuesOpened": 10,
       "outsidePrsOpened": 8,
+      "prsOpened": 35,
       "merged": {
         "mine": 21,
         "factory": 0,
@@ -318,6 +330,7 @@
       "month": "2026-01",
       "issuesOpened": 26,
       "outsidePrsOpened": 11,
+      "prsOpened": 91,
       "merged": {
         "mine": 74,
         "factory": 0,
@@ -341,6 +354,7 @@
       "month": "2026-02",
       "issuesOpened": 30,
       "outsidePrsOpened": 17,
+      "prsOpened": 81,
       "merged": {
         "mine": 62,
         "factory": 0,
@@ -364,6 +378,7 @@
       "month": "2026-03",
       "issuesOpened": 61,
       "outsidePrsOpened": 56,
+      "prsOpened": 207,
       "merged": {
         "mine": 132,
         "factory": 0,
@@ -387,6 +402,7 @@
       "month": "2026-04",
       "issuesOpened": 49,
       "outsidePrsOpened": 18,
+      "prsOpened": 114,
       "merged": {
         "mine": 87,
         "factory": 0,
@@ -410,6 +426,7 @@
       "month": "2026-05",
       "issuesOpened": 25,
       "outsidePrsOpened": 68,
+      "prsOpened": 102,
       "merged": {
         "mine": 30,
         "factory": 0,
@@ -433,6 +450,7 @@
       "month": "2026-06",
       "issuesOpened": 38,
       "outsidePrsOpened": 15,
+      "prsOpened": 148,
       "merged": {
         "mine": 126,
         "factory": 0,
@@ -456,6 +474,7 @@
       "month": "2026-07",
       "issuesOpened": 45,
       "outsidePrsOpened": 49,
+      "prsOpened": 228,
       "merged": {
         "mine": 159,
         "factory": 0,
@@ -479,6 +498,7 @@
       "month": "2026-08",
       "issuesOpened": 29,
       "outsidePrsOpened": 39,
+      "prsOpened": 729,
       "merged": {
         "mine": 653,
         "factory": 5,
@@ -502,6 +522,7 @@
       "month": "2026-09",
       "issuesOpened": 12,
       "outsidePrsOpened": 23,
+      "prsOpened": 1060,
       "merged": {
         "mine": 855,
         "factory": 122,
@@ -525,6 +546,7 @@
       "month": "2026-10",
       "issuesOpened": 39,
       "outsidePrsOpened": 100,
+      "prsOpened": 1778,
       "merged": {
         "mine": 1505,
         "factory": 129,
@@ -548,6 +570,7 @@
       "month": "2026-11",
       "issuesOpened": 44,
       "outsidePrsOpened": 96,
+      "prsOpened": 1016,
       "merged": {
         "mine": 799,
         "factory": 98,

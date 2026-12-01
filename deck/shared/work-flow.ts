@@ -14,9 +14,12 @@ export const eras = {
 
 export type Era = keyof typeof eras
 
-export const workIn = (month: FlowMonth) => month.issuesOpened + month.outsidePrsOpened
-export const merged = (month: FlowMonth) => month.merged.mine + month.merged.factory + month.merged.outside
-export const resolveHours = (month: FlowMonth) => month.resolveHours.all.median ?? 0
+/** Issues other people opened. My own and the factory's issues do not count: routines file many. */
+export const issues = (month: FlowMonth) => month.issuesOpened
+/** Every PR opened, by me, the factory or other people. Automation bots do not count. */
+export const prsCreated = (month: FlowMonth) => month.prsOpened
+/** Lead time: median hours from a PR opening to its merge or close, for PRs closed that month. */
+export const leadTimeHours = (month: FlowMonth) => month.resolveHours.all.median ?? 0
 
 /** The monthly average of a measure across one era. */
 export function eraAverage(era: Era, measure: (month: FlowMonth) => number, months: FlowMonth[] = flowMonths) {
