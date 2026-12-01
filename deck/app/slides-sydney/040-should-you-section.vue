@@ -8,7 +8,7 @@ defineSlide({
   title: 'Should you build one?',
   layout: 'hero',
   chapter: 'Learnings',
-  notes: `8:40 → 8:50
+  notes: `9:15 → 9:25
 
 Pause. This divider opens Learnings: the seven learnings are the answer to the title question.
 
