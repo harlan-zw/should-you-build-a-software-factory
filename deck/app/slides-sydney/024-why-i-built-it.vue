@@ -19,11 +19,11 @@ I wanted to stop telling agents to do the obvious parts of my workflow, so I cou
     <p class="lead deck-rise">
       I built a software factory so I could
     </p>
-    <p class="goal fast deck-rise" :style="{ '--i': 1 }">
-      ship quicker
+    <p class="goal deck-rise" :style="{ '--i': 1 }">
+      <span class="mark deck-tex" data-owner="factory" data-d="2" aria-hidden="true" />ship quicker
     </p>
-    <p class="goal sure deck-rise" :style="{ '--i': 2 }">
-      and more confidently.
+    <p class="goal deck-rise" :style="{ '--i': 2 }">
+      <span class="mark" data-owner="human" aria-hidden="true" />and more confidently.
     </p>
   </div>
 </template>
@@ -46,6 +46,10 @@ I wanted to stop telling agents to do the obvious parts of my workflow, so I cou
 }
 
 .goal {
+  display: flex;
+  align-items: center;
+  gap: var(--deck-s-5);
+  color: var(--ui-text-highlighted);
   font-family: var(--font-display);
   font-size: var(--deck-fs-hero);
   font-stretch: var(--wdth-heading);
@@ -54,12 +58,14 @@ I wanted to stop telling agents to do the obvious parts of my workflow, so I cou
   line-height: 1;
 }
 
-/* Speed is what the factory delivers: violet. Confidence is mine: amber. */
-.fast {
-  color: var(--deck-factory);
+/* One small cell per goal: speed is the factory's work (violet texture), confidence is mine (flat amber). */
+.mark {
+  flex: none;
+  width: 0.42em;
+  height: 0.42em;
 }
 
-.sure {
-  color: var(--deck-human);
+.mark[data-owner='human'] {
+  background: var(--tone);
 }
 </style>
