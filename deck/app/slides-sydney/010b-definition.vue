@@ -17,7 +17,7 @@ const layers = [
 ]
 
 defineSlide({
-  title: 'We automate ourselves',
+  title: 'We must automate ourselves',
   layout: 'hero',
   chapter: 'Why',
   clicks: 4,
@@ -26,7 +26,7 @@ defineSlide({
 The explainer for "You are the software factory". Say the line, then click through the three layers and the punchline. The bar is my attention on one chore: the shape, not a measurement.
 
 Say
-So what are we actually doing? We automate ourselves. Anything that makes you more efficient with agents, and buys back some of your attention, is a win.
+So what are we actually doing? We must automate ourselves. Anything that makes you more efficient with agents, and buys back some of your attention, is a win.
 [click] First you tell an agent. That still takes most of your attention.
 [click] Turn it into a skill, and it takes less.
 [click] Automate it, and you barely think about it.
@@ -37,7 +37,7 @@ So what are we actually doing? We automate ourselves. Anything that makes you mo
 <template>
   <div class="automate">
     <p class="line">
-      We automate <em data-owner="human">ourselves</em>.
+      We must automate <em data-owner="human">ourselves</em>.
     </p>
     <TransitionGroup name="layer" tag="ul" class="layers">
       <template v-for="(layer, index) in layers" :key="layer.label">
