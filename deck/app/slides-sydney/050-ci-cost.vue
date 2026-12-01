@@ -18,7 +18,7 @@ defineSlide({
   title: 'The CI bill took off',
   chapter: 'Learnings',
   loop: 'factory',
-  notes: `12:10 → 12:35
+  notes: `12:50 → 13:15
 
 Proof for learning five. Point to the Hogwild numbers, then the August split.
 

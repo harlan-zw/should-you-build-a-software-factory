@@ -10,7 +10,7 @@ defineSlide({
   title: 'The tests passed without proving much',
   chapter: 'Learnings',
   loop: 'code',
-  notes: `11:20 → 11:55
+  notes: `12:00 → 12:35
 
 Proof for learning four. Point to the unit-tests Skill, then compare both tests. Finish on the lint rule.
 

@@ -5,7 +5,7 @@ defineSlide({
   title: 'Build only what\'s shaped like you',
   layout: 'hero',
   chapter: 'Learnings',
-  notes: `14:25 → 14:40
+  notes: `15:05 → 15:20
 
 Learning 7 of 7. Say the line. Move on.
 
