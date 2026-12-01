@@ -13,7 +13,7 @@ const verdicts = [
 defineSlide({
   title: 'How I would start',
   chapter: 'Learnings',
-  notes: `20:20 → 21:00
+  notes: `20:40 → 21:20
 
 Give the verdict in three beats. Each one leans on a learning: schedules, one workflow, room to fix it.
 

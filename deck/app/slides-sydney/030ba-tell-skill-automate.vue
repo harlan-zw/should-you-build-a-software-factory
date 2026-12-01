@@ -41,7 +41,7 @@ defineSlide({
   chapter: 'How',
   loop: 'factory',
   clicks: 2,
-  notes: `4:05 → 4:45
+  notes: `4:25 → 5:05
 
 Start on the first column. Click to add skills, click again to add the factory.
 

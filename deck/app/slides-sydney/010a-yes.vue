@@ -1,37 +1,66 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import { useDeckClickCount } from '~/composables/useDeckClicks'
 
-const click = useDeckClickCount()
+/**
+ * Celebration rain. Spread by index, not Math.random, so server and client render
+ * the same. Every beer falls right of the word, so none passes behind "Yes."
+ */
+const beers = Array.from({ length: 28 }, (_, index) => ({
+  left: `${30 + ((index * 37 + 7) % 68)}%`,
+  size: `${48 + (index % 4) * 18}px`,
+  delay: `-${((index * 0.53) % 4).toFixed(2)}s`,
+  duration: `${(3.4 + (index % 5) * 0.6).toFixed(1)}s`,
+  spin: `${(index % 2 ? 1 : -1) * (20 + (index % 3) * 25)}deg`,
+}))
 
 defineSlide({
   title: 'Yes.',
   layout: 'hero',
   chapter: 'Why',
-  clicks: 1,
   notes: `0:15 → 0:25
 
-Answer the title straight away. Pause on "Yes." Click for the turn.
+Answer the title straight away. Let the beers fall, then move on.
 
 Say
-Should you build a software factory? Yes.
-[click] If you do it right. And doing it right is the rest of this talk.`,
+Should you build a software factory? Yes.`,
 })
 </script>
 
 <template>
+  <div class="beers" aria-hidden="true">
+    <span v-for="(beer, index) in beers" :key="index" class="beer" :style="{ 'left': beer.left, 'fontSize': beer.size, 'animationDelay': beer.delay, 'animationDuration': beer.duration, '--spin': beer.spin }">🍺</span>
+  </div>
   <div class="answer">
     <p class="yes deck-rise">
       Yes.
-    </p>
-    <p class="turn" :data-on="click >= 1 || undefined" :aria-hidden="click < 1">
-      If you do it right.
     </p>
   </div>
 </template>
 
 <style scoped>
+/* Bleeds past the content box to the slide edges; the stage clips it. */
+.beers {
+  position: absolute;
+  inset: -240px -120px -160px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.beer {
+  position: absolute;
+  top: -120px;
+  line-height: 1;
+  opacity: 0.85;
+  animation: rain linear infinite both;
+}
+
+@keyframes rain {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(1480px) rotate(var(--spin)); }
+}
+
 .answer {
+  position: relative;
   display: grid;
   gap: var(--deck-s-5);
 }
@@ -46,27 +75,9 @@ Should you build a software factory? Yes.
   line-height: 1;
 }
 
-.turn {
-  color: var(--ui-text-toned);
-  font-family: var(--font-display);
-  font-size: var(--deck-fs-heading);
-  font-stretch: var(--wdth-heading);
-  font-weight: var(--wght-title);
-  letter-spacing: var(--tracking-tight);
-  line-height: 1.1;
-  opacity: 0;
-  translate: 0 var(--deck-s-3);
-  transition: opacity 0.4s ease, translate 0.4s ease;
-}
-
-.turn[data-on] {
-  opacity: 1;
-  translate: 0 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .turn {
-    transition: none;
+  .beers {
+    display: none;
   }
 }
 </style>

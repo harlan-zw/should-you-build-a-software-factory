@@ -5,7 +5,7 @@ defineSlide({
   title: 'I built a software factory so I could ship quicker and more confidently.',
   layout: 'hero',
   chapter: 'Why',
-  notes: `2:15 → 2:40
+  notes: `2:35 → 3:00
 
 Say the line. It turns the problem into the plan. The room console follows.
 

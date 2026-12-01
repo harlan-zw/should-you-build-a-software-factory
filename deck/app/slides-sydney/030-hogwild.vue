@@ -21,7 +21,7 @@ defineSlide({
   layout: 'center',
   chapter: 'How',
   loop: 'factory',
-  notes: `3:05 → 3:35
+  notes: `3:25 → 3:55
 
 The room console QR stays in the corner. Point down the inputs, then across to Hogwild and the merge-ready PR.
 

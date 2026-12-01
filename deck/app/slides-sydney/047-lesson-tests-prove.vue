@@ -5,7 +5,7 @@ defineSlide({
   title: 'Make your tests prove something',
   layout: 'hero',
   chapter: 'Learnings',
-  notes: `15:15 → 15:30
+  notes: `15:35 → 15:50
 
 Learning 4 of 7. Say the line. Move on.
 
