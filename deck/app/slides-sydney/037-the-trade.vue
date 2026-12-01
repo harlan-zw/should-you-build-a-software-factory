@@ -6,7 +6,7 @@ import sample from '../../../data/factory/sydney-time-sample.json'
 
 const number = new Intl.NumberFormat('en-AU')
 
-// Paid: the share of list-price spend that checks work. Review plus Repair, 17 to 29 Nov.
+// Paid: the share of API-price spend that checks work. Review plus Repair, 17 to 29 Nov.
 const byRole = new Map(snapshot.payback.roles.map(role => [role.role, role]))
 const checkShare = Math.round((byRole.get('adversarial_review')!.estimatedUsd + byRole.get('review_fix')!.estimatedUsd) / snapshot.payback.estimatedUsd * 100)
 const windowUsd = Math.round(snapshot.payback.estimatedUsd)
@@ -20,7 +20,7 @@ function prepHours(bound: 'minMinutes' | 'maxMinutes') {
 
 const got = [
   { owner: 'factory', word: 'Shipped', value: number.format(snapshot.pullRequests.merged), unit: '', detail: 'merges since 15 Aug' },
-  { owner: 'factory', word: 'Confidence', value: number.format(snapshot.findingScores.pullRequestsReviewed), unit: '', detail: `PRs reviewed, ${number.format(snapshot.findingScores.blocking)} blocking findings caught` },
+  { owner: 'factory', word: 'Code quality', value: number.format(snapshot.findingScores.pullRequestsReviewed), unit: '', detail: `PRs reviewed, ${number.format(snapshot.findingScores.blocking)} blocking findings caught` },
   { owner: 'human', word: 'Attention back', value: `${prepHours('minMinutes')}–${prepHours('maxMinutes')}`, unit: 'h', detail: 'of PR prep I didn\'t do' },
 ] as const
 

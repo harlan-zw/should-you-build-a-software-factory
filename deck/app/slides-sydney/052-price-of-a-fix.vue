@@ -61,9 +61,9 @@ data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Payb
   </DeckHeading>
   <div class="grid gap-[var(--deck-s-6)]">
     <div class="lanes">
-      <section class="lane deck-rise" :aria-label="`Gate every PR: ${gateShare}% of list-price spend`">
+      <section class="lane deck-rise" :aria-label="`Gate every PR: ${gateShare}% of API-price spend`">
         <DeckStat size="lg" :value="gateShare" unit="%">
-          of list-price spend
+          of API-price spend
         </DeckStat>
         <div class="lane-body">
           <ol class="chain">
@@ -78,16 +78,16 @@ data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Payb
               </li>
             </template>
           </ol>
-          <DeckCellBar :value="gateShare" :max="100" :cells="25" owner="factory" :label="`${gateShare}% of list-price spend`" />
+          <DeckCellBar :value="gateShare" :max="100" :cells="25" owner="factory" :label="`${gateShare}% of API-price spend`" />
           <p class="deck-label">
             {{ quietFindings }}% non-blocking findings, 29 Sep to 29 Nov · slower merges
           </p>
         </div>
       </section>
 
-      <section class="lane deck-rise" :style="{ '--i': 3 }" :aria-label="`Ship and recover live: ${recoverShare}% of list-price spend`">
+      <section class="lane deck-rise" :style="{ '--i': 3 }" :aria-label="`Ship and recover live: ${recoverShare}% of API-price spend`">
         <DeckStat size="lg" :value="recoverShare" unit="%">
-          of list-price spend
+          of API-price spend
         </DeckStat>
         <div class="lane-body">
           <ol class="chain">
@@ -102,7 +102,7 @@ data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Payb
               </li>
             </template>
           </ol>
-          <DeckCellBar :value="recoverShare" :max="100" :cells="25" owner="factory" :label="`${recoverShare}% of list-price spend`" />
+          <DeckCellBar :value="recoverShare" :max="100" :cells="25" owner="factory" :label="`${recoverShare}% of API-price spend`" />
           <p class="deck-label">
             Human eyes on production · {{ liveFixes }} fixes from check-ins, Sentry and CI review since 15 Aug
           </p>

@@ -23,7 +23,7 @@ export const FACTORIES = [
  * corner is what you protect. A Point's weights follow this order.
  */
 export const CORNERS = [
-  { id: 'ship', label: 'Ship time' },
+  { id: 'ship', label: 'Speed' },
   { id: 'quality', label: 'Code quality' },
   { id: 'money', label: 'Money' },
 ] as const
@@ -77,7 +77,7 @@ export type Question = typeof QUESTIONS[number]
 /** For each trade-off, the corner the answer protects. */
 export type Answers = { [T in Tradeoff as T['id']]: T['options'][number]['corner'] }
 
-/** Barycentric weights for Ship time, Code quality and Money, in that order. They sum to 1. */
+/** Barycentric weights for Speed, Code quality and Money, in that order. They sum to 1. */
 export type Point = [ship: number, quality: number, money: number]
 
 /** One phone on the triangle. `runs` is true for "Yes" and "A small one". */

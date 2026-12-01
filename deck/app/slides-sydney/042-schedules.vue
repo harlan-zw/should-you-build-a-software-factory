@@ -49,7 +49,7 @@ https://github.com/harlan-zw/unlighthouse/issues/456`,
       </ul>
       <p class="legend">
         <DeckChip owner="factory">
-          Scheduled routine
+          Scheduled job
         </DeckChip>
         <DeckChip owner="neutral">
           GitHub or repair
@@ -58,9 +58,9 @@ https://github.com/harlan-zw/unlighthouse/issues/456`,
     </figure>
     <div class="side deck-rise" :style="{ '--i': 1 }">
       <p class="deck-label">
-        Daily check-in · <span class="time">08:40</span> Sydney
+        Daily check · <span class="time">08:40</span> Sydney
       </p>
-      <DeckSnippet :code="schedule" lang="yaml" path=".github/routines.yml" :start-line="10" :focus="[14, 16]" caption="Saved schedule for a daily check-in in propose mode" />
+      <DeckSnippet :code="schedule" lang="yaml" path=".github/routines.yml" :start-line="10" :focus="[14, 16]" caption="Saved schedule for a daily check" />
       <p class="deck-label">
         CI review filed
         <a href="https://github.com/harlan-zw/unlighthouse/issues/456" target="_blank" rel="noopener noreferrer" class="deck-link">Unlighthouse #456</a>

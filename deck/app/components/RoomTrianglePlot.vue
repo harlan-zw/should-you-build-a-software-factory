@@ -119,7 +119,7 @@ const path = computed(() => {
       Code quality
     </text>
     <text class="corner" :x="corners.ship.x" :y="corners.ship.y + label * 1.3" text-anchor="middle" :style="{ fontSize: `${label}px` }">
-      Ship time
+      Speed
     </text>
     <text class="corner" :x="corners.money.x" :y="corners.money.y + label * 1.3" text-anchor="middle" :style="{ fontSize: `${label}px` }">
       Money

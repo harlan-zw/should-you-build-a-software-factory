@@ -5,7 +5,7 @@ import { defineSlide } from '#imports'
 // The audience acts at every step, so each mark is the room's outlined cell.
 const steps: DeckStep[] = [
   { title: 'Tap your role', detail: 'And whether you run a factory', owner: 'room' },
-  { title: 'Answer three quick trade-offs', detail: 'Ship time, code quality or money', owner: 'room' },
+  { title: 'Answer three quick trade-offs', detail: 'Speed, code quality or money', owner: 'room' },
   { title: 'Keep the page open', detail: 'I ask one more question later', owner: 'room' },
 ]
 

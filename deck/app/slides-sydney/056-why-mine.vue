@@ -11,10 +11,10 @@ const roles = [
 ]
 
 const controls = [
-  { text: 'Agents only edit a checkout' },
-  { text: 'The controller makes every GitHub write' },
+  { text: 'Agents only edit their own copy' },
+  { text: 'The factory makes every GitHub write' },
   { text: 'One comment format, private details removed' },
-  { text: 'Every turn recorded and priced' },
+  { text: 'Every run recorded and priced' },
 ]
 
 defineSlide({
