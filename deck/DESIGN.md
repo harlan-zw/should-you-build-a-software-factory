@@ -33,6 +33,7 @@ Text classes: `.deck-eyebrow` (mono account line), `.deck-fig` (display numerals
 | `DeckSteps`, `DeckOwnerMark` | Steps and flows. The mark says who acts; `n` gives a numbered cell for callouts | Numbered circles |
 | `DeckChip` | Labels and tags with an owner | Rounded pills |
 | `DeckQr` | Every QR code, with a four-module quiet zone | A QR without white around it |
+| `DeckFrame` | A live same-origin page, such as the archify factory diagram. It hands the deck's navigation keys back | A cross-origin page, which cannot hand keys back |
 | `DeckGate` | The talk mark (footer, favicon) | Decoration |
 | `.deck-corner` | A chip pinned top right beside the heading | Per-slide `top: -8px` copies |
 | `.deck-quote` | Quotes from comments, docs and Skills | Per-slide quote styles |

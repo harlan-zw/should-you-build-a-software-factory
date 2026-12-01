@@ -123,3 +123,12 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - Produced with `scripts/refresh-npm.ts --to 2026-11-30 --days 30 --fill-last-day true` on 1 Dec 2026.
 - npm had not published 30 Nov when it was fetched. For the 164 packages that showed 0 that day, 30 Nov repeats 29 Nov. The file lists them under `estimated`.
 - Headlines: Unhead 29,986,375; Nuxt 14,209,239; Nuxt SEO (9 packages) 9,427,249; 156 other packages 13,238,811.
+
+## E30. Factory architecture diagram, 1 December 2026
+
+- `deck/public/factory/index.html` is an archify 3.3.0 render of `deck/public/factory/factory.architecture.json`. archify came from skilld.dev: `tt-a1i/archify/archify` at commit `7a3dc70`.
+- The spec updates the September 2026 diagram. That one used archify 2.17, with evidence at harlan-agent-kit `ca1cb363`.
+- Every cited component is pinned to harlan-agent-kit `5326a594`. archify verified all 20 source ranges at that commit.
+- Changes from September: the MelbJS feedback form is gone. The npm registry, read by `dependency-updates`, joins Routines. "Factory review" is now the `agent-retro` Routine. The Agent pool runs codex, opencode or agy. Publication feeds a new Auto merge node: a label and a published READY review, held on Protected paths. The GitHub card now lists the Review check run the factory writes.
+- The model names and limits in the cards are the repository defaults in `agent-profile.ts`. The live configuration on Hogwild can override them.
+- To regenerate from the repository root: `node <archify>/bin/archify.mjs finalize architecture deck/public/factory/factory.architecture.json deck/public/factory/index.html --repo-root <harlan-agent-kit> --quality showcase --json`.

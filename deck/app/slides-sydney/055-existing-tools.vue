@@ -13,7 +13,7 @@ const jobs = [
 defineSlide({
   title: 'Start with what your tools already ship',
   chapter: 'Learnings',
-  notes: `14:50 → 15:20
+  notes: `15:35 → 16:05
 
 Proof for learning seven. Read the left column as the factory's jobs. Point across to the right.
 

@@ -4,11 +4,11 @@
   "meta": {
     "title": "Harlan GitHub Agent software factory",
     "locale": "en",
-    "output": "factory.html",
+    "output": "deck/public/factory/index.html",
     "quality_profile": "showcase",
     "repository": {
       "url": "https://github.com/harlan-zw/harlan-agent-kit",
-      "revision": "ca1cb363a452ecadc03648df9613f38e4585560e"
+      "revision": "5326a594db872f7d28f5e7b2fb3dc51b42d24605"
     },
     "views": [
       {
@@ -21,7 +21,7 @@
           "poller",
           "journal"
         ],
-        "note": "Every poll pass reads issues, pull requests, and check runs into Revisions."
+        "note": "Every poll pass reads issues, pull requests, and check runs into Revisions. A webhook only asks for an earlier pass."
       },
       {
         "id": "work",
@@ -32,36 +32,65 @@
           "agents",
           "worktrees"
         ],
-        "note": "The Scheduler leases one Task per Agent; GLM 5.3 Flash answers every turn at high effort."
+        "note": "The Scheduler leases one Task per Agent. codex, opencode, or agy answers each turn in its own worktree."
       },
       {
         "id": "publish",
         "label": "Publication to GitHub",
         "focus": [
           "publication",
+          "automerge",
           "gh-comments",
           "gh-labels",
           "gh-prs"
         ],
-        "note": "Every write is pinned to the head SHA the Agent saw."
+        "note": "Every write is pinned to the head SHA the Agent saw. Auto merge hands only labelled, READY heads to GitHub."
       }
     ]
   },
   "components": [
+    {
+      "id": "src-npm",
+      "type": "external",
+      "label": "npm registry",
+      "sublabel": "read by dependency-updates",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "sources": [
+        {
+          "path": "packages/harlan-github-agent/src/routines/dependency-updates.ts",
+          "line": 55,
+          "end_line": 66
+        }
+      ]
+    },
     {
       "id": "src-sentry",
       "type": "external",
       "label": "Sentry",
       "sublabel": "read by sentry-checkin",
       "pos": [
-        -210,
+        40,
         193
       ],
       "size": [
         150,
         64
       ],
-      "brand": "Sentry"
+      "brand": "Sentry",
+      "sources": [
+        {
+          "path": "packages/harlan-github-agent/src/routines/sentry-checkin.ts",
+          "line": 5,
+          "end_line": 26
+        }
+      ]
     },
     {
       "id": "src-cloudflare",
@@ -69,42 +98,41 @@
       "label": "Cloudflare",
       "sublabel": "read by daily-checkin",
       "pos": [
-        -210,
+        40,
         306
       ],
       "size": [
         150,
         64
       ],
-      "brand": "Cloudflare"
+      "brand": "Cloudflare",
+      "sources": [
+        {
+          "path": "packages/harlan-github-agent/src/checkin-environment.ts",
+          "line": 13,
+          "end_line": 41
+        }
+      ]
     },
     {
-      "id": "src-feedback",
-      "type": "external",
-      "label": "Feedback form",
-      "sublabel": "melbjs.harlanzw.com \u2192 issue",
-      "pos": [
-        -210,
-        80
-      ],
-      "size": [
-        150,
-        64
-      ],
-      "brand": "MelbJS"
-    },
-    {
-      "id": "routine-factory-review",
+      "id": "routine-agent-retro",
       "type": "backend",
-      "label": "Factory review",
-      "sublabel": "review the factory itself",
+      "label": "Agent retro",
+      "sublabel": "reviews the factory’s runs",
       "pos": [
-        -210,
+        40,
         420
       ],
       "size": [
         150,
         64
+      ],
+      "sources": [
+        {
+          "path": "packages/harlan-github-agent/src/routines/agent-retro.ts",
+          "line": 10,
+          "end_line": 24
+        }
       ]
     },
     {
@@ -113,7 +141,7 @@
       "label": "Issues",
       "sublabel": "issues.list / get",
       "pos": [
-        40,
+        290,
         80
       ],
       "size": [
@@ -127,7 +155,7 @@
       "label": "Pull requests",
       "sublabel": "pulls.list, reviews",
       "pos": [
-        40,
+        290,
         250
       ],
       "size": [
@@ -141,14 +169,13 @@
       "label": "check runs",
       "sublabel": "checks.listForRef, logs",
       "pos": [
-        40,
+        290,
         420
       ],
       "size": [
         150,
         64
-      ],
-      "tag": "read only"
+      ]
     },
     {
       "id": "poller",
@@ -156,7 +183,7 @@
       "label": "Poller",
       "sublabel": "poll pass, webhook hint",
       "pos": [
-        264,
+        514,
         250
       ],
       "size": [
@@ -165,7 +192,14 @@
       ],
       "sources": [
         {
-          "path": "packages/harlan-github-agent/src/poller.ts"
+          "path": "packages/harlan-github-agent/src/poller.ts",
+          "line": 37,
+          "end_line": 111
+        },
+        {
+          "path": "packages/harlan-github-agent/src/webhook.ts",
+          "line": 56,
+          "end_line": 63
         }
       ]
     },
@@ -175,7 +209,7 @@
       "label": "Journal",
       "sublabel": "SQLite: Items, Revisions",
       "pos": [
-        488,
+        738,
         80
       ],
       "size": [
@@ -184,7 +218,9 @@
       ],
       "sources": [
         {
-          "path": "packages/harlan-github-agent/src/store.ts"
+          "path": "packages/harlan-github-agent/src/store.ts",
+          "line": 1643,
+          "end_line": 1658
         }
       ]
     },
@@ -194,17 +230,28 @@
       "label": "Scheduler",
       "sublabel": "Queue, leases, Routines",
       "pos": [
-        488,
+        738,
         250
       ],
       "size": [
         150,
         64
       ],
-      "tag": "max 8 open PRs",
       "sources": [
         {
-          "path": "packages/harlan-github-agent/src/service.ts"
+          "path": "packages/harlan-github-agent/src/task-scheduler.ts",
+          "line": 138,
+          "end_line": 142
+        },
+        {
+          "path": "packages/harlan-github-agent/src/agent-permit-pool.ts",
+          "line": 39,
+          "end_line": 39
+        },
+        {
+          "path": "packages/harlan-github-agent/src/routines/index.ts",
+          "line": 15,
+          "end_line": 30
         }
       ]
     },
@@ -212,21 +259,25 @@
       "id": "agents",
       "type": "backend",
       "label": "Agent pool",
-      "sublabel": "glm-5.3-flash, effort high",
+      "sublabel": "codex, opencode or agy",
       "pos": [
-        712,
+        962,
         250
       ],
       "size": [
         150,
         64
       ],
-      "tag": "Reasoning effort: high",
       "sources": [
         {
+          "path": "packages/harlan-github-agent/src/agent-provider.ts",
+          "line": 11,
+          "end_line": 11
+        },
+        {
           "path": "packages/harlan-github-agent/src/agent-profile.ts",
-          "line": 33,
-          "label": "opencode profile"
+          "line": 6,
+          "end_line": 50
         }
       ]
     },
@@ -236,7 +287,7 @@
       "label": "Worktrees",
       "sublabel": "wt, one per Task",
       "pos": [
-        712,
+        962,
         420
       ],
       "size": [
@@ -245,7 +296,9 @@
       ],
       "sources": [
         {
-          "path": "packages/harlan-github-agent/src/worktree.ts"
+          "path": "packages/harlan-github-agent/src/worktree.ts",
+          "line": 530,
+          "end_line": 545
         }
       ]
     },
@@ -253,9 +306,9 @@
       "id": "publication",
       "type": "security",
       "label": "Publication",
-      "sublabel": "App token, SHA recheck",
+      "sublabel": "write gate, SHA recheck",
       "pos": [
-        936,
+        1186,
         250
       ],
       "size": [
@@ -264,10 +317,46 @@
       ],
       "sources": [
         {
-          "path": "packages/harlan-github-agent/src/publication-scheduler.ts"
+          "path": "packages/harlan-github-agent/src/publication-scheduler.ts",
+          "line": 91,
+          "end_line": 135
         },
         {
-          "path": "packages/harlan-github-agent/src/github-write-gate.ts"
+          "path": "packages/harlan-github-agent/src/github-write-gate.ts",
+          "line": 28,
+          "end_line": 48
+        }
+      ]
+    },
+    {
+      "id": "automerge",
+      "type": "security",
+      "label": "Auto merge",
+      "sublabel": "label + READY review",
+      "pos": [
+        1186,
+        420
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "holds protected paths",
+      "sources": [
+        {
+          "path": "packages/harlan-github-agent/src/auto-merge.ts",
+          "line": 148,
+          "end_line": 155
+        },
+        {
+          "path": "packages/harlan-github-agent/src/auto-merge.ts",
+          "line": 174,
+          "end_line": 244
+        },
+        {
+          "path": "packages/harlan-github-agent/src/auto-merge-controller.ts",
+          "line": 97,
+          "end_line": 131
         }
       ]
     },
@@ -277,7 +366,7 @@
       "label": "Comments",
       "sublabel": "one canonical comment",
       "pos": [
-        1160,
+        1470,
         80
       ],
       "size": [
@@ -286,7 +375,9 @@
       ],
       "sources": [
         {
-          "path": "packages/harlan-github-agent/src/github-agent-source.ts"
+          "path": "packages/harlan-github-agent/src/github-agent-source.ts",
+          "line": 885,
+          "end_line": 895
         }
       ]
     },
@@ -296,29 +387,34 @@
       "label": "Labels",
       "sublabel": "READY, PENDING, BLOCKED",
       "pos": [
-        1160,
+        1470,
         250
       ],
       "size": [
         150,
         64
       ],
-      "tag": "harlan-agent-*"
+      "sources": [
+        {
+          "path": "packages/harlan-github-agent/src/agent-label.ts",
+          "line": 44,
+          "end_line": 58
+        }
+      ]
     },
     {
       "id": "gh-prs",
       "type": "external",
       "label": "Pull requests",
-      "sublabel": "push, create, auto-merge",
+      "sublabel": "push, create, merge",
       "pos": [
-        1160,
+        1470,
         420
       ],
       "size": [
         150,
         64
-      ],
-      "tag": "squash"
+      ]
     }
   ],
   "boundaries": [
@@ -326,10 +422,10 @@
       "kind": "region",
       "label": "Routines",
       "wraps": [
+        "src-npm",
         "src-sentry",
         "src-cloudflare",
-        "src-feedback",
-        "routine-factory-review"
+        "routine-agent-retro"
       ]
     },
     {
@@ -350,7 +446,8 @@
         "scheduler",
         "agents",
         "worktrees",
-        "publication"
+        "publication",
+        "automerge"
       ]
     },
     {
@@ -433,7 +530,17 @@
       "id": "commits",
       "from": "worktrees",
       "to": "publication",
-      "label": "commits"
+      "label": "commits",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "ready-head",
+      "from": "publication",
+      "to": "automerge",
+      "label": "READY head",
+      "fromSide": "bottom",
+      "toSide": "top"
     },
     {
       "id": "comment-out",
@@ -453,9 +560,16 @@
       "id": "pr-out",
       "from": "publication",
       "to": "gh-prs",
-      "label": "push, merge",
-      "fromSide": "bottom",
-      "toSide": "left"
+      "label": "push, create",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "id": "auto-merge-out",
+      "from": "automerge",
+      "to": "gh-prs",
+      "label": "enable auto-merge",
+      "variant": "emphasis"
     },
     {
       "id": "issues-back",
@@ -465,15 +579,6 @@
       "variant": "dashed",
       "fromSide": "top",
       "toSide": "top"
-    },
-    {
-      "id": "feedback-in",
-      "from": "src-feedback",
-      "to": "gh-issues",
-      "label": "new issue",
-      "variant": "dashed",
-      "fromSide": "right",
-      "toSide": "left"
     },
     {
       "id": "routines-run",
@@ -490,36 +595,36 @@
       "dot": "cyan",
       "title": "GitHub primitives",
       "items": [
-        "Read: issues, pull requests, reviews, check runs, job logs, rulesets",
-        "Write: comments, labels, branches, pull requests, auto-merge, issues (Routine, Candidate)",
-        "Never writes a check run or a review"
+        "Read: issues, pull requests, reviews, check runs, job logs",
+        "Write: comments, labels, branches, pull requests, issues, a Review check run",
+        "Auto merge hands a labelled, READY head to GitHub’s own auto-merge"
       ]
     },
     {
       "dot": "emerald",
       "title": "Tasks by Agent role",
       "items": [
-        "Issue triage, Issue work, Batch",
-        "pull request triage, Adversarial review, Repair",
-        "Baseline repair, Conflict resolution, Routines: sentry-checkin, daily-checkin, pr-triage, agent-feedback"
+        "Issue triage, Issue work, Batch plan",
+        "Review, Repair, Baseline repair, Conflict resolution",
+        "Routines: sentry-checkin, daily-checkin, dependency-updates, ci-review, agent-retro, and 8 more"
       ]
     },
     {
       "dot": "violet",
-      "title": "Model and Reasoning effort",
+      "title": "Default models",
       "items": [
-        "opencode: zai-coding-plan/glm-5.3-flash, high, every role",
-        "codex fallback: gpt-5.6 sol high, luna low, terra medium",
-        "Reserve: opencode 50%, codex 20%; Context budget 20M cached tokens"
+        "codex: gpt-6.1-sol medium; Review on gpt-6.2-sol high",
+        "opencode: opencode-go/beam-free, high, every role",
+        "agy: Antigravity CLI, one active Agent"
       ]
     },
     {
       "dot": "amber",
       "title": "Limits",
       "items": [
-        "4 active Agents, 8 open pull requests",
+        "4 active Agents on codex or opencode, 1 on agy",
         "3 Repair rounds per contributor commit",
-        "poll every 15s to 3600s, webhook is a hint only"
+        "A webhook is a hint; the Poller re-reads GitHub on a timer"
       ]
     }
   ]

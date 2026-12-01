@@ -20,7 +20,7 @@ const controls = [
 defineSlide({
   title: 'What only my workflow needed',
   chapter: 'Learnings',
-  notes: `15:20 → 15:50
+  notes: `16:05 → 16:35
 
 Still learning seven. Point to the model list, then the four controls.
 
