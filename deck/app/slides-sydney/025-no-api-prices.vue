@@ -8,6 +8,19 @@ const sites = [
   { name: 'Request Indexing', logo: 'request-indexing.svg' },
 ]
 
+/**
+ * The plan I pay for in each tool, US list price per month, checked 1 Dec 2026.
+ * Claude and ChatGPT from their own pricing pages. Google hides the number on its
+ * plans page, so Google AI Ultra 20x comes from third-party pricing guides.
+ */
+const plans = [
+  { name: 'Claude Ultra', price: 200 },
+  { name: 'ChatGPT Pro 200', price: 200 },
+  { name: 'Google AI Ultra (Antigravity)', price: 199.99 },
+]
+const subscriptions = plans.reduce((total, plan) => total + plan.price, 0)
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+
 defineSlide({
   title: 'I refuse to pay API prices',
   layout: 'hero',
@@ -17,9 +30,11 @@ defineSlide({
 Read the two rows like a CV, deadpan. Let the empty budget bar land, then the line.
 
 Say
-Quick reminder of who you're listening to. Open-source developer: no money. Struggling SaaS founder: less money. So my budget for API prices is this. I refuse to pay API prices. Flat plans only. [your line: which plans you pay for]
+Quick reminder of who you're listening to. Open-source developer: no money. Struggling SaaS founder: less money. My Claude, ChatGPT and Antigravity plans come to about six hundred dollars a month. My budget for API prices is this. I refuse to pay API prices. Flat plans only. [your line: which plans you pay for]
 
 If asked
+The subscriptions row is the plan I pay for in each, US list price per month on 1 Dec 2026: Claude Ultra $200 and ChatGPT Pro 200 $200 from their pricing pages; Google AI Ultra 20x $199.99 from third-party pricing guides, since Google's plans page hides the number.
+
 Every dollar figure later in the talk is the API list price of what the factory used, so you can compare jobs. What I actually pay is the flat plans.`,
 })
 </script>
@@ -38,8 +53,10 @@ Every dollar figure later in the talk is the API list price of what the factory 
           <dt>
             <span class="role">Open-source developer</span>
             <span class="logos">
-              <img src="/sources/sydney/unhead.svg" width="40" height="40" alt="">
-              <img src="/sources/sydney/nuxt-seo.png" width="40" height="40" alt="">
+              <img src="/sources/sydney/nuxt.svg" width="40" height="40" alt="Nuxt">
+              <img src="/sources/sydney/unhead.svg" width="40" height="40" alt="Unhead">
+              <img src="/sources/sydney/unlighthouse.svg" width="40" height="40" alt="Unlighthouse">
+              <img src="/sources/sydney/skilld.svg" width="40" height="40" alt="Skilld">
             </span>
           </dt>
           <dd>no money</dd>
@@ -54,10 +71,17 @@ Every dollar figure later in the talk is the API list price of what the factory 
           <dd>less money</dd>
         </div>
       </dl>
-      <div class="budget deck-rise" :style="{ '--i': 3 }">
-        <span class="budget-label">Budget for API prices</span>
-        <DeckCellBar owner="human" :value="0" :max="1" :cells="24" label="Budget for API prices: none" />
-        <b class="deck-fig zero">$0</b>
+      <div class="ledger">
+        <div class="budget deck-rise" :style="{ '--i': 3 }">
+          <span class="budget-label">Money spent on AI subscriptions</span>
+          <DeckCellBar owner="human" :value="subscriptions" :max="subscriptions" :cells="24" :label="`AI subscriptions: ${dollars.format(subscriptions)} a month`" />
+          <b class="deck-fig zero">{{ dollars.format(subscriptions) }}<small>/mo</small></b>
+        </div>
+        <div class="budget deck-rise" :style="{ '--i': 4 }">
+          <span class="budget-label">Budget for API prices</span>
+          <DeckCellBar owner="human" :value="0" :max="subscriptions" :cells="24" label="Budget for API prices: none" />
+          <b class="deck-fig zero">$0</b>
+        </div>
       </div>
     </div>
   </div>
@@ -135,9 +159,17 @@ Every dollar figure later in the talk is the API list price of what the factory 
   white-space: nowrap;
 }
 
+.ledger {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 220px;
+  row-gap: var(--deck-s-5);
+}
+
+/* Both rows share the ledger's columns, so the bars line up on one scale. */
 .budget {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
   gap: var(--deck-s-5);
   --cell-h: 24px;
@@ -150,9 +182,15 @@ Every dollar figure later in the talk is the API list price of what the factory 
   white-space: nowrap;
 }
 
-/* The only amber on the slide: my budget, and it is empty. */
+/* The only amber on the slide: my money, and where it goes. */
 .zero {
   color: var(--deck-human);
   font-size: var(--deck-fs-card);
+  text-align: right;
+}
+
+.zero small {
+  color: var(--ui-text-toned);
+  font-size: var(--deck-fs-small);
 }
 </style>
