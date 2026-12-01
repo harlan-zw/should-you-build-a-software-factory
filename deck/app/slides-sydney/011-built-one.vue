@@ -7,7 +7,7 @@ defineSlide({
   chapter: 'Why',
   notes: `0:50 → 1:00
 
-Say the line plainly. "Tried" is the honest word: it sets up how much iteration it took. Pause before the next slide.
+Say the line plainly. The avatar is the Harlan GitHub Agent: me, automated. "Tried" is the honest word: it sets up how much iteration it took. Pause before the next slide.
 
 Say
 So I tried to automate myself. Here's why.`,
@@ -16,7 +16,7 @@ So I tried to automate myself. Here's why.`,
 
 <template>
   <p class="line deck-rise">
-    I tried to automate <em data-owner="human">myself</em>.
+    I tried to automate <img class="me" src="/sources/sydney/harlan-github-agent.png" alt="myself" width="256" height="256">.
   </p>
 </template>
 
@@ -31,8 +31,13 @@ So I tried to automate myself. Here's why.`,
   line-height: 1;
 }
 
-.line em {
-  color: var(--tone);
-  font-style: normal;
+/* "Myself" is the factory's avatar: me, automated. Sized to the type. */
+.me {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.18em;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--deck-factory);
 }
 </style>
