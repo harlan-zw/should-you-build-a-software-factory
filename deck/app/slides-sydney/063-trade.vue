@@ -32,18 +32,18 @@ function prepHours(bound: 'minMinutes' | 'maxMinutes') {
 const windowUsd = Math.round(snapshot.payback.estimatedUsd)
 
 const terms = [
-  { owner: 'factory', word: 'Money', value: gateShare, unit: '%', detail: `of list-price spend checks work, so I read less. US$${windowUsd.toLocaleString('en')} at list price, 17 to 29 Nov; I pay flat plans` },
-  { owner: 'human', word: 'Speed', value: null, unit: '', detail: '' },
-  { owner: 'human', word: 'Attention', value: `${prepHours('minMinutes')}–${prepHours('maxMinutes')}`, unit: 'h', detail: `of PR prep I didn't do, across ${snapshot.pullRequests.merged} merges` },
+  { owner: 'factory', arrow: '↑', word: 'Money', value: gateShare, unit: '%', detail: `of list-price spend checks work, so I read less. US$${windowUsd.toLocaleString('en')} at list price, 17 to 29 Nov; I pay flat plans` },
+  { owner: 'human', arrow: '↓', word: 'Speed', value: null, unit: '', detail: '' },
+  { owner: 'human', arrow: '↓', word: 'Attention', value: `${prepHours('minMinutes')}–${prepHours('maxMinutes')}`, unit: 'h', detail: `of PR prep I didn't do, across ${snapshot.pullRequests.merged} merges` },
 ] as const
 
 defineSlide({
   title: 'Money and speed for attention',
   layout: 'hero',
   chapter: 'Moving the money',
-  notes: `13:35 → 14:30
+  notes: `13:45 → 14:40
 
-The payoff. Read it as an equation, left to right. Money and speed go in; attention comes out.
+The payoff, and the opening equation with numbers in it. Money goes up and speed goes down so that attention goes down. Read it left to right.
 
 Say
 Here's my whole ledger. I spend money: about fifteen hundred dollars in thirteen days at list price, and most of that spend goes on checking work, so I read less of it. I spend speed: every gate slows a fix down. The factory merges its own in minutes. A one-commit PR I merge waits about eight hours. After Repair or rework, nearly a day. And I get attention back: somewhere between eighty-five and a hundred and eighty-five hours of PR prep I didn't do. That's the ledger. So should you build one?
@@ -62,7 +62,7 @@ data/factory/agent-2026-11-30.json, data/factory/speed-2026-11-29.json, data/fac
       <span v-if="index" class="op deck-fade" :style="{ '--i': index }" aria-hidden="true">{{ index === 1 ? '+' : '→' }}</span>
       <div class="term deck-rise" :data-owner="term.owner" :style="{ '--i': index }">
         <span class="word">
-          <span class="swatch" :class="term.owner === 'factory' ? 'deck-tex' : ''" :data-d="term.owner === 'factory' ? 2 : undefined" aria-hidden="true" />
+          <span class="term-arrow" aria-hidden="true">{{ term.arrow }}</span>
           {{ term.word }}
         </span>
         <ol v-if="term.word === 'Speed'" class="gates">
@@ -114,6 +114,13 @@ data/factory/agent-2026-11-30.json, data/factory/speed-2026-11-29.json, data/fac
 
 .term[data-owner='human'] .word {
   color: var(--tone);
+}
+
+/* The same arrows as the opening equation, so the ledger reads as that equation filled in. */
+.term-arrow {
+  color: var(--tone);
+  font-family: var(--font-mono);
+  font-weight: 400;
 }
 
 .swatch {

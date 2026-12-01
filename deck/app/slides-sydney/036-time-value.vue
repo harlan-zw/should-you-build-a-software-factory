@@ -35,7 +35,7 @@ function rangeCells(min: number, max: number) {
 defineSlide({
   title: 'What work did the factory take on?',
   chapter: 'What I bought',
-  notes: `7:30 → 8:15
+  notes: `7:40 → 8:25
 
 Point to the three kinds of work, then the hours at the bottom.
 

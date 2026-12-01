@@ -14,7 +14,7 @@ defineSlide({
   title: '18 failed runs. One PR.',
   chapter: 'What it cost',
   loop: 'factory',
-  notes: `9:15 → 10:10
+  notes: `9:25 → 10:20
 
 Point to the eighteen failures, then the one PR.
 

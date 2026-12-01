@@ -13,7 +13,7 @@ const verdicts = [
 defineSlide({
   title: 'Should you build one?',
   chapter: 'Your call',
-  notes: `15:55 → 16:50
+  notes: `16:05 → 17:00
 
 Give the verdict in three beats.
 
@@ -22,7 +22,7 @@ I'd start with a scheduled task in a tool I already use. Pick something I do oft
 
 I'd build a factory when I need that work to move through the same handoffs every week. Build around the workflow I already trust.
 
-I'd also keep enough developer time or an agent slot free to fix the factory. The moment it breaks is when I need that capacity. Here's the one thing I'd do first.`,
+I'd also keep enough developer time or an agent slot free to fix the factory. The moment it breaks is when I need that capacity. So, back to that question mark.`,
 })
 </script>
 

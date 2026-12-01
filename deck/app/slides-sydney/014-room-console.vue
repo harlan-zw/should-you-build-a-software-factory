@@ -12,7 +12,7 @@ const steps: DeckStep[] = [
 defineSlide({
   title: 'Where would you spend it?',
   chapter: 'The question',
-  notes: `1:00 → 1:40
+  notes: `1:10 → 1:50
 
 Point to the QR. Say the address. Leave time to scan. The count under the QR fills in live.
 

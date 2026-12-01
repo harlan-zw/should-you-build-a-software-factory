@@ -5,7 +5,7 @@ defineSlide({
   title: 'I built a software factory to scale my attention, at the price of speed and money',
   layout: 'hero',
   chapter: 'My problem',
-  notes: `2:35 → 2:55
+  notes: `2:45 → 3:05
 
 Say the line, then the second line. It turns the problem into the plan for the rest of the talk.
 

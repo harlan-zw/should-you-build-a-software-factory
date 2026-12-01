@@ -8,7 +8,7 @@ defineSlide({
   title: 'What it cost',
   layout: 'hero',
   chapter: 'What it cost',
-  notes: `8:15 → 8:20
+  notes: `8:25 → 8:30
 
 Pause. Three losses on the ledger: a run I had to stop, retries I paid for, and a CI bill.
 

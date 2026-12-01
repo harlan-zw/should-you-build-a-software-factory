@@ -5,12 +5,12 @@ defineSlide({
   title: 'Shipped up, your attention down',
   layout: 'hero',
   chapter: 'The question',
-  notes: `0:20 → 0:35
+  notes: `0:30 → 0:45
 
-Say the line. Pause. Let it sit before the next slide.
+Read the two arrows, then point at the question mark and leave it open. The talk fills it in, and the closing slide shows the finished equation.
 
 Say
-That's the talk. A software factory lets you ship more, with less of your attention. More, not faster: you'll see what it does to speed.`,
+Because it lets you ship more, with less of your attention. But something else moves too, and that's what this talk is about. Hold on to that question mark.`,
 })
 </script>
 
@@ -21,6 +21,9 @@ That's the talk. A software factory lets you ship more, with less of your attent
     </p>
     <p class="line attention deck-rise" :style="{ '--i': 1 }">
       <span class="arrow" aria-label="Down">↓</span> your attention
+    </p>
+    <p class="line open deck-rise" :style="{ '--i': 2 }">
+      <span class="arrow" aria-label="Up or down">↕</span> ?
     </p>
   </div>
 </template>
@@ -54,5 +57,11 @@ That's the talk. A software factory lets you ship more, with less of your attent
 .attention,
 .attention .arrow {
   color: var(--deck-human);
+}
+
+/* The open term: what else moves. Left dim on purpose; the closing slide resolves it. */
+.open,
+.open .arrow {
+  color: var(--ui-text-dimmed);
 }
 </style>

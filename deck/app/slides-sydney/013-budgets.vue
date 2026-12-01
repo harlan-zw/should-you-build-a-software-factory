@@ -12,7 +12,7 @@ defineSlide({
   title: 'Money, attention, speed',
   layout: 'hero',
   chapter: 'The question',
-  notes: `0:35 → 1:00
+  notes: `0:45 → 1:10
 
 Point down the three words. Pause on the last two.
 
