@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import snapshot from '../../../data/npm/downloads-2026-11-30.json'
+import snapshot from '../../../data/npm/downloads-2026-11.json'
 
 const chartMax = 30_000_000
 const ticks = [0, 10_000_000, 20_000_000, chartMax]

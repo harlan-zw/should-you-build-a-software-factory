@@ -4,6 +4,8 @@
  *
  *   node --experimental-strip-types scripts/refresh-npm.ts --base data/npm/sydney-downloads.json \
  *     --to 2026-11-29 --out data/npm/downloads-2026-11-30.json
+ * If npm has not published the last day yet, add --fill-last-day true: a 0 on the last day
+ * takes the previous day's count, and the file records which packages were filled.
  * Print headlines for an existing file: --summary <file>
  */
 import { readFileSync } from 'node:fs'
@@ -68,6 +70,8 @@ async function main() {
   if (!to || !out)
     throw new Error('Pass --to YYYY-MM-DD and --out <file>')
   const days = Number(flags.get('days') ?? 30)
+  const fillLastDay = flags.get('fill-last-day') === 'true'
+  const filled: string[] = []
   const from = isoDate(Date.parse(`${to}T00:00:00Z`) - (days - 1) * day)
 
   const jobs = Object.entries(base.repositories).flatMap(([repo, packages]) => Object.keys(packages).map(pkg => ({ repo, pkg })))
@@ -80,9 +84,15 @@ async function main() {
         throw new Error(`${job.pkg}: expected ${days} days, got ${result.downloads.length}`)
       if (result.downloads[0]!.day !== from || result.downloads.at(-1)!.day !== to)
         throw new Error(`${job.pkg}: range ${result.downloads[0]!.day}..${result.downloads.at(-1)!.day}`)
-      counts.set(job.pkg, result.downloads.reduce((total, entry) => total + entry.downloads, 0))
-      if (job.pkg === 'nuxt' && result.downloads.at(-1)!.downloads === 0)
-        throw new Error(`nuxt has 0 downloads on ${to}; npm data may lag`)
+      const entries = result.downloads.map(entry => entry.downloads)
+      // npm publishes a day late. When asked, an unpublished last day repeats the day before.
+      if (fillLastDay && entries.at(-1) === 0 && (entries.at(-2) ?? 0) > 0) {
+        entries[entries.length - 1] = entries.at(-2)!
+        filled.push(job.pkg)
+      }
+      counts.set(job.pkg, entries.reduce((total, count) => total + count, 0))
+      if (job.pkg === 'nuxt' && entries.at(-1) === 0)
+        throw new Error(`nuxt has 0 downloads on ${to}; npm data may lag (try --fill-last-day true)`)
       await sleep(400)
     }
   }
@@ -93,7 +103,10 @@ async function main() {
     repositories[repo] ??= {}
     repositories[repo][pkg] = counts.get(pkg)!
   }
-  const snapshot = { from, to, maintainer: base.maintainer, fetchedAt: new Date().toISOString(), projects: base.projects, repositories }
+  const estimated = filled.length
+    ? { day: to, rule: 'npm had not published this day; each listed package repeats its previous day', packages: filled }
+    : undefined
+  const snapshot = { from, to, maintainer: base.maintainer, fetchedAt: new Date().toISOString(), ...(estimated ? { estimated } : {}), projects: base.projects, repositories }
   writeNewJson(out, snapshot)
   console.log(JSON.stringify({ from, to, packages: jobs.length, headlines: headlines(snapshot) }, null, 2))
 }

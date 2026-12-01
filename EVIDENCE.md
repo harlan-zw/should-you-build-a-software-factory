@@ -114,3 +114,10 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - September 273, October 408, November 208: an average of 296 a month. Nuxt core: 35, 76 and 67, an average of 59.
 - The earlier file, `data/github/sydney-issue-intake.json` (August to October 2026, read 20 November), stays for reference.
 
+
+## E29. npm downloads, November 2026
+
+- `data/npm/downloads-2026-11.json` holds npm downloads for 1 to 30 Nov 2026 for the same 190 packages as the earlier snapshots. It feeds "What I maintain".
+- Produced with `scripts/refresh-npm.ts --to 2026-11-30 --days 30 --fill-last-day true` on 1 Dec 2026.
+- npm had not published 30 Nov when it was fetched. For the 164 packages that showed 0 that day, 30 Nov repeats 29 Nov. The file lists them under `estimated`.
+- Headlines: Unhead 29,986,375; Nuxt 14,209,239; Nuxt SEO (9 packages) 9,427,249; 156 other packages 13,238,811.
