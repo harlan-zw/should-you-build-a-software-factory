@@ -111,5 +111,44 @@
     "Patterns are keyword and fuzzy-cluster matches. Precision ranges from about 40% to 100% on eyeball samples of 20 to 25 messages. Counts overlap.",
     "Acknowledgements, slash commands, desktop reply-button clicks and automated sessions are excluded.",
     "Months and half months are UTC."
-  ]
+  ],
+  "chores": {
+    "unit": "Pre-factory prompts (before 15 Aug 2026), any length, that ask for each chore the factory later took over. Pasted tool output (lint and build logs) is excluded. A prompt can match more than one chore.",
+    "method": "Keyword and phrase matching with typo-tolerant spellings, checked by reading random samples of 8 to 15 matches per chore; every sampled match was a real request after excluding pasted output.",
+    "rows": [
+      {
+        "chore": "make a PR",
+        "phrasing": "make a pr using my pr skill",
+        "count": 574
+      },
+      {
+        "chore": "adversarial review",
+        "phrasing": "do adverisal review of <url>",
+        "count": 347,
+        "highlight": true,
+        "note": "Includes every spelling of adversarial, and review this/that PR."
+      },
+      {
+        "chore": "rebase and fix conflicts",
+        "phrasing": "fix the conflicts",
+        "count": 230
+      },
+      {
+        "chore": "failing CI",
+        "phrasing": "ci is failing",
+        "count": 213
+      },
+      {
+        "chore": "fix lint",
+        "phrasing": "fix lint issues",
+        "count": 191
+      },
+      {
+        "chore": "address review comments",
+        "phrasing": "fix all comments",
+        "count": 86,
+        "note": "Mostly CodeRabbit review comments."
+      }
+    ]
+  }
 }

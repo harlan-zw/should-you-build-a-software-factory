@@ -85,6 +85,8 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - Caveats: the source mix changes at the cutoff. Pre-factory data is about 84% Claude CLI history; post-factory data is mostly Codex, plus Claude desktop and Antigravity from late November, so the Codex-only rates are the check. Compare rates, not totals: about 11 months before, about 3.5 months after with a one-month hole. Pattern precision ranges from about 40% to 100% on eyeball samples of 20 to 25 messages. Months are UTC.
 - "do an adversarial review" fell to 0 of 3,941 instructions from 17 to 30 November. That point follows the data gap and comes from different tools, so it is suggestive only. It is not on a slide.
 
+- The prompts slide counts chores, not short phrases: prompts of any length before 15 Aug 2026 that ask for make a PR (574), adversarial review (347, every spelling, plus review this or that PR), rebase or fix conflicts (230), failing CI (213), fix lint (191) and address review comments (86, mostly CodeRabbit). Pasted lint and build output is excluded. Each row was checked against random samples of 8 to 15 matches. Counts overlap. Source: `data/prompts/prompt-patterns-2026-12-01.json`, field `chores`.
+
 ## E26. Review off, 26 to 28 November 2026
 
 - `data/github/harlan-prs-2026-11.json` holds Harlan's own merged PRs per day, 17 to 30 November 2026, with median (p50) and p90 open-to-merge minutes, plus two window summaries. `scripts/refresh-harlan-prs.ts` produced it through `agent-gh` on 1 December 2026, from GitHub search: author `harlan-zw`, merged, public repositories only, one search per UTC day, each checked against the search total.
