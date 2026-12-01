@@ -1,0 +1,115 @@
+{
+  "generated": "2026-12-01",
+  "source": "Harlan's local agent prompt logs, mined on 1 December 2026. Aggregates only: no messages, sessions or paths from the logs.",
+  "factoryCutoff": "2026-08-15",
+  "totals": {
+    "preFactory": {
+      "instructions": 53531,
+      "from": "2025-07-08",
+      "to": "2026-08-14"
+    },
+    "postFactory": {
+      "instructions": 19953,
+      "from": "2026-08-15",
+      "to": "2026-12-01"
+    },
+    "preFactoryClaudeCliHistoryPercent": 84
+  },
+  "kept": {
+    "unit": "Pre-factory messages of 8 words or fewer that match the pattern. Almost all are direct commands. A message can match more than one pattern.",
+    "rows": [
+      {
+        "pattern": "what's next?",
+        "phrasing": "whats next",
+        "shortCount": 507
+      },
+      {
+        "pattern": "do all of them",
+        "phrasing": "fix all",
+        "shortCount": 424
+      },
+      {
+        "pattern": "make a PR",
+        "phrasing": "use my pr skill",
+        "shortCount": 312
+      },
+      {
+        "pattern": "fix lint and typecheck",
+        "phrasing": "fix lint issues",
+        "shortCount": 268
+      },
+      {
+        "pattern": "simplify / remove dead code",
+        "phrasing": "did we over engineer this?",
+        "shortCount": 49
+      }
+    ]
+  },
+  "handover": {
+    "pattern": "do an adversarial review",
+    "phrasing": "do adverisal review of <url>",
+    "unit": "All matching messages in the window, any length.",
+    "from": "2026-08-01",
+    "to": "2026-08-14",
+    "count": 68,
+    "per1000": 19.8,
+    "lateNovemberPer1000": 0,
+    "lateNovemberNote": "0 of 3,941 instructions, 17 to 30 November. It follows a month with no data and comes from different tools, so it is suggestive only."
+  },
+  "calls": {
+    "unit": "Messages per 1,000 human instructions, before and after the factory cutoff.",
+    "rows": [
+      {
+        "pattern": "merged, what's next?",
+        "phrasing": "merged",
+        "pre": 2.8,
+        "post": 70.5,
+        "codexPre": 10.7,
+        "codexPost": 76
+      },
+      {
+        "pattern": "merge it when ready",
+        "phrasing": "merge when ready",
+        "pre": 2.2,
+        "post": 32.9,
+        "codexPre": 4.1,
+        "codexPost": 30
+      }
+    ],
+    "levelOrUp": [
+      {
+        "pattern": "fix CI / the failing checks",
+        "pre": 6.2,
+        "post": 13.5,
+        "codexPre": 9.6,
+        "codexPost": 14.5
+      },
+      {
+        "pattern": "rebase and fix the conflicts",
+        "pre": 4,
+        "post": 10.4,
+        "codexPre": 8.7,
+        "codexPost": 9.4
+      },
+      {
+        "pattern": "review this PR",
+        "pre": 5.6,
+        "post": 7.6,
+        "codexPre": 10.4,
+        "codexPost": 8.3
+      }
+    ]
+  },
+  "coverageGaps": [
+    "No messages in any source for 2025-08, 2025-11, or 15 October to 16 November 2026.",
+    "2025-07 and 2025-09 hold only a few test prompts.",
+    "Claude desktop sessions before 17 November 2026 were lost to retention; the Claude CLI history does not record them."
+  ],
+  "caveats": [
+    "The source mix changes across the cutoff: pre-factory data is about 84% Claude CLI history; post-factory data is mostly Codex, plus Claude desktop and Antigravity from late November. Codex-only rates are the check.",
+    "Compare rates, not totals: the pre window is about 11 months, the post window about 3.5 months with a one-month hole.",
+    "Patterns are keyword and fuzzy-cluster matches. Precision ranges from about 40% to 100% on eyeball samples of 20 to 25 messages. Counts overlap.",
+    "Acknowledgements, slash commands, desktop reply-button clicks and automated sessions are excluded.",
+    "Months and half months are UTC."
+  ]
+}

@@ -12,8 +12,8 @@ const terms = [
 defineSlide({
   title: 'The equation, resolved',
   layout: 'hero',
-  chapter: 'Your call',
-  notes: `17:00 → 17:20
+  chapter: 'Spare',
+  notes: `Spare. Cut from the main run on 1 December 2026 after the story interview. Kept for its visual.
 
 Point back to the opening question mark. Read the four arrows, then the last line.
 

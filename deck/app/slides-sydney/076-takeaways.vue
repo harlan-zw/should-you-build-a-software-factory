@@ -7,13 +7,13 @@ const fromRoutines = snapshot.mergedBySource.filter(source => source.routine).re
 const verdicts = [
   { title: 'Start with a scheduled task.', detail: 'In a tool you already use, on work where you know a good result.', evidence: `${fromRoutines} of ${snapshot.pullRequests.merged} merges started on a schedule` },
   { title: 'Build around a workflow you trust.', detail: 'When the same handoffs repeat every week.', evidence: 'One Review comment, a person merges' },
-  { title: 'Leave room to fix the factory.', detail: 'Keep developer time or an agent slot free for when it breaks.', evidence: '18 failed runs, US$777 of CI at hosted rates' },
+  { title: 'Leave room to fix the factory.', detail: 'Keep developer time or an agent slot free for when it breaks.', evidence: 'One rogue night, US$777 of CI' },
 ]
 
 defineSlide({
-  title: 'Should you build one?',
+  title: 'How I would start',
   chapter: 'Your call',
-  notes: `16:05 → 17:00
+  notes: `16:55 → 17:40
 
 Give the verdict in three beats.
 
@@ -22,13 +22,13 @@ I'd start with a scheduled task in a tool I already use. Pick something I do oft
 
 I'd build a factory when I need that work to move through the same handoffs every week. Build around the workflow I already trust.
 
-I'd also keep enough developer time or an agent slot free to fix the factory. The moment it breaks is when I need that capacity. So, back to that question mark.`,
+I'd also keep enough developer time or an agent slot free to fix the factory. The moment it breaks is when I need that capacity.`,
 })
 </script>
 
 <template>
   <DeckHeading size="md">
-    Should you build one?
+    How I'd start
   </DeckHeading>
   <ol class="verdicts">
     <li v-for="(verdict, index) in verdicts" :key="verdict.title" class="verdict deck-panel deck-rise" :style="{ '--i': index }">

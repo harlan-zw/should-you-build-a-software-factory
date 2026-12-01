@@ -19,14 +19,14 @@ const agentTools = [
 defineSlide({
   title: 'Findings in, merge-ready PRs out',
   layout: 'center',
-  chapter: 'What I bought',
+  chapter: 'The factory',
   loop: 'factory',
-  notes: `3:05 → 3:25
+  notes: `3:45 → 4:10
 
-Point down the inputs, then across to Hogwild and the merge-ready PR.
+The room console QR stays in the corner. Point down the inputs, then across to Hogwild and the merge-ready PR.
 
 Say
-GitHub issues and PRs are one input. The rest come from scheduled checks: site health, Sentry errors, failing CI, and dependency updates. A home server runs the factory and CI. Codex and GLM handle the factory's work, and I drive Claude Code myself. I decide what ships. That's what I bought. Here's how it runs.
+GitHub issues and PRs are one input. The rest come from scheduled checks: site health, Sentry errors, failing CI, and dependency updates. A home server runs the factory and CI. Codex and GLM handle the factory's work, and I drive Claude Code myself. I decide what ships. Here's how it runs.
 
 If asked
 The controller supports Codex and OpenCode, and OpenCode reaches GLM. Claude Code is not a factory provider. I use it directly, in terminals opened from the same dashboard.
@@ -37,6 +37,7 @@ EVIDENCE.md E15 and E16. Routine names from the Harlan GitHub Agent configuratio
 </script>
 
 <template>
+  <RoomQr corner class="deck-fade" />
   <ol class="factory" aria-label="GitHub, site health, Sentry, CI, and dependency updates feed Hogwild. Merge-ready PRs come back.">
     <li class="inputs deck-panel deck-rise">
       <ul>

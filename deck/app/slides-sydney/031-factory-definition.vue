@@ -15,14 +15,14 @@ const steps: DeckRailStation[] = [
 
 defineSlide({
   title: 'From an issue to my merge decision',
-  chapter: 'What I bought',
+  chapter: 'The factory',
   loop: 'factory',
-  notes: `3:25 → 4:15
+  notes: `4:10 → 4:50
 
-Trace the four steps once. Finish on "I decide".
+The room console QR stays in the corner. Trace the four steps once. Finish on "I decide".
 
 Say
-Here's how it runs. An issue starts in GitHub. The queue needs a triage decision first. If it's ready, the factory gives the agent its own checkout. Review can send findings back for Repair. I decide what merges. Here's what I see at that last step.
+Here's how it runs. An issue starts in GitHub. The queue needs a triage decision first. If it's ready, the factory gives the agent its own checkout. Review can send findings back for Repair. I decide what merges. I turned it on on 15 August. Five days later, I got a message.
 
 If asked
 The counts under each step come from Harlan GitHub Agent Stats and the Journal, 15 August to 29 November. Each has its own unit. One issue can need several triage runs, and one PR can need several Reviews. The factory merges auto-merge-labelled, low-judgement PRs itself: 44 public PRs. A person merges everything else.
@@ -33,6 +33,7 @@ data/factory/agent-2026-11-30.json`,
 </script>
 
 <template>
+  <RoomQr corner class="deck-fade" />
   <DeckHeading size="md">
     From an issue to my merge decision
   </DeckHeading>

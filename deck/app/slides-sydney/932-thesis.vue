@@ -4,8 +4,8 @@ import { defineSlide } from '#imports'
 defineSlide({
   title: 'Shipped up, your attention down',
   layout: 'hero',
-  chapter: 'The question',
-  notes: `0:30 → 0:45
+  chapter: 'Spare',
+  notes: `Spare. Cut from the main run on 1 December 2026 after the story interview. Kept for its visual.
 
 Read the two arrows, then point at the question mark and leave it open. The talk fills it in, and the closing slide shows the finished equation.
 

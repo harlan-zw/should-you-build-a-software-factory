@@ -11,8 +11,8 @@ const budgets = [
 defineSlide({
   title: 'Money, attention, speed',
   layout: 'hero',
-  chapter: 'The question',
-  notes: `0:45 → 1:10
+  chapter: 'Spare',
+  notes: `Spare. Cut from the main run on 1 December 2026 after the story interview. Kept for its visual.
 
 Point down the three words. Pause on the last two.
 

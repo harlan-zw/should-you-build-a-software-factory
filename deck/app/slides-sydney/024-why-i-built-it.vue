@@ -4,17 +4,18 @@ import { defineSlide } from '#imports'
 defineSlide({
   title: 'I built a software factory to scale my attention, at the price of speed and money',
   layout: 'hero',
-  chapter: 'My problem',
-  notes: `2:45 → 3:05
+  chapter: 'Out of credits',
+  notes: `3:25 → 3:45
 
-Say the line, then the second line. It turns the problem into the plan for the rest of the talk.
+The room console QR stays in the corner. Say the line, then the second line. It turns the problem into the plan for the rest of the talk.
 
 Say
-So I built a software factory to scale my attention, and I pay for it in speed and money. It's built around how I work. Yours would look different. Here's what I built.`,
+I wanted to stop telling agents to do the obvious parts of my workflow, so I could focus on other work. So I built a software factory to scale my attention, and I pay for it in speed and money. It's built around how I work. Yours would look different. Here's what I built.`,
 })
 </script>
 
 <template>
+  <RoomQr corner class="deck-fade" />
   <DeckHeading size="xl">
     I built a software factory to scale <span class="attention">my attention</span>
   </DeckHeading>
@@ -24,7 +25,7 @@ So I built a software factory to scale my attention, and I pay for it in speed a
 </template>
 
 <style scoped>
-/* Attention is a person's budget, so it takes the amber from the budgets slide. */
+/* Attention is a person's budget, so it is amber. */
 .attention {
   color: var(--deck-human);
 }

@@ -34,9 +34,9 @@ const liveFlow: FlowNode[] = [
 
 defineSlide({
   title: 'Prevent before merge, or fix it live?',
-  chapter: 'Moving the money',
+  chapter: 'Review off',
   loop: 'factory',
-  notes: `12:55 → 13:45
+  notes: `13:45 → 14:25
 
 Point to the 86% gate row across the top, then the shorter 9% live row and the amber Test live step below.
 
@@ -47,9 +47,7 @@ Meanwhile, my scheduled routines and issue work take nine percent of that spend.
 
 Now a longer count. Since August, check-ins, Sentry and CI review merged three hundred and seven fixes.
 
-So I'd allocate by risk. Where a rollback is expensive, gate before merge: a library release breaks other people's builds, and a ledger bug is a regulator letter. Where a rollback is cheap, like my sites, ship, test it live, and let the factory patch real bugs.
-
-So here's my whole ledger.
+So I'd allocate by rollback cost. Where a rollback is expensive, gate before merge: a library release breaks other people's builds, and a ledger bug is a regulator letter. Where a rollback is cheap, like my sites, ship, test it live, and let the factory patch real bugs. That only works with a strong verification loop.
 
 If asked
 The 86% and 9% are 17 to 29 November. The 93% is 29 September to 29 November. The 307 fixes are three and a half months, 15 August to 29 November. Don't put them in one sentence. The spend share comes from the 17 to 29 November UTC Payback window (US$1,479.88 API list equivalent across 2,732 turns with usage; API list price; I pay flat plans). Review (US$1,106.37) plus Repair (US$164.66) is 86%. Routines (US$100.62) plus issue work (US$37.95) is 9%. Conflict resolution, baseline repair, and triage make up the remaining 5% (4.75%; the room reveal bars round it to 4%). The 307 count merged PRs from daily check-ins (163), CI review (103), and Sentry (41) from 15 August to 29 November. CI review fixes failing and flaky checks, not production bugs.

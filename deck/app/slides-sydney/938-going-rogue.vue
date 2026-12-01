@@ -3,9 +3,9 @@ import { defineSlide } from '#imports'
 
 defineSlide({
   title: 'When an agent goes rogue',
-  chapter: 'What it cost',
+  chapter: 'Spare',
   loop: 'factory',
-  notes: `8:30 → 9:25
+  notes: `Spare. Cut from the main run on 1 December 2026 after the story interview. Kept for its visual.
 
 Point back to the CI-filed issue, then to “No PR published.”
 

@@ -6,16 +6,17 @@ const factoryRepo = 'https://github.com/harlan-zw/harlan-agent-kit/tree/main/pac
 const opened = snapshot.days.map(day => day.opened)
 
 defineSlide({
-  title: 'Pick one job. Make its return checkable.',
+  title: 'Anyone can build a software factory. Only you can build yours.',
   layout: 'hero',
-  notes: `17:20 → 18:20
+  notes: `17:40 → 18:20
 
-Face the audience. Pause with the resources on screen so people can photograph them.
+Face the audience. Say it. Stop. Leave the QR up so people can photograph it.
 
 Say
-Don't copy my factory. Find where your attention goes. Use the tools for the generic jobs, and build only what's shaped like you.
+Anyone can build a software factory. Only you can build yours.
 
-So pick one job you already do. Run it with one agent and make its return checkable. A daily job that reads Sentry and failing CI is a good first one. And if you add Review, only let findings above a line block. The QR takes you to the factory source.
+If asked
+The QR takes you to the factory source.
 
 If asked
 The ridges are the pull requests the factory opened each day, 15 August to 29 November.`,
@@ -27,12 +28,8 @@ The ridges are the pull requests the factory opened each day, 15 August to 29 No
   <div class="close">
     <div class="lead">
       <DeckHeading>
-        Pick one job.<br><em>Make its return checkable.</em>
+        Anyone can build a software factory.<br><em>Only you can build yours.</em>
       </DeckHeading>
-      <ul class="starter deck-rise" :style="{ '--i': 1 }">
-        <li><b>Start:</b> a daily job that reads Sentry and failing CI, and opens one PR</li>
-        <li><b>Rule:</b> only Review findings above 80 block. The rest fold.</li>
-      </ul>
       <div class="speaker deck-rise" :style="{ '--i': 2 }">
         <img src="/harlan.png" alt="" width="112" height="112">
         <div>
@@ -83,24 +80,6 @@ The ridges are the pull requests the factory opened each day, 15 August to 29 No
 
 .lead :deep(.deck-head) {
   margin-bottom: 0;
-}
-
-.starter {
-  display: grid;
-  gap: var(--deck-s-2);
-  color: var(--ui-text-toned);
-  font-size: var(--deck-fs-body);
-}
-
-.starter b {
-  display: inline-block;
-  min-width: 5.2em;
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-meta);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .speaker {

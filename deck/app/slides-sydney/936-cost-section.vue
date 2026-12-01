@@ -7,8 +7,8 @@ const conflicts = snapshot.days.map(day => day.conflictResolutions)
 defineSlide({
   title: 'What it cost',
   layout: 'hero',
-  chapter: 'What it cost',
-  notes: `8:25 → 8:30
+  chapter: 'Spare',
+  notes: `Spare. Cut from the main run on 1 December 2026 after the story interview. Kept for its visual.
 
 Pause. Three losses on the ledger: a run I had to stop, retries I paid for, and a CI bill.
 

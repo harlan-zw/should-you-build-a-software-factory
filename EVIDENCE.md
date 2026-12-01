@@ -73,3 +73,29 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 
 - From the speaker's records; not in `data/`.
 - Nuxt SEO Utils #138 took 19 attempts: 11 gave unusable issue work output, 7 gave unusable PR text, and the nineteenth opened a PR. The slide also cites Harlan Agent Kit #145, #151 and #183.
+
+## E25. Prompts I kept typing
+
+- `data/prompts/prompt-patterns-2026-12-01.json` holds aggregates only: pattern names, canonical phrasings, counts, rates, windows and caveats. It holds no messages, sessions or paths from the logs.
+- Method: on 1 December 2026, a read-only script extracted the human instructions from Harlan's local agent logs: Claude CLI history, Claude session logs, Codex history and sessions, Gemini CLI and Antigravity. It removed tool results, system text, pasted content, automated and subagent sessions, cross-source duplicates and resume copies. Acknowledgements, slash commands and desktop reply-button clicks are separate buckets and are not counted. 73,484 instructions remain: 53,531 before the factory cutoff of 15 August 2026 and 19,953 from that date.
+- Messages are normalised (lower case; URLs, numbers, paths and code become placeholders) and grouped by about 35 keyword intents plus fuzzy clusters (MinHash, Jaccard 0.5), which catch typo variants. A message can match more than one pattern, so counts overlap.
+- The "prompts I kept typing" slide shows "Short" counts: pre-factory matches of 8 words or fewer, which are almost all direct commands. "whats next" 507, "fix all" 424, "use my pr skill" 312, "fix lint issues" 268, "did we over engineer this?" 49. The amber row is different: every matching message of any length for "do an adversarial review", 1 to 14 August 2026: 68 (19.8 per 1,000). The typo is in the most common phrasing.
+- The "From chores to calls" slide shows rates per 1,000 instructions, before and after the cutoff, across all sources. "merged" went from 2.8 to 70.5; "merge when ready" from 2.2 to 32.9. Codex only: 10.7 to 76 and 4.1 to 30. CI fixes (6.2 to 13.5), conflicts (4 to 10.4) and review requests (5.6 to 7.6) held level or rose; in Codex alone, review requests fell from 10.4 to 8.3.
+- Coverage: no messages in any source for August 2025, November 2025, or 15 October to 16 November 2026. July and September 2025 hold only a few test prompts. Claude desktop sessions before 17 November 2026 were lost to retention, and the Claude CLI history does not record them.
+- Caveats: the source mix changes at the cutoff. Pre-factory data is about 84% Claude CLI history; post-factory data is mostly Codex, plus Claude desktop and Antigravity from late November, so the Codex-only rates are the check. Compare rates, not totals: about 11 months before, about 3.5 months after with a one-month hole. Pattern precision ranges from about 40% to 100% on eyeball samples of 20 to 25 messages. Months are UTC.
+- "do an adversarial review" fell to 0 of 3,941 instructions from 17 to 30 November. That point follows the data gap and comes from different tools, so it is suggestive only. It is not on a slide.
+
+## E26. Review off, 26 to 28 November 2026
+
+- `data/github/harlan-prs-2026-11.json` holds Harlan's own merged PRs per day, 17 to 30 November 2026, with median (p50) and p90 open-to-merge minutes, plus two window summaries. `scripts/refresh-harlan-prs.ts` produced it through `agent-gh` on 1 December 2026, from GitHub search: author `harlan-zw`, merged, public repositories only, one search per UTC day, each checked against the search total.
+- Review on, 17 to 25 November: 491 PRs, 54.6 a day, median 38 minutes, p90 578 minutes (9.6 hours). Review off, 26 to 28 November: 174 PRs, 58 a day, median 14 minutes, p90 339 minutes (5.6 hours).
+- Scope: Harlan's own PRs, most of them driven with agents. Review checks PRs from every author, so it gated these PRs too. Private repositories are not in the data.
+- The factory opened and merged no PRs from 26 to 28 November (E22), so factory PRs do not explain the change.
+- Escaped bugs are not measured. Harlan reports nothing broken so far. Three days is a short window, and times are wall clock.
+
+## E27. One rogue night, 20 August 2026
+
+- From the speaker's records; not in `data/`.
+- At 20:58 (config backup), Harlan added the whole `nuxt` org to the factory's `allowed_owners`, so it could work on nuxt/scripts with his own token; the org cannot install the GitHub App. The factory started reviewing and triaging other people's nuxt/nuxt.com PRs.
+- At 22:51, Hugo from the Nuxt team asked on Discord whether this was normal, with a screenshot of dozens of nuxt/nuxt.com PRs updated within minutes. Harlan then added rate limits.
+- `deck/public/sources/sydney/rogue-message-2026-08-20.png` is that message. Harlan approved showing Hugo's name and avatar. Other contributors' avatars in the PR list are blurred.

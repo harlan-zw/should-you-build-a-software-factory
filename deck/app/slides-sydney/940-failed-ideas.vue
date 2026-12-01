@@ -12,9 +12,9 @@ const attempts = outcomes.flatMap((outcome, group) => Array.from({ length: outco
 
 defineSlide({
   title: '18 failed runs. One PR.',
-  chapter: 'What it cost',
+  chapter: 'Spare',
   loop: 'factory',
-  notes: `9:25 → 10:20
+  notes: `Spare. Cut from the main run on 1 December 2026 after the story interview. Kept for its visual.
 
 Point to the eighteen failures, then the one PR.
 

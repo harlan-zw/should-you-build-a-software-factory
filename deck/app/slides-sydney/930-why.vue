@@ -4,8 +4,8 @@ import { defineSlide } from '#imports'
 defineSlide({
   title: 'So why build a software factory?',
   layout: 'hero',
-  chapter: 'The question',
-  notes: `0:20 → 0:30
+  chapter: 'Spare',
+  notes: `Spare. Cut from the main run on 1 December 2026 after the story interview. Kept for its visual.
 
 Ask it as a real question. Pause before the next slide.
 

@@ -40,13 +40,13 @@ const terms = [
 defineSlide({
   title: 'Money and speed for attention',
   layout: 'hero',
-  chapter: 'Moving the money',
-  notes: `13:45 → 14:40
+  chapter: 'What it cost',
+  notes: `11:55 → 12:35
 
-The payoff, and the opening equation with numbers in it. Money goes up and speed goes down so that attention goes down. Read it left to right.
+My whole ledger. Money goes up and speed goes down so that attention goes down. Read it left to right.
 
 Say
-Here's my whole ledger. I spend money: about fifteen hundred dollars in thirteen days at list price, and most of that spend goes on checking work, so I read less of it. I spend speed: every gate slows a fix down. The factory merges its own in minutes. A one-commit PR I merge waits about eight hours. After Repair or rework, nearly a day. And I get attention back: somewhere between eighty-five and a hundred and eighty-five hours of PR prep I didn't do. That's the ledger. So should you build one?
+Here's my whole ledger. I spend money: about fifteen hundred dollars in thirteen days at list price, and most of that spend goes on checking work, so I read less of it. I spend speed: every gate slows a fix down. The factory merges its own in minutes. A one-commit PR I merge waits about eight hours. After Repair or rework, nearly a day. And I get attention back: somewhere between eighty-five and a hundred and eighty-five hours of PR prep I didn't do. Most of the money goes on the gate, and the gate is where my speed goes. So I tried something.
 
 If asked
 Money is the 17 to 29 November Payback window, as a share of list-price spend. API list price; I pay flat plans. Speed is public factory PRs, 15 August to 29 November, median open to merge. The middle row is the 221 one-commit PRs I merged (7.8 hours). All 314 PRs I merged have a median of 11.1 hours. The last row is the 93 I merged after two or more commits (21.7 hours). More Repair rounds also means bigger changes, so the last step is not all Review's cost. The weekly median shows no clear trend over time, so do not say it got slower over the months. Attention is the estimate from the thirty-PR sample on the time slide.
@@ -116,7 +116,7 @@ data/factory/agent-2026-11-30.json, data/factory/speed-2026-11-29.json, data/fac
   color: var(--tone);
 }
 
-/* The same arrows as the opening equation, so the ledger reads as that equation filled in. */
+/* Arrows say which way each budget moves: up is spent, down is saved or lost. */
 .term-arrow {
   color: var(--tone);
   font-family: var(--font-mono);

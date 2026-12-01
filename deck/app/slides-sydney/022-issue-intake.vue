@@ -37,8 +37,8 @@ const coreAverage = snapshot.monthly.reduce((total, month) => total + month.grou
 
 defineSlide({
   title: '269 new issues a month',
-  chapter: 'My problem',
-  notes: `2:10 → 2:45
+  chapter: 'Out of credits',
+  notes: `3:00 → 3:25
 
 Say the average once. Point to the growth across the three months.
 

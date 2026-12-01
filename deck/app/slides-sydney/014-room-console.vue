@@ -11,10 +11,10 @@ const steps: DeckStep[] = [
 
 defineSlide({
   title: 'Where would you spend it?',
-  chapter: 'The question',
-  notes: `1:10 → 1:50
+  chapter: 'Out of credits',
+  notes: `2:00 → 2:40
 
-Point to the QR. Say the address. Leave time to scan. The count under the QR fills in live.
+Straight after "surely I can build this myself", before the room sees my factory. Point to the QR. Say the address. Leave time to scan. The count under the QR fills in live.
 
 Say
 Before I show you my split, where would you put yours? Scan this, tap your role, and split a thousand dollars across five jobs: checking every PR before merge, fixing what that check finds, fixing bugs in production, working the issue queue, or keeping the money. No sign-in, no free text. I'll show you the room next to mine.

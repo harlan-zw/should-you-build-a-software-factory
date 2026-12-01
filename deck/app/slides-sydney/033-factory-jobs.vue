@@ -15,14 +15,14 @@ const steps: DeckStep[] = marks.map(mark => ({ n: mark.n, title: mark.title, det
 
 defineSlide({
   title: 'What I see before I merge',
-  chapter: 'What I bought',
+  chapter: 'The factory',
   loop: 'review',
-  notes: `4:15 → 5:15
+  notes: `5:50 → 6:40
 
 Walk the four marks top to bottom. Finish on “a person merges”. The phones now ask: would you block this merge? The tally fills in the corner.
 
 Say
-Every PR gets one Review comment, and it opens with a status line. Ready, ninety-four out of a hundred. It names the commit it checked, so new commits get a fresh Review. Follow-ups that don’t block merge stay folded. And the last line says it plainly: a person merges. I can rerun or stop Review with a comment.
+This is the review I used to type for. Every PR gets one Review comment, and it opens with a status line. Ready, ninety-four out of a hundred. It names the commit it checked, so new commits get a fresh Review. Follow-ups that don’t block merge stay folded. And the last line says it plainly: a person merges. I can rerun or stop Review with a comment.
 
 I still review most PRs. When I have more than I can read, I cap new work.
 

@@ -10,7 +10,7 @@ defineSlide({
 Ask the title question. Pause. Go straight to the next slide for the thesis.
 
 Say
-Should you build a software factory? I built one. It turned out to be a question about money.`,
+Should you build a software factory?`,
 })
 </script>
 

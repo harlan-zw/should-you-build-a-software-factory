@@ -11,13 +11,13 @@ const max = Math.max(...sources.map(source => source.merged))
 
 defineSlide({
   title: '379 of 547 merges started on a schedule',
-  chapter: 'Moving the money',
-  notes: `12:10 → 12:55
+  chapter: 'The factory',
+  notes: `7:50 → 8:40
 
 Point to the violet rows, then the grey ones. Finish on the CI review issue.
 
 Say
-I built this for the issue queue. Most of what merged never started as a GitHub issue. Three hundred and seventy-nine of the five hundred and forty-seven merges started from a scheduled check. The daily check-in runs at eight forty Sydney time and reads site health and Sentry errors. Propose means a finding can become work in GitHub. CI review filed the Unlighthouse issue you saw earlier. The cheap jobs found most of the work. The expensive gate did not.
+This was the surprise. I built this for the issue queue. Most of what merged never started as a GitHub issue. Three hundred and seventy-nine of the five hundred and forty-seven merges started from a scheduled check I set up once. GitHub issues gave a hundred and seven. The daily check-in runs at eight forty Sydney time and reads site health and Sentry errors. Propose means a finding can become work in GitHub. CI review files issues too, like this Unlighthouse one. The cheap jobs found most of the work. The expensive gate did not. So what was that work worth?
 
 If asked
 GitHub issues gave 107 merges: 53 I filed, 47 from other people, and 7 the agent filed. 61 more repaired a broken main branch before other work. Sentry ran as its own routine before it moved into the daily check-in. From 15 August to 29 November, routines ran 1,708 times and proposed 573 candidate issues. Report mode records findings without opening work. The controller supports Codex and OpenCode. Leaving it for months is a design goal.

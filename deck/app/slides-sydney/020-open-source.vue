@@ -43,8 +43,8 @@ const sites = [
 
 defineSlide({
   title: 'What I maintain',
-  chapter: 'My problem',
-  notes: `1:50 → 2:10
+  chapter: 'Out of credits',
+  notes: `2:40 → 3:00
 
 The room console QR stays in the corner for latecomers. Point to Unhead, then the products below. Say one number.
 
