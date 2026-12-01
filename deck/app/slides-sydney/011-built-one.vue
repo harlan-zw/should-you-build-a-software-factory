@@ -2,21 +2,21 @@
 import { defineSlide } from '#imports'
 
 defineSlide({
-  title: 'I built one.',
+  title: 'I tried to automate myself',
   layout: 'hero',
   chapter: 'Why',
   notes: `0:50 → 1:00
 
-Say the line. Pause before the next slide.
+Say the line plainly. "Tried" is the honest word: it sets up how much iteration it took. Pause before the next slide.
 
 Say
-I built one. Here's why.`,
+So I tried to automate myself. Here's why.`,
 })
 </script>
 
 <template>
   <p class="line deck-rise">
-    I built one.
+    I tried to automate <em data-owner="human">myself</em>.
   </p>
 </template>
 
@@ -29,5 +29,10 @@ I built one. Here's why.`,
   font-weight: var(--wght-title);
   letter-spacing: var(--tracking-tight);
   line-height: 1;
+}
+
+.line em {
+  color: var(--tone);
+  font-style: normal;
 }
 </style>
