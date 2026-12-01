@@ -1,9 +1,10 @@
 <script setup lang="ts">
 /**
  * An act opener. The terrain is the act's own data, drawn in the title
- * slide's glyphs, and the caption says which series it is.
+ * slide's glyphs. The optional caption says which series it is; the main run
+ * leaves it to the speaker.
  */
-const { series, caption } = defineProps<{ series: number[], caption: string }>()
+const { series, caption } = defineProps<{ series: number[], caption?: string }>()
 </script>
 
 <template>
@@ -12,7 +13,7 @@ const { series, caption } = defineProps<{ series: number[], caption: string }>()
     <h1 class="deck-title deck-rise title">
       <slot />
     </h1>
-    <p class="deck-rise" :style="{ '--i': 2 }">
+    <p v-if="caption" class="deck-rise" :style="{ '--i': 2 }">
       <DeckChip owner="factory" mono>
         {{ caption }}
       </DeckChip>

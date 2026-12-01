@@ -5,15 +5,15 @@ import snapshot from '../../../data/factory/agent-2026-11-30.json'
 const fixes = snapshot.days.map(day => day.fixCommits)
 
 defineSlide({
-  title: 'Should you build one?',
+  title: 'What did I learn?',
   layout: 'hero',
   chapter: 'Learnings',
   notes: `9:15 → 9:25
 
-Pause. This divider opens Learnings: the seven learnings are the answer to the title question.
+Pause. This divider opens Learnings: seven things I learned.
 
 Say
-So, should you build one? Here's what I learned. Seven things.
+So, what did I learn? Seven things.
 
 If asked
 The ridges behind the title are the fixes the factory pushed after Review each day, 15 August to 29 November.`,
@@ -21,7 +21,7 @@ The ridges behind the title are the fixes the factory pushed after Review each d
 </script>
 
 <template>
-  <DeckSection :series="fixes" caption="Terrain: fixes pushed after Review per day, 15 Aug to 29 Nov 2026">
-    Should you build one?
+  <DeckSection :series="fixes">
+    What did I learn?
   </DeckSection>
 </template>

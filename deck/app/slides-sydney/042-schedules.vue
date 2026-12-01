@@ -37,10 +37,6 @@ https://github.com/harlan-zw/unlighthouse/issues/456`,
   </DeckHeading>
   <div class="schedule">
     <figure class="m-0 min-w-0 deck-rise">
-      <figcaption class="caption">
-        <span class="deck-eyebrow">Where each merged PR started</span>
-        <span class="deck-source">15 Aug to 29 Nov 2026</span>
-      </figcaption>
       <ul class="sources">
         <li v-for="source in sources" :key="source.source" class="source">
           <span class="min-w-0">

@@ -4,7 +4,6 @@ import prompts from '../../../data/prompts/prompt-patterns-2026-12-01.json'
 
 const number = new Intl.NumberFormat('en-AU')
 const { chores } = prompts
-const cutoffYear = prompts.factoryCutoff.slice(0, 4)
 
 /** The two tools I typed into. Gemini CLI holds a few more matches; the footnote names them. */
 const tools = [
@@ -19,7 +18,6 @@ const rows = chores.rows.map(row => ({
   counts: tools.map(tool => byTool(row, tool.key)),
 }))
 const max = Math.max(...rows.flatMap(row => row.counts))
-const geminiCount = chores.rows.reduce((total, row) => total + byTool(row, 'geminiCli'), 0)
 
 defineSlide({
   title: 'Babysitting PRs and CI',
@@ -78,9 +76,6 @@ data/prompts/prompt-patterns-2026-12-01.json, scripts/count-chore-prompts.ts and
         </span>
       </li>
     </ul>
-    <p class="deck-source deck-rise" :style="{ '--i': rows.length + 1 }">
-      Prompts I typed before 15 Aug {{ cutoffYear }} · Codex: from Mar 2026 · Gemini CLI: {{ geminiCount }} more, not shown · pasted output excluded · counts overlap
-    </p>
   </div>
 </template>
 

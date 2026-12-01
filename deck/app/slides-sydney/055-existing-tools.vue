@@ -63,9 +63,6 @@ https://code.claude.com/docs/en/routines`,
         </span>
       </li>
     </ul>
-    <figcaption class="deck-source deck-rise" :style="{ '--i': 8 }">
-      Claude Code docs: /ship and /steward, scheduled tasks · read 24 Nov 2026
-    </figcaption>
   </figure>
 </template>
 

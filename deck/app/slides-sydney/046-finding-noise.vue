@@ -99,9 +99,6 @@ data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Revi
         </p>
       </div>
     </div>
-    <p class="deck-source deck-rise" :style="{ '--i': 4 }">
-      Review runs, 29 Sep to 29 Nov 2026 · five-point bins · each finding counted once per PR, at its latest score
-    </p>
   </div>
 </template>
 

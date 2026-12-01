@@ -2,16 +2,13 @@
 import { defineSlide } from '#imports'
 import prompts from '../../../data/prompts/prompt-patterns-2026-12-01.json'
 
-const { calls, factoryCutoff } = prompts
-const date = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-const cutoff = date.format(new Date(factoryCutoff))
+const { calls } = prompts
 /** One decimal, as the report gives it, so 70.5 never rounds up to 71. */
 const rate = (value: number) => value.toFixed(1).replace(/\.0$/, '')
 
 /** Both rows share one scale, rounded up to whole cells of 4 per 1,000. */
 const perCell = 4
 const cells = Math.ceil(Math.max(...calls.rows.map(row => row.post)) / perCell)
-const codexMerged = calls.rows[0]!
 
 defineSlide({
   title: 'From chores to calls',
@@ -50,9 +47,6 @@ data/prompts/prompt-patterns-2026-12-01.json and EVIDENCE.md E25.`,
     <p class="level deck-rise" :style="{ '--i': 3 }">
       <DeckOwnerMark owner="neutral" :size="28" />
       CI fixes, conflicts, review requests: level or up.
-    </p>
-    <p class="deck-source deck-rise" :style="{ '--i': 4 }">
-      Per 1,000 prompts I typed, before and after {{ cutoff }} · all sources · Codex only: "merged" {{ Math.round(codexMerged.codexPre) }} to {{ Math.round(codexMerged.codexPost) }} · no data 15 Oct to 16 Nov
     </p>
   </div>
 </template>

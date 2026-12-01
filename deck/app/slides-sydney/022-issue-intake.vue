@@ -3,7 +3,6 @@ import { defineSlide } from '#imports'
 import snapshot from '../../../data/github/issue-intake-2026-11.json'
 
 const format = new Intl.NumberFormat('en-AU')
-const repoCount = snapshot.groups.reduce((total, group) => total + group.repos.length, 0)
 
 /**
  * Issue intake is not the factory's work, so it carries no owner colour.
@@ -25,7 +24,6 @@ const marks = [
   { icon: 'i-lucide-package' },
 ]
 const groups = snapshot.groups.map((group, index) => ({ label: group.label, tone: tones[index]!, ...marks[index]! }))
-const range = `${snapshot.monthly[0]!.label} to ${snapshot.monthly.at(-1)!.label} ${snapshot.monthly.at(-1)!.to.slice(0, 4)}`
 
 /** One cell is ten issues. Each group takes whole cells; its last cell carries the remainder. */
 const perCell = 10
@@ -67,10 +65,6 @@ data/github/issue-intake-2026-11.json and scripts/refresh-issue-intake.ts. GitHu
   </DeckHeading>
   <div class="intake">
     <figure class="m-0 min-w-0 deck-rise">
-      <figcaption class="caption">
-        <span class="deck-eyebrow">Issues opened, by project group</span>
-        <span class="deck-source">{{ range }} · {{ repoCount }} public repos</span>
-      </figcaption>
       <ul class="months">
         <li v-for="(month, row) in months" :key="month.label" class="month">
           <span class="deck-label">{{ month.label }}</span>

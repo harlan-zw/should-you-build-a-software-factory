@@ -109,10 +109,6 @@ data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Payb
         </div>
       </section>
     </div>
-
-    <p class="deck-source deck-rise" :style="{ '--i': 6 }">
-      Payback list-price spend, 17 to 29 Nov 2026 · findings 29 Sep to 29 Nov · {{ liveFixes }} merged fixes 15 Aug to 29 Nov
-    </p>
   </div>
 </template>
 

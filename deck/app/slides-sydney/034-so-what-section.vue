@@ -21,7 +21,7 @@ The ridges are the factory's confirmed merges each day, 15 August to 29 November
 </script>
 
 <template>
-  <DeckSection :series="merges" caption="Terrain: confirmed merges per day, 15 Aug to 29 Nov 2026">
+  <DeckSection :series="merges">
     So, did it work?
   </DeckSection>
 </template>

@@ -47,15 +47,9 @@ Hogwild status snapshot supplied on 20 November 2026. Calculation checked agains
         <span class="hero-equals" aria-label="equals">=</span>
         <DeckStat size="xl" label="At GitHub-hosted Linux rates" :value="`US${usd.format(hogwild.githubHostedEquivalentUsd)}`" />
       </div>
-      <p class="deck-source deck-rise" :style="{ '--i': 1 }">
-        Hogwild runner ledger · 2 Jun to 20 Nov 2026 · excludes allowances, hardware and power
-      </p>
     </div>
     <div class="detail deck-rise" :style="{ '--i': 2 }">
       <figure class="m-0 grid gap-[var(--deck-s-4)]">
-        <figcaption class="deck-label">
-          August job minutes, five repos: the move to self-hosted runners
-        </figcaption>
         <div class="split" :style="{ '--cols': runnerCells.map(runner => `${runner.cells}fr`).join(' ') }">
           <span v-for="runner in runnerCells" :key="runner.label" class="segment" :style="{ '--cells': runner.cells }" aria-hidden="true">
             <span v-for="cell in runner.cells" :key="cell" class="cell deck-tex deck-rise" :data-d="runner.d" :style="{ '--i': cell * 0.15 + 2 }" />

@@ -21,7 +21,7 @@ The ridges are the blocking findings Review raised each day, counted per Review 
 </script>
 
 <template>
-  <DeckSection :series="findings" caption="Terrain: blocking findings per Review run per day, 15 Aug to 29 Nov 2026">
+  <DeckSection :series="findings">
     Building a software factory
   </DeckSection>
 </template>

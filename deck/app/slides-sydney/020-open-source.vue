@@ -6,8 +6,6 @@ const chartMax = 30_000_000
 const ticks = [0, 10_000_000, 20_000_000, chartMax]
 const formatDownloads = new Intl.NumberFormat('en-AU', { notation: 'compact', maximumFractionDigits: 1 })
 const exactDownloads = new Intl.NumberFormat('en-AU')
-const rangeDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' })
-const range = `${rangeDate.format(new Date(snapshot.from))} to ${rangeDate.format(new Date(snapshot.to))} ${snapshot.to.slice(0, 4)}`
 
 const repositories: Record<string, Record<string, number>> = snapshot.repositories
 const downloadsByPackage = new Map(Object.values(repositories).flatMap(packages => Object.entries(packages)))
@@ -76,10 +74,6 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
         </p>
       </div>
       <figure class="m-0 min-w-0 deck-rise" :style="{ '--i': 1 }">
-        <figcaption class="caption">
-          <span class="deck-eyebrow">npm downloads in 30 days</span>
-          <span class="deck-source">{{ range }}</span>
-        </figcaption>
         <ul class="chart">
           <li v-for="(row, index) in rows" :key="row.name" class="chart-row" :class="{ 'chart-other': !row.repo }">
             <a v-if="row.repo" :href="`https://github.com/${row.repo}`" target="_blank" rel="noopener noreferrer" class="project">

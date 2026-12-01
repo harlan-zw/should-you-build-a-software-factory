@@ -45,9 +45,6 @@ Room responses from this session only. My two marks are my estimate.`,
   </DeckHeading>
   <div class="reveal">
     <RoomTriangle :me="shown" by-factory aside open="closed" :size="640" :cell="14" class="deck-rise" />
-    <p class="deck-source deck-rise" :style="{ '--i': 2 }">
-      Room: answers from this session, one dot per phone · Me: my own judgement, not measured
-    </p>
   </div>
 </template>
 

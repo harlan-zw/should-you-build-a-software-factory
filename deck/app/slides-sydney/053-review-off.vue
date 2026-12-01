@@ -71,9 +71,6 @@ data/github/harlan-prs-2026-11.json, scripts/refresh-harlan-prs.ts and EVIDENCE.
       </p>
     </div>
     <figure class="m-0 grid gap-[var(--deck-s-3)] deck-rise" :style="{ '--i': 2 }">
-      <figcaption class="deck-label">
-        My merged PRs per day
-      </figcaption>
       <DeckCellHistogram
         class="daily"
         owner="neutral"
@@ -84,12 +81,8 @@ data/github/harlan-prs-2026-11.json, scripts/refresh-harlan-prs.ts and EVIDENCE.
         :marker="{ index: offAt, label: 'Review off' }"
         :label="`My merged PRs per day, ${range(on.from, off.to)}. Review off from ${day(off.from)}.`"
       />
-      <span class="deck-axis">1 cell = {{ perCell }} PRs</span>
     </figure>
   </div>
-  <p class="deck-source deck-rise mt-[var(--deck-s-6)]" :style="{ '--i': 3 }">
-    My own PRs, public repos, GitHub search · Review off {{ range(off.from, off.to) }} · factory idle those days · escaped bugs not measured
-  </p>
 </template>
 
 <style scoped>

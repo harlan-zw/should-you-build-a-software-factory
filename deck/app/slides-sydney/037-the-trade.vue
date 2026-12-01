@@ -94,9 +94,6 @@ data/factory/agent-2026-11-30.json, data/factory/speed-2026-11-29.json, data/fac
       </div>
     </section>
   </div>
-  <p class="deck-source deck-rise" :style="{ '--i': 3 }">
-    Money: API list price, I pay flat plans · Reviewed: from 29 Sep · Attention: 30-PR sample · Speed: median open to merge, public PRs
-  </p>
 </template>
 
 <style scoped>

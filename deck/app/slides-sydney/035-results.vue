@@ -58,9 +58,6 @@ data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Jour
   </DeckHeading>
   <div class="results">
     <div class="merges deck-rise">
-      <p class="deck-eyebrow">
-        Merged per week
-      </p>
       <DeckCellHistogram
         class="weekly"
         :values="merges"
@@ -69,18 +66,8 @@ data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Jour
         :ticks="dateTicks"
         :label="`Factory pull requests merged per week from 15 August to ${dateTicks.at(-1)!.label} 2026: ${totals.merged} merged of ${totals.opened} opened. One cell holds ${perCell} merges.`"
       />
-      <p class="key deck-axis" aria-hidden="true">
-        <span class="swatches">
-          <span v-for="d in [1, 2, 3]" :key="d" class="deck-tex" :data-d="d" />
-          <span class="deck-tex" />
-        </span>
-        1 cell = {{ perCell }} merges · 7-day columns · {{ number.format(totals.merged) }} merged of {{ number.format(totals.opened) }} opened
-      </p>
     </div>
     <div class="daily">
-      <p class="deck-eyebrow">
-        Daily · each on its own scale
-      </p>
       <dl class="m-0 grid gap-[var(--deck-s-6)]">
         <div v-for="(metric, index) in daily" :key="metric.label" class="metric deck-rise" :style="{ '--i': index + 2 }">
           <dt class="deck-label">
@@ -100,9 +87,6 @@ data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Jour
       </dl>
     </div>
   </div>
-  <p class="deck-source deck-rise mt-[var(--deck-s-6)]" :style="{ '--i': 6 }">
-    Harlan GitHub Agent Journal and Stats · 15 Aug to {{ dateTicks.at(-1)!.label }} 2026, UTC · read 1 Dec
-  </p>
 </template>
 
 <style scoped>
