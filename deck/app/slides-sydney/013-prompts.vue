@@ -31,10 +31,12 @@ This is what babysitting PRs and CI looked like: my own prompt history from befo
 
 And this one, typo and all: do adverisal review of, then a URL. A hundred and twelve times, most of it in Codex, in under five months.
 
+And every morning for a month, I ran my daily check-in by hand. Fifty-four times.
+
 Surely I can build this myself.
 
 If asked
-Each row counts prompts I typed before 15 August 2026 that ask for that chore, once per prompt, whatever the length. Pasted lint and build output is left out, and so are slash commands and sessions another tool started. Codex logs each prompt twice, in a history file and a session log; each counts once. A prompt can match more than one row. Codex history only starts on 26 March 2026, so its column covers under five months. Gemini CLI adds 26 more matches, not shown. I read random samples of each row: about one in eight sampled CI and lint matches is pasted text, the rest are real requests.
+Each row counts prompts I typed before 15 August 2026 that ask for that chore, once per prompt, whatever the length. Pasted lint and build output is left out, and so are slash commands and sessions another tool started. Codex logs each prompt twice, in a history file and a session log; each counts once. A prompt can match more than one row. The check-in row also counts slash commands, because a check-in is a Skill I ran by hand: 52 daily-checkin and 2 sentry-checkin, on 24 days from 17 July to 14 August. Codex history only starts on 26 March 2026, so its column covers under five months. Gemini CLI adds 26 more matches, not shown. I read random samples of each row: about one in eight sampled CI and lint matches is pasted text, the rest are real requests.
 
 Sources
 data/prompts/prompt-patterns-2026-12-01.json, scripts/count-chore-prompts.ts and EVIDENCE.md E25.`,

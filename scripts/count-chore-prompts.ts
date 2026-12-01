@@ -33,6 +33,8 @@ export const chores = [
   { chore: 'failing CI', match: /\b(?:ci|checks?|pipeline|actions?)\b[^.\n]{0,15}\b(?:fail|failing|broken|red)|\bfix (?:the )?(?:ci|checks)\b/i },
   { chore: 'fix lint', match: /\b(?:fix|run)\b[^.\n]{0,10}\b(?:lint|linting|eslint)\b/i },
   { chore: 'address review comments', match: /\b(?:fix|address|resolve|handle|action|apply)\b[^.\n]{0,30}\b(?:comments|coderabbit|code ?rabbit\w*|review comments?)\b|\bcomments? (?:on|in|left on) (?:the |this |that |both )?(?:pr|<url>|https?:)/i },
+  /** A check-in is a Skill I ran by hand, so its slash command counts too. */
+  { chore: 'run a check-in', match: /(?:^|\s|[$/])(?:daily|sentry|notification)-checkin\b/i, slash: true },
 ] as const
 
 /** Groups a log source into the agent tool that wrote it. */
@@ -83,6 +85,7 @@ export function countChores(prompts: Prompt[], window: Window = 'before') {
   const firstByTool: Record<string, string> = {}
   const promptsByTool: Record<string, number> = {}
   const kept = dropToolDuplicates(prompts.filter(prompt => inWindow(prompt, window)))
+  const commands = dropToolDuplicates(prompts.filter(prompt => prompt.kind === 'slash' && inWindow({ ...prompt, kind: 'human' }, window)))
   for (const prompt of kept) {
     const tool = toolOf(prompt.src)
     promptsByTool[tool] = (promptsByTool[tool] ?? 0) + 1
@@ -91,6 +94,17 @@ export function countChores(prompts: Prompt[], window: Window = 'before') {
     const lines = typedLines(prompt.text)
     chores.forEach(({ match }, index) => {
       if (!lines.some(line => match.test(line)))
+        return
+      const row = rows[index]!
+      row.total++
+      row.byTool[tool] = (row.byTool[tool] ?? 0) + 1
+    })
+  }
+  // Slash commands count only for chores that run a Skill; the prompt totals stay typed prompts.
+  for (const prompt of commands) {
+    const tool = toolOf(prompt.src)
+    chores.forEach((chore, index) => {
+      if (!('slash' in chore) || !typedLines(prompt.text).some(line => chore.match.test(line)))
         return
       const row = rows[index]!
       row.total++

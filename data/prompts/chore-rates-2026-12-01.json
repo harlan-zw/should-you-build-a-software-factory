@@ -72,6 +72,17 @@
         "before": 70,
         "after": 37
       }
+    },
+    {
+      "chore": "run a check-in",
+      "before": 0.9,
+      "after": 3.1,
+      "codexBefore": 1.9,
+      "codexAfter": 2.6,
+      "counts": {
+        "before": 54,
+        "after": 68
+      }
     }
   ]
 }

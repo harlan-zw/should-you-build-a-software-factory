@@ -175,6 +175,16 @@
           "codex": 7,
           "claudeCode": 63
         }
+      },
+      {
+        "chore": "run a check-in",
+        "phrasing": "/daily-checkin",
+        "count": 54,
+        "note": "Typed or run as a slash command: 52 daily-checkin, 2 sentry-checkin, on 24 days from 17 July to 14 August 2026.",
+        "byTool": {
+          "codex": 15,
+          "claudeCode": 39
+        }
       }
     ],
     "tools": {

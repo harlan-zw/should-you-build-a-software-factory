@@ -146,3 +146,4 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - Kept: one row index per pull request, each agent run's work type, start and end minute, and outcome, plus webhook deliveries per minute. Dropped: repository names, numbers and titles.
 - 187 runs across 50 pull requests: 123 Review, 35 Repair, 29 conflict resolution. 4,271 webhook deliveries in the six hours.
 - The slide redraws that data in the deck's style. It is not a screenshot of the Timeline page.
+- A seventh chore, "run a check-in", counts the check-in Skills I ran by hand. Unlike the other rows it also counts slash commands, because the check-in is a Skill run as `/daily-checkin`. Before the cutoff: 54 runs (52 daily-checkin, 2 sentry-checkin; 39 Claude Code, 15 Codex) on 24 days from 17 July to 14 August 2026. The other six rows are unchanged. After the cutoff the factory ran these as scheduled jobs; the after count includes prompts about building those jobs.
