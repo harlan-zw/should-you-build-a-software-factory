@@ -409,7 +409,7 @@
       "id": "opencode",
       "type": "external",
       "label": "OpenCode",
-      "sublabel": "beam-free",
+      "sublabel": "GLM 5.3 Flash",
       "sources": [
         {
           "path": "packages/harlan-github-agent/src/agent-profile.ts",
@@ -1096,7 +1096,7 @@
       "title": "Default models",
       "items": [
         "codex: gpt-6.1-sol medium; Review on gpt-6.2-sol high",
-        "opencode: opencode-go/beam-free, high, every role",
+        "opencode: pinned live to opencode-go/glm-5.3-flash; repo default beam-free",
         "agy: Antigravity CLI, one active Agent"
       ]
     },
