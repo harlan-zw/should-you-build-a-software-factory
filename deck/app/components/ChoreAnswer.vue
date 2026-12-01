@@ -5,7 +5,7 @@ import rates from '../../../data/prompts/chore-rates-2026-12-01.json'
 import prompts from '../../../data/prompts/prompt-patterns-2026-12-01.json'
 
 /**
- * One chore group from "Babysitting PRs and CI", answered on click: what I still
+ * One chore group from "Babysitting PRs, CI and check-ins", answered on click: what I still
  * typed (amber, it is mine) beside what the factory did (its own numbers).
  * The slide shows the question first; the answer appears on the first click.
  */

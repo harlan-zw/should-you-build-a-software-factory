@@ -3,7 +3,7 @@ import { defineSlide } from '#imports'
 import rates from '../../../data/prompts/chore-rates-2026-12-01.json'
 import prompts from '../../../data/prompts/prompt-patterns-2026-12-01.json'
 
-/** The six chores from "Babysitting PRs and CI", grouped by what they were babysitting. */
+/** The six chores from "Babysitting PRs, CI and check-ins", grouped by what they were babysitting. */
 const groups = [
   { title: 'Babysitting CI', chores: ['fix lint', 'failing CI'] },
   { title: 'Review', chores: ['adversarial review', 'address review comments'] },
