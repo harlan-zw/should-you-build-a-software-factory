@@ -63,48 +63,37 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
     What I maintain
   </DeckHeading>
   <div class="portfolio">
-    <div class="profile-and-chart">
-      <div class="profile deck-rise">
-        <img src="/harlan.png" alt="" width="240" height="240" class="portrait">
-        <p class="deck-card-title name">
-          Harlan Wilton
-        </p>
-        <p class="deck-label">
-          Nuxt core team
-        </p>
-      </div>
-      <figure class="m-0 min-w-0 deck-rise" :style="{ '--i': 1 }">
-        <ul class="chart">
-          <li v-for="(row, index) in rows" :key="row.name" class="chart-row" :class="{ 'chart-other': !row.repo }">
-            <a v-if="row.repo" :href="`https://github.com/${row.repo}`" target="_blank" rel="noopener noreferrer" class="project">
-              <img :src="`/sources/sydney/${row.logo}`" width="48" height="48" alt="">
-              <span>{{ row.name }}</span>
-            </a>
-            <span v-else class="project project-other">
-              {{ row.packageCount }} more packages
-            </span>
-            <DeckCellBar
-              class="deck-grow"
-              :style="{ '--i': index }"
-              owner="neutral"
-              :value="row.downloads"
-              :max="chartMax"
-              :cells="30"
-              :label="`${formatDownloads.format(row.downloads)} npm downloads`"
-            />
-            <span class="deck-fig figure" :title="`${exactDownloads.format(row.downloads)} downloads across ${row.packageCount} npm ${row.packageCount === 1 ? 'package' : 'packages'}`">
-              {{ formatDownloads.format(row.downloads) }}
-            </span>
-          </li>
-        </ul>
-        <div class="chart-row axis" aria-hidden="true">
-          <span />
-          <div class="deck-axis flex justify-between">
-            <span v-for="tick in ticks" :key="tick">{{ formatDownloads.format(tick) }}</span>
-          </div>
+    <figure class="m-0 min-w-0 deck-rise">
+      <ul class="chart">
+        <li v-for="(row, index) in rows" :key="row.name" class="chart-row" :class="{ 'chart-other': !row.repo }">
+          <a v-if="row.repo" :href="`https://github.com/${row.repo}`" target="_blank" rel="noopener noreferrer" class="project">
+            <img :src="`/sources/sydney/${row.logo}`" width="48" height="48" alt="">
+            <span>{{ row.name }}</span>
+          </a>
+          <span v-else class="project project-other">
+            {{ row.packageCount }} more packages
+          </span>
+          <DeckCellBar
+            class="deck-grow"
+            :style="{ '--i': index }"
+            owner="neutral"
+            :value="row.downloads"
+            :max="chartMax"
+            :cells="30"
+            :label="`${formatDownloads.format(row.downloads)} npm downloads`"
+          />
+          <span class="deck-fig figure" :title="`${exactDownloads.format(row.downloads)} downloads across ${row.packageCount} npm ${row.packageCount === 1 ? 'package' : 'packages'}`">
+            {{ formatDownloads.format(row.downloads) }}
+          </span>
+        </li>
+      </ul>
+      <div class="chart-row axis" aria-hidden="true">
+        <span />
+        <div class="deck-axis flex justify-between">
+          <span v-for="tick in ticks" :key="tick">{{ formatDownloads.format(tick) }}</span>
         </div>
-      </figure>
-    </div>
+      </div>
+    </figure>
     <ul class="sites deck-rise" :style="{ '--i': 3 }" aria-label="Sites I run">
       <li v-for="site in sites" :key="site.domain">
         <a :href="`https://${site.domain}`" target="_blank" rel="noopener noreferrer" class="site deck-panel">
@@ -124,32 +113,6 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
   position: relative;
   display: grid;
   gap: var(--deck-s-7);
-}
-
-.profile-and-chart {
-  display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  align-items: center;
-  gap: var(--deck-s-8);
-}
-
-.portrait {
-  display: block;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.name {
-  margin-top: var(--deck-s-5);
-}
-
-.caption {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: var(--deck-s-4);
 }
 
 .chart {
