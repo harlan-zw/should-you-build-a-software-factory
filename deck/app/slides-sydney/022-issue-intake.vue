@@ -45,13 +45,13 @@ const average = months.reduce((total, month) => total + month.total, 0) / months
 
 defineSlide({
   title: '296 new issues a month',
-  chapter: 'Out of credits',
-  notes: `2:10 → 2:35
+  chapter: 'Why',
+  notes: `1:45 → 2:05
 
 Say the average once. Point to the busy October, then the quieter November.
 
 Say
-Across these public projects, about two hundred and ninety-six new issues opened each month. Nuxt core accounted for about fifty-nine of them. That's the volume the repos see. I still have to decide what work I can take on. My scarce budget was attention.
+Across these public projects, about two hundred and ninety-six new issues opened each month. Nuxt core accounted for about fifty-nine of them. That's what the repos see. I still decide what work I take on.
 
 If asked
 This is a frozen GitHub search snapshot of issues opened in September, October and November 2026, three complete UTC months: 273, 408 and 208. It covers 39 active public repositories. I used the GitHub origins from my pkg and sites checkouts in my own and maintained organisations. I also included the active public repositories in skilld-dev. The chart includes Nuxt core, Nuxt modules, Unhead, the Skilld projects, and my other packages and sites. It excludes pull requests, forks, archived and private repositories, and unrelated clones. Counts cover repository intake. They do not represent assignments to me.

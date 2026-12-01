@@ -4,13 +4,13 @@ import { defineSlide } from '#imports'
 defineSlide({
   title: 'I kept telling agents the same thing',
   layout: 'hero',
-  chapter: 'Out of credits',
-  notes: `0:35 → 1:00
+  chapter: 'Why',
+  notes: `0:25 → 0:45
 
 Say the line while the echoes fade in. Then the credits beat, plainly. It sets up "Out of credits. Again." later.
 
 Say
-I was spending a lot of time telling agents to do the same thing, over and over. And I had just run out of free CodeRabbit credits. I had PRs I wasn't confident in.`,
+I kept telling agents to do the same thing, over and over. Then I ran out of free CodeRabbit credits, with PRs I wasn't confident in.`,
 })
 </script>
 

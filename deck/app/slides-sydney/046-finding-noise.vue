@@ -38,14 +38,16 @@ const lineLeft = edge(line)
 
 defineSlide({
   title: '93% of findings never block a merge',
-  chapter: 'The factory',
+  chapter: 'Learnings',
   loop: 'review',
-  notes: `7:10 → 7:50
+  notes: `10:20 → 11:00
 
-Recall the room's block vote from the last slide. Then point to the grey mass, then the line at 80.
+Proof for learning three. It pays off the room's block or fold vote from the Review comment slide. Recall the result, then point to the grey mass, then the line at 80.
 
 Say
-Review checked over three thousand PRs and raised over eleven thousand findings. That's more than I can read. So every finding gets an impact score, and one line decides. I drew that line at eighty. Above it blocks the merge and goes to Repair. Everything else folds into follow-ups. Ninety-three percent of findings never block a merge. Only about one PR in nine had something that did. So what did all of that ship?
+Earlier you voted: block it, or fold it? [Say how the room split.] Here's how my factory decides. Review raised over eleven thousand findings. More than I can read. So every finding gets an impact score, and I drew one line at eighty. Above it blocks the merge and goes to Repair. Everything else folds into follow-ups. Ninety-three percent never block. Only about one PR in nine had something that did.
+
+The line handles the noise. The tests have to handle the rest.
 
 If asked
 Scores pile up from 75 to 79, just under the line. 2,099 of the 3,415 PRs had at least one finding, and 378 had one above 80. Follow-ups can still be real fixes that wait. I sent 31 of them to Repair anyway. Impact scoring started on 29 September, so earlier findings are left out. Each finding counts once per PR, at its latest score. Review checks PRs from every author, not only the factory's. The 2,921 on the "547 confirmed merges" slide is a different count: blocking findings, counted again on each Review run, since 15 August.

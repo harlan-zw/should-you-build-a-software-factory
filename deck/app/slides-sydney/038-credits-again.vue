@@ -7,9 +7,9 @@ const click = useDeckClickCount()
 defineSlide({
   title: 'Out of credits. Again.',
   layout: 'hero',
-  chapter: 'What it cost',
+  chapter: 'So what',
   clicks: 1,
-  notes: `10:55 → 11:30
+  notes: `6:45 → 7:15
 
 Say the line. Click once for the question, then hand it to the room.
 

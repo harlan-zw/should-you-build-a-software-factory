@@ -11,13 +11,13 @@ const steps: DeckStep[] = [
 
 defineSlide({
   title: 'Where do you sit?',
-  chapter: 'Out of credits',
-  notes: `3:35 → 4:15
+  chapter: 'Why',
+  notes: `2:30 → 3:00
 
-Right after the trade I made. Point to the QR. Say the address. Leave time to scan. The triangle fills with one dot per phone as answers land.
+Right after "ship quicker and more confidently". Point to the QR. Say the address. Leave time to scan. The triangle fills with one dot per phone as answers land.
 
 Say
-That's the trade I made. Where would you make yours? Scan this, tap your role, then answer three quick either-or questions. Each one makes you pick between two of these: ship time, code quality, or money. No sign-in, no free text. I'll show you where the room sits later, next to where I sit.
+Quicker and more confident costs something. Where would you pay? Scan this, tap your role, then answer three quick either-or questions. Each one makes you pick between two of these: ship time, code quality, or money. No sign-in, no free text. I'll show you where the room sits later, next to where I sit.
 
 At the count
 Read the number of phones. Don't read the triangle yet. That's the payoff later.

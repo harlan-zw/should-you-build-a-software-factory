@@ -12,10 +12,10 @@ const verdicts = [
 
 defineSlide({
   title: 'How I would start',
-  chapter: 'Your call',
-  notes: `16:45 → 17:30
+  chapter: 'Learnings',
+  notes: `16:05 → 16:45
 
-Give the verdict in three beats.
+Give the verdict in three beats. Each one leans on a learning: schedules, one workflow, room to fix it.
 
 Say
 I'd start with a scheduled task in a tool I already use. Pick something I do often enough to know what a good result looks like.

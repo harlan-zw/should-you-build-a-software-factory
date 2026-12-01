@@ -15,13 +15,13 @@ const codexMerged = calls.rows[0]!
 
 defineSlide({
   title: 'From chores to calls',
-  chapter: 'The factory',
-  notes: `9:40 → 10:10
+  chapter: 'So what',
+  notes: `5:40 → 6:05
 
 Point to the before bars, then the after bars. Finish on the grey line.
 
 Say
-Back to my prompt history. I still type about as much as before. What I type has changed. Before the factory, "merged" was about three in every thousand prompts. After, seventy. "merge when ready" went from two to thirty-three. The chores didn't go away. CI fixes, conflicts and review requests held level or rose. What grew is the calls: telling it what can ship.
+Back to my prompt history. I type about as much as before, but what I type changed. "merged" went from three in every thousand prompts to seventy. "merge when ready", from two to thirty-three. The chores held level or rose. What grew is the calls: telling it what can ship. So here's the ledger.
 
 If asked
 Rates are per 1,000 prompts I typed, before and after 15 August 2026, across all sources. The source mix changes at the cutoff, so check the Codex-only rates: "merged" went from 11 to 76 per 1,000 there. No source has data from 15 October to 16 November. "do adverisal review" fell to zero in late November, but that comes after the gap and on different tools, so it is suggestive only.

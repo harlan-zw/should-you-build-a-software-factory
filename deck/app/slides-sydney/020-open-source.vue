@@ -43,13 +43,13 @@ const sites = [
 
 defineSlide({
   title: 'What I maintain',
-  chapter: 'Out of credits',
-  notes: `1:50 → 2:10
+  chapter: 'Why',
+  notes: `1:30 → 1:45
 
 Point to Unhead, then the products below. Say one number.
 
 Say
-Unhead drew almost thirty million npm downloads in a month. These projects all send work back to my GitHub queue.
+Unhead alone drew almost thirty million npm downloads in a month. All of these send work back to my GitHub queue.
 
 If asked
 Nuxt SEO sums nine modules and excludes the bundle. npm counts repeat installs, CI, and shared dependencies.

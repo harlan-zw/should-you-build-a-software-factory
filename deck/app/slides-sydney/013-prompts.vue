@@ -23,13 +23,13 @@ const geminiCount = chores.rows.reduce((total, row) => total + byTool(row, 'gemi
 
 defineSlide({
   title: 'Babysitting PRs and CI',
-  chapter: 'Out of credits',
-  notes: `1:00 → 1:50
+  chapter: 'Why',
+  notes: `0:45 → 1:30
 
 Read the rows top to bottom. Every one is a chore the factory later took over. Point at the two logos once. Slow down on the amber row and read the typo as written.
 
 Say
-This is what babysitting PRs and CI looked like. I mined my own prompt history from before the factory, in Claude Code and in Codex. These are the chores I kept asking for. Make a PR, using my PR skill: almost five hundred times. Fix the conflicts. CI is failing. Fix lint issues. Fix all comments, mostly CodeRabbit's.
+This is what babysitting PRs and CI looked like: my own prompt history from before the factory, in Claude Code and Codex. Make a PR, using my PR skill: almost five hundred times. Fix the conflicts. CI is failing. Fix lint issues. Fix all comments, mostly CodeRabbit's.
 
 And this one, typo and all: do adverisal review of, then a URL. A hundred and twelve times, most of it in Codex, in under five months.
 

@@ -4,13 +4,13 @@ import { defineSlide } from '#imports'
 defineSlide({
   title: 'I built one.',
   layout: 'hero',
-  chapter: 'Out of credits',
-  notes: `0:20 → 0:35
+  chapter: 'Why',
+  notes: `0:15 → 0:25
 
 Say the line. Pause before the next slide.
 
 Say
-I built one.`,
+I built one. Here's why.`,
 })
 </script>
 

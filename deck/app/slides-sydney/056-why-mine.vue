@@ -19,13 +19,15 @@ const controls = [
 
 defineSlide({
   title: 'What only my workflow needed',
-  chapter: 'Your call',
-  notes: `16:10 → 16:45
+  chapter: 'Learnings',
+  notes: `15:05 → 15:35
 
-Point to the model list, then the four controls.
+Still learning seven. Point to the model list, then the four controls.
 
 Say
-This is the part that's shaped like me. I choose the model for each job, and Review runs on a different model from the work. And I control everything the factory writes in public, because some of it posts under my account. Your factory would need different parts. Build only the ones shaped like you.
+Because my workflow isn't the average one. This is the part that's shaped like me. I choose the model for each job, and Review runs on a different model from the work. And I control everything the factory writes in public, because some of it posts under my account. Your factory would need different parts. Build only those.
+
+Mine needs some changes too.
 
 If asked
 Each provider sets a model per role. The controller supports Codex and OpenCode, and OpenCode reaches GLM through the Z.ai coding plan. I also wanted this to fit GitHub, run on hardware I own, and use subscriptions I already pay for.

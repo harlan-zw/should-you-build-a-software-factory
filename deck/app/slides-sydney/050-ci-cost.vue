@@ -16,25 +16,22 @@ const usd = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'USD',
 
 defineSlide({
   title: 'The CI bill took off',
-  chapter: 'What it cost',
+  chapter: 'Learnings',
   loop: 'factory',
-  notes: `10:10 → 10:55
+  notes: `12:05 → 12:30
 
-Point to the Hogwild numbers. Then show the shared install.
+Proof for learning five. Point to the Hogwild numbers, then the August split.
 
 Say
-My GitHub Actions bill jumped. I moved jobs to my desktop, then Hogwild. Hogwild logged over a hundred thousand job minutes. At hosted rates, that’s about seven hundred and seventy-seven US dollars.
+My GitHub Actions bill jumped. I moved jobs to my own runners: my desktop, then Hogwild. Hogwild logged over a hundred thousand job minutes. At hosted rates, that’s about seven hundred and seventy-seven US dollars.
 
-I cut repeated work too. Nuxt SEO’s PR checks share one dependency install. Then two heavy builds peaked together and the runner ran out of memory, so now heavy builds run one at a time.
-
-Those are the costs with meters. Then I ran out of credits again.
+The biggest cost on my meter wasn't CI, though. It was Review.
 
 If asked
-The bill I remember was about US$100. The August chart samples five repositories and both self-hosted machines. August is undercounted. The Hogwild runner ledger covers 2 June to the 20 November snapshot. It recorded 110,700 job minutes. The dashboard rounds each job up before pricing it at US$0.006 per minute. The US$777.11 estimate excludes included minutes, public repo allowances, hardware, and power. At the time of the snapshot, 3 jobs were running and 10 were queued. The shared install describes the workflow change. Memory: the earlier runner had 60 GiB of RAM and container ceilings added up to 164 GiB. The recorded Nuxt SEO deploy peak was 10.7 GiB (E14, Nuxt SEO #753). The memory chart is a spare slide at the end.
+The bill I remember was about US$100. The August chart samples five repositories and both self-hosted machines. August is undercounted. The Hogwild runner ledger covers 2 June to the 20 November snapshot. It recorded 110,700 job minutes. The dashboard rounds each job up before pricing it at US$0.006 per minute. The US$777.11 estimate excludes included minutes, public repo allowances, hardware, and power. At the time of the snapshot, 3 jobs were running and 10 were queued.
 
 Sources
-EVIDENCE.md E13–E14.
-Nuxt SEO PR #359 at ba0b1d9bb58. Further PR gate changes in #563 at 8685618aabd.
+EVIDENCE.md E13.
 Hogwild status snapshot supplied on 20 November 2026. Calculation checked against src/runner-insights.ts.`,
 })
 </script>
@@ -57,7 +54,7 @@ Hogwild status snapshot supplied on 20 November 2026. Calculation checked agains
     <div class="detail deck-rise" :style="{ '--i': 2 }">
       <figure class="m-0 grid gap-[var(--deck-s-4)]">
         <figcaption class="deck-label">
-          August job minutes, five repos
+          August job minutes, five repos: the move to self-hosted runners
         </figcaption>
         <div class="split" :style="{ '--cols': runnerCells.map(runner => `${runner.cells}fr`).join(' ') }">
           <span v-for="runner in runnerCells" :key="runner.label" class="segment" :style="{ '--cells': runner.cells }" aria-hidden="true">
@@ -66,21 +63,6 @@ Hogwild status snapshot supplied on 20 November 2026. Calculation checked agains
           <DeckStat v-for="runner in runnerCells" :key="runner.label" size="sm" :label="runner.label" :value="format.format(runner.value)" :data-d="runner.d ?? 4" />
         </div>
       </figure>
-      <div class="fix">
-        <p class="deck-eyebrow">
-          Nuxt SEO PR #359
-        </p>
-        <p class="deck-card-title">
-          One install per PR
-        </p>
-        <div class="flow">
-          <DeckChip owner="factory" mono>
-            pnpm install
-          </DeckChip>
-          <DeckFlowLink />
-          <span>Tests and type checks</span>
-        </div>
-      </div>
     </div>
   </div>
 </template>
@@ -102,8 +84,7 @@ Hogwild status snapshot supplied on 20 November 2026. Calculation checked agains
 
 .detail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
+  max-width: 1280px;
   gap: var(--deck-s-8);
   padding-top: var(--deck-s-6);
   border-top: 1px solid var(--ui-border);
@@ -146,21 +127,5 @@ Hogwild status snapshot supplied on 20 November 2026. Calculation checked agains
 
 .split [data-d='1'] :deep(.deck-eyebrow)::before {
   background: repeating-conic-gradient(var(--deck-factory) 0 25%, transparent 0 100%) 0 0 / calc(var(--deck-dot) * 2) calc(var(--deck-dot) * 2);
-}
-
-.fix {
-  display: grid;
-  gap: var(--deck-s-3);
-  padding-left: var(--deck-s-7);
-  border-left: 1px solid var(--ui-border);
-}
-
-.flow {
-  display: flex;
-  align-items: center;
-  gap: var(--deck-s-4);
-  margin-top: var(--deck-s-2);
-  color: var(--ui-text-toned);
-  font-size: var(--deck-fs-small);
 }
 </style>

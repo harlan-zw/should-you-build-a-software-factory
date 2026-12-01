@@ -35,14 +35,14 @@ const dailyRows = 16
 
 defineSlide({
   title: '547 confirmed merges since August',
-  chapter: 'The factory',
+  chapter: 'So what',
   loop: 'review',
-  notes: `7:50 → 8:20
+  notes: `5:20 → 5:40
 
 Sweep across the weekly columns, then point to the three daily totals.
 
 Say
-My factory records confirmed five hundred and forty-seven merges. The factory pushed over a thousand fixes after Review and resolved over four hundred conflicts. So where did that work come from?
+Five hundred and forty-seven confirmed merges. The factory also pushed over a thousand fixes after Review and resolved over four hundred conflicts. And it changed what I type.
 
 If asked
 Everything on this slide reads one snapshot: 15 August to 29 November 2026, UTC, read from the Journal and Stats on 1 December. 603 of the 641 openings had a matched PR number. Stats counts 807 PRs changed, 8,107 Review runs, and 2,921 blocking findings. That findings count adds up each Review run, so a finding that survives a re-Review counts again. The 11,710 on the "93% of findings" slide counts every scored finding once per PR, from 29 September. One PR can need several fixes. Each small chart shows daily counts on its own scale. Fixes and findings peak on 23 September. Conflict resolutions peak on 9 September.

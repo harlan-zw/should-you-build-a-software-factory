@@ -11,16 +11,18 @@ const max = Math.max(...sources.map(source => source.merged))
 
 defineSlide({
   title: '379 of 547 merges started on a schedule',
-  chapter: 'The factory',
-  notes: `8:20 → 9:10
+  chapter: 'Learnings',
+  notes: `8:20 → 9:00
 
-Point to the violet rows, then the grey ones. Finish on the CI review issue.
+Proof for learning one. Point to the violet rows, then the grey ones. Finish on the CI review issue.
 
 Say
-This was the surprise. I built this for the issue queue. Most of what merged never started as a GitHub issue. Three hundred and seventy-nine of the five hundred and forty-seven merges started from a scheduled check I set up once. GitHub issues gave a hundred and seven. The daily check-in runs at eight forty Sydney time and reads site health and Sentry errors. Propose means a finding can become work in GitHub. CI review files issues too, like this Unlighthouse one. The cheap jobs found most of the work. The expensive gate did not. So what was that work worth?
+This was the surprise. I built this for the issue queue. But three hundred and seventy-nine of the five hundred and forty-seven merges started from a scheduled check I set up once. GitHub issues gave a hundred and seven. The daily check-in reads site health and Sentry errors every morning. CI review files issues too, like this Unlighthouse one. The cheap jobs found most of the work.
+
+But the first week taught me something else.
 
 If asked
-GitHub issues gave 107 merges: 53 I filed, 47 from other people, and 7 the agent filed. 61 more repaired a broken main branch before other work. Sentry ran as its own routine before it moved into the daily check-in. From 15 August to 29 November, routines ran 1,708 times and proposed 573 candidate issues. Report mode records findings without opening work. The controller supports Codex and OpenCode. Leaving it for months is a design goal.
+GitHub issues gave 107 merges: 53 I filed, 47 from other people, and 7 the agent filed. 61 more repaired a broken main branch before other work. Sentry ran as its own routine before it moved into the daily check-in. From 15 August to 29 November, routines ran 1,708 times and proposed 573 candidate issues. The daily check-in runs at 8:40 Sydney time. Propose means a finding can become work in GitHub. Report mode records findings without opening work. The controller supports Codex and OpenCode. Leaving it for months is a design goal.
 
 Sources
 data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Journal candidates matched to merged PRs.

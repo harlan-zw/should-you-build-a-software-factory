@@ -2,15 +2,17 @@
 
 The chart inputs live in `data/`. The title terrain uses monthly commit totals from the original deck. The speaker notes name sources for each example.
 
-## E13. CI minutes and the shared install
+## E13. CI minutes
 
 - The August 2026 five-repository sample has 16,929 hosted job minutes and 31,313 self-hosted job minutes. It undercounts August.
 - The Hogwild ledger covers 2 June to 20 November 2026. It shows 110,700 job minutes and US$777.11 at its configured GitHub-hosted Linux rate.
 - The dashboard rounds each job up for comparison. Its estimate excludes allowances and runner operating costs.
 - From the speaker's records; not in `data/`: the GitHub Actions bill Harlan remembers was about US$100. The dashboard prices each rounded job at US$0.006 per minute. At the 20 November snapshot, 3 jobs were running and 10 were queued.
-- Nuxt SEO PR #359 gives its main PR checks a shared dependency install at commit `ba0b1d9bb58`. PR #563 shortens the PR gate. [Shared install](https://github.com/harlan-zw/nuxtseo.com/pull/359) · [Shorter gate](https://github.com/harlan-zw/nuxtseo.com/pull/563)
+- Notes only, cut from the slide on 1 December 2026: Nuxt SEO PR #359 gives its main PR checks a shared dependency install at commit `ba0b1d9bb58`. PR #563 shortens the PR gate. [Shared install](https://github.com/harlan-zw/nuxtseo.com/pull/359) · [Shorter gate](https://github.com/harlan-zw/nuxtseo.com/pull/563)
 
 ## E14. Runner memory
+
+- Not in the main run since 1 December 2026. The spare slide "The runner ran out of memory" keeps the memory chart.
 
 - The earlier CI host had 60 GiB of RAM. Container limits added up to 164 GiB.
 - The recorded Nuxt SEO deploy peak was 10.7 GiB.
@@ -39,7 +41,7 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - Source: GitHub search for merged PRs by `app/harlan-github-agent`, plus each PR's commit count and merger. `scripts/refresh-speed.ts` produced the file from a search cache cut at the end of 29 November. Public repositories only: 381 PRs, 361 after 20 release PRs are excluded. The Journal counts 547 merges in the same window (E22), so private repositories are missing.
 - The factory merged 44 PRs itself: median 7 minutes, p90 2.3 hours. These carry the auto-merge label, which only low-judgement changes get, so they are smaller on average.
 - I merged 314: median 11.1 hours, p90 11 days. Other people merged the remaining 3.
-- The trade slide's Speed row compares the factory's own merges (`autoMerged`, 7 minutes) with one-commit PRs I merged: 221 PRs, median 7.8 hours (`humanOne`). Two or more commits, from Repair or conflict rework: 93 PRs, median 21.7 hours (`humanRepaired`); this is in the notes only.
+- The Speed row on the ledger slide ("The trade I made", now in So what) compares the factory's own merges (`autoMerged`, 7 minutes) with one-commit PRs I merged: 221 PRs, median 7.8 hours (`humanOne`). Two or more commits, from Repair or conflict rework: 93 PRs, median 21.7 hours (`humanRepaired`); this is in the notes only.
 - Across every merger, factory merges included: one-commit PRs (255), median 5.3 hours; PRs with two or more commits (106), median 21 hours. Extra commits are a proxy for Repair rounds and conflict rework. Larger changes need more rounds, so this does not isolate the cost of Review.
 - Times are wall clock, including nights and weekends.
 - The earlier file, `data/factory/speed-2026-11-23.json` (15 August to 23 November, 350 PRs), stays for the spare speed slide.

@@ -8,16 +8,18 @@ const behaviourCheck = boundaryCall!.replace('// Good\n', '')
 
 defineSlide({
   title: 'The tests passed without proving much',
-  chapter: 'Review off',
+  chapter: 'Learnings',
   loop: 'code',
-  notes: `14:15 → 14:55
+  notes: `11:15 → 11:50
 
-Point to the unit-tests Skill, then compare both tests. Finish on the lint rule.
+Proof for learning four. Point to the unit-tests Skill, then compare both tests. Finish on the lint rule.
 
 Say
-Without a gate, the tests have to prove something. And I kept seeing tests that passed while the behaviour could still be wrong.
+I kept seeing tests that passed while the behaviour could still be wrong.
 
-The left test looks for a function name in the source. It would pass even if the function accepted a path it should reject. The right test calls the function and checks the result. That's what I mean by checkable. I asked for this in a shared skill and added a lint rule. So here's what's next.
+The left test looks for a function name in the source. It would pass even if the function accepted a path it should reject. The right test calls the function and checks the result. I asked for this in a shared skill and added a lint rule.
+
+Every one of those tests runs in CI. And CI has a bill.
 
 Sources
 Saved examples in data/trees/talk-evidence/eslint/no-test-file-reads.md and EVIDENCE.md E17.

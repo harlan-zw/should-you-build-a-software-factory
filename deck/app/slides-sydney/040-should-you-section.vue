@@ -7,10 +7,13 @@ const fixes = snapshot.days.map(day => day.fixCommits)
 defineSlide({
   title: 'Should you build one?',
   layout: 'hero',
-  chapter: 'Your call',
-  notes: `15:25 → 15:30
+  chapter: 'Learnings',
+  notes: `7:55 → 8:05
 
-Pause. Now answer the title question.
+Pause. This divider opens Learnings: the seven learnings are the answer to the title question.
+
+Say
+So, should you build one? Here's what I learned. Seven things.
 
 If asked
 The ridges behind the title are the fixes the factory pushed after Review each day, 15 August to 29 November.`,

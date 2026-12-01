@@ -14,17 +14,17 @@ const burst = [1, 2, 3, 4, 4, 4, 3]
 
 defineSlide({
   title: 'Is this normal?',
-  chapter: 'The factory',
-  notes: `5:20 → 6:20
+  chapter: 'Learnings',
+  notes: `9:15 → 10:05
 
-Let the message land first. Then walk down the night on the right.
+Proof for learning two. Let the message land first. Then walk down the night on the right.
 
 Say
-Five days in. At two minutes to nine that night, I added the whole nuxt org to allowed_owners. I wanted the factory working on nuxt/scripts with my own token, because the org can't install the App.
+I turned it on on 15 August. Five days in, at two minutes to nine that night, I added the whole nuxt org to allowed_owners. I wanted the factory working on nuxt/scripts with my own token, because the org can't install the App.
 
 At ten fifty-one, Hugo from the Nuxt team messaged me. "Hey Harlan! I just wanted to know if this is normal? If everything is under control." With this screenshot: dozens of nuxt.com PRs, touched within minutes. Other people's PRs. The factory had started reviewing and triaging them, on my token.
 
-Then I added rate limits.
+Then I added rate limits. That was the loudest problem. The next one was quieter.
 
 If asked
 The time comes from the config backup at 20:58 and the Discord message at 22:51, 20 August 2026. Other contributors' avatars are blurred.

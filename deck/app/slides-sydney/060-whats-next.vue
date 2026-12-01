@@ -12,15 +12,15 @@ const steps: DeckStep[] = [
 defineSlide({
   layout: 'hero',
   title: 'It costs more than I can afford',
-  chapter: 'Review off',
-  notes: `14:55 → 15:25
+  chapter: 'Learnings',
+  notes: `15:35 → 16:05
 
-Say the line, then the three changes, top to bottom.
+The learnings, applied to my own factory. Say the line, then the three changes, top to bottom.
 
 Say
-The factory I built needs more money than I have, so I'll need to rework it. I've run out of credits twice. So the next version spends less. More auto-merge for high-confidence work. Skip Review for low and medium risk PRs. And better feedback from live bugs back into the factory.
+The factory I built costs more than I can afford. I've run out of credits twice. So the next version spends less. More auto-merge for high-confidence work. Skip Review for low and medium risk PRs. And better feedback from live bugs back into the factory.
 
-So, should you build one?`,
+So if you're starting from zero, here's how I'd start.`,
 })
 </script>
 

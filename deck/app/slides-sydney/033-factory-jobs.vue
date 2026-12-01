@@ -15,18 +15,18 @@ const steps: DeckStep[] = marks.map(mark => ({ n: mark.n, title: mark.title, det
 
 defineSlide({
   title: 'What I see before I merge',
-  chapter: 'The factory',
+  chapter: 'How',
   loop: 'review',
-  notes: `6:20 → 7:10
+  notes: `4:20 → 5:15
 
-Walk the four marks top to bottom. Finish on “a person merges”. The phones now ask: would you block this merge? The tally fills in the corner.
+Walk the four marks top to bottom. Finish on “a person merges”. The phones now ask: would you block this merge? The tally fills in the corner. Note the split: it pays off on learning three.
 
 Say
 This is the review I used to type for. Every PR gets one Review comment, and it opens with a status line. Ready, ninety-four out of a hundred. It names the commit it checked, so new commits get a fresh Review. Follow-ups that don’t block merge stay folded. And the last line says it plainly: a person merges. I can rerun or stop Review with a comment.
 
 I still review most PRs. When I have more than I can read, I cap new work.
 
-That folded follow-ups section is doing a lot of work. On your phone: would you block this one, or fold it?
+That folded follow-ups section is doing a lot of work. On your phone: would you block this one, or fold it? Hold that answer. I'll come back to it.
 
 If asked
 A clean merge from the base branch keeps the earlier Review. When Review finds a blocking issue, a separate Repair agent fixes it and a fresh Review checks the repaired commit. Fixed findings show struck through. This comment format shipped on 24 November 2026, and the factory rewrote its open comments to match. The factory merges auto-merge-labelled, low-judgement PRs itself: 44 public PRs. A person merges everything else.

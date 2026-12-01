@@ -11,7 +11,7 @@ const byRole = new Map(snapshot.payback.roles.map(role => [role.role, role]))
 const checkShare = Math.round((byRole.get('adversarial_review')!.estimatedUsd + byRole.get('review_fix')!.estimatedUsd) / snapshot.payback.estimatedUsd * 100)
 const windowUsd = Math.round(snapshot.payback.estimatedUsd)
 
-// Got, attention: PR prep I did not do, from the same sample as the time slide.
+// Got, attention: PR prep I did not do, from the thirty-PR sample (the spare time slide shows it).
 const sampleSize = sample.groups.reduce((total, group) => total + group.count, 0)
 function prepHours(bound: 'minMinutes' | 'maxMinutes') {
   const minutes = sample.groups.reduce((total, group) => total + group.count * group[bound], 0)
@@ -37,18 +37,18 @@ const logShare = (minutes: number) => Math.log10(minutes + 1) / Math.log10(slowe
 
 defineSlide({
   title: 'The trade I made',
-  chapter: 'Out of credits',
-  notes: `2:55 → 3:35
+  chapter: 'So what',
+  notes: `6:05 → 6:45
 
-Read it top to bottom: what I paid, what I got, then the catch. Don't read every label.
+The ledger. Read it top to bottom: what I paid, what I got, then the catch. Don't read every label.
 
 Say
-Here's the trade I made. I paid in money: about fifteen hundred US dollars in thirteen days at list price, and eighty-six percent of that goes on checking work. What I got: five hundred and forty-seven merges since August. Confidence: Review checked over three thousand four hundred PRs and caught seven hundred and eighty-five blocking findings. And attention back: somewhere between eighty-five and a hundred and eighty-five hours of PR prep I didn't do.
+Here's the trade I made. I paid about fifteen hundred US dollars in thirteen days at list price, and eighty-six percent of that goes on checking work. I got five hundred and forty-seven merges, and Review caught seven hundred and eighty-five blocking findings. And attention back: eighty-five to a hundred and eighty-five hours of PR prep I didn't do.
 
-The catch: each PR I merge waits longer. When the factory merges its own, about seven minutes. A one-commit PR I merge waits about eight hours.
+The catch: when the factory merges its own PR, it waits about seven minutes. A one-commit PR I merge waits about eight hours.
 
 If asked
-Money is the 17 to 29 November Payback window: US$1,480 at API list price, and Review plus Repair take 86% of it. I pay flat plans. Merges are Journal merges, 15 August to 29 November. PRs reviewed and blocking findings count from 29 September, when impact scoring started, once per PR; Review checks PRs from every author. Attention is the estimate from the thirty-PR sample on the time slide. Speed is public factory PRs, 15 August to 29 November, median open to merge: 44 the factory merged (7 minutes) and 221 one-commit PRs I merged (7.8 hours). All 314 PRs I merged have a median of 11.1 hours, and the 93 with two or more commits 21.7 hours. The weekly median shows no clear trend over time, so do not say it got slower over the months.
+Money is the 17 to 29 November Payback window: US$1,480 at API list price, and Review plus Repair take 86% of it. I pay flat plans. Merges are Journal merges, 15 August to 29 November. PRs reviewed and blocking findings count from 29 September, when impact scoring started, once per PR; Review checks PRs from every author. Attention: I sampled thirty merged PRs evenly through the first 509 merges, up to 19 November, from dependency refreshes to a duplicate robots tag fix across runtimes. I estimated the time to find the change, make it, check it and open the PR, then applied that mix to all 547 merges. It leaves out CI wait, human review, the merge decision and work after opening. At an illustrative A$100 per hour, that is A$8.5k to A$18.5k. The spare time slide shows the sample. Speed is public factory PRs, 15 August to 29 November, median open to merge: 44 the factory merged (7 minutes) and 221 one-commit PRs I merged (7.8 hours). All 314 PRs I merged have a median of 11.1 hours, and the 93 with two or more commits 21.7 hours. The weekly median shows no clear trend over time, so do not say it got slower over the months.
 
 Sources
 data/factory/agent-2026-11-30.json, data/factory/speed-2026-11-29.json, data/factory/sydney-time-sample.json. EVIDENCE.md E21 and E22.`,
