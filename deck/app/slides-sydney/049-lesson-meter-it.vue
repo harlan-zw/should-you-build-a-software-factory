@@ -5,7 +5,7 @@ defineSlide({
   title: 'Meter it before it meters you',
   layout: 'hero',
   chapter: 'Learnings',
-  notes: `15:20 → 15:35
+  notes: `15:40 → 15:55
 
 Learning 5 of 7. Say the line. Move on.
 

@@ -5,7 +5,7 @@ defineSlide({
   title: 'Scope it small. Keep the keys.',
   layout: 'hero',
   chapter: 'Learnings',
-  notes: `12:30 → 12:45
+  notes: `12:50 → 13:05
 
 Learning 2 of 7. Say the line. Move on.
 

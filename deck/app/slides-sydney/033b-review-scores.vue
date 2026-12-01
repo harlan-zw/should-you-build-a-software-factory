@@ -15,7 +15,7 @@ defineSlide({
   title: 'Every finding gets a score',
   chapter: 'How',
   loop: 'review',
-  notes: `5:55 → 6:35
+  notes: `6:15 → 6:55
 
 Point at the impact bar, then each comment under its score. Finish on the amber line.
 

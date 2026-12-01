@@ -38,7 +38,7 @@ const logShare = (minutes: number) => Math.log10(minutes + 1) / Math.log10(slowe
 defineSlide({
   title: 'The trade I made',
   chapter: 'So what',
-  notes: `9:35 → 10:15
+  notes: `9:55 → 10:35
 
 The ledger. Read it top to bottom: what I paid, what I got, then the catch. Don't read every label.
 
