@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import snapshot from '../../../data/github/issue-intake-2026-11.json'
+import issues from '../../../data/github/issue-intake-2026-11.json'
+import prs from '../../../data/github/pr-intake-2026-11.json'
 
 const format = new Intl.NumberFormat('en-AU')
 
@@ -23,66 +24,85 @@ const marks = [
   { logo: 'skilld.svg' },
   { icon: 'i-lucide-package' },
 ]
-const groups = snapshot.groups.map((group, index) => ({ label: group.label, tone: tones[index]!, ...marks[index]! }))
+const groups = issues.groups.map((group, index) => ({ label: group.label, tone: tones[index]!, ...marks[index]! }))
 
-/** One cell is ten issues. Each group takes whole cells; its last cell carries the remainder. */
+/** One cell is ten items. Each group takes whole cells; its last cell carries the remainder. */
 const perCell = 10
-const stacked = snapshot.monthly.map((month) => {
-  const segments = month.groups.map((count, index) => ({ count, span: Math.ceil(count / perCell), ...groups[index]! }))
+
+function stack(counts: number[]) {
+  /** A group with nothing this month takes no cells. A zero span would still claim a grid column. */
+  const segments = counts
+    .map((count, index) => ({ count, span: Math.ceil(count / perCell), ...groups[index]! }))
+    .filter(segment => segment.count > 0)
   return {
-    label: month.label,
-    total: month.groups.reduce((sum, count) => sum + count, 0),
+    total: counts.reduce((sum, count) => sum + count, 0),
     segments,
     used: segments.reduce((sum, segment) => sum + segment.span, 0),
   }
-})
-/** Every month shares one row of cells, one wider than the busiest month. */
-const cells = Math.max(...stacked.map(month => month.used)) + 1
-const months = stacked.map(month => ({ ...month, empty: cells - month.used }))
-const average = months.reduce((total, month) => total + month.total, 0) / months.length
+}
+
+/** Issues and outside PRs for each month, from the same repositories and groups. */
+const stacked = issues.monthly.map((month, index) => ({
+  label: month.label,
+  kinds: [
+    { label: 'Issues', ...stack(month.groups) },
+    { label: 'PRs', ...stack(prs.monthly[index]!.groups) },
+  ],
+}))
+/** Every bar shares one row of cells, one wider than the busiest bar. */
+const cells = Math.max(...stacked.flatMap(month => month.kinds.map(kind => kind.used))) + 1
+const months = stacked.map(month => ({ ...month, kinds: month.kinds.map(kind => ({ ...kind, empty: cells - kind.used })) }))
+
+function averageOf(kind: number) {
+  return Math.round(months.reduce((total, month) => total + month.kinds[kind]!.total, 0) / months.length)
+}
+const average = { issues: averageOf(0), prs: averageOf(1) }
 
 defineSlide({
-  title: '296 new issues a month',
+  title: '296 issues and 384 PRs a month',
   chapter: 'Why',
   notes: `1:15 → 1:35
 
-Say the average once. Point to the busy October, then the quieter November.
+Say the two averages once. Point to the PR bars growing each month.
 
 Say
-Across these public projects, about two hundred and ninety-six new issues opened each month. Nuxt core accounted for about fifty-nine of them. That's what the repos see. I still decide what work I take on.
+Across these public projects, about two hundred and ninety-six new issues open each month, and about three hundred and eighty-four pull requests from other people. That's what the repos see. I still decide what work I take on.
 
 If asked
-This is a frozen GitHub search snapshot of issues opened in September, October and November 2026, three complete UTC months: 273, 408 and 208. It covers 39 active public repositories. I used the GitHub origins from my pkg and sites checkouts in my own and maintained organisations. I also included the active public repositories in skilld-dev. The chart includes Nuxt core, Nuxt modules, Unhead, the Skilld projects, and my other packages and sites. It excludes pull requests, forks, archived and private repositories, and unrelated clones. Counts cover repository intake. They do not represent assignments to me.
+This is a frozen GitHub search snapshot of issues opened in September, October and November 2026, three complete UTC months: 273, 408 and 208. It covers 39 active public repositories. I used the GitHub origins from my pkg and sites checkouts in my own and maintained organisations. I also included the active public repositories in skilld-dev. The chart includes Nuxt core, Nuxt modules, Unhead, the Skilld projects, and my other packages and sites. It excludes forks, archived and private repositories, and unrelated clones. PRs count only other people's work: they exclude my accounts, the factory's bot, and automation bots. PRs per month were 185, 383 and 584. Most Nuxt core PRs come from the Nuxt team itself; Daniel Roe opened 268 in November. Counts cover repository intake. They do not represent assignments to me.
 
 Sources
-data/github/issue-intake-2026-11.json and scripts/refresh-issue-intake.ts. GitHub Search API counts, read 1 December 2026.`,
+data/github/issue-intake-2026-11.json, data/github/pr-intake-2026-11.json and scripts/refresh-issue-intake.ts. GitHub search counts, read 1 December 2026.`,
 })
 </script>
 
 <template>
   <DeckHeading size="md">
-    {{ format.format(Math.round(average)) }} new issues a month
+    {{ format.format(average.issues) }} issues and {{ format.format(average.prs) }} PRs a month
   </DeckHeading>
   <div class="intake">
     <figure class="m-0 min-w-0 deck-rise">
       <ul class="months">
         <li v-for="(month, row) in months" :key="month.label" class="month">
-          <span class="deck-label">{{ month.label }}</span>
-          <div class="stack deck-grow" :style="{ '--cells': cells, '--i': row }" role="img" :aria-label="`${month.label}: ${month.total} issues`">
-            <DeckCellBar
-              v-for="segment in month.segments"
-              :key="segment.label"
-              owner="neutral"
-              :value="segment.count"
-              :max="segment.span * perCell"
-              :cells="segment.span"
-              :label="`${segment.label}: ${segment.count}`"
-              :style="{ 'gridColumn': `span ${segment.span}`, '--tone': segment.tone }"
-              :title="`${segment.label}: ${segment.count}`"
-            />
-            <DeckCellBar v-if="month.empty" owner="neutral" :value="0" :max="1" :cells="month.empty" :style="{ gridColumn: `span ${month.empty}` }" aria-hidden="true" />
-          </div>
-          <strong class="deck-fig total">{{ format.format(month.total) }}</strong>
+          <span class="deck-label month-label">{{ month.label }}</span>
+          <template v-for="kind in month.kinds" :key="kind.label">
+            <span class="kind">{{ kind.label }}</span>
+            <div class="stack deck-grow" :style="{ '--cells': cells, '--i': row }" role="img" :aria-label="`${month.label}: ${kind.total} ${kind.label}`">
+              <DeckCellBar
+                v-for="segment in kind.segments"
+                :key="segment.label"
+                owner="neutral"
+                :value="segment.count"
+                :max="segment.span * perCell"
+                :cells="segment.span"
+                :label="`${segment.label}: ${segment.count}`"
+                :style="{ 'gridColumn': `span ${segment.span}`, '--tone': segment.tone }"
+                :title="`${segment.label}: ${segment.count}`"
+              />
+              <DeckCellBar v-if="kind.empty" owner="neutral" :value="0" :max="1" :cells="kind.empty" :style="{ gridColumn: `span ${kind.empty}` }" aria-hidden="true" />
+            </div>
+            <strong class="deck-fig total">{{ format.format(kind.total) }}</strong>
+          </template>
         </li>
       </ul>
       <ul class="legend">
@@ -106,13 +126,6 @@ data/github/issue-intake-2026-11.json and scripts/refresh-issue-intake.ts. GitHu
   display: grid;
 }
 
-.caption {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: var(--deck-s-5);
-}
-
 .months {
   display: grid;
   gap: var(--deck-s-5);
@@ -120,9 +133,19 @@ data/github/issue-intake-2026-11.json and scripts/refresh-issue-intake.ts. GitHu
 
 .month {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) 110px;
+  grid-template-columns: 72px 128px minmax(0, 1fr) 110px;
   align-items: center;
-  gap: var(--deck-s-4);
+  gap: var(--deck-s-2) var(--deck-s-4);
+}
+
+/* One month label covers its issues bar and its PRs bar. */
+.month-label {
+  grid-row: span 2;
+}
+
+.kind {
+  color: var(--ui-text-toned);
+  font-size: var(--deck-fs-body);
 }
 
 /* One grid of cells per month. Each group's bar spans its own cells, so every
@@ -149,7 +172,7 @@ data/github/issue-intake-2026-11.json and scripts/refresh-issue-intake.ts. GitHu
   flex-wrap: wrap;
   gap: var(--deck-s-2) var(--deck-s-3);
   margin-top: var(--deck-s-6);
-  padding-left: calc(72px + var(--deck-s-4));
+  padding-left: calc(72px + 128px + var(--deck-s-4) * 2);
 }
 
 /* The swatch shows the group's own tone, the same as its cells. */

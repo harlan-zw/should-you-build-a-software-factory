@@ -112,6 +112,7 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 ## E28. Issue intake, September to November 2026
 
 - `data/github/issue-intake-2026-11.json` holds monthly issue counts for the same 39 public repositories and five groups as `data/github/sydney-issue-intake.json`. `scripts/refresh-issue-intake.ts` produced it through `agent-gh` on 1 December 2026, from GitHub issue search totals: issues only, no pull requests, complete UTC months.
+- `data/github/pr-intake-2026-11.json` holds monthly pull request counts for the same repositories, groups and months. `scripts/refresh-issue-intake.ts --kind pr` produced it on 1 December 2026, from GitHub GraphQL search totals with the local `gh` login. It counts PRs from other people only. It excludes `harlan-zw`, `im-brundlefly`, the `harlan-github-agent` bot, `github-actions`, Renovate, and Dependabot. Totals: 185, 383, and 584. Nuxt team members open most Nuxt core PRs.
 - The file was fetched at 02:54 UTC on 1 December 2026; November uses `created:2026-11-01..2026-11-30`. A second November fetch at 03:42 UTC returned the same counts per group.
 - September 273, October 408, November 208: an average of 296 a month. Nuxt core: 35, 76 and 67, an average of 59.
 - The earlier file, `data/github/sydney-issue-intake.json` (August to October 2026, read 20 November), stays for reference.
