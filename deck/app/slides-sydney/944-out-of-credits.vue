@@ -7,8 +7,8 @@ const waiting = 8
 defineSlide({
   title: 'Out of credits.',
   layout: 'hero',
-  chapter: 'Out of credits',
-  notes: `0:35 → 1:10
+  chapter: 'Spare',
+  notes: `Spare. Cut from the main run on 1 December 2026. Kept for its visual.
 
 Say the line. Point at the zero, then the row of PRs.
 

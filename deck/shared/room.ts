@@ -18,12 +18,45 @@ export const FACTORIES = [
   { id: 'no', label: 'Not yet' },
 ] as const
 
-export const BUCKETS = [
-  { id: 'review', label: 'Review before merge', detail: 'An agent checks every PR' },
-  { id: 'repair', label: 'Repair', detail: 'An agent fixes what Review found' },
-  { id: 'live', label: 'Live fixes', detail: 'Monitors catch bugs in production and open fixes' },
-  { id: 'issue', label: 'Issue work', detail: 'Agents pick up the issue queue' },
-  { id: 'hold', label: 'Don\'t spend', detail: 'Keep the money' },
+/**
+ * The three corners of the trade-off triangle: fast, good, cheap. Each
+ * corner is what you protect. A Point's weights follow this order.
+ */
+export const CORNERS = [
+  { id: 'ship', label: 'Ship time' },
+  { id: 'quality', label: 'Code quality' },
+  { id: 'money', label: 'Money' },
+] as const
+
+/**
+ * One either-or question per pair of corners. Each answer adds one point to
+ * the corner it protects, so a corner scores 0, 1 or 2 out of 3.
+ */
+export const TRADEOFFS = [
+  {
+    id: 'review',
+    prompt: 'A PR is ready, but nobody has reviewed it.',
+    options: [
+      { corner: 'ship', label: 'Ship it now' },
+      { corner: 'quality', label: 'Wait for review' },
+    ],
+  },
+  {
+    id: 'backlog',
+    prompt: 'Your agents could clear the backlog twice as fast, for twice the bill.',
+    options: [
+      { corner: 'ship', label: 'Pay for speed' },
+      { corner: 'money', label: 'Keep the bill' },
+    ],
+  },
+  {
+    id: 'bot',
+    prompt: 'A review bot costs money every month. It mostly finds minor bugs.',
+    options: [
+      { corner: 'quality', label: 'Keep it' },
+      { corner: 'money', label: 'Cancel it' },
+    ],
+  },
 ] as const
 
 export const VOTES = [
@@ -31,29 +64,39 @@ export const VOTES = [
   { id: 'fold', label: 'Fold it, non-blocking' },
 ] as const
 
-export const QUESTIONS = ['budget', 'block', 'closed'] as const
+export const QUESTIONS = ['survey', 'block', 'closed'] as const
 
 export type Role = typeof ROLES[number]['id']
 export type Factory = typeof FACTORIES[number]['id']
-export type Bucket = typeof BUCKETS[number]['id']
+export type Corner = typeof CORNERS[number]['id']
+export type Tradeoff = typeof TRADEOFFS[number]
+export type TradeoffId = Tradeoff['id']
 export type Vote = typeof VOTES[number]['id']
 export type Question = typeof QUESTIONS[number]
 
-/** Whole percents per bucket. Every Split sums to exactly 100. */
-export type Split = Record<Bucket, number>
+/** For each trade-off, the corner the answer protects. */
+export type Answers = { [T in Tradeoff as T['id']]: T['options'][number]['corner'] }
+
+/** Barycentric weights for Ship time, Code quality and Money, in that order. They sum to 1. */
+export type Point = [ship: number, quality: number, money: number]
+
+/** One phone on the triangle. `runs` is true for "Yes" and "A small one". */
+export interface RoomDot { point: Point, runs: boolean }
 
 export interface Stage { question: Question }
 
-export interface SplitGroup {
+export interface PointGroup {
   count: number
-  /** Average split, rounded so it still sums to 100. Null when the group is empty. */
-  split: Split | null
+  /** Mean point of the group. Null when the group is empty. */
+  average: Point | null
 }
 
 export interface RoomSummary {
   count: number
-  split: Split | null
-  byFactory: { runs: SplitGroup, none: SplitGroup }
+  average: Point | null
+  /** One dot per phone, in the order the phones first answered. */
+  points: RoomDot[]
+  byFactory: { runs: PointGroup, none: PointGroup }
   roles: Record<Role, number>
   votes: { count: number, block: number, fold: number }
 }
@@ -63,52 +106,100 @@ export interface RoomState {
   summary: RoomSummary
 }
 
-export const BUCKET_IDS: readonly Bucket[] = BUCKETS.map(bucket => bucket.id)
+export const CORNER_IDS: readonly Corner[] = CORNERS.map(corner => corner.id)
+export const TRADEOFF_IDS: readonly TradeoffId[] = TRADEOFFS.map(tradeoff => tradeoff.id)
 
-export const EVEN_SPLIT: Split = roundSplit({ review: 1, repair: 1, live: 1, issue: 1, hold: 1 })
+const round3 = (value: number) => Math.round(value * 1000) / 1000
 
-/**
- * Turns non-negative weights into whole percents that sum to 100, by the
- * largest remainder method. All-zero weights give an even split.
- */
-export function roundSplit(weights: Record<Bucket, number>): Split {
-  const total = BUCKET_IDS.reduce((sum, id) => sum + Math.max(0, weights[id]), 0)
-  const shares = BUCKET_IDS.map(id => total > 0 ? Math.max(0, weights[id]) / total * 100 : 100 / BUCKET_IDS.length)
-  return Object.fromEntries(distribute(shares, 100).map((value, index) => [BUCKET_IDS[index], value])) as Split
+/** One point per answer to the corner it protects, as weights that sum to 1. */
+export function pointOf(answers: Answers): Point {
+  const scores = CORNER_IDS.map(id => TRADEOFF_IDS.filter(tradeoff => answers[tradeoff] === id).length)
+  const total = scores.reduce((sum, score) => sum + score, 0)
+  const [ship, quality, money] = scores.map(score => round3(score / total))
+  return [ship!, quality!, money!]
 }
 
-/**
- * Sets one bucket and moves the others in proportion to their current
- * values, so the split still sums to 100. When every other bucket is at 0,
- * they share the rest evenly.
- */
-export function rebalance(split: Split, bucket: Bucket, value: number): Split {
-  const target = Math.min(100, Math.max(0, Math.round(Number.isFinite(value) ? value : split[bucket])))
-  const others = BUCKET_IDS.filter(id => id !== bucket)
-  const otherTotal = others.reduce((sum, id) => sum + split[id], 0)
-  const shares = others.map(id => (otherTotal > 0 ? split[id] / otherTotal : 1 / others.length) * (100 - target))
-  const parts = distribute(shares, 100 - target)
-  const next = { ...split, [bucket]: target }
-  others.forEach((id, index) => {
-    next[id] = parts[index]!
-  })
-  return next
+/** Mean of the points, to three places. Null when there are none. */
+export function averagePoint(points: readonly Point[]): Point | null {
+  if (!points.length)
+    return null
+  const mean = (index: 0 | 1 | 2) => round3(points.reduce((sum, point) => sum + point[index], 0) / points.length)
+  return [mean(0), mean(1), mean(2)]
 }
 
-/** Floors each share, then hands the leftover units to the largest remainders. */
-function distribute(shares: number[], total: number): number[] {
-  const floors = shares.map(share => Math.floor(share))
-  let left = total - floors.reduce((sum, value) => sum + value, 0)
-  const order = shares
-    .map((share, index) => ({ index, remainder: share - Math.floor(share) }))
-    .sort((a, b) => b.remainder - a.remainder || a.index - b.index)
-  for (const { index } of order) {
-    if (left <= 0)
-      break
-    floors[index]! += 1
-    left -= 1
+/** The corner a point leans toward, or null when no corner leads by `margin`. */
+export function leaning(point: Point, margin = 0.05): Corner | null {
+  const order = CORNER_IDS
+    .map((id, index) => ({ id, weight: point[index as 0 | 1 | 2] }))
+    .sort((a, b) => b.weight - a.weight)
+  return order[0]!.weight - order[1]!.weight >= margin ? order[0]!.id : null
+}
+
+export function cornerLabel(corner: Corner): string {
+  return CORNERS.find(item => item.id === corner)!.label
+}
+
+export interface XY { x: number, y: number }
+
+/** Places a barycentric point between the three corner positions. */
+export function pointToXY(point: Point, corners: Record<Corner, XY>): XY {
+  const [ship, quality, money] = point
+  return {
+    x: ship * corners.ship.x + quality * corners.quality.x + money * corners.money.x,
+    y: ship * corners.ship.y + quality * corners.quality.y + money * corners.money.y,
   }
-  return floors
+}
+
+/**
+ * Grid offsets in a square spiral around (0, 0). Slot `i` is the same for
+ * every `n`, so a stack grows outward and never reshuffles.
+ */
+export function spiralSlots(n: number): Array<[number, number]> {
+  const slots: Array<[number, number]> = []
+  if (n > 0)
+    slots.push([0, 0])
+  for (let ring = 1; slots.length < n; ring++) {
+    const cells: Array<[number, number]> = []
+    for (let x = -ring; x <= ring; x++) {
+      for (let y = -ring; y <= ring; y++) {
+        if (Math.max(Math.abs(x), Math.abs(y)) === ring)
+          cells.push([x, y])
+      }
+    }
+    // Clockwise from straight up, so each ring fills evenly around the centre.
+    const angle = ([x, y]: [number, number]) => (Math.atan2(x, -y) + 2 * Math.PI) % (2 * Math.PI)
+    cells.sort((a, b) => angle(a) - angle(b))
+    slots.push(...cells.slice(0, n - slots.length))
+  }
+  return slots
+}
+
+export interface StackedDot extends RoomDot {
+  /** Grid offset from the dot's point, in cells. */
+  slot: [number, number]
+  /** Stable key: the point plus the dot's place in its stack. */
+  key: string
+}
+
+/**
+ * Three either-or answers allow only seven points, so phones share points.
+ * Each phone gets its own slot in a spiral stack around its point, in
+ * arrival order, so a new answer never moves an earlier dot.
+ */
+export function stackDots(dots: readonly RoomDot[]): { dots: StackedDot[], largest: number } {
+  const stacks = new Map<string, number>()
+  const placed = dots.map((dot) => {
+    const id = dot.point.join(',')
+    const index = stacks.get(id) ?? 0
+    stacks.set(id, index + 1)
+    return { ...dot, index, key: `${id}#${index}` }
+  })
+  const largest = Math.max(0, ...stacks.values())
+  const slots = spiralSlots(largest)
+  return {
+    dots: placed.map(({ index, ...dot }) => ({ ...dot, slot: slots[index]! })),
+    largest,
+  }
 }
 
 /**

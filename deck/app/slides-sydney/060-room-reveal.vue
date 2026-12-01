@@ -1,36 +1,33 @@
 <script setup lang="ts">
+import type { RoomMark } from '~/components/RoomTrianglePlot.vue'
 import { defineSlide } from '#imports'
-import snapshot from '../../../data/factory/agent-2026-11-30.json'
 
-const { payback } = snapshot
-const byRole = new Map(payback.roles.map(role => [role.role, role]))
-const share = (usd: number) => Math.round(usd / payback.estimatedUsd * 100)
-
-const review = share(byRole.get('adversarial_review')!.estimatedUsd)
-const repair = share(byRole.get('review_fix')!.estimatedUsd)
-const live = share(payback.routinesEstimatedUsd)
-const issue = share(byRole.get('issue_work')!.estimatedUsd)
-// My Live fixes row is all routine spend. My Don't spend row is conflicts, baseline repair and triage: spent, not held back.
-const actual = { review, repair, live, issue, hold: 100 - review - repair - live - issue }
+// My own judgement, not measured: weights for Ship time, Code quality, Money.
+const me: RoomMark[] = [
+  { label: 'Me, Review on', point: [0.2, 0.7, 0.1], side: 'right' },
+  { label: 'Me, Review off', point: [0.5, 0.15, 0.35], side: 'left' },
+]
 
 defineSlide({
   title: 'You vs me',
   chapter: 'What it cost',
-  notes: `11:00 → 11:55
+  notes: `11:30 → 12:25
 
-Let the bars land. Read the room's pre-merge share, then mine. Then split by who runs a factory.
+Let the dots land. Read where the room sits first, then the split by who runs a factory, then my two marks.
 
 Say
-Here's how you split it. And here's me: three quarters on Review alone. People who already run a factory put [read the number] on the gate. I put more than eight in ten dollars there. So what does that gate buy me, and what does it cost me in speed?
+Here's where you sit. [Read it: most of you lean toward ship time, or quality, or money.] Filled dots run a factory; outlined dots don't yet. [Say whether they sit apart.] And here's me. With Review on, I sat up here: code quality, whatever it cost. Then I moved down here, toward ship time and keeping the bill down. Because I ran out of credits, and I turned Review off.
+
+My marks are my own judgement, not measured. The room's dots are real answers from this session.
 
 If asked
-My "Live fixes" row is all routine spend: check-ins, Sentry and CI review, plus dependency updates and other checks. My "Don't spend" row is conflict resolution, baseline repair and triage. That money was spent, not held back. My split is the 17 to 29 November Payback window, as a share of list-price spend. API list price; I pay flat plans.
+Each phone answered three either-or questions, one for each pair of corners. Each answer adds a point to one corner, so there are only seven places a phone can land. Phones on the same place stack up.
 
 If the console is down
-Show my bars only. Say: "Most people I ask guess under half."
+Show my two marks only. Say: "I started up here, and I moved down here."
 
 Sources
-data/factory/agent-2026-11-30.json. Room responses from this session only.`,
+Room responses from this session only. My two marks are my estimate.`,
 })
 </script>
 
@@ -38,10 +35,18 @@ data/factory/agent-2026-11-30.json. Room responses from this session only.`,
   <DeckHeading size="md">
     You vs me
   </DeckHeading>
-  <div class="grid gap-[var(--deck-s-4)]">
-    <RoomBudgetBars :actual by-factory open="closed" class="deck-rise" />
+  <div class="reveal">
+    <RoomTriangle :me by-factory aside open="closed" :size="640" :cell="14" class="deck-rise" />
     <p class="deck-source deck-rise" :style="{ '--i': 2 }">
-      Me: share of list-price spend, 17 to 29 Nov 2026 · my Live fixes row is all routines, including dependency updates and other checks · my Don't spend row is conflicts, baseline repair and triage
+      Room: answers from this session, one dot per phone · Me: my own judgement, not measured
     </p>
   </div>
 </template>
+
+<style scoped>
+.reveal {
+  display: grid;
+  justify-items: center;
+  gap: var(--deck-s-4);
+}
+</style>

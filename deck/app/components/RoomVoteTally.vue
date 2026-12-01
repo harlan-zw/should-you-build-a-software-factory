@@ -59,7 +59,7 @@ const max = computed(() => Math.max(1, votes.value.count))
 </template>
 
 <style scoped>
-/* The room is plain ink: outlined cells with a dot field, as in RoomBudgetBars.
+/* The room is plain ink: outlined cells with a dot field, as in RoomTriangle.
    These override DeckCellBar's solid fill. */
 .tally .side :deep(.cell-bar .cell.full),
 .tally .side :deep(.cell-bar .cell.part),

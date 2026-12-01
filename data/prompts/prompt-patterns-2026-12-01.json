@@ -113,42 +113,94 @@
     "Months and half months are UTC."
   ],
   "chores": {
-    "unit": "Pre-factory prompts (before 15 Aug 2026), any length, that ask for each chore the factory later took over. Pasted tool output (lint and build logs) is excluded. A prompt can match more than one chore.",
-    "method": "Keyword and phrase matching with typo-tolerant spellings, checked by reading random samples of 8 to 15 matches per chore; every sampled match was a real request after excluding pasted output.",
+    "unit": "Pre-factory prompts (before 15 Aug 2026), any length, typed by hand, that ask for each chore the factory later took over. A prompt counts once per chore when any of its lines match, after pasted tool output lines are dropped. Slash commands and automated or tool-started sessions are excluded. A prompt logged twice by one tool (history file and session log) counts once. A prompt can count for more than one chore.",
+    "method": "scripts/count-chore-prompts.ts on the local mined log, 1 December 2026. Checked by reading 8 random matches per chore: about 1 in 8 sampled failing CI and fix lint matches is pasted text or a checklist line rather than a request; the other rows sampled clean.",
     "rows": [
       {
         "chore": "make a PR",
         "phrasing": "make a pr using my pr skill",
-        "count": 574
+        "count": 489,
+        "byTool": {
+          "codex": 77,
+          "claudeCode": 412
+        }
       },
       {
         "chore": "adversarial review",
         "phrasing": "do adverisal review of <url>",
-        "count": 347,
+        "count": 112,
         "highlight": true,
-        "note": "Includes every spelling of adversarial, and review this/that PR."
+        "note": "Includes every spelling of adversarial, and review this/that PR.",
+        "byTool": {
+          "codex": 95,
+          "claudeCode": 17
+        }
       },
       {
         "chore": "rebase and fix conflicts",
         "phrasing": "fix the conflicts",
-        "count": 230
+        "count": 104,
+        "byTool": {
+          "geminiCli": 2,
+          "codex": 43,
+          "claudeCode": 59
+        }
       },
       {
         "chore": "failing CI",
         "phrasing": "ci is failing",
-        "count": 213
+        "count": 179,
+        "byTool": {
+          "geminiCli": 6,
+          "codex": 29,
+          "claudeCode": 144
+        }
       },
       {
         "chore": "fix lint",
         "phrasing": "fix lint issues",
-        "count": 191
+        "count": 127,
+        "byTool": {
+          "geminiCli": 18,
+          "codex": 45,
+          "claudeCode": 64
+        }
       },
       {
         "chore": "address review comments",
         "phrasing": "fix all comments",
-        "count": 86,
-        "note": "Mostly CodeRabbit review comments."
+        "count": 70,
+        "note": "Mostly CodeRabbit review comments.",
+        "byTool": {
+          "codex": 7,
+          "claudeCode": 63
+        }
       }
-    ]
+    ],
+    "tools": {
+      "claudeCode": {
+        "label": "Claude Code",
+        "sources": [
+          "claude-history"
+        ],
+        "from": "2025-09-30"
+      },
+      "codex": {
+        "label": "Codex",
+        "sources": [
+          "codex-sessions",
+          "codex-history"
+        ],
+        "from": "2026-03-26"
+      },
+      "geminiCli": {
+        "label": "Gemini CLI",
+        "sources": [
+          "gemini-cli"
+        ],
+        "from": "2025-07-08"
+      }
+    },
+    "prompts": 57919
   }
 }

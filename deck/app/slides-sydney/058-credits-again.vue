@@ -9,7 +9,7 @@ defineSlide({
   layout: 'hero',
   chapter: 'What it cost',
   clicks: 1,
-  notes: `10:25 → 11:00
+  notes: `10:55 → 11:30
 
 Say the line. Click once for the question, then hand it to the room.
 

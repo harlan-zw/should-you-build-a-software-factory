@@ -1,5 +1,5 @@
-import type { Bucket, Factory, Question, Role, RoomSummary, Split, SplitGroup, Stage, Vote } from '../../shared/room'
-import { BUCKET_IDS, FACTORIES, QUESTIONS, ROLES, roundSplit, VOTES } from '../../shared/room'
+import type { Answers, Factory, Point, PointGroup, Question, Role, RoomSummary, Stage, Vote } from '../../shared/room'
+import { averagePoint, FACTORIES, pointOf, QUESTIONS, ROLES, TRADEOFF_IDS, TRADEOFFS, VOTES } from '../../shared/room'
 
 /**
  * Pure core of the room console: parses untrusted request bodies into
@@ -9,11 +9,11 @@ import { BUCKET_IDS, FACTORIES, QUESTIONS, ROLES, roundSplit, VOTES } from '../.
 
 export type Result<T> = { _tag: 'Ok', value: T } | { _tag: 'Err', message: string }
 
-export interface BudgetResponse { deviceId: string, role: Role, factory: Factory, split: Split }
+export interface SurveyResponse { deviceId: string, role: Role, factory: Factory, answers: Answers }
 export interface VoteResponse { deviceId: string, vote: Vote }
 
 export type Submission
-  = | { _tag: 'Budget', response: BudgetResponse }
+  = | { _tag: 'Survey', response: SurveyResponse }
     | { _tag: 'Vote', response: VoteResponse }
 
 const ok = <T>(value: T): Result<T> => ({ _tag: 'Ok', value })
@@ -35,24 +35,25 @@ export function parseDeviceId(value: unknown): Result<string> {
     : err('deviceId must be 8 to 64 letters, digits, dashes, or underscores.')
 }
 
-export function parseSplit(value: unknown): Result<Split> {
+/** Every trade-off needs one answer, and that answer must be one of its two corners. */
+export function parseAnswers(value: unknown): Result<Answers> {
   if (!isRecord(value))
-    return err('split must be an object of whole percents.')
-  const extra = Object.keys(value).find(key => !(BUCKET_IDS as readonly string[]).includes(key))
+    return err('answers must be an object with one corner per trade-off.')
+  const extra = Object.keys(value).find(key => !(TRADEOFF_IDS as readonly string[]).includes(key))
   if (extra)
-    return err(`split has an unknown bucket: ${extra}.`)
-  const split = {} as Split
-  for (const id of BUCKET_IDS) {
-    const percent = value[id]
-    if (typeof percent !== 'number' || !Number.isInteger(percent) || percent < 0 || percent > 100)
-      return err(`split.${id} must be a whole number from 0 to 100.`)
-    split[id] = percent
+    return err(`answers has an unknown trade-off: ${extra}.`)
+  const answers: Record<string, string> = {}
+  for (const tradeoff of TRADEOFFS) {
+    const corners: readonly string[] = tradeoff.options.map(option => option.corner)
+    const answer = value[tradeoff.id]
+    if (typeof answer !== 'string' || !corners.includes(answer))
+      return err(`answers.${tradeoff.id} must be ${corners.join(' or ')}.`)
+    answers[tradeoff.id] = answer
   }
-  const total = BUCKET_IDS.reduce((sum, id) => sum + split[id], 0)
-  return total === 100 ? ok(split) : err(`split must sum to 100, not ${total}.`)
+  return ok(answers as Answers)
 }
 
-/** A body is either a budget response or a block vote, never both. */
+/** A body is either a survey response or a block vote, never both. */
 export function parseSubmission(body: unknown): Result<Submission> {
   if (!isRecord(body))
     return err('Send a JSON object.')
@@ -60,9 +61,9 @@ export function parseSubmission(body: unknown): Result<Submission> {
   if (deviceId._tag === 'Err')
     return deviceId
   const hasVote = 'vote' in body
-  const hasBudget = 'role' in body || 'factory' in body || 'split' in body
-  if (hasVote && hasBudget)
-    return err('Send a budget response or a vote, not both.')
+  const hasSurvey = 'role' in body || 'factory' in body || 'answers' in body
+  if (hasVote && hasSurvey)
+    return err('Send a survey response or a vote, not both.')
   if (hasVote) {
     if (typeof body.vote !== 'string' || !voteIds.includes(body.vote))
       return err('vote must be block or fold.')
@@ -72,12 +73,12 @@ export function parseSubmission(body: unknown): Result<Submission> {
     return err(`role must be one of: ${roleIds.join(', ')}.`)
   if (typeof body.factory !== 'string' || !factoryIds.includes(body.factory))
     return err(`factory must be one of: ${factoryIds.join(', ')}.`)
-  const split = parseSplit(body.split)
-  if (split._tag === 'Err')
-    return split
+  const answers = parseAnswers(body.answers)
+  if (answers._tag === 'Err')
+    return answers
   return ok({
-    _tag: 'Budget',
-    response: { deviceId: deviceId.value, role: body.role as Role, factory: body.factory as Factory, split: split.value },
+    _tag: 'Survey',
+    response: { deviceId: deviceId.value, role: body.role as Role, factory: body.factory as Factory, answers: answers.value },
   })
 }
 
@@ -87,9 +88,9 @@ export function parseStage(body: unknown): Result<Stage> {
   return ok({ question: body.question as Question })
 }
 
-/** A budget response lands only while the budget question is open; a vote only while the block question is. */
+/** A survey response lands only while the survey is open; a vote only while the block question is. */
 export function admitSubmission(stage: Stage, submission: Submission): Result<Submission> {
-  const needs: Question = submission._tag === 'Budget' ? 'budget' : 'block'
+  const needs: Question = submission._tag === 'Survey' ? 'survey' : 'block'
   return stage.question === needs ? ok(submission) : err(`The ${needs} question is not open.`)
 }
 
@@ -106,41 +107,35 @@ export function readStage(value: unknown): Stage {
   return parsed._tag === 'Ok' ? parsed.value : { question: 'closed' }
 }
 
-export function summarize(budgets: readonly BudgetResponse[], votes: readonly VoteResponse[]): RoomSummary {
+/** "Yes" and "A small one" both run a factory. */
+const runsFactory = (factory: Factory) => factory !== 'no'
+
+export function summarize(surveys: readonly SurveyResponse[], votes: readonly VoteResponse[]): RoomSummary {
   const roles = Object.fromEntries(ROLES.map(role => [role.id, 0])) as Record<Role, number>
-  for (const response of budgets)
+  for (const response of surveys)
     roles[response.role] += 1
+  const points = surveys.map(response => ({ point: pointOf(response.answers), runs: runsFactory(response.factory) }))
   const block = votes.filter(vote => vote.vote === 'block').length
   return {
-    count: budgets.length,
-    split: averageSplit(budgets),
+    count: surveys.length,
+    average: averagePoint(points.map(dot => dot.point)),
+    points,
     byFactory: {
-      runs: group(budgets.filter(response => response.factory !== 'no')),
-      none: group(budgets.filter(response => response.factory === 'no')),
+      runs: group(points.filter(dot => dot.runs).map(dot => dot.point)),
+      none: group(points.filter(dot => !dot.runs).map(dot => dot.point)),
     },
     roles,
     votes: { count: votes.length, block, fold: votes.length - block },
   }
 }
 
-function group(budgets: readonly BudgetResponse[]): SplitGroup {
-  return { count: budgets.length, split: averageSplit(budgets) }
+function group(points: readonly Point[]): PointGroup {
+  return { count: points.length, average: averagePoint(points) }
 }
 
-function averageSplit(budgets: readonly BudgetResponse[]): Split | null {
-  if (!budgets.length)
-    return null
-  const sums = Object.fromEntries(BUCKET_IDS.map(id => [id, 0])) as Record<Bucket, number>
-  for (const { split } of budgets) {
-    for (const id of BUCKET_IDS)
-      sums[id] += split[id]
-  }
-  return roundSplit(sums)
-}
-
-export function parseBudgetResponse(value: unknown): Result<BudgetResponse> {
+export function parseSurveyResponse(value: unknown): Result<SurveyResponse> {
   const parsed = parseSubmission(value)
-  return parsed._tag === 'Ok' && parsed.value._tag === 'Budget' ? ok(parsed.value.response) : err('Not a budget response.')
+  return parsed._tag === 'Ok' && parsed.value._tag === 'Survey' ? ok(parsed.value.response) : err('Not a survey response.')
 }
 
 export function parseVoteResponse(value: unknown): Result<VoteResponse> {

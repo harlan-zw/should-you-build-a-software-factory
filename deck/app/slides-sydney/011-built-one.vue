@@ -2,35 +2,25 @@
 import { defineSlide } from '#imports'
 
 defineSlide({
-  title: 'I built one. It started when I ran out of credits.',
+  title: 'I built one.',
   layout: 'hero',
   chapter: 'Out of credits',
   notes: `0:20 → 0:35
 
-Say the first line. Pause. Then the second line, slower.
+Say the line. Pause before the next slide.
 
 Say
-I built one. It started when I ran out of credits.`,
+I built one.`,
 })
 </script>
 
 <template>
-  <div class="opening">
-    <p class="line deck-rise">
-      I built one.
-    </p>
-    <p class="line second deck-rise" :style="{ '--i': 1 }">
-      It started when I ran out of credits.
-    </p>
-  </div>
+  <p class="line deck-rise">
+    I built one.
+  </p>
 </template>
 
 <style scoped>
-.opening {
-  display: grid;
-  gap: var(--deck-s-6);
-}
-
 .line {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
@@ -39,11 +29,5 @@ I built one. It started when I ran out of credits.`,
   font-weight: var(--wght-title);
   letter-spacing: var(--tracking-tight);
   line-height: 1;
-}
-
-.second {
-  color: var(--ui-text-toned);
-  font-size: var(--deck-fs-stat);
-  line-height: 1.1;
 }
 </style>

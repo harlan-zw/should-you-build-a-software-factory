@@ -1,0 +1,108 @@
+{
+  "snapshotDate": "2026-12-01",
+  "fetchedAt": "2026-12-01T02:54:09.091Z",
+  "groups": [
+    {
+      "label": "Nuxt core",
+      "repos": [
+        "nuxt/nuxt"
+      ]
+    },
+    {
+      "label": "Nuxt modules and tools",
+      "repos": [
+        "harlan-zw/nuxt-ai-ready",
+        "harlan-zw/nuxt-link-checker",
+        "harlan-zw/nuxt-schema-org",
+        "harlan-zw/nuxt-seo",
+        "harlan-zw/nuxt-seo-utils",
+        "harlan-zw/nuxt-site-config",
+        "harlan-zw/nuxt-skew-protection",
+        "nuxt-modules/og-image",
+        "nuxt-modules/robots",
+        "nuxt-modules/sitemap",
+        "nuxt/cli",
+        "nuxt/fonts",
+        "nuxt/module-builder",
+        "nuxt/scripts",
+        "nuxt/starter"
+      ]
+    },
+    {
+      "label": "Unhead",
+      "repos": [
+        "harlan-zw/unhead.unjs.io",
+        "unjs/unhead"
+      ]
+    },
+    {
+      "label": "skilld.dev ecosystem",
+      "repos": [
+        "skilld-dev/retriv",
+        "skilld-dev/skilld",
+        "skilld-dev/skilld.dev",
+        "skilld-dev/skills",
+        "skilld-dev/vue-ecosystem-skills"
+      ]
+    },
+    {
+      "label": "Other packages and sites",
+      "repos": [
+        "harlan-zw/ai-engineer-demo",
+        "harlan-zw/brundlefly",
+        "harlan-zw/eslint-plugin-harlanzw",
+        "harlan-zw/gscdump",
+        "harlan-zw/harlan-agent-kit",
+        "harlan-zw/harlan-nuxt",
+        "harlan-zw/harlanzw.com",
+        "harlan-zw/mdream",
+        "harlan-zw/octorun",
+        "harlan-zw/requestindexing.com",
+        "harlan-zw/ripide",
+        "harlan-zw/static",
+        "harlan-zw/unlighthouse",
+        "harlan-zw/unlighthouse.dev",
+        "harlan-zw/which-nuxt",
+        "harlan-zw/zhead"
+      ]
+    }
+  ],
+  "monthly": [
+    {
+      "label": "Sep",
+      "from": "2026-09-01",
+      "to": "2026-09-30",
+      "groups": [
+        35,
+        26,
+        36,
+        74,
+        102
+      ]
+    },
+    {
+      "label": "Oct",
+      "from": "2026-10-01",
+      "to": "2026-10-31",
+      "groups": [
+        76,
+        92,
+        36,
+        39,
+        165
+      ]
+    },
+    {
+      "label": "Nov",
+      "from": "2026-11-01",
+      "to": "2026-11-30",
+      "groups": [
+        67,
+        64,
+        19,
+        8,
+        50
+      ]
+    }
+  ]
+}

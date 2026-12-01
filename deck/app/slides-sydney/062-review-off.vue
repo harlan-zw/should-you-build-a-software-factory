@@ -25,12 +25,12 @@ const sides = [
 defineSlide({
   title: 'I turned Review off.',
   chapter: 'Review off',
-  notes: `12:35 → 13:45
+  notes: `12:25 → 13:35
 
 Read the two medians. Then point to the columns after the amber line.
 
 Say
-So I turned Review off. Three days, 26 to 28 November. The factory sat idle those days, so this is my own PRs: the ones I drive with agents myself.
+Remember the trade at the start: most of my money goes on checking work, and that check is where my speed goes. So I turned Review off for three days, 26 to 28 November. The factory sat idle those days, so this is my own PRs: the ones I drive with agents myself.
 
 With Review on, I merged about fifty-five a day, and the median PR waited thirty-eight minutes from open to merge. With Review off: fifty-eight a day, median fourteen minutes. The slow tail got shorter too, from nine and a half hours to under six.
 
@@ -39,7 +39,7 @@ Has anything broken? Not yet.
 But I didn't measure escaped bugs. Three days is not proof. So where should the gate go?
 
 If asked
-My own merged PRs, author harlan-zw, public repositories only, from GitHub search, bucketed by UTC merge date. 491 PRs from 17 to 25 November, 174 from 26 to 28 November. p90 9.6 hours before, 5.6 hours after. The factory opened and merged no PRs from 26 to 28 November, so its numbers do not move here. Do not compare these with the factory PR times on the ledger slide: a different set of PRs.
+My own merged PRs, author harlan-zw, public repositories only, from GitHub search, bucketed by UTC merge date. 491 PRs from 17 to 25 November, 174 from 26 to 28 November. p90 9.6 hours before, 5.6 hours after. The factory opened and merged no PRs from 26 to 28 November, so its numbers do not move here. Do not compare these with the factory PR times on the trade slide: a different set of PRs.
 
 Sources
 data/github/harlan-prs-2026-11.json, scripts/refresh-harlan-prs.ts and EVIDENCE.md E26.`,

@@ -13,7 +13,7 @@ const verdicts = [
 defineSlide({
   title: 'How I would start',
   chapter: 'Your call',
-  notes: `16:55 → 17:40
+  notes: `16:45 → 17:30
 
 Give the verdict in three beats.
 

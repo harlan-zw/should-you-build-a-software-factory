@@ -9,10 +9,12 @@ import { useRoom } from '~/composables/useRoom'
  * head count, one ink dot per phone; `corner` is the small chip that sits
  * top right on a slide.
  */
-const { size = 360, open, corner = false } = defineProps<{
+const { size = 360, open, corner = false, dots: showDots = true } = defineProps<{
   size?: number
   open?: Question
   corner?: boolean
+  /** Draws one dot per phone under the count. Off where another dot field already shows the room. */
+  dots?: boolean
 }>()
 
 /** Past this, the field stops growing and the number carries the rest. */
@@ -31,7 +33,7 @@ const dots = computed(() => Math.min(count.value ?? 0, MAX_DOTS))
   <a v-if="url && corner" :href="url.href" target="_blank" rel="noopener noreferrer" class="deck-corner corner">
     <DeckQr :src="qrSrc" :alt="`QR code for ${url.href}`" :size="104" />
     <span class="corner-text">
-      <strong>Split my budget</strong>
+      <strong>Where do you sit?</strong>
       <span>{{ url.host }}</span>
     </span>
   </a>
@@ -42,7 +44,7 @@ const dots = computed(() => Math.min(count.value ?? 0, MAX_DOTS))
       <p class="deck-label">
         <b class="deck-fig count">{{ count ?? '–' }}</b> in the room
       </p>
-      <span v-if="dots" class="field" aria-hidden="true" :style="{ maxWidth: `${Math.round(size * 1.28)}px` }">
+      <span v-if="showDots && dots" class="field" aria-hidden="true" :style="{ maxWidth: `${Math.round(size * 1.28)}px` }">
         <i v-for="index in dots" :key="index" />
       </span>
     </div>

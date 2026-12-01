@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import type { Bucket, Factory, Role, Split, Vote } from '#shared/room'
-import { useLocalStorage } from '@vueuse/core'
+import type { Answers, Factory, Role, Tradeoff, Vote } from '#shared/room'
+import { StorageSerializers, useLocalStorage } from '@vueuse/core'
 import { useHead } from 'nuxt/app'
 import { computed, ref, shallowRef } from 'vue'
-import { BUCKETS, EVEN_SPLIT, FACTORIES, rebalance, ROLES, VOTES } from '#shared/room'
+import { cornerLabel, FACTORIES, leaning, pointOf, ROLES, TRADEOFFS, VOTES } from '#shared/room'
 import { roomErrorMessage, useRoomState } from '~/composables/useRoom'
 
 /**
- * The audience's phone page. Three taps and five sliders, then a waiting
- * screen. When the stage opens the block question, the finding card shows.
+ * The audience's phone page. Five taps: role, factory, then three either-or
+ * trade-offs. The last tap sends. Then a waiting screen shows where you sit.
+ * When the stage opens the block question, the finding card shows.
  */
 
 /** The Review comment on the "What I see before I merge" slide, as captured. */
@@ -20,8 +21,7 @@ const FINDING = {
   followUps: '2 follow-ups · none block merge',
 } as const
 
-const BUDGET_USD = 1000
-const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+const STEPS = 2 + TRADEOFFS.length
 
 useHead({ title: 'Room · Should You Build a Software Factory?' })
 
@@ -32,8 +32,22 @@ function newDeviceId() {
 }
 
 const deviceId = useLocalStorage('roomDeviceId', newDeviceId)
-const budgetSent = useLocalStorage('roomBudgetSent', false)
+const savedAnswers = useLocalStorage<unknown>('roomAnswers', null, { serializer: StorageSerializers.object })
 const voteSent = useLocalStorage<Vote | ''>('roomVote', '')
+
+/** Stored by an older page or edited by hand: trust it only when every answer is one its trade-off offers. */
+const answersSent = computed<Answers | null>(() => {
+  const value = savedAnswers.value as Record<string, unknown> | null
+  if (!value || typeof value !== 'object')
+    return null
+  const valid = TRADEOFFS.every(tradeoff => tradeoff.options.some(option => option.corner === value[tradeoff.id]))
+  return valid ? value as Answers : null
+})
+const myPoint = computed(() => answersSent.value && pointOf(answersSent.value))
+const myLean = computed(() => {
+  const corner = myPoint.value && leaning(myPoint.value)
+  return corner ? cornerLabel(corner) : null
+})
 
 const { state, error: pollError, refresh } = useRoomState(2000)
 const question = computed(() => state.value?.stage.question ?? null)
@@ -41,14 +55,20 @@ const question = computed(() => state.value?.stage.question ?? null)
 type Step
   = | { _tag: 'Role' }
     | { _tag: 'Factory', role: Role }
-    | { _tag: 'Split', role: Role, factory: Factory }
+    | { _tag: 'Tradeoff', role: Role, factory: Factory, index: number, answers: Partial<Answers> }
 
 const step = shallowRef<Step>({ _tag: 'Role' })
-const split = ref<Split>({ ...EVEN_SPLIT })
-/** Rebalance from the split as it stood when this slider was first moved, so dragging back undoes it. */
-let anchor: { bucket: Bucket, split: Split } | null = null
 const sending = ref(false)
 const sendError = ref<string | null>(null)
+
+const stepNumber = computed(() => {
+  if (step.value._tag === 'Role')
+    return 1
+  if (step.value._tag === 'Factory')
+    return 2
+  return 3 + step.value.index
+})
+const tradeoff = computed<Tradeoff | null>(() => step.value._tag === 'Tradeoff' ? TRADEOFFS[step.value.index] ?? null : null)
 
 function chooseRole(role: Role) {
   step.value = { _tag: 'Factory', role }
@@ -56,25 +76,39 @@ function chooseRole(role: Role) {
 
 function chooseFactory(factory: Factory) {
   if (step.value._tag === 'Factory')
-    step.value = { _tag: 'Split', role: step.value.role, factory }
+    step.value = { _tag: 'Tradeoff', role: step.value.role, factory, index: 0, answers: {} }
 }
 
-function move(bucket: Bucket, value: number) {
-  if (anchor?.bucket !== bucket)
-    anchor = { bucket, split: { ...split.value } }
-  split.value = rebalance(anchor.split, bucket, value)
+async function answer(corner: string) {
+  const current = step.value
+  if (current._tag !== 'Tradeoff' || !tradeoff.value)
+    return
+  const answers = { ...current.answers, [tradeoff.value.id]: corner }
+  if (current.index + 1 < TRADEOFFS.length) {
+    step.value = { ...current, index: current.index + 1, answers }
+    return
+  }
+  // The last tap sends. On failure the question stays, so a second tap retries.
+  step.value = { ...current, answers }
+  if (await send({ role: current.role, factory: current.factory, answers })) {
+    savedAnswers.value = answers
+    step.value = { _tag: 'Role' }
+  }
 }
 
 function back() {
   sendError.value = null
-  if (step.value._tag === 'Split')
-    step.value = { _tag: 'Factory', role: step.value.role }
-  else if (step.value._tag === 'Factory')
+  const current = step.value
+  if (current._tag === 'Tradeoff' && current.index > 0)
+    step.value = { ...current, index: current.index - 1 }
+  else if (current._tag === 'Tradeoff')
+    step.value = { _tag: 'Factory', role: current.role }
+  else if (current._tag === 'Factory')
     step.value = { _tag: 'Role' }
 }
 
 function restart() {
-  budgetSent.value = false
+  savedAnswers.value = null
   step.value = { _tag: 'Role' }
 }
 
@@ -93,16 +127,6 @@ function send(body: Record<string, unknown>) {
     })
 }
 
-async function submitBudget() {
-  if (step.value._tag !== 'Split')
-    return
-  const sent = await send({ role: step.value.role, factory: step.value.factory, split: split.value })
-  if (sent) {
-    budgetSent.value = true
-    step.value = { _tag: 'Role' }
-  }
-}
-
 async function submitVote(vote: Vote) {
   if (await send({ vote }))
     voteSent.value = vote
@@ -113,7 +137,7 @@ const view = computed(() => {
     return 'loading'
   if (question.value === 'block')
     return 'vote'
-  if (question.value === 'budget' && !budgetSent.value)
+  if (question.value === 'survey' && !answersSent.value)
     return 'steps'
   return 'waiting'
 })
@@ -122,10 +146,6 @@ const view = computed(() => {
 <template>
   <div class="room">
     <main class="room-main">
-      <p class="deck-eyebrow">
-        Should you build a software factory?
-      </p>
-
       <section v-if="view === 'loading'" class="screen">
         <h1>Connecting to the room…</h1>
         <p v-if="pollError" class="error">
@@ -133,91 +153,67 @@ const view = computed(() => {
         </p>
       </section>
 
-      <section v-else-if="view === 'steps' && step._tag === 'Role'" class="screen">
+      <template v-else-if="view === 'steps'">
         <p class="step-count">
-          <DeckCellBar class="step-cells" :value="1" :max="3" :cells="3" owner="room" aria-hidden="true" />
-          Step 1 of 3
+          <DeckCellBar class="step-cells" :value="stepNumber" :max="STEPS" :cells="STEPS" owner="room" aria-hidden="true" />
+          {{ stepNumber }} of {{ STEPS }}
         </p>
-        <h1>What is your role?</h1>
-        <div class="choices">
-          <button v-for="role in ROLES" :key="role.id" type="button" class="choice" @click="chooseRole(role.id)">
-            <DeckChip owner="room" class="choice-chip">
-              {{ role.label }}
-            </DeckChip>
-          </button>
-        </div>
-      </section>
 
-      <section v-else-if="view === 'steps' && step._tag === 'Factory'" class="screen">
-        <p class="step-count">
-          <DeckCellBar class="step-cells" :value="2" :max="3" :cells="3" owner="room" aria-hidden="true" />
-          Step 2 of 3
-        </p>
-        <h1>Do you run a software factory?</h1>
-        <div class="choices">
-          <button v-for="factory in FACTORIES" :key="factory.id" type="button" class="choice" @click="chooseFactory(factory.id)">
-            <DeckChip owner="room" class="choice-chip">
-              {{ factory.label }}
-            </DeckChip>
-          </button>
-        </div>
-        <button type="button" class="link" @click="back">
-          Back
-        </button>
-      </section>
+        <section v-if="step._tag === 'Role'" class="screen">
+          <h1>What is your role?</h1>
+          <div class="choices">
+            <button v-for="role in ROLES" :key="role.id" type="button" class="choice" @click="chooseRole(role.id)">
+              <DeckChip owner="room" class="choice-chip">
+                {{ role.label }}
+              </DeckChip>
+            </button>
+          </div>
+        </section>
 
-      <section v-else-if="view === 'steps' && step._tag === 'Split'" class="screen">
-        <p class="step-count">
-          <DeckCellBar class="step-cells" :value="3" :max="3" :cells="3" owner="room" aria-hidden="true" />
-          Step 3 of 3
-        </p>
-        <h1>You have US{{ usd.format(BUDGET_USD) }} for agents. Where does it go?</h1>
-        <p class="hint">
-          Move one slider. The others adjust so the total stays 100%.
-        </p>
-        <ul class="sliders">
-          <li v-for="bucket in BUCKETS" :key="bucket.id" class="slider">
-            <div class="slider-head">
-              <span class="slider-name">{{ bucket.label }}</span>
-              <span class="slider-value">
-                <b>{{ split[bucket.id] }}%</b>
-                <span>{{ usd.format(BUDGET_USD * split[bucket.id] / 100) }}</span>
-              </span>
-            </div>
-            <p class="slider-detail">
-              {{ bucket.detail }}
-            </p>
-            <span class="slider-track">
-              <DeckCellBar class="slider-cells" :value="split[bucket.id]" :max="100" :cells="20" owner="room" aria-hidden="true" />
-              <input
-                type="range"
-                class="range"
-                min="0"
-                max="100"
-                step="1"
-                :value="split[bucket.id]"
-                :aria-label="`${bucket.label}, percent of budget`"
-                :aria-valuetext="`${split[bucket.id]} percent, ${usd.format(BUDGET_USD * split[bucket.id] / 100)}`"
-                @input="move(bucket.id, ($event.target as HTMLInputElement).valueAsNumber)"
-              >
-            </span>
-          </li>
-        </ul>
-        <p v-if="sendError" class="error" role="alert">
-          {{ sendError }}
-        </p>
-        <button type="button" class="primary" :disabled="sending" @click="submitBudget">
-          {{ sending ? 'Sending…' : 'Submit' }}
-        </button>
-        <button type="button" class="link" @click="back">
-          Back
-        </button>
-      </section>
+        <section v-else-if="step._tag === 'Factory'" class="screen">
+          <h1>Do you run a software factory?</h1>
+          <div class="choices">
+            <button v-for="factory in FACTORIES" :key="factory.id" type="button" class="choice" @click="chooseFactory(factory.id)">
+              <DeckChip owner="room" class="choice-chip">
+                {{ factory.label }}
+              </DeckChip>
+            </button>
+          </div>
+          <button type="button" class="link" @click="back">
+            Back
+          </button>
+        </section>
+
+        <section v-else-if="tradeoff" :key="tradeoff.id" class="screen">
+          <h1>{{ tradeoff.prompt }}</h1>
+          <div class="choices">
+            <button
+              v-for="option in tradeoff.options"
+              :key="option.corner"
+              type="button"
+              class="choice"
+              :aria-pressed="step._tag === 'Tradeoff' && step.answers[tradeoff.id] === option.corner"
+              :disabled="sending"
+              @click="answer(option.corner)"
+            >
+              <DeckChip owner="room" class="choice-chip">
+                {{ option.label }}
+              </DeckChip>
+            </button>
+          </div>
+          <p v-if="sendError" class="error" role="alert">
+            {{ sendError }} Tap your answer again to retry.
+          </p>
+          <p v-else-if="sending" class="hint" aria-live="polite">
+            Sending…
+          </p>
+          <button type="button" class="link" @click="back">
+            Back
+          </button>
+        </section>
+      </template>
 
       <section v-else-if="view === 'vote'" class="screen">
-        <p class="step-count">
-          New question
-        </p>
         <h1>Block or not?</h1>
         <article class="finding">
           <p class="finding-where">
@@ -257,22 +253,35 @@ const view = computed(() => {
       </section>
 
       <section v-else class="screen">
-        <h1 v-if="budgetSent">
-          Thanks. Watch the screen.
-        </h1>
-        <h1 v-else>
-          The next question opens soon.
-        </h1>
-        <p class="hint">
-          Keep this page open. It updates by itself.
-        </p>
-        <button v-if="budgetSent && question === 'budget'" type="button" class="link" @click="restart">
-          Change my answer
-        </button>
+        <template v-if="myPoint">
+          <h1 v-if="myLean">
+            You lean toward {{ myLean }}.
+          </h1>
+          <h1 v-else>
+            You sit in the middle.
+          </h1>
+          <RoomTrianglePlot class="mine" :side="220" :dots="[{ point: myPoint, runs: true }]" :cell="18" :label="15" />
+          <p class="hint">
+            Watch the screen for the rest of the room. Keep this page open; it updates by itself.
+          </p>
+          <button v-if="question === 'survey'" type="button" class="link" @click="restart">
+            Change my answers
+          </button>
+        </template>
+        <template v-else>
+          <h1>The next question opens soon.</h1>
+          <p class="hint">
+            Keep this page open. It updates by itself.
+          </p>
+        </template>
         <p v-if="pollError" class="error">
           {{ pollError }}
         </p>
       </section>
+
+      <p class="talk">
+        Should You Build a Software Factory?
+      </p>
     </main>
   </div>
 </template>
@@ -303,16 +312,12 @@ const view = computed(() => {
   gap: var(--deck-s-4);
   max-width: 560px;
   margin: 0 auto;
-  padding: var(--deck-s-4) var(--deck-s-3) 48px;
-}
-
-.room .deck-eyebrow {
-  font-size: var(--deck-fs-caption);
+  padding: var(--deck-s-5) var(--deck-s-4) 48px;
 }
 
 .screen {
   display: grid;
-  gap: var(--deck-s-3);
+  gap: var(--deck-s-4);
 }
 
 h1 {
@@ -338,7 +343,13 @@ h1 {
   --cell-h: 12px;
   --cell-gap: 4px;
 
-  width: 48px;
+  width: 88px;
+}
+
+/* Room cells are outlined ink with a dot field, as on the stage. */
+.step-count :deep(.cell-bar .cell.full) {
+  box-shadow: inset 0 0 0 2px var(--ui-text-highlighted);
+  background: radial-gradient(circle, var(--ui-text-highlighted) 1px, transparent 1.5px) center / 4px 4px;
 }
 
 .hint {
@@ -393,19 +404,6 @@ h1 {
   background: var(--ui-text-highlighted);
 }
 
-.primary {
-  min-height: 64px;
-  padding: var(--deck-s-3) var(--deck-s-4);
-  border-radius: var(--deck-radius-chip);
-  background: var(--ui-text-highlighted);
-  color: var(--ui-bg);
-  font-size: var(--deck-fs-lead);
-  font-weight: 600;
-  text-align: center;
-  touch-action: manipulation;
-}
-
-.primary:disabled,
 .choice:disabled {
   opacity: 0.6;
 }
@@ -419,124 +417,10 @@ h1 {
   text-underline-offset: 0.25em;
 }
 
-.sliders {
-  display: grid;
-  gap: var(--deck-s-4);
-}
-
-.slider {
-  display: grid;
-  gap: var(--deck-s-1);
-}
-
-.slider-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--deck-s-2);
-}
-
-.slider-name {
-  color: var(--ui-text-highlighted);
-  font-size: var(--deck-fs-body);
-  font-weight: 600;
-}
-
-.slider-value {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--deck-s-1);
-  font-family: var(--font-mono);
-  white-space: nowrap;
-}
-
-.slider-value b {
-  color: var(--ui-text-highlighted);
-  font-size: var(--deck-fs-lead);
-}
-
-.slider-value span {
-  color: var(--ui-text-dimmed);
-  font-size: var(--deck-fs-meta);
-}
-
-.slider-detail {
-  color: var(--ui-text-muted);
-  font-size: var(--deck-fs-meta);
-  line-height: 1.35;
-}
-
-/* The slider is a cell bar with the native range on top, so touch, keyboard
-   and screen readers keep working. The thumb is one solid ink cell. */
-.slider-track {
-  --thumb-w: 22px;
-
-  position: relative;
-  display: block;
-  height: 44px;
-}
-
-.slider-cells {
-  --cell-h: 22px;
-  --cell-gap: 3px;
-
-  position: absolute;
-  top: 50%;
-  right: calc(var(--thumb-w) / 2);
-  left: calc(var(--thumb-w) / 2);
-  translate: 0 -50%;
-}
-
-/* Room cells are outlined ink with a dot field, as on the stage. */
-.slider-track :deep(.cell-bar .cell.full),
-.slider-track :deep(.cell-bar .cell.part),
-.step-count :deep(.cell-bar .cell.full) {
-  box-shadow: inset 0 0 0 2px var(--ui-text-highlighted);
-  background: radial-gradient(circle, var(--ui-text-highlighted) 1px, transparent 1.5px) center / 4px 4px;
-}
-
-.range {
-  position: relative;
-  display: block;
+.mine {
+  justify-self: center;
   width: 100%;
-  height: 100%;
-  margin: 0;
-  background: transparent;
-  touch-action: pan-y;
-  cursor: pointer;
-  appearance: none;
-}
-
-.range:focus-visible {
-  outline: 2px solid var(--ui-text-highlighted);
-  outline-offset: 2px;
-}
-
-.range::-webkit-slider-runnable-track {
-  height: 100%;
-  background: transparent;
-}
-
-.range::-moz-range-track {
-  height: 100%;
-  background: transparent;
-}
-
-.range::-webkit-slider-thumb {
-  width: var(--thumb-w);
-  height: 44px;
-  border: 3px solid var(--ui-bg);
-  border-radius: 0;
-  background: var(--ui-text-highlighted);
-  appearance: none;
-}
-
-.range::-moz-range-thumb {
-  width: var(--thumb-w);
-  height: 44px;
-  border: 3px solid var(--ui-bg);
-  border-radius: 0;
-  background: var(--ui-text-highlighted);
+  max-width: 340px;
 }
 
 .finding {
@@ -583,5 +467,12 @@ h1 {
 .error {
   color: var(--deck-fail);
   font-size: var(--deck-fs-small);
+}
+
+.talk {
+  margin-top: var(--deck-s-6);
+  color: var(--ui-text-dimmed);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-caption);
 }
 </style>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import snapshot from '../../../data/github/sydney-issue-intake.json'
+import snapshot from '../../../data/github/issue-intake-2026-11.json'
 
 const format = new Intl.NumberFormat('en-AU')
 const repoCount = snapshot.groups.reduce((total, group) => total + group.repos.length, 0)
@@ -16,7 +16,16 @@ const tones = [
   'color-mix(in oklab, var(--ui-text-toned) 40%, transparent)',
   'color-mix(in oklab, var(--ui-text-toned) 26%, transparent)',
 ]
-const groups = snapshot.groups.map((group, index) => ({ label: group.label, tone: tones[index]! }))
+/** Each group's mark in the legend: a project logo, or a generic package icon for the rest. */
+const marks = [
+  { logo: 'nuxt.svg' },
+  { logo: 'nuxt-seo.png' },
+  { logo: 'unhead.svg' },
+  { logo: 'skilld.svg' },
+  { icon: 'i-lucide-package' },
+]
+const groups = snapshot.groups.map((group, index) => ({ label: group.label, tone: tones[index]!, ...marks[index]! }))
+const range = `${snapshot.monthly[0]!.label} to ${snapshot.monthly.at(-1)!.label} ${snapshot.monthly.at(-1)!.to.slice(0, 4)}`
 
 /** One cell is ten issues. Each group takes whole cells; its last cell carries the remainder. */
 const perCell = 10
@@ -33,28 +42,26 @@ const stacked = snapshot.monthly.map((month) => {
 const cells = Math.max(...stacked.map(month => month.used)) + 1
 const months = stacked.map(month => ({ ...month, empty: cells - month.used }))
 const average = months.reduce((total, month) => total + month.total, 0) / months.length
-const coreAverage = snapshot.monthly.reduce((total, month) => total + month.groups[0]!, 0) / months.length
 
 defineSlide({
-  title: '269 new issues a month',
+  title: '296 new issues a month',
   chapter: 'Out of credits',
-  notes: `3:00 → 3:25
+  notes: `2:10 → 2:35
 
-Say the average once. Point to the growth across the three months.
+Say the average once. Point to the busy October, then the quieter November.
 
 Say
-Across these public projects, about two hundred and sixty-nine new issues opened each month. Nuxt core accounted for fifty-four. That’s the volume the repos see. I still have to decide what work I can take on. My scarce budget was attention.
+Across these public projects, about two hundred and ninety-six new issues opened each month. Nuxt core accounted for about fifty-nine of them. That's the volume the repos see. I still have to decide what work I can take on. My scarce budget was attention.
 
 If asked
-This is a frozen GitHub search snapshot of issues opened from August to October 2026. It covers 39 active public repositories. I used the GitHub origins from my pkg and sites checkouts in my own and maintained organisations. I also included the active public repositories in skilld-dev. The chart includes Nuxt core, Nuxt modules, Unhead, the Skilld projects, and my other packages and sites. It excludes pull requests, forks, archived and private repositories, and unrelated clones. Counts cover repository intake. They do not represent assignments to me.
+This is a frozen GitHub search snapshot of issues opened in September, October and November 2026, three complete UTC months: 273, 408 and 208. It covers 39 active public repositories. I used the GitHub origins from my pkg and sites checkouts in my own and maintained organisations. I also included the active public repositories in skilld-dev. The chart includes Nuxt core, Nuxt modules, Unhead, the Skilld projects, and my other packages and sites. It excludes pull requests, forks, archived and private repositories, and unrelated clones. Counts cover repository intake. They do not represent assignments to me.
 
 Sources
-data/github/sydney-issue-intake.json. GitHub Search API counts, verified 20 November 2026.`,
+data/github/issue-intake-2026-11.json and scripts/refresh-issue-intake.ts. GitHub Search API counts, read 1 December 2026.`,
 })
 </script>
 
 <template>
-  <RoomQr corner class="deck-fade" />
   <DeckHeading size="md">
     {{ format.format(Math.round(average)) }} new issues a month
   </DeckHeading>
@@ -62,7 +69,7 @@ data/github/sydney-issue-intake.json. GitHub Search API counts, verified 20 Nove
     <figure class="m-0 min-w-0 deck-rise">
       <figcaption class="caption">
         <span class="deck-eyebrow">Issues opened, by project group</span>
-        <span class="deck-source">Aug to Oct 2026 · {{ repoCount }} public repos</span>
+        <span class="deck-source">{{ range }} · {{ repoCount }} public repos</span>
       </figcaption>
       <ul class="months">
         <li v-for="(month, row) in months" :key="month.label" class="month">
@@ -87,20 +94,15 @@ data/github/sydney-issue-intake.json. GitHub Search API counts, verified 20 Nove
       <ul class="legend">
         <li v-for="group in groups" :key="group.label">
           <DeckChip owner="neutral" :style="{ '--tone': group.tone }">
-            {{ group.label }}
+            <span class="group">
+              <img v-if="group.logo" :src="`/sources/sydney/${group.logo}`" width="28" height="28" alt="">
+              <UIcon v-else-if="group.icon" :name="group.icon" class="size-7" aria-hidden="true" />
+              {{ group.label }}
+            </span>
           </DeckChip>
         </li>
       </ul>
     </figure>
-    <div class="core deck-rise" :style="{ '--i': 2 }">
-      <DeckStat size="lg" owner="neutral" :value="format.format(Math.round(coreAverage))" />
-      <p class="deck-card-title">
-        a month in Nuxt core
-      </p>
-      <p class="deck-label">
-        Also covers Nuxt modules, Unhead, Skilld, and my other packages and sites.
-      </p>
-    </div>
   </div>
 </template>
 
@@ -108,9 +110,6 @@ data/github/sydney-issue-intake.json. GitHub Search API counts, verified 20 Nove
 .intake {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
-  align-items: end;
-  gap: var(--deck-s-8);
 }
 
 .caption {
@@ -164,15 +163,13 @@ data/github/sydney-issue-intake.json. GitHub Search API counts, verified 20 Nove
   background: var(--tone);
 }
 
-.core {
-  display: grid;
-  gap: var(--deck-s-3);
-  padding: 0 0 var(--deck-s-1) var(--deck-s-7);
-  border-left: 1px solid var(--ui-border);
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--deck-s-2);
 }
 
-.core .deck-label {
-  margin-top: var(--deck-s-2);
-  text-wrap: balance;
+.group img {
+  object-fit: contain;
 }
 </style>

@@ -44,9 +44,9 @@ const sites = [
 defineSlide({
   title: 'What I maintain',
   chapter: 'Out of credits',
-  notes: `2:40 → 3:00
+  notes: `1:50 → 2:10
 
-The room console QR stays in the corner for latecomers. Point to Unhead, then the products below. Say one number.
+Point to Unhead, then the products below. Say one number.
 
 Say
 Unhead drew almost thirty million npm downloads in a month. These projects all send work back to my GitHub queue.
@@ -61,7 +61,6 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
 </script>
 
 <template>
-  <RoomQr corner class="deck-fade" />
   <DeckHeading size="md">
     What I maintain
   </DeckHeading>

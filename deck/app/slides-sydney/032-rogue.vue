@@ -15,7 +15,7 @@ const burst = [1, 2, 3, 4, 4, 4, 3]
 defineSlide({
   title: 'Is this normal?',
   chapter: 'The factory',
-  notes: `4:50 → 5:50
+  notes: `5:20 → 6:20
 
 Let the message land first. Then walk down the night on the right.
 

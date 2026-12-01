@@ -1,50 +1,87 @@
-import type { Split } from './room'
+import type { Corner, Point, RoomDot, XY } from './room'
 import { describe, expect, it } from 'vitest'
-import { BUCKET_IDS, EVEN_SPLIT, isStageRoute, percentOf, rebalance, roundSplit } from './room'
+import { averagePoint, isStageRoute, leaning, percentOf, pointOf, pointToXY, spiralSlots, stackDots } from './room'
 
-const sum = (split: Split) => BUCKET_IDS.reduce((total, id) => total + split[id], 0)
-
-describe('roundSplit', () => {
-  it('rounds weights to whole percents that sum to 100', () => {
-    const split = roundSplit({ review: 1, repair: 1, live: 1, issue: 0, hold: 0 })
-    expect(split).toEqual({ review: 34, repair: 33, live: 33, issue: 0, hold: 0 })
+describe('pointOf', () => {
+  it('gives each corner one third per answer that protects it', () => {
+    expect(pointOf({ review: 'ship', backlog: 'ship', bot: 'money' })).toEqual([0.667, 0, 0.333])
+    expect(pointOf({ review: 'quality', backlog: 'money', bot: 'quality' })).toEqual([0, 0.667, 0.333])
   })
 
-  it('splits evenly when every weight is zero', () => {
-    expect(roundSplit({ review: 0, repair: 0, live: 0, issue: 0, hold: 0 })).toEqual(EVEN_SPLIT)
-    expect(EVEN_SPLIT).toEqual({ review: 20, repair: 20, live: 20, issue: 20, hold: 20 })
+  it('puts a full cycle of answers in the centre', () => {
+    expect(pointOf({ review: 'ship', backlog: 'money', bot: 'quality' })).toEqual([0.333, 0.333, 0.333])
   })
 })
 
-describe('rebalance', () => {
-  it('moves the other buckets in proportion and keeps the sum at 100', () => {
-    const start: Split = { review: 40, repair: 20, live: 20, issue: 10, hold: 10 }
-    const next = rebalance(start, 'review', 70)
-    expect(next).toEqual({ review: 70, repair: 10, live: 10, issue: 5, hold: 5 })
+describe('averagePoint', () => {
+  it('returns null for no points', () => {
+    expect(averagePoint([])).toBeNull()
   })
 
-  it('shares the rest evenly when the other buckets are all zero', () => {
-    const start: Split = { review: 100, repair: 0, live: 0, issue: 0, hold: 0 }
-    expect(rebalance(start, 'review', 60)).toEqual({ review: 60, repair: 10, live: 10, issue: 10, hold: 10 })
+  it('averages each weight to three places', () => {
+    expect(averagePoint([[1, 0, 0], [0, 1, 0], [0, 0.5, 0.5]])).toEqual([0.333, 0.5, 0.167])
+  })
+})
+
+describe('leaning', () => {
+  it('names the corner that leads', () => {
+    expect(leaning([0.667, 0.333, 0])).toBe('ship')
+    expect(leaning([0.2, 0.3, 0.5])).toBe('money')
   })
 
-  it('zeroes the others when one bucket takes 100', () => {
-    expect(rebalance(EVEN_SPLIT, 'hold', 100)).toEqual({ review: 0, repair: 0, live: 0, issue: 0, hold: 100 })
+  it('returns null when no corner leads by the margin', () => {
+    expect(leaning([0.333, 0.333, 0.333])).toBeNull()
+    expect(leaning([0.4, 0.42, 0.18])).toBeNull()
+  })
+})
+
+describe('pointToXY', () => {
+  const corners: Record<Corner, XY> = { ship: { x: 0, y: 100 }, quality: { x: 50, y: 0 }, money: { x: 100, y: 100 } }
+
+  it('puts a pure point on its corner', () => {
+    expect(pointToXY([0, 1, 0], corners)).toEqual({ x: 50, y: 0 })
+    expect(pointToXY([0, 0, 1], corners)).toEqual({ x: 100, y: 100 })
   })
 
-  it.each([[-5, 0], [140, 100], [33.6, 34], [Number.NaN, 20]])('clamps and rounds %s to %s', (value, expected) => {
-    const next = rebalance(EVEN_SPLIT, 'live', value)
-    expect(next.live).toBe(expected)
-    expect(sum(next)).toBe(100)
+  it('mixes the corners by weight', () => {
+    expect(pointToXY([0.5, 0, 0.5], corners)).toEqual({ x: 50, y: 100 })
+    expect(pointToXY([0.25, 0.5, 0.25], corners)).toEqual({ x: 50, y: 50 })
+  })
+})
+
+describe('spiralSlots', () => {
+  it('starts at the centre and fills the first ring before the second', () => {
+    const slots = spiralSlots(10)
+    expect(slots[0]).toEqual([0, 0])
+    expect(slots.slice(1, 9).every(([x, y]) => Math.max(Math.abs(x), Math.abs(y)) === 1)).toBe(true)
+    expect(Math.max(Math.abs(slots[9]![0]), Math.abs(slots[9]![1]))).toBe(2)
   })
 
-  it('always sums to 100 across uneven moves', () => {
-    let split: Split = EVEN_SPLIT
-    for (const [bucket, value] of [['review', 37], ['repair', 13], ['live', 71], ['issue', 3], ['hold', 99], ['review', 1]] as const) {
-      split = rebalance(split, bucket, value)
-      expect(split[bucket]).toBe(value)
-      expect(sum(split)).toBe(100)
-    }
+  it('never repeats a slot and keeps earlier slots as n grows', () => {
+    const slots = spiralSlots(49)
+    expect(new Set(slots.map(slot => slot.join(','))).size).toBe(49)
+    expect(spiralSlots(20)).toEqual(slots.slice(0, 20))
+  })
+})
+
+describe('stackDots', () => {
+  const at = (point: Point, runs = true): RoomDot => ({ point, runs })
+
+  it('gives phones on the same point their own slots, in arrival order', () => {
+    const { dots, largest } = stackDots([at([0.667, 0.333, 0]), at([0.333, 0.333, 0.333], false), at([0.667, 0.333, 0], false)])
+    expect(largest).toBe(2)
+    expect(dots.map(dot => dot.slot)).toEqual([[0, 0], [0, 0], spiralSlots(2)[1]])
+    expect(dots[2]).toMatchObject({ runs: false, key: '0.667,0.333,0#1' })
+  })
+
+  it('does not move earlier dots when a new one arrives', () => {
+    const first = stackDots([at([1, 0, 0]), at([1, 0, 0])]).dots
+    const second = stackDots([at([1, 0, 0]), at([1, 0, 0]), at([1, 0, 0])]).dots
+    expect(second.slice(0, 2)).toEqual(first)
+  })
+
+  it('handles an empty room', () => {
+    expect(stackDots([])).toEqual({ dots: [], largest: 0 })
   })
 })
 

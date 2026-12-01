@@ -40,7 +40,7 @@ defineSlide({
   title: '93% of findings never block a merge',
   chapter: 'The factory',
   loop: 'review',
-  notes: `6:40 → 7:20
+  notes: `7:10 → 7:50
 
 Recall the room's block vote from the last slide. Then point to the grey mass, then the line at 80.
 
