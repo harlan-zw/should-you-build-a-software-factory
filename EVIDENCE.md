@@ -148,3 +148,11 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - The slide redraws that data in the deck's style. It is not a screenshot of the Timeline page.
 - A seventh chore, "run a check-in", counts the check-in Skills I ran by hand. Unlike the other rows it also counts slash commands, because the check-in is a Skill run as `/daily-checkin`. Before the cutoff: 54 runs (52 daily-checkin, 2 sentry-checkin; 39 Claude Code, 15 Codex) on 24 days from 17 July to 14 August 2026. The other six rows are unchanged. After the cutoff the factory ran these as scheduled jobs; the after count includes prompts about building those jobs.
 - The slide shows failing CI and fix lint as one row, "fix CI or lint" (306 before the cutoff: 208 Claude Code, 74 Codex), because both ask for passing checks. No prompt matched both. The phrasings now read "fix conflicts" and "resolve comments". The separate CI and lint rows remain in the data for the "Did I stop babysitting CI?" slide.
+
+## E33. Tell it, skill it, automate it
+
+- Dates come from the first appearance in the local mined prompt log (`~/scratch/prompt-mining/raw.jsonl`, aggregates only), checked on 1 December 2026.
+- Pull requests: typed "make a PR" requests from 4 January 2026; first `/pr` on 15 January 2026.
+- Review: first `/codex:adversarial-review` and first typed adversarial review both on 4 June 2026. The command ran 21 times, mostly in June; typed requests ran 357 times, mostly July and August. The adversarial-review skill was added to harlan-agent-kit on 13 August 2026, two days before the factory's first commit.
+- Check-ins: first `/daily-checkin` on 17 July 2026, a request to create the skill. No typed check-in request before it.
+- The factory's Daily check runs at 8:40 Sydney time (E22).

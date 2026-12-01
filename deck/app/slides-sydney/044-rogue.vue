@@ -15,7 +15,7 @@ const burst = [1, 2, 3, 4, 4, 4, 3]
 defineSlide({
   title: 'Is this normal?',
   chapter: 'Learnings',
-  notes: `12:40 → 13:30
+  notes: `13:20 → 14:10
 
 Proof for learning two. Let the message land first. Then walk down the night on the right.
 

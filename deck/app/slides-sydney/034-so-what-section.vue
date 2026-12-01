@@ -8,7 +8,7 @@ defineSlide({
   title: 'So, did it work?',
   layout: 'hero',
   chapter: 'So what',
-  notes: `6:30 → 6:35
+  notes: `7:10 → 7:15
 
 Bridge into So what. Ask it plainly.
 
