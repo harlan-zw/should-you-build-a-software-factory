@@ -36,7 +36,7 @@ defineSlide({
   title: 'Prevent before merge, or fix it live?',
   chapter: 'Learnings',
   loop: 'factory',
-  notes: `13:45 → 14:30
+  notes: `13:05 → 13:50
 
 Proof for learning six. Point to the 86% gate row across the top, then the shorter 9% live row and the amber Test live step below.
 

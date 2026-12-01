@@ -16,7 +16,7 @@ const codexMerged = calls.rows[0]!
 defineSlide({
   title: 'From chores to calls',
   chapter: 'So what',
-  notes: `6:40 → 7:05
+  notes: `6:00 → 6:25
 
 Point to the before bars, then the after bars. Finish on the grey line.
 

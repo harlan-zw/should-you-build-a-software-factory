@@ -12,9 +12,9 @@ const steps: DeckRailStation[] = [
 
 defineSlide({
   title: 'From an issue to my merge decision',
-  chapter: 'How',
+  chapter: 'Spare',
   loop: 'factory',
-  notes: `4:40 → 5:20
+  notes: `Spare. Cut from the main run on 1 December 2026. Slide 12, The actual factory, now covers this flow. Kept for its visual.
 
 The room console QR stays in the corner. Trace the four steps once. Finish on "I decide". No counts here: the results wait for So what.
 

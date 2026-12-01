@@ -37,7 +37,7 @@ defineSlide({
   title: '547 confirmed merges since August',
   chapter: 'So what',
   loop: 'review',
-  notes: `6:20 → 6:40
+  notes: `5:40 → 6:00
 
 Sweep across the weekly columns, then point to the three daily totals.
 
