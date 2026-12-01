@@ -1,5 +1,5 @@
 /**
- * Counts pre-factory prompts that ask for each PR chore, split by agent tool.
+ * Counts prompts that ask for each PR chore, split by agent tool, before or after the factory.
  * Reads the local mined prompt log (JSON lines with src, sid, ts, text, kind) and prints aggregates only.
  *
  * The unit is a typed prompt. A prompt counts once for a chore when any of its lines match,
@@ -8,6 +8,10 @@
  * twice (history file and session log) counts it once.
  *
  *   node --experimental-strip-types scripts/count-chore-prompts.ts ~/scratch/prompt-mining/raw.jsonl
+ *   node --experimental-strip-types scripts/count-chore-prompts.ts ~/scratch/prompt-mining/raw.jsonl --rates
+ *
+ * `--rates` prints each chore per 1,000 typed prompts before and after the cutoff, overall and
+ * for Codex alone. The source mix changes at the cutoff, so the Codex rates are the check.
  */
 import { readFileSync } from 'node:fs'
 import process from 'node:process'
@@ -42,9 +46,12 @@ export function toolOf(src: string): string {
   return src
 }
 
-/** True when a prompt counts: typed by hand before the cutoff. */
-export function inWindow(prompt: Prompt): boolean {
-  return prompt.ts < factoryCutoff && prompt.kind === 'human'
+export type Window = 'before' | 'after'
+
+/** True when a prompt counts: typed by hand, on the given side of the cutoff. */
+export function inWindow(prompt: Prompt, window: Window = 'before'): boolean {
+  const side = window === 'before' ? prompt.ts < factoryCutoff : prompt.ts >= factoryCutoff
+  return side && prompt.kind === 'human'
 }
 
 /** The non-empty lines of a prompt, without pasted tool output. */
@@ -71,12 +78,14 @@ export function dropToolDuplicates(prompts: Prompt[]): Prompt[] {
 }
 
 /** Counts prompts asking for each chore, per tool. A prompt can count for more than one chore. */
-export function countChores(prompts: Prompt[]) {
+export function countChores(prompts: Prompt[], window: Window = 'before') {
   const rows = chores.map(({ chore }) => ({ chore, total: 0, byTool: {} as Record<string, number> }))
   const firstByTool: Record<string, string> = {}
-  const kept = dropToolDuplicates(prompts.filter(inWindow))
+  const promptsByTool: Record<string, number> = {}
+  const kept = dropToolDuplicates(prompts.filter(prompt => inWindow(prompt, window)))
   for (const prompt of kept) {
     const tool = toolOf(prompt.src)
+    promptsByTool[tool] = (promptsByTool[tool] ?? 0) + 1
     if (!firstByTool[tool] || prompt.ts < firstByTool[tool])
       firstByTool[tool] = prompt.ts
     const lines = typedLines(prompt.text)
@@ -88,7 +97,33 @@ export function countChores(prompts: Prompt[]) {
       row.byTool[tool] = (row.byTool[tool] ?? 0) + 1
     })
   }
-  return { cutoff: factoryCutoff, prompts: kept.length, firstByTool, rows }
+  return { window, cutoff: factoryCutoff, prompts: kept.length, promptsByTool, firstByTool, rows }
+}
+
+/** One decimal per 1,000 prompts. A tool with no prompts in a window has no rate. */
+function per1000(count: number, prompts: number | undefined): number | null {
+  return prompts ? Math.round(count / prompts * 10_000) / 10 : null
+}
+
+/** Each chore per 1,000 typed prompts, before and after the cutoff, overall and for Codex alone. */
+export function choreRates(prompts: Prompt[]) {
+  const before = countChores(prompts, 'before')
+  const after = countChores(prompts, 'after')
+  return {
+    cutoff: factoryCutoff,
+    prompts: { before: before.prompts, after: after.prompts, codexBefore: before.promptsByTool.codex ?? 0, codexAfter: after.promptsByTool.codex ?? 0 },
+    rows: before.rows.map((row, index) => {
+      const later = after.rows[index]!
+      return {
+        chore: row.chore,
+        before: per1000(row.total, before.prompts),
+        after: per1000(later.total, after.prompts),
+        codexBefore: per1000(row.byTool.codex ?? 0, before.promptsByTool.codex),
+        codexAfter: per1000(later.byTool.codex ?? 0, after.promptsByTool.codex),
+        counts: { before: row.total, after: later.total },
+      }
+    }),
+  }
 }
 
 function main() {
@@ -96,7 +131,7 @@ function main() {
   if (!path)
     throw new Error('Pass the path to the mined prompt log (JSON lines)')
   const prompts = readFileSync(path, 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line) as Prompt)
-  console.log(JSON.stringify(countChores(prompts), null, 2))
+  console.log(JSON.stringify(process.argv.includes('--rates') ? choreRates(prompts) : countChores(prompts), null, 2))
 }
 
 if (import.meta.url === `file://${process.argv[1]}`)

@@ -1,0 +1,77 @@
+{
+  "cutoff": "2026-08-15",
+  "prompts": {
+    "before": 57919,
+    "after": 22117,
+    "codexBefore": 8032,
+    "codexAfter": 14011
+  },
+  "rows": [
+    {
+      "chore": "make a PR",
+      "before": 8.4,
+      "after": 16.6,
+      "codexBefore": 9.6,
+      "codexAfter": 17,
+      "counts": {
+        "before": 489,
+        "after": 367
+      }
+    },
+    {
+      "chore": "adversarial review",
+      "before": 1.9,
+      "after": 6.2,
+      "codexBefore": 11.8,
+      "codexAfter": 6.4,
+      "counts": {
+        "before": 112,
+        "after": 138
+      }
+    },
+    {
+      "chore": "rebase and fix conflicts",
+      "before": 1.8,
+      "after": 4.7,
+      "codexBefore": 5.4,
+      "codexAfter": 4.6,
+      "counts": {
+        "before": 104,
+        "after": 103
+      }
+    },
+    {
+      "chore": "failing CI",
+      "before": 3.1,
+      "after": 3.2,
+      "codexBefore": 3.6,
+      "codexAfter": 3.7,
+      "counts": {
+        "before": 179,
+        "after": 70
+      }
+    },
+    {
+      "chore": "fix lint",
+      "before": 2.2,
+      "after": 0.2,
+      "codexBefore": 5.6,
+      "codexAfter": 0.2,
+      "counts": {
+        "before": 127,
+        "after": 5
+      }
+    },
+    {
+      "chore": "address review comments",
+      "before": 1.2,
+      "after": 1.7,
+      "codexBefore": 0.9,
+      "codexAfter": 1.7,
+      "counts": {
+        "before": 70,
+        "after": 37
+      }
+    }
+  ]
+}

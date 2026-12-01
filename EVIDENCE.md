@@ -132,3 +132,10 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - archify verified all 65 source ranges at `5326a594`. Most ranges cite the line that defines each component, not every behaviour on its arrows.
 - The model names and limits in the cards are the repository defaults in `agent-profile.ts`, except OpenCode. On 1 December 2026 Hogwild pinned OpenCode to `opencode-go/glm-5.3-flash` (Agent selection, read-only), so the diagram shows GLM 5.3 Flash.
 - To regenerate from the repository root: `node <archify>/bin/archify.mjs finalize architecture deck/public/factory/factory.architecture.json deck/public/factory/index.html --repo-root <harlan-agent-kit> --quality showcase --json`.
+
+## E31. Chore prompts before and after, and the factory's own PRs
+
+- `data/prompts/chore-rates-2026-12-01.json` holds each of the six chores from E25 per 1,000 typed prompts, before and after 15 August 2026. `scripts/count-chore-prompts.ts --rates` produced it on 1 December 2026 with the same matching as E25. Its before counts match E25 exactly.
+- The slide uses Codex-only rates, because Codex is the one tool with heavy use on both sides. Fix lint 5.6 to 0.2, adversarial review 11.8 to 6.4, conflicts 5.4 to 4.6, failing CI 3.6 to 3.7, review comments 0.9 to 1.7, make a PR 9.6 to 17.
+- After the cutoff, prompts about building the factory's review, conflict and CI features match the same patterns, so the after rates run high. The pattern matching has the precision limits listed in E25.
+- `data/factory/factory-prs-2026-12-01.json` counts squash merges that touched `packages/harlan-github-agent` in harlan-agent-kit, per week from 15 August to 30 November 2026, at revision `5326a594`. `scripts/count-factory-prs.ts` produced it from git history. 570 merged, 381 with a `fix` type. 19 of the commits on that path were authored by the factory's bot.

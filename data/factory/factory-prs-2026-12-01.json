@@ -1,0 +1,92 @@
+{
+  "generated": "2026-12-01",
+  "repository": "harlan-zw/harlan-agent-kit",
+  "path": "packages/harlan-github-agent",
+  "revision": "5326a594db872f7d28f5e7b2fb3dc51b42d24605",
+  "from": "2026-08-15",
+  "to": "2026-12-01",
+  "merged": 570,
+  "fixes": 381,
+  "weeks": [
+    {
+      "from": "2026-08-15",
+      "merged": 13,
+      "fixes": 11
+    },
+    {
+      "from": "2026-08-22",
+      "merged": 67,
+      "fixes": 44
+    },
+    {
+      "from": "2026-08-29",
+      "merged": 63,
+      "fixes": 47
+    },
+    {
+      "from": "2026-09-05",
+      "merged": 47,
+      "fixes": 31
+    },
+    {
+      "from": "2026-09-12",
+      "merged": 38,
+      "fixes": 22
+    },
+    {
+      "from": "2026-09-19",
+      "merged": 29,
+      "fixes": 16
+    },
+    {
+      "from": "2026-09-26",
+      "merged": 22,
+      "fixes": 11
+    },
+    {
+      "from": "2026-10-03",
+      "merged": 66,
+      "fixes": 51
+    },
+    {
+      "from": "2026-10-10",
+      "merged": 70,
+      "fixes": 56
+    },
+    {
+      "from": "2026-10-17",
+      "merged": 20,
+      "fixes": 14
+    },
+    {
+      "from": "2026-10-24",
+      "merged": 10,
+      "fixes": 10
+    },
+    {
+      "from": "2026-10-31",
+      "merged": 18,
+      "fixes": 17
+    },
+    {
+      "from": "2026-11-07",
+      "merged": 2,
+      "fixes": 2
+    },
+    {
+      "from": "2026-11-14",
+      "merged": 42,
+      "fixes": 19
+    },
+    {
+      "from": "2026-11-21",
+      "merged": 58,
+      "fixes": 26
+    },
+    {
+      "from": "2026-11-28",
+      "merged": 5,
+      "fixes": 4
+    }
+  ]
+}
