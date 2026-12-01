@@ -42,7 +42,7 @@ const sites = [
 defineSlide({
   title: 'What I maintain',
   chapter: 'Why',
-  notes: `1:30 → 1:45
+  notes: `1:40 → 1:55
 
 Point to Unhead, then the products below. Say one number.
 

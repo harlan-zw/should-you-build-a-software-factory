@@ -44,7 +44,7 @@ const average = months.reduce((total, month) => total + month.total, 0) / months
 defineSlide({
   title: '296 new issues a month',
   chapter: 'Why',
-  notes: `1:45 → 2:05
+  notes: `1:55 → 2:15
 
 Say the average once. Point to the busy October, then the quieter November.
 
