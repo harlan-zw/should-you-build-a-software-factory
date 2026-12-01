@@ -25,7 +25,7 @@ const sides = [
 defineSlide({
   title: 'I turned Review off.',
   chapter: 'Learnings',
-  notes: `18:05 → 18:55
+  notes: `18:15 → 19:05
 
 Still learning six. This explains the move on the room's triangle. Read the two medians. Then point to the columns after the amber line.
 

@@ -19,7 +19,7 @@ const ticks = [0, 7, 11, iteration.weeks.length - 1].map(index => ({ index, labe
 defineSlide({
   title: '570 PRs in, 547 out',
   chapter: 'So what',
-  notes: `9:35 → 10:15
+  notes: `9:45 → 10:25
 
 Point at 570, then 547. Then the bars: every week, I was fixing the factory.
 

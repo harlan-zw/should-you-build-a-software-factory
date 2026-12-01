@@ -5,7 +5,7 @@ defineSlide({
   title: 'I built one.',
   layout: 'hero',
   chapter: 'Why',
-  notes: `0:45 → 0:55
+  notes: `0:55 → 1:05
 
 Say the line. Pause before the next slide.
 

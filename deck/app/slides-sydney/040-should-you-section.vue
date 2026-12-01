@@ -8,7 +8,7 @@ defineSlide({
   title: 'What did I learn?',
   layout: 'hero',
   chapter: 'Learnings',
-  notes: `12:30 → 12:40
+  notes: `12:40 → 12:50
 
 Pause. This divider opens Learnings: seven things I learned.
 

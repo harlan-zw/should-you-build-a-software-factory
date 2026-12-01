@@ -8,7 +8,7 @@ defineSlide({
   title: 'Building a software factory',
   layout: 'hero',
   chapter: 'How',
-  notes: `3:15 → 3:25
+  notes: `3:25 → 3:35
 
 Bridge into How. Pause on the title.
 

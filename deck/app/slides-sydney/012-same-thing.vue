@@ -5,7 +5,7 @@ defineSlide({
   title: 'I kept telling agents the same thing',
   layout: 'hero',
   chapter: 'Why',
-  notes: `0:55 → 1:15
+  notes: `1:05 → 1:25
 
 Say the line while the echoes fade in. Then the credits beat, plainly. It sets up "Out of credits. Again." later.
 
