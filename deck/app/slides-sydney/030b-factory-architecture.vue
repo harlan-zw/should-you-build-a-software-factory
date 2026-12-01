@@ -5,7 +5,7 @@ defineSlide({
   title: 'It\'s complicated',
   chapter: 'How',
   loop: 'factory',
-  notes: `3:55 → 4:25
+  notes: `3:25 → 3:55
 
 The room console QR stays in the corner. Let the diagram sit for a beat. Do not walk the boxes.
 

@@ -13,7 +13,7 @@ defineSlide({
   title: 'Triage comes first',
   chapter: 'How',
   loop: 'factory',
-  notes: `4:50 → 5:25
+  notes: `4:20 → 4:55
 
 Read the green line aloud. Point at the folded plan. Finish on the amber callout.
 

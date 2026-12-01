@@ -55,7 +55,7 @@ Every dollar figure later in the talk is the API list price of what the factory 
             <span class="logos">
               <img src="/sources/sydney/nuxt.svg" width="40" height="40" alt="Nuxt">
               <img src="/sources/sydney/unhead.svg" width="40" height="40" alt="Unhead">
-              <img src="/sources/sydney/unlighthouse.svg" width="40" height="40" alt="Unlighthouse">
+              <img src="/sources/sydney/unlighthouse.png" width="40" height="40" alt="Unlighthouse">
               <img src="/sources/sydney/skilld.svg" width="40" height="40" alt="Skilld">
             </span>
           </dt>

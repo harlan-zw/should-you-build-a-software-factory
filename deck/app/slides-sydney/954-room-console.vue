@@ -11,8 +11,8 @@ const steps: DeckStep[] = [
 
 defineSlide({
   title: 'Where do you sit?',
-  chapter: 'Why',
-  notes: `2:45 → 3:15
+  chapter: 'Spare',
+  notes: `Spare. Moved out of the main run on 1 December 2026 until we decide where the room console slots in. Later slides still show the room QR and the reveal.
 
 Right after "ship quicker and more confidently". Point to the QR. Say the address. Leave time to scan. The triangle fills with one dot per phone as answers land.
 

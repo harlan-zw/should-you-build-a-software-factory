@@ -5,7 +5,7 @@ defineSlide({
   title: 'The boring jobs do the most work',
   layout: 'hero',
   chapter: 'Learnings',
-  notes: `12:00 → 12:15
+  notes: `11:30 → 11:45
 
 Learning 1 of 7. Say the line. Move on.
 
