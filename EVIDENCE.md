@@ -95,7 +95,6 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - An earlier version of this slide counted matching lines, kept both Codex copies and kept tool-started sessions: 574, 347, 230, 213, 191 and 86. Those numbers are retired.
 - Babysitting sweep, 2 December 2026: `scripts/count-chore-prompts.ts` gained four chores after a sweep for other repeated requests: nudge the agent (`continue` and similar as the whole line, 1,225), watch CI (243), push it up (180) and check Sentry (83). Ten random matches of each were read: watch CI 10 of 10 real; push and Sentry about 8 of 10. Analytics, support, email, deploy, release and retry were dropped because their samples were mostly product work. Slide 7 shows one total per chore across Claude Code, Codex and Gemini CLI.
 
-
 ## E26. Review off, 26 to 28 November 2026
 
 - `data/github/harlan-prs-2026-11.json` holds Harlan's own merged PRs per day, 17 to 30 November 2026, with median (p50) and p90 open-to-merge minutes, plus two window summaries. `scripts/refresh-harlan-prs.ts` produced it through `agent-gh` on 1 December 2026, from GitHub search: author `harlan-zw`, merged, public repositories only, one search per UTC day, each checked against the search total.
