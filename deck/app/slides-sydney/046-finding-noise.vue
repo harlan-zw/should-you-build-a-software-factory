@@ -40,7 +40,7 @@ defineSlide({
   title: '93% of findings never block a merge',
   chapter: 'Learnings',
   loop: 'review',
-  notes: `10:20 → 11:00
+  notes: `10:35 → 11:15
 
 Proof for learning three. It pays off the room's block or fold vote from the Review comment slide. Recall the result, then point to the grey mass, then the line at 80.
 

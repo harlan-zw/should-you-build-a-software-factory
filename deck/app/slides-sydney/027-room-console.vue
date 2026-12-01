@@ -12,7 +12,7 @@ const steps: DeckStep[] = [
 defineSlide({
   title: 'Where do you sit?',
   chapter: 'Why',
-  notes: `2:30 → 3:00
+  notes: `2:45 → 3:15
 
 Right after "ship quicker and more confidently". Point to the QR. Say the address. Leave time to scan. The triangle fills with one dot per phone as answers land.
 

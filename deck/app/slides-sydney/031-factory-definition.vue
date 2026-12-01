@@ -14,7 +14,7 @@ defineSlide({
   title: 'From an issue to my merge decision',
   chapter: 'How',
   loop: 'factory',
-  notes: `3:40 → 4:20
+  notes: `3:55 → 4:35
 
 The room console QR stays in the corner. Trace the four steps once. Finish on "I decide". No counts here: the results wait for So what.
 
