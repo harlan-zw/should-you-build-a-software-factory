@@ -41,12 +41,19 @@ function stack(counts: number[]) {
   }
 }
 
+/**
+ * Nuxt core PRs are mostly the Nuxt team's own work, not work that comes to me.
+ * GitHub shows only 1 or 2 a month that involve me, and it cannot see the ones I only read.
+ * So Nuxt core uses my estimate of the PRs I look at each month instead of the raw count.
+ */
+const nuxtCorePrsLookedAt = 10
+
 /** Issues and outside PRs for each month, from the same repositories and groups. */
 const stacked = issues.monthly.map((month, index) => ({
   label: month.label,
   kinds: [
     { label: 'Issues', ...stack(month.groups) },
-    { label: 'PRs', ...stack(prs.monthly[index]!.groups) },
+    { label: 'PRs', ...stack(prs.monthly[index]!.groups.map((count, group) => group === 0 ? nuxtCorePrsLookedAt : count)) },
   ],
 }))
 /** Every bar shares one row of cells, one wider than the busiest bar. */
@@ -59,17 +66,17 @@ function averageOf(kind: number) {
 const average = { issues: averageOf(0), prs: averageOf(1) }
 
 defineSlide({
-  title: '296 issues and 384 PRs a month',
+  title: '296 issues and 152 PRs a month',
   chapter: 'Why',
   notes: `1:15 → 1:35
 
 Say the two averages once. Point to the PR bars growing each month.
 
 Say
-Across these public projects, about two hundred and ninety-six new issues open each month, and about three hundred and eighty-four pull requests from other people. That's what the repos see. I still decide what work I take on.
+Across these public projects, about two hundred and ninety-six new issues open each month, and about a hundred and fifty pull requests from other people. That's what the repos see. I still decide what work I take on.
 
 If asked
-This is a frozen GitHub search snapshot of issues opened in September, October and November 2026, three complete UTC months: 273, 408 and 208. It covers 39 active public repositories. I used the GitHub origins from my pkg and sites checkouts in my own and maintained organisations. I also included the active public repositories in skilld-dev. The chart includes Nuxt core, Nuxt modules, Unhead, the Skilld projects, and my other packages and sites. It excludes forks, archived and private repositories, and unrelated clones. PRs count only other people's work: they exclude my accounts, the factory's bot, and automation bots. PRs per month were 185, 383 and 584. Most Nuxt core PRs come from the Nuxt team itself; Daniel Roe opened 268 in November. Counts cover repository intake. They do not represent assignments to me.
+This is a frozen GitHub search snapshot of issues opened in September, October and November 2026, three complete UTC months: 273, 408 and 208. It covers 39 active public repositories. I used the GitHub origins from my pkg and sites checkouts in my own and maintained organisations. I also included the active public repositories in skilld-dev. The chart includes Nuxt core, Nuxt modules, Unhead, the Skilld projects, and my other packages and sites. It excludes forks, archived and private repositories, and unrelated clones. PRs count only other people's work: they exclude my accounts, the factory's bot, and automation bots. PRs per month on the slide are 80, 167 and 209. Nuxt core is an estimate of ten a month: the ones I look at. The raw Nuxt core counts were 115, 226 and 385, mostly the Nuxt team's own work; Daniel Roe opened 268 in November. GitHub shows only one or two a month that involve me. Counts cover repository intake. They do not represent assignments to me.
 
 Sources
 data/github/issue-intake-2026-11.json, data/github/pr-intake-2026-11.json and scripts/refresh-issue-intake.ts. GitHub search counts, read 1 December 2026.`,
