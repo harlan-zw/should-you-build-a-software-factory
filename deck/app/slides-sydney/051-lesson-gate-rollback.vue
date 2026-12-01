@@ -5,7 +5,7 @@ defineSlide({
   title: 'Gate where a rollback hurts',
   layout: 'hero',
   chapter: 'Learnings',
-  notes: `17:15 → 17:30
+  notes: `17:10 → 17:25
 
 Learning 6 of 7. Say the line. Move on.
 

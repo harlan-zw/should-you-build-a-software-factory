@@ -48,7 +48,7 @@ defineSlide({
   title: '187 agent runs in one afternoon',
   chapter: 'How',
   loop: 'factory',
-  notes: `5:15 → 5:40
+  notes: `5:10 → 5:35
 
 Let the sweep finish. Point at the top strip, then the bars, then the red marks.
 

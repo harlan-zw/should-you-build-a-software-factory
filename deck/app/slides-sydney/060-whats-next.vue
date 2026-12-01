@@ -13,7 +13,7 @@ defineSlide({
   layout: 'hero',
   title: 'It costs more than I can afford',
   chapter: 'Learnings',
-  notes: `20:20 → 20:50
+  notes: `20:15 → 20:45
 
 The learnings, applied to my own factory. Say the line, then the three changes, top to bottom.
 

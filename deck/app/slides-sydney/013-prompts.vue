@@ -24,7 +24,7 @@ const max = Math.max(...rows.flatMap(row => row.counts))
 defineSlide({
   title: 'Babysitting PRs, CI and check-ins',
   chapter: 'Why',
-  notes: `1:25 → 2:10
+  notes: `1:20 → 2:05
 
 Read the rows top to bottom. Every one is a chore the factory later took over. Point at the two logos once. Slow down on the amber row and read the typo as written.
 

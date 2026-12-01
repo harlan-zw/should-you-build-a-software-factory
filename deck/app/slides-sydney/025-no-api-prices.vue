@@ -25,7 +25,7 @@ defineSlide({
   title: 'I refuse to pay API prices',
   layout: 'hero',
   chapter: 'Why',
-  notes: `3:10 → 3:25
+  notes: `3:05 → 3:20
 
 Read the two rows like a CV, deadpan. Let the empty budget bar land, then the line.
 
