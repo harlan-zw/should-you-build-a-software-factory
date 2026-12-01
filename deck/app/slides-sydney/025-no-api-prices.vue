@@ -59,10 +59,6 @@ Every dollar figure later in the talk is the API list price of what the factory 
         <DeckCellBar owner="human" :value="0" :max="1" :cells="24" label="Budget for API prices: none" />
         <b class="deck-fig zero">$0</b>
       </div>
-      <p class="line deck-rise" :style="{ '--i': 4 }">
-        I refuse to pay API prices.
-        <span class="sub">Flat plans only.</span>
-      </p>
     </div>
   </div>
 </template>
@@ -158,22 +154,5 @@ Every dollar figure later in the talk is the API list price of what the factory 
 .zero {
   color: var(--deck-human);
   font-size: var(--deck-fs-card);
-}
-
-.line {
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: var(--deck-fs-stat);
-  font-stretch: var(--wdth-heading);
-  font-weight: var(--wght-title);
-  letter-spacing: var(--tracking-tight);
-  line-height: 1.05;
-}
-
-.sub {
-  display: block;
-  margin-top: var(--deck-s-3);
-  color: var(--ui-text-toned);
-  font-size: var(--deck-fs-heading);
 }
 </style>
