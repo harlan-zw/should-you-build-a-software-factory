@@ -74,6 +74,17 @@
       }
     },
     {
+      "chore": "fix CI or lint",
+      "before": 5.3,
+      "after": 3.4,
+      "codexBefore": 9.2,
+      "codexAfter": 3.9,
+      "counts": {
+        "before": 306,
+        "after": 75
+      }
+    },
+    {
       "chore": "run a check-in",
       "before": 0.9,
       "after": 3.1,

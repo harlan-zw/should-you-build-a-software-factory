@@ -33,6 +33,8 @@ export const chores = [
   { chore: 'failing CI', match: /\b(?:ci|checks?|pipeline|actions?)\b[^.\n]{0,15}\b(?:fail|failing|broken|red)|\bfix (?:the )?(?:ci|checks)\b/i },
   { chore: 'fix lint', match: /\b(?:fix|run)\b[^.\n]{0,10}\b(?:lint|linting|eslint)\b/i },
   { chore: 'address review comments', match: /\b(?:fix|address|resolve|handle|action|apply)\b[^.\n]{0,30}\b(?:comments|coderabbit|code ?rabbit\w*|review comments?)\b|\bcomments? (?:on|in|left on) (?:the |this |that |both )?(?:pr|<url>|https?:)/i },
+  /** Failing CI and lint are one intent: make the checks pass. A prompt asking for both counts once. */
+  { chore: 'fix CI or lint', match: /\b(?:ci|checks?|pipeline|actions?)\b[^.\n]{0,15}\b(?:fail|failing|broken|red)|\bfix (?:the )?(?:ci|checks)\b|\b(?:fix|run)\b[^.\n]{0,10}\b(?:lint|linting|eslint)\b/i },
   /** A check-in is a Skill I ran by hand, so its slash command counts too. */
   { chore: 'run a check-in', match: /(?:^|\s|[$/])(?:daily|sentry|notification)-checkin\b/i, slash: true },
 ] as const

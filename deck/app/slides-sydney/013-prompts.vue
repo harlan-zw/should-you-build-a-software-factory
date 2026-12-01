@@ -12,7 +12,9 @@ const tools = [
 ] as const
 
 const byTool = (row: (typeof chores.rows)[number], key: string) => (row.byTool as Record<string, number>)[key] ?? 0
-const rows = chores.rows.map(row => ({
+/** Failing CI and lint share one intent, so the slide shows them as one row. */
+const shown = new Set(['make a PR', 'adversarial review', 'fix CI or lint', 'rebase and fix conflicts', 'address review comments', 'run a check-in'])
+const rows = chores.rows.filter(row => shown.has(row.chore)).map(row => ({
   ...row,
   human: 'highlight' in row,
   counts: tools.map(tool => byTool(row, tool.key)),
@@ -27,7 +29,7 @@ defineSlide({
 Read the rows top to bottom. Every one is a chore the factory later took over. Point at the two logos once. Slow down on the amber row and read the typo as written.
 
 Say
-This is what babysitting PRs, CI and check-ins looked like: my own prompt history from before the factory, in Claude Code and Codex. Make a PR, using my PR skill: almost five hundred times. Fix the conflicts. CI is failing. Fix lint issues. Fix all comments, mostly CodeRabbit's.
+This is what babysitting PRs, CI and check-ins looked like: my own prompt history from before the factory, in Claude Code and Codex. Make a PR, using my PR skill: almost five hundred times. Fix CI and lint: three hundred. Fix conflicts. Resolve comments, mostly CodeRabbit's.
 
 And this one, typo and all: do adverisal review of, then a URL. A hundred and twelve times, most of it in Codex, in under five months.
 

@@ -138,12 +138,23 @@
       },
       {
         "chore": "rebase and fix conflicts",
-        "phrasing": "fix the conflicts",
+        "phrasing": "fix conflicts",
         "count": 104,
         "byTool": {
           "geminiCli": 2,
           "codex": 43,
           "claudeCode": 59
+        }
+      },
+      {
+        "chore": "fix CI or lint",
+        "phrasing": "fix ci and lint",
+        "count": 306,
+        "note": "One intent: make the checks pass. Failing CI (179) and fix lint (127) prompts, no prompt in both.",
+        "byTool": {
+          "geminiCli": 24,
+          "codex": 74,
+          "claudeCode": 208
         }
       },
       {
@@ -168,7 +179,7 @@
       },
       {
         "chore": "address review comments",
-        "phrasing": "fix all comments",
+        "phrasing": "resolve comments",
         "count": 70,
         "note": "Mostly CodeRabbit review comments.",
         "byTool": {
