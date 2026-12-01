@@ -5,7 +5,7 @@ defineSlide({
   title: 'Draw one line through the noise',
   layout: 'hero',
   chapter: 'Learnings',
-  notes: `12:50 → 13:05
+  notes: `13:35 → 13:50
 
 Learning 3 of 7. Say the line. Move on.
 

@@ -37,8 +37,8 @@ const rows = groups.map(group => ({
 
 defineSlide({
   title: 'Did the chores go away?',
-  chapter: 'So what',
-  notes: `7:00 → 7:45
+  chapter: 'Spare',
+  notes: `Spare. Cut from the main run on 1 December 2026: three question slides now ask about each group in turn. Kept for its visual.
 
 Same six prompts as the babysitting slide. Read each group left to right, then the verdicts.
 
