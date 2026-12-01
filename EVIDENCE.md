@@ -93,6 +93,8 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - Claude Code here is the Claude CLI history (from 30 September 2025). Typed Codex prompts start on 26 March 2026, so the Codex column covers under five months.
 - Samples: 8 random matches per row, read on 1 December 2026. About 1 in 8 sampled failing CI and fix lint matches is pasted text or a checklist line; the other rows sampled clean.
 - An earlier version of this slide counted matching lines, kept both Codex copies and kept tool-started sessions: 574, 347, 230, 213, 191 and 86. Those numbers are retired.
+- Babysitting sweep, 2 December 2026: `scripts/count-chore-prompts.ts` gained four chores after a sweep for other repeated requests: nudge the agent (`continue` and similar as the whole line, 1,225), watch CI (243), push it up (180) and check Sentry (83). Ten random matches of each were read: watch CI 10 of 10 real; push and Sentry about 8 of 10. Analytics, support, email, deploy, release and retry were dropped because their samples were mostly product work. Slide 7 shows one total per chore across Claude Code, Codex and Gemini CLI.
+
 
 ## E26. Review off, 26 to 28 November 2026
 

@@ -35,6 +35,11 @@ export const chores = [
   { chore: 'address review comments', match: /\b(?:fix|address|resolve|handle|action|apply)\b[^.\n]{0,30}\b(?:comments|coderabbit|code ?rabbit\w*|review comments?)\b|\bcomments? (?:on|in|left on) (?:the |this |that |both )?(?:pr|<url>|https?:)/i },
   /** Failing CI and lint are one intent: make the checks pass. A prompt asking for both counts once. */
   { chore: 'fix CI or lint', match: /\b(?:ci|checks?|pipeline|actions?)\b[^.\n]{0,15}\b(?:fail|failing|broken|red)|\bfix (?:the )?(?:ci|checks)\b|\b(?:fix|run)\b[^.\n]{0,10}\b(?:lint|linting|eslint)\b/i },
+  /** Nudging an agent that stopped: the whole line is just "continue" or the like. */
+  { chore: 'nudge the agent', match: /^\s*(?:continue|keep going|go on|carry on|proceed|resume)\b[.!]?\s*$/i },
+  { chore: 'watch CI', match: /\b(?:check|watch|wait for|monitor)\b[^.\n]{0,10}\b(?:ci|checks|pipeline|actions|the build)\b/i },
+  { chore: 'push it up', match: /\b(?:push (?:it |this |them |that |your |the )?(?:up|changes)|commit (?:and|&|\/) ?push)\b|^\s*push\s*$/i },
+  { chore: 'check Sentry', match: /\b(?:fix|check|pull|look at)\b[^.\n]{0,20}\bsentry\b|\bsentry\b[^.\n]{0,20}\b(?:issues|errors)\b/i },
   /** A check-in is a Skill I ran by hand, so its slash command counts too. */
   { chore: 'run a check-in', match: /(?:^|\s|[$/])(?:daily|sentry|notification)-checkin\b/i, slash: true },
 ] as const
