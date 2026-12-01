@@ -18,7 +18,7 @@ defineSlide({
   title: 'You vs me',
   chapter: 'So what',
   clicks: 1,
-  notes: `7:35 → 8:15
+  notes: `7:20 → 8:00
 
 Let the dots land. Read where the room sits first, then the split by who runs a factory, then my "Review on" mark. Click once for "Review off".
 

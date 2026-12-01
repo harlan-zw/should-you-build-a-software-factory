@@ -127,8 +127,8 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 ## E30. Factory architecture diagram, 1 December 2026
 
 - `deck/public/factory/index.html` is an archify 3.3.0 render of `deck/public/factory/factory.architecture.json`. archify came from skilld.dev: `tt-a1i/archify/archify` at commit `7a3dc70`.
-- The spec updates the September 2026 diagram. That one used archify 2.17, with evidence at harlan-agent-kit `ca1cb363`.
-- Every cited component is pinned to harlan-agent-kit `5326a594`. archify verified all 20 source ranges at that commit.
-- Changes from September: the MelbJS feedback form is gone. The npm registry, read by `dependency-updates`, joins Routines. "Factory review" is now the `agent-retro` Routine. The Agent pool runs codex, opencode or agy. Publication feeds a new Auto merge node: a label and a published READY review, held on Protected paths. The GitHub card now lists the Review check run the factory writes.
+- The spec was seeded fresh from the service wiring in `packages/harlan-github-agent/src/service.ts` at harlan-agent-kit `5326a594`. It replaces the September 2026 diagram, which drew 17 components at `ca1cb363`.
+- It draws 38 components: GitHub reads and webhooks, the Poller and Journal, triage, Approval, Routines, the Scheduler, Agent selection, three Agent providers, the Agent workers and worktrees, Review status, Publication, Auto merge, Candidate and follow-up issues, Take Ownership, Incidents, the Dashboard, and GitHub writes.
+- archify verified all 65 source ranges at `5326a594`. Most ranges cite the line that defines each component, not every behaviour on its arrows.
 - The model names and limits in the cards are the repository defaults in `agent-profile.ts`. The live configuration on Hogwild can override them.
 - To regenerate from the repository root: `node <archify>/bin/archify.mjs finalize architecture deck/public/factory/factory.architecture.json deck/public/factory/index.html --repo-root <harlan-agent-kit> --quality showcase --json`.

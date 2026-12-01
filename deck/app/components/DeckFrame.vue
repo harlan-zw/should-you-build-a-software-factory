@@ -1,12 +1,18 @@
 <script setup lang="ts">
-import { onMounted, useTemplateRef } from 'vue'
+import { computed, onMounted, useTemplateRef } from 'vue'
 
 /**
  * A live same-origin page on stage. Clicking into the page moves keyboard focus
  * into the frame, so the deck's navigation keys are handed back to the deck.
  * Every other key stays with the page.
+ *
+ * `size` renders the page at its own width and height, and `scale` zooms it out
+ * to fit the slide, for a page taller than the slide has room for.
  */
-const { src, label } = defineProps<{ src: string, label: string }>()
+const { src, label, size, scale = 1 } = defineProps<{ src: string, label: string, size?: [number, number], scale?: number }>()
+
+const boxStyle = computed(() => size && { width: `${size[0] * scale}px`, height: `${size[1] * scale}px` })
+const frameStyle = computed(() => size && { width: `${size[0]}px`, height: `${size[1]}px`, transform: `scale(${scale})`, transformOrigin: '0 0' })
 
 const deckKeys = new Set([' ', 'ArrowRight', 'ArrowDown', 'PageDown', 'ArrowLeft', 'ArrowUp', 'PageUp'])
 const frame = useTemplateRef<HTMLIFrameElement>('frame')
@@ -33,8 +39,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="deck-frame deck-panel">
-    <iframe ref="frame" :src :title="label" @load="listen" />
+  <div class="deck-frame deck-panel" :style="boxStyle">
+    <iframe ref="frame" :src :title="label" :style="frameStyle" @load="listen" />
   </div>
 </template>
 
