@@ -5,16 +5,16 @@ import { useDeckClickCount } from '~/composables/useDeckClicks'
 const click = useDeckClickCount()
 
 defineSlide({
-  title: 'I tried to automate myself',
+  title: 'So I automated myself',
   layout: 'hero',
   chapter: 'Why',
   clicks: 1,
   notes: `0:50 → 1:00
 
-This is the name introduction. Say who you are on the first face, then click to the agent. "Tried" is the honest word: it sets up how much iteration it took.
+Point to your own face first, then click to the agent.
 
 Say
-So I tried to automate myself. I'm Harlan Wilton.
+So I automated myself.
 [click] And this is the Harlan GitHub Agent: me, automated. Here's why I built it.`,
 })
 </script>
@@ -22,7 +22,7 @@ So I tried to automate myself. I'm Harlan Wilton.
 <template>
   <div class="intro">
     <p class="line deck-rise">
-      I tried to automate <em data-owner="human">myself</em>.
+      So I automated <em data-owner="human">myself</em>.
     </p>
     <div class="faces">
       <figure class="face deck-rise" data-owner="human" :style="{ '--i': 1 }">

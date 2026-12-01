@@ -2,7 +2,7 @@
 import { defineSlide } from '#imports'
 
 defineSlide({
-  title: 'You must automate yourself',
+  title: 'And you must automate yourself',
   layout: 'hero',
   chapter: 'Why',
   notes: `0:35 → 0:50
@@ -10,13 +10,13 @@ defineSlide({
 The explainer for "You are the software factory". Say it dead straight, like a CEO at an all-hands.
 
 Say
-So what are you actually doing? You must automate yourself. Anything that makes you more efficient with agents, and buys back some of your attention, is a win.`,
+And you must automate yourself. Anything that makes you more efficient with agents, and buys back some of your attention, is a win.`,
 })
 </script>
 
 <template>
   <p class="line deck-rise">
-    You must automate <em data-owner="human">yourself</em>.
+    And you must automate <em data-owner="human">yourself</em>.
   </p>
 </template>
 

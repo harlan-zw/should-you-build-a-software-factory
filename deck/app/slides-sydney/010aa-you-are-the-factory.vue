@@ -2,7 +2,7 @@
 import { defineSlide } from '#imports'
 
 defineSlide({
-  title: 'You are the software factory',
+  title: 'You are the software factory...',
   layout: 'hero',
   chapter: 'Why',
   notes: `0:25 → 0:35
@@ -16,7 +16,7 @@ Here's the thing. You already have a software factory. It's you. Every PR you ba
 
 <template>
   <p class="line deck-rise">
-    <em data-owner="human">You</em> are the software factory.
+    <em data-owner="human">You</em> are the software factory...
   </p>
 </template>
 
