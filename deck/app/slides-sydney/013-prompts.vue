@@ -22,14 +22,14 @@ const rows = chores.rows.filter(row => shown.has(row.chore)).map(row => ({
 const max = Math.max(...rows.flatMap(row => row.counts))
 
 defineSlide({
-  title: 'Babysitting PRs, CI and check-ins',
+  title: 'Babysitting',
   chapter: 'Why',
   notes: `1:55 → 2:40
 
 Read the rows top to bottom. Every one is a chore the factory later took over. Point at the two logos once. Slow down on the amber row and read the typo as written.
 
 Say
-This is what babysitting PRs, CI and check-ins looked like: my own prompt history from before the factory, in Claude Code and Codex. Make a PR, using my PR skill: almost five hundred times. Fix CI and lint: three hundred. Fix conflicts. Resolve comments, mostly CodeRabbit's.
+This is what babysitting looked like: my own prompt history from before the factory, in Claude Code and Codex. Make a PR, using my PR skill: almost five hundred times. Fix CI and lint: three hundred. Fix conflicts. Resolve comments, mostly CodeRabbit's.
 
 And this one, typo and all: do adverisal review of, then a URL. A hundred and twelve times, most of it in Codex, in under five months.
 
@@ -47,9 +47,9 @@ data/prompts/prompt-patterns-2026-12-01.json, scripts/count-chore-prompts.ts and
 
 <template>
   <DeckHeading size="md">
-    Babysitting PRs, CI and check-ins
+    Babysitting
   </DeckHeading>
-  <div class="grid gap-[var(--deck-s-5)]">
+  <div class="table">
     <div class="row head deck-fade">
       <span />
       <span v-for="tool in tools" :key="tool.key" class="tool">
@@ -84,6 +84,14 @@ data/prompts/prompt-patterns-2026-12-01.json, scripts/count-chore-prompts.ts and
 </template>
 
 <style scoped>
+/* Sized to its content and centred, so the prompts and both tools read as one block. */
+.table {
+  display: grid;
+  gap: var(--deck-s-5);
+  width: fit-content;
+  margin-inline: auto;
+}
+
 .rows {
   display: grid;
   gap: var(--deck-s-4);
@@ -91,7 +99,7 @@ data/prompts/prompt-patterns-2026-12-01.json, scripts/count-chore-prompts.ts and
 
 .row {
   display: grid;
-  grid-template-columns: 600px repeat(2, minmax(0, 1fr));
+  grid-template-columns: 560px repeat(2, 440px);
   align-items: center;
   gap: var(--deck-s-7);
   --cell-h: 24px;
