@@ -13,7 +13,7 @@ const cells = Math.ceil(Math.max(...calls.rows.map(row => row.post)) / perCell)
 defineSlide({
   title: 'From chores to calls',
   chapter: 'So what',
-  notes: `9:30 → 9:55
+  notes: `9:35 → 10:00
 
 Point to the before bars, then the after bars. Finish on the grey line.
 

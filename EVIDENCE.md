@@ -139,3 +139,10 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - The slide uses Codex-only rates, because Codex is the one tool with heavy use on both sides. Fix lint 5.6 to 0.2, adversarial review 11.8 to 6.4, conflicts 5.4 to 4.6, failing CI 3.6 to 3.7, review comments 0.9 to 1.7, make a PR 9.6 to 17.
 - After the cutoff, prompts about building the factory's review, conflict and CI features match the same patterns, so the after rates run high. The pattern matching has the precision limits listed in E25.
 - `data/factory/factory-prs-2026-12-01.json` counts squash merges that touched `packages/harlan-github-agent` in harlan-agent-kit, per week from 15 August to 30 November 2026, at revision `5326a594`. `scripts/count-factory-prs.ts` produced it from git history. 570 merged, 381 with a `fix` type. 19 of the commits on that path were authored by the factory's bot.
+
+## E32. One afternoon on the factory's Timeline, 23 November 2026
+
+- `data/factory/timeline-2026-11-23.json` holds the factory's Timeline history for 23 November 2026, 03:00 to 09:00 UTC (2 to 8 pm Sydney). It was read from `agent.harlanzw.com/api/timeline` in Harlan's signed-in browser on 1 December 2026.
+- Kept: one row index per pull request, each agent run's work type, start and end minute, and outcome, plus webhook deliveries per minute. Dropped: repository names, numbers and titles.
+- 187 runs across 50 pull requests: 123 Review, 35 Repair, 29 conflict resolution. 4,271 webhook deliveries in the six hours.
+- The slide redraws that data in the deck's style. It is not a screenshot of the Timeline page.

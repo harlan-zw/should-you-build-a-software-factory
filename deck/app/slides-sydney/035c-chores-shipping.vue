@@ -11,7 +11,7 @@ defineSlide({
   title: 'Did I stop fixing conflicts?',
   chapter: 'So what',
   clicks: 1,
-  notes: `8:20 → 8:50
+  notes: `8:25 → 8:55
 
 Ask the question and let it sit. Click for the answer: my prompts on the left, the factory on the right.
 

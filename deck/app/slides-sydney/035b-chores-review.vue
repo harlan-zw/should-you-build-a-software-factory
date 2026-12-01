@@ -11,7 +11,7 @@ defineSlide({
   title: 'Did I stop asking for reviews?',
   chapter: 'So what',
   clicks: 1,
-  notes: `7:50 → 8:20
+  notes: `7:55 → 8:25
 
 Ask the question and let it sit. Click for the answer: my prompts on the left, the factory on the right.
 

@@ -3,9 +3,9 @@ import { defineSlide } from '#imports'
 
 defineSlide({
   title: 'The board',
-  chapter: 'How',
+  chapter: 'Spare',
   loop: 'factory',
-  notes: `4:25 → 4:45
+  notes: `Spare. Cut from the main run on 1 December 2026: the timeline slide replaced it. Kept for its visual.
 
 Let the board sit. Point at the three columns, then the red incident line.
 

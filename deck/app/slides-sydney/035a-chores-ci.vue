@@ -11,7 +11,7 @@ defineSlide({
   title: 'Did I stop babysitting CI?',
   chapter: 'So what',
   clicks: 1,
-  notes: `7:20 → 7:50
+  notes: `7:25 → 7:55
 
 Ask the question and let it sit. Click for the answer: my prompts on the left, the factory on the right.
 
