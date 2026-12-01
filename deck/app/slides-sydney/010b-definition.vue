@@ -8,14 +8,16 @@ defineSlide({
   title: 'We must automate ourselves',
   layout: 'hero',
   chapter: 'Why',
-  clicks: 1,
+  clicks: 3,
   notes: `0:35 → 0:50
 
-The explainer for "You are the software factory". Say the line, let it land, then click for the punchline.
+The explainer for "You are the software factory". Say the first two clicks dead straight, like a CEO at an all-hands. Pause before the last one.
 
 Say
 So what are we actually doing? We must automate ourselves. Anything that makes you more efficient with agents, and buys back some of your attention, is a win.
-[click] You get more efficient, and you deliver shareholder value. Even if, like me, you have no shareholders.`,
+[click] We must be more efficient.
+[click] We must deliver shareholder value.
+[click] I have no shareholders.`,
 })
 </script>
 
@@ -24,9 +26,21 @@ So what are we actually doing? We must automate ourselves. Anything that makes y
     <p class="line">
       We must automate <em data-owner="human">ourselves</em>.
     </p>
+    <div class="musts">
+      <Transition name="value">
+        <p v-if="click >= 1" class="value">
+          We must be more efficient.
+        </p>
+      </Transition>
+      <Transition name="value">
+        <p v-if="click >= 2" class="value">
+          We must deliver shareholder value.
+        </p>
+      </Transition>
+    </div>
     <Transition name="value">
-      <p v-if="click >= 1" class="value">
-        Be more efficient.<br>Deliver shareholder value.
+      <p v-if="click >= 3" class="aside">
+        (I have no shareholders.)
       </p>
     </Transition>
   </div>
@@ -60,6 +74,17 @@ So what are we actually doing? We must automate ourselves. Anything that makes y
   font-weight: var(--wght-title);
   letter-spacing: var(--tracking-tight);
   line-height: 1.1;
+}
+
+.musts {
+  display: grid;
+  gap: var(--deck-s-2);
+}
+
+/* The undercut: small and plain, so the pause does the work. */
+.aside {
+  color: var(--ui-text-dimmed);
+  font-size: var(--deck-fs-lead);
 }
 
 .value-enter-active {
