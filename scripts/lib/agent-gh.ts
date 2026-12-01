@@ -43,6 +43,24 @@ export async function searchCount(query: string): Promise<number> {
   return result.total_count
 }
 
+/** Tries for one `gh` call. GitHub search sometimes answers 502 under heavy queries. */
+const ghTries = 4
+
+/** Runs the local `gh` and parses its JSON output. Retries server errors (5xx) after a short wait. */
+export async function ghJson<T>(args: string[]): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    const result = await run('gh', args, { maxBuffer: 64 * 1024 * 1024 }).catch((error: unknown) => {
+      if (attempt >= ghTries || !(error instanceof Error && /HTTP 5\d\d/.test(error.message)))
+        throw error
+      console.error(`gh server error, retrying (try ${attempt} of ${ghTries})`)
+      return undefined
+    })
+    if (result)
+      return JSON.parse(result.stdout) as T
+    await sleep(5_000 * attempt)
+  }
+}
+
 /** GraphQL aliases per request. Each alias is one search. */
 const searchesPerRequest = 6
 
@@ -60,8 +78,7 @@ export async function graphqlSearchCounts(queries: string[]): Promise<number[]> 
     const fields = batch.map((_, index) => `s${index}: search(query: $q${index}, type: ISSUE, first: 0) { issueCount }`).join('\n')
     const args = ['api', 'graphql', '-f', `query=query(${variables}) {\n${fields}\n}`]
     batch.forEach((query, index) => args.push('-f', `q${index}=${query}`))
-    const { stdout } = await run('gh', args, { maxBuffer: 16 * 1024 * 1024 })
-    const result = JSON.parse(stdout) as { data: Record<string, { issueCount: number }> }
+    const result = await ghJson<{ data: Record<string, { issueCount: number }> }>(args)
     batch.forEach((_, index) => counts.push(result.data[`s${index}`]!.issueCount))
   }
   return counts
