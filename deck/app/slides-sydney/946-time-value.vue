@@ -35,18 +35,6 @@ function rangeCells(min: number, max: number) {
 defineSlide({
   title: 'What work did the factory take on?',
   chapter: 'Spare',
-  notes: `Spare. Cut from the main run on 1 December 2026. Kept for its visual. Its hours now sit on the ledger ("The trade I made") as "Attention back".
-
-Point to the three kinds of work, then the hours at the bottom.
-
-Say
-I sampled thirty merged PRs, from dependency refreshes to a duplicate robots tag fix across runtimes. I estimated the time for each kind of work, then applied that mix across all the merges. That’s roughly eighty-five to a hundred and eighty-five hours of PR prep. That's the attention I bought.
-
-If asked
-I drew the sample evenly through the first 509 merges, up to 19 November. I estimated time to find the change, make it, check it and open the PR. The estimate assumes the same mix holds for all 547 merges and that I would prepare each one by hand. I left out CI wait, human review, the merge decision and work after opening. Of the 547 merged PRs, the factory also published Review fixes on 96 and resolved conflicts on 37. A$100 per hour is an illustrative rate.
-
-Sources
-Harlan GitHub Agent Journal and original published PR changes. Public examples: nuxt-skew-protection #125, harlanzw.com #134 and nuxt-modules/robots #368.`,
 })
 </script>
 

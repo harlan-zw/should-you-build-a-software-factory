@@ -34,18 +34,6 @@ const bars = rows.map((row) => {
 defineSlide({
   title: 'Every PR waits on me',
   chapter: 'Spare',
-  notes: `Spare. Cut from the main run on 1 December 2026 after the flow review. Kept for its visual.
-
-Point to the top bar, then the bottom one. Finish on "speed is a budget".
-
-Say
-Money isn't the only thing the gate spends. When the factory merges its own low-risk PRs, the median is seven minutes. When I merge, it's about eight hours. Add Repair rounds and it's a day. Speed is a budget too, and my attention is the slowest step in the factory.
-
-If asked
-Public repositories only: 350 factory PRs merged from 15 August to 23 November, release PRs excluded. Wall clock from open to merge, nights included. Auto-merged PRs are smaller on purpose, so the top bar is not a fair race. Extra commits stand in for Repair rounds; bigger changes need more rounds, so this doesn't isolate Review.
-
-Sources
-data/factory/speed-2026-11-23.json and EVIDENCE.md E21.`,
 })
 </script>
 

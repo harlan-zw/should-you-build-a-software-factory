@@ -13,19 +13,6 @@ defineSlide({
   title: 'Run the checks on the combined change',
   chapter: 'Spare',
   loop: 'review',
-  notes: `Spare. Cut from the main run on 1 December 2026 after the flow review. Kept for its visual.
-
-Trace the two PRs into the same file. Read the rebase comment.
-
-Say
-A worktree gives each task its own checkout. These two Nuxt SEO PRs still edited the same block. One changed how we handle a sitemap failure. The other changed the warning.
-
-Land the sitemap change first. Rebase the logging change on top. Run the checks on the version that will merge. If Repair changes that version, ask for a fresh Review.
-
-That all works. Here's what it cost me.
-
-Sources
-Nuxt SEO #728 and #733. Saved diffs and EVIDENCE.md E20. The conflict appeared in the rebase and merge preview.`,
 })
 </script>
 

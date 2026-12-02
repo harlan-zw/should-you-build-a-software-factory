@@ -42,22 +42,6 @@ const projects = [
 defineSlide({
   title: 'Open source for AI agents',
   chapter: 'Spare',
-  notes: `Spare. Cut from the main run on 1 December 2026. Kept for its visual.
-
-Point to mdream. Let people read the other three cards.
-
-Say
-I also maintain tools for agents. Cloudflare Browser Run uses mdream for Markdown conversion.
-
-If asked
-RipIDE refactors code and updates references. Brundlefly supplies the writing and vocabulary skills for this deck. The skilld ecosystem also includes Vue Ecosystem Skills and retriv. The factory runs as Harlan GitHub Agent. GitHub stars were checked on 19 November. npm data uses the same package window as the preceding slide.
-
-Sources
-https://github.com/cloudflare/workers-sdk/blob/bf7568a8ec3d447bc21c57f32a49de3d03dd18d8/packages/miniflare/src/plugins/browser-rendering/quick-actions/markdown.ts
-https://github.com/harlan-zw/mdream
-https://github.com/skilld-dev/skilld
-https://github.com/harlan-zw/ripide
-https://github.com/harlan-zw/brundlefly`,
 })
 </script>
 

@@ -6,6 +6,7 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 
 - The August 2026 five-repository sample has 16,929 hosted job minutes and 31,313 self-hosted job minutes. It undercounts August.
 - The Hogwild ledger covers 2 June to 20 November 2026. It shows 110,700 job minutes and US$777.11 at its configured GitHub-hosted Linux rate.
+- On 2 December 2026 the Hogwild dashboard showed 131,124.1 job minutes and estimated savings of US$948.92 at the same rate. Slides use these figures.
 - The dashboard rounds each job up for comparison. Its estimate excludes allowances and runner operating costs.
 - From the speaker's records; not in `data/`: the GitHub Actions bill Harlan remembers was about US$100. The dashboard prices each rounded job at US$0.006 per minute. At the 20 November snapshot, 3 jobs were running and 10 were queued.
 - Notes only, cut from the slide on 1 December 2026: Nuxt SEO PR #359 gives its main PR checks a shared dependency install at commit `ba0b1d9bb58`. PR #563 shortens the PR gate. [Shared install](https://github.com/harlan-zw/nuxtseo.com/pull/359) · [Shorter gate](https://github.com/harlan-zw/nuxtseo.com/pull/563)
@@ -133,6 +134,7 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - The spec was seeded fresh from the service wiring in `packages/harlan-github-agent/src/service.ts` at harlan-agent-kit `5326a594`. It replaces the September 2026 diagram, which drew 17 components at `ca1cb363`.
 - It draws 38 components: GitHub reads and webhooks, the Poller and Journal, triage, Approval, Routines, the Scheduler, Agent selection, three Agent providers, the Agent workers and worktrees, Review status, Publication, Auto merge, Candidate and follow-up issues, Take Ownership, Incidents, the Dashboard, and GitHub writes.
 - archify verified all 65 source ranges at `5326a594`. Most ranges cite the line that defines each component, not every behaviour on its arrows.
+- 2 December 2026: the diagram gained Jev (TypeSafe AI's cheap classification model) and brand marks. Jev answers three quick calls before an Agent runs: route an issue (`issue-classification.ts`), skip Review for a prose-only PR (`pull-request-triage.ts`), and infra or bug for a failing check (`failure.ts`, used by `baseline-repair-worker.ts`). 39 components, 49 connections; finalize passed all four gates at the same revision.
 - The model names and limits in the cards are the repository defaults in `agent-profile.ts`, except OpenCode. On 1 December 2026 Hogwild pinned OpenCode to `opencode-go/glm-5.3-flash` (Agent selection, read-only), so the diagram shows GLM 5.3 Flash.
 - To regenerate from the repository root: `node <archify>/bin/archify.mjs finalize architecture deck/public/factory/factory.architecture.json deck/public/factory/index.html --repo-root <harlan-agent-kit> --quality showcase --json`.
 
@@ -157,5 +159,33 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - Dates come from the first appearance in the local mined prompt log (`~/scratch/prompt-mining/raw.jsonl`, aggregates only), checked on 1 December 2026.
 - Pull requests: typed "make a PR" requests from 4 January 2026; first `/pr` on 15 January 2026.
 - Review: first `/codex:adversarial-review` and first typed adversarial review both on 4 June 2026. The command ran 21 times, mostly in June; typed requests ran 357 times, mostly July and August. The adversarial-review skill was added to harlan-agent-kit on 13 August 2026, two days before the factory's first commit.
-- Check-ins: first `/daily-checkin` on 17 July 2026, a request to create the skill. No typed check-in request before it.
+- Check-ins: first `/daily-checkin` on 17 July 2026, a request to create the skill. A typed "check in on site health" came first, on 10 June 2026; looser check-in requests appear from 30 May.
 - The factory's Daily check runs at 8:40 Sydney time (E22).
+- More rows for "An iterative process", from the same prompt log and from first commits:
+  - Fixing CI: typed "github action build failing" on 10 December 2025. Baseline repair is in the factory's first commit (15 August 2026). The failed step and the last 80 log lines went into the prompt in harlan-agent-kit #164 (3 September). The `ci-review` skill arrived on 15 September.
+  - Review code: the `review_read`, `review_search` and `review_proof` tools, harlan-agent-kit #456 (7 October). Its description: Review's one-test policy depended on prompts, so native tools could repeat proof attempts.
+  - SEO: typed "lets do an SEO check in using nuxt seo pro mcp" on 22 April 2026. harlan-agent-kit #303 (16 September) added the `seo-review` skill, its `nuxtseo` CLI calls and the weekly Routine.
+  - Copy: "does not come off as AI slop" on 5 December 2025; `/humanize-writing` first run on 1 July 2026. The factory's issue work inlined its rules from the first commit (15 August). Brundlefly's `im-part-human` arrived on 2 October and its sourced writing evals on 3 October (brundlefly #4).
+  - Design: "make it look better" on 10 December 2025; `/nuxt-frontend-design-system` on 14 March 2026. `project-state.sh` arrived in harlan-agent-kit #326 (22 September). The factory does no design work.
+  - Triage, cut from the slide: typed "triage my github issues" on 15 January 2026; the `issue-triage` command on 18 January; triage routing in the factory, #76 (28 August); the Jev classifier, #308 (21 September).
+- `agent-gh`, harlan-agent-kit #400 (2 October 2026): agent reads spent Harlan's GitHub quota. It uses the machine account and refuses writes and credential fallback.
+- `head-ci-finding.ts`, harlan-agent-kit #337 (22 September 2026): CI that failed after Review reached no agent, so nuxt/scripts#926 sat blocked with nothing queued.
+
+## E34. Merges per month and per week, 2 December 2026
+
+- `data/github/merges-2026-12-02.json` holds merged PRs in Harlan's repositories (public and private), skilld-dev, nuxt-modules og-image, robots and sitemap, unjs/unhead and nuxt/scripts. Everyone counts but automation bots. `scripts/count-merges.ts` produced it on 2 December 2026 from GitHub GraphQL search counts with the local `gh` login.
+- 2025 averages 24 merges a month. Harlan pushed straight to main in 2025, so this undercounts. September to November 2026 average 2,317 a month. Weekly counts run from 5 January 2026.
+
+## E35. Issues and PRs created, 2025 against September to November 2026
+
+- `data/github/attention-2026-12-02.json` holds issues and PRs created across the same repositories, split by author, from `scripts/count-attention.ts` on 1 December 2026.
+- From September to November 2026, 6,262 PRs carry Harlan's name. The factory opened PRs as `harlan-zw` until September 2026, so this includes factory work.
+
+## E36. Factory PRs, 2 December 2026
+
+- `data/factory/factory-prs-2026-12-02.json` counts squash merges that touched `packages/harlan-github-agent` from its first commit on 15 August 2026: 571. The talk rounds 109 days to 3.5 months.
+- `data/factory/agent-2026-11-30.json` gained a daily `ciFixed` count from `scripts/refresh-factory-snapshot.ts`: 164 in total, 103 from ci-review and 61 from Baseline repair.
+
+## E37. Measuring is difficult
+
+- "Every number had a catch" uses E34 (merges), E35 (PRs under Harlan's name), E31 (adversarial review requests per 1,000 prompts: 1.9 to 6.2 across all tools, 11.8 to 6.4 for Codex alone) and E13 (US$948.92 at hosted rates).

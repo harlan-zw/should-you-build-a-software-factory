@@ -43,9 +43,10 @@
           "routines",
           "scheduler",
           "selection",
-          "recovery"
+          "recovery",
+          "jev"
         ],
-        "note": "Triage picks a route, Harlan approves Issue work, and the Scheduler leases Tasks to a provider with capacity."
+        "note": "Jev, a cheap model, makes the quick calls. The Scheduler leases Tasks to a provider with capacity."
       },
       {
         "id": "work",
@@ -88,7 +89,8 @@
         }
       ],
       "row": 1,
-      "col": 0
+      "col": 0,
+      "brand": "GitHub"
     },
     {
       "id": "gh-checks",
@@ -102,7 +104,8 @@
         }
       ],
       "row": 2,
-      "col": 0
+      "col": 0,
+      "brand": "GitHub Actions"
     },
     {
       "id": "gh-webhooks",
@@ -117,7 +120,8 @@
         }
       ],
       "row": 0,
-      "col": 0
+      "col": 0,
+      "brand": "GitHub"
     },
     {
       "id": "src-sentry",
@@ -257,7 +261,8 @@
         }
       ],
       "row": 1,
-      "col": 2
+      "col": 2,
+      "brand": "SQLite"
     },
     {
       "id": "classify",
@@ -403,7 +408,8 @@
         }
       ],
       "row": 0,
-      "col": 5
+      "col": 5,
+      "brand": "OpenAI"
     },
     {
       "id": "opencode",
@@ -433,7 +439,8 @@
         }
       ],
       "row": 0,
-      "col": 7
+      "col": 7,
+      "brand": "Gemini"
     },
     {
       "id": "issuework",
@@ -685,7 +692,8 @@
         }
       ],
       "row": 6,
-      "col": 4
+      "col": 4,
+      "brand": "GitHub"
     },
     {
       "id": "gh-labels",
@@ -705,7 +713,8 @@
         }
       ],
       "row": 6,
-      "col": 5
+      "col": 5,
+      "brand": "GitHub"
     },
     {
       "id": "gh-prs",
@@ -723,7 +732,8 @@
         }
       ],
       "row": 6,
-      "col": 3
+      "col": 3,
+      "brand": "GitHub"
     },
     {
       "id": "gh-issues",
@@ -737,7 +747,28 @@
         }
       ],
       "row": 6,
-      "col": 6
+      "col": 6,
+      "brand": "GitHub"
+    },
+    {
+      "id": "jev",
+      "type": "external",
+      "label": "Jev",
+      "sublabel": "cheap decisions",
+      "sources": [
+        {
+          "path": "packages/harlan-github-agent/src/classification.ts",
+          "line": 10,
+          "end_line": 14
+        },
+        {
+          "path": "packages/harlan-github-agent/src/service.ts",
+          "line": 826,
+          "end_line": 835
+        }
+      ],
+      "row": 2,
+      "col": 3
     }
   ],
   "boundaries": [
@@ -1071,6 +1102,27 @@
       "from": "delivery",
       "to": "journal",
       "label": "verified"
+    },
+    {
+      "id": "jev-route",
+      "from": "classify",
+      "to": "jev",
+      "label": "route?",
+      "variant": "dashed"
+    },
+    {
+      "id": "jev-skip",
+      "from": "prtriage",
+      "to": "jev",
+      "label": "skip review?",
+      "variant": "dashed"
+    },
+    {
+      "id": "jev-infra",
+      "from": "fixups",
+      "to": "jev",
+      "label": "infra or bug?",
+      "variant": "dashed"
     }
   ],
   "cards": [

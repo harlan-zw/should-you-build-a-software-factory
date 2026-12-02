@@ -5,9 +5,6 @@ defineSlide({
   title: 'Spare slides',
   layout: 'hero',
   chapter: 'Spare',
-  notes: `Spare. Not part of the talk.
-
-The talk ends on the previous slide. These slides were cut from the main run on 1 December 2026 and kept for their visuals.`,
 })
 </script>
 

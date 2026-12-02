@@ -5,19 +5,6 @@ defineSlide({
   title: 'When an agent goes rogue',
   chapter: 'Spare',
   loop: 'factory',
-  notes: `Spare. Cut from the main run on 1 December 2026 after the story interview. Kept for its visual.
-
-Point back to the CI-filed issue, then to “No PR published.”
-
-Say
-This Unlighthouse issue came from a scheduled CI review. The worker returned with Git HEAD different from the starting commit.
-
-The controller checked it before staging the patch and stopped the publication. Issue text is untrusted. The worker edits its checkout. The controller holds the GitHub publication credentials.
-
-That's one stop. Failed attempts need a limit of their own.
-
-Sources
-Unlighthouse #456. Service Incident, 22 October 2026. createIssueWorktreeManager. EVIDENCE.md E23.`,
 })
 </script>
 

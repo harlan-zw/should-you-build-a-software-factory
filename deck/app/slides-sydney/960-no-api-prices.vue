@@ -25,17 +25,6 @@ defineSlide({
   title: 'I refuse to pay API prices',
   layout: 'hero',
   chapter: 'Why',
-  notes: `3:05 → 3:20
-
-Read the two rows like a CV, deadpan. Let the empty budget bar land, then the line.
-
-Say
-Quick reminder of who you're listening to. Open-source developer: no money. Struggling SaaS founder: less money. My Claude, ChatGPT and Antigravity plans come to about six hundred dollars a month. My budget for API prices is this. I refuse to pay API prices. Flat plans only. [your line: which plans you pay for]
-
-If asked
-The subscriptions row is the plan I pay for in each, US list price per month on 1 Dec 2026: Claude Ultra $200 and ChatGPT Pro 200 $200 from their pricing pages; Google AI Ultra 20x $199.99 from third-party pricing guides, since Google's plans page hides the number.
-
-Every dollar figure later in the talk is the API list price of what the factory used, so you can compare jobs. What I actually pay is the flat plans.`,
 })
 </script>
 

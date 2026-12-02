@@ -2,20 +2,14 @@
 import { defineSlide } from '#imports'
 
 defineSlide({
-  title: 'Make your tests prove something',
+  title: 'Tests are transactional',
   layout: 'hero',
   chapter: 'Learnings',
-  notes: `15:40 → 15:55
-
-Learning 4 of 7. Say the line. Move on.
-
-Say
-A green check only means something if the tests prove the behaviour.`,
 })
 </script>
 
 <template>
-  <DeckLesson :n="4" :total="7">
-    Make your tests prove something
+  <DeckLesson :n="1" :total="5">
+    Tests are transactional
   </DeckLesson>
 </template>

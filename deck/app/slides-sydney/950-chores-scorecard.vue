@@ -38,18 +38,6 @@ const rows = groups.map(group => ({
 defineSlide({
   title: 'Did the chores go away?',
   chapter: 'Spare',
-  notes: `Spare. Cut from the main run on 1 December 2026: three question slides now ask about each group in turn. Kept for its visual.
-
-Same six prompts as the babysitting slide. Read each group left to right, then the verdicts.
-
-Say
-Remember the prompts I kept typing? Here they are again, before and after the factory. Fix lint issues: gone. Do adversarial review: about half. The rest stayed the same, or went up. I still typed "CI is failing" and "fix the conflicts" as often as before. Why? Because the factory kept breaking, and I kept fixing it.
-
-If asked
-Each number is prompts per 1,000 I typed in Codex, before and after 15 August 2026. Codex is the fair check because it is the one tool I used heavily on both sides. After the cutoff, prompts about building the factory's review, conflict and CI features match these patterns too, so the after rates run high. "Make a PR" went up because I ship more PRs by hand with agents now.
-
-Sources
-data/prompts/chore-rates-2026-12-01.json, from scripts/count-chore-prompts.ts --rates, and EVIDENCE.md E31.`,
 })
 </script>
 

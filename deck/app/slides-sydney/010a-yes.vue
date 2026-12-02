@@ -17,12 +17,6 @@ defineSlide({
   title: 'Yes.',
   layout: 'hero',
   chapter: 'Why',
-  notes: `0:15 → 0:25
-
-Answer the title straight away. Let the beers fall, then move on.
-
-Say
-Should you build a software factory? Yes.`,
 })
 </script>
 

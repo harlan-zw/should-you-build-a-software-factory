@@ -11,12 +11,6 @@ const steps: DeckFlowStep[] = [
 defineSlide({
   title: 'My GitHub workflow',
   chapter: 'Spare',
-  notes: `Spare. Cut from the main run on 1 December 2026. Kept for its visual.
-
-Point to the maintainer decisions on either side of the agent.
-
-Say
-I start with the issues. I decide which ones to take on. The factory takes a ready issue, makes a PR, and checks the change. Then I’m back in GitHub deciding what merges. Here’s what I want to see when I open that PR.`,
 })
 </script>
 

@@ -191,10 +191,12 @@ const textured = computed(() => owner === 'factory')
   translate: -50% calc(var(--deck-s-1) * -1);
 }
 
-/* Density rises one row at a time: each cell switches on, never fades. */
+/* Density rises one row at a time: each cell switches on, never fades.
+   steps(1, start) turns the cell on as its delay ends. With steps(1, end) the final frame can
+   round just short of the end and leave the top cells of tall columns hidden. */
 @media (prefers-reduced-motion: no-preference) {
   .cell.on {
-    animation: cell-on 1ms steps(1, end) both;
+    animation: cell-on 1ms steps(1, start) both;
     animation-delay: calc(var(--row) * 70ms + 400ms);
   }
 }

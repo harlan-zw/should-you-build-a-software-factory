@@ -20,20 +20,6 @@ const controls = [
 defineSlide({
   title: 'What only my workflow needed',
   chapter: 'Learnings',
-  notes: `19:45 → 20:15
-
-Still learning seven. Point to the model list, then the four controls.
-
-Say
-Because my workflow isn't the average one. This is the part that's shaped like me. I choose the model for each job, and Review runs on a different model from the work. And I control everything the factory writes in public, because some of it posts under my account. Your factory would need different parts. Build only those.
-
-Mine needs some changes too.
-
-If asked
-Each provider sets a model per role. The controller supports Codex and OpenCode, and OpenCode reaches GLM through the Z.ai coding plan. I also wanted this to fit GitHub, run on hardware I own, and use subscriptions I already pay for.
-
-Sources
-Harlan GitHub Agent status, read 24 November 2026. Harlan Agent Kit #754 and #756.`,
 })
 </script>
 

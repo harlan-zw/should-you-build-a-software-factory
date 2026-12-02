@@ -8,15 +8,6 @@ defineSlide({
   title: 'So, did it work?',
   layout: 'hero',
   chapter: 'So what',
-  notes: `7:45 → 7:50
-
-Bridge into So what. Ask it plainly.
-
-Say
-So what did all of that ship?
-
-If asked
-The ridges are the factory's confirmed merges each day, 15 August to 29 November.`,
 })
 </script>
 

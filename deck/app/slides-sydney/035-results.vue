@@ -1,60 +1,63 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
 import snapshot from '../../../data/factory/agent-2026-11-30.json'
+import merges2026 from '../../../data/github/merges-2026-12-02.json'
 
 const number = new Intl.NumberFormat('en-AU')
 const days = snapshot.days
 const last = days.at(-1)!
 
-/** Seven-day columns from 15 August. The last column holds the days left over. */
-const week = 7
-function weekly(key: 'merged') {
-  return Array.from({ length: Math.ceil(days.length / week) }, (_, index) => days.slice(index * week, index * week + week).reduce((total, day) => total + day[key], 0))
-}
-const merges = weekly('merged')
-const perCell = 10
-const totals = {
-  opened: days.reduce((total, day) => total + day.opened, 0),
-  merged: days.reduce((total, day) => total + day.merged, 0),
-}
+/**
+ * Every merge in my repositories each week from 1 June 2026, ten weeks before the factory, not only
+ * the factory's own: until September it opened PRs as me (data/github/merges-2026-12-02.json,
+ * scripts/count-merges.ts). One cell is 100 merges.
+ */
+const weeks = merges2026.weeks
+const merges = weeks.map(column => column.merged)
+const perCell = 50
 
+/** The week holding a date: weeks run seven days from their `from`. */
+const weekOf = (date: string) => weeks.findLastIndex(column => column.from <= date)
 const dateLabel = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' })
-const dateTicks = ['2026-08-15', '2026-10-01', '2026-11-01', last.date].map(date => ({
-  date,
-  index: Math.floor(days.findIndex(day => day.date === date) / week),
-  label: dateLabel.format(new Date(date)),
-}))
+const dateTicks = [
+  ...['2026-01-05', '2026-04-01', '2026-07-01', '2026-10-01'].map(date => ({ index: weekOf(date), label: dateLabel.format(new Date(date)) })),
+  { index: weeks.length - 1, label: dateLabel.format(new Date(last.date)) },
+]
+/** The factory's first commit, 15 August 2026. */
+const factoryStart = { index: weekOf('2026-08-15'), label: 'Factory' }
 
+/**
+ * Average merges a month, September to November 2026. No 2025 comparison: before the factory I
+ * mostly pushed straight to main, so merged PRs undercount that year's work.
+ */
+const running = merges2026.months.filter(month => ['2026-09', '2026-10', '2026-11'].includes(month.month))
+const perMonth = Math.round(running.reduce((total, month) => total + month.merged, 0) / running.length)
+
+/**
+ * Labels in plain words. "Bugs fixed on PRs" is Stats' fixCommits: Repair commits pushed after Review.
+ * "Bugs caught by review" is Stats' reviewFindings: the blocking findings of each completed Review run,
+ * so a blocker that survives a re-Review counts again (EVIDENCE.md). "CI issues fixed" is merges from the
+ * CI review Routine plus broken main branches repaired (ciFixed, added 2 December 2026; 103 + 61).
+ */
 const daily = [
-  { label: 'Fixes pushed after Review', total: snapshot.stats.fixCommits, values: days.map(day => day.fixCommits) },
+  { label: 'Bugs fixed on PRs', total: snapshot.stats.fixCommits, values: days.map(day => day.fixCommits) },
   { label: 'Conflicts resolved', total: snapshot.stats.conflictResolutions, values: days.map(day => day.conflictResolutions) },
-  { label: 'Blocking findings, per Review run', total: snapshot.stats.reviewFindings, values: days.map(day => day.reviewFindings) },
+  { label: 'Bugs caught by review', total: snapshot.stats.reviewFindings, values: days.map(day => day.reviewFindings) },
+  { label: 'CI issues fixed', total: days.reduce((sum, day) => sum + day.ciFixed, 0), values: days.map(day => day.ciFixed) },
 ]
 /** Each small chart fills the same height: its own peak sets its own scale. */
 const dailyRows = 16
 
 defineSlide({
-  title: '547 confirmed merges since August',
+  title: '2,317 merges a month',
   chapter: 'So what',
   loop: 'review',
-  notes: `7:50 → 8:10
-
-Sweep across the weekly columns, then point to the three daily totals.
-
-Say
-Five hundred and forty-seven confirmed merges. The factory also pushed over a thousand fixes after Review and resolved over four hundred conflicts. And it changed what I type.
-
-If asked
-Everything on this slide reads one snapshot: 15 August to 29 November 2026, UTC, read from the Journal and Stats on 1 December. 603 of the 641 openings had a matched PR number. Stats counts 807 PRs changed, 8,107 Review runs, and 2,921 blocking findings. That findings count adds up each Review run, so a finding that survives a re-Review counts again. The 11,710 on the "93% of findings" slide counts every scored finding once per PR, from 29 September. One PR can need several fixes. Each small chart shows daily counts on its own scale. Fixes and findings peak on 23 September. Conflict resolutions peak on 9 September.
-
-Sources
-data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Journal and Stats.`,
 })
 </script>
 
 <template>
   <DeckHeading size="md">
-    <em>{{ number.format(snapshot.pullRequests.merged) }}</em> confirmed merges since August
+    <em>{{ number.format(perMonth) }}</em> merges a month
   </DeckHeading>
   <div class="results">
     <div class="merges deck-rise">
@@ -64,7 +67,8 @@ data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Jour
         :per="perCell"
         axis
         :ticks="dateTicks"
-        :label="`Factory pull requests merged per week from 15 August to ${dateTicks.at(-1)!.label} 2026: ${totals.merged} merged of ${totals.opened} opened. One cell holds ${perCell} merges.`"
+        :marker="factoryStart"
+        :label="`Pull requests merged per week in my repositories from 5 January to ${dateTicks.at(-1)!.label} 2026; the factory started on 15 August. One cell holds ${perCell} merges.`"
       />
     </div>
     <div class="daily">
@@ -104,8 +108,8 @@ data/factory/agent-2026-11-30.json and EVIDENCE.md E22. Harlan GitHub Agent Jour
 }
 
 .weekly {
-  --cell: 32px;
-  --gap-x: 20px;
+  --cell: 13px;
+  --gap-x: 4px;
 }
 
 .key {

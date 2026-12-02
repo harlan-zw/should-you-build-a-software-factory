@@ -3,37 +3,43 @@ import { defineSlide } from '#imports'
 import prompts from '../../../data/prompts/prompt-patterns-2026-12-01.json'
 
 const number = new Intl.NumberFormat('en-AU')
-const { chores } = prompts
+const byChore = new Map(prompts.chores.rows.map(row => [row.chore, row]))
 
-/** Failing CI and lint share one intent, so the slide shows them as one row. Largest first. */
-const shown = new Set(['nudge the agent', 'make a PR', 'fix CI or lint', 'watch CI', 'push it up', 'adversarial review', 'rebase and fix conflicts', 'check Sentry', 'address review comments', 'run a check-in'])
-const rows = chores.rows
-  .filter(row => shown.has(row.chore))
-  .map(row => ({ ...row, human: 'highlight' in row }))
-  .sort((a, b) => b.count - a.count)
-const max = Math.max(...rows.map(row => row.count))
+/** Shorter phrasings so each fits its card. Still as typed, typo included; only the tail is cut. */
+const short: Record<string, string> = {
+  'make a PR': 'make a pr',
+  'adversarial review': 'do adverisal review',
+  'check Sentry': 'check sentry',
+  'design pass': 'frontend-design',
+  'call it ugly': 'ugly clean it up',
+}
+
+/**
+ * The chores I kept typing before the factory, grouped by what they babysat.
+ * Failing CI and lint share one intent, so they show as one row. Groups and rows run largest first.
+ */
+const groups = [
+  { title: 'Steering', icon: 'i-lucide-messages-square', chores: ['nudge the agent', 'ask what next', 'close it off'] },
+  { title: 'Shipping PRs', icon: 'i-lucide-git-pull-request', chores: ['make a PR', 'push it up', 'rebase and fix conflicts'] },
+  { title: 'Keeping CI green', icon: 'i-lucide-circle-x', chores: ['fix CI or lint', 'watch CI'] },
+  { title: 'Design', icon: 'i-lucide-palette', chores: ['design pass', 'design review', 'call it ugly'] },
+  { title: 'Copy', icon: 'i-lucide-pen-line', chores: ['humanize copy', 'no em dashes'] },
+  { title: 'Review', icon: 'i-lucide-scan-search', chores: ['adversarial review', 'address review comments'] },
+  { title: 'Production', icon: 'i-lucide-activity', chores: ['check Sentry', 'run a check-in'] },
+].map((group) => {
+  const rows = group.chores
+    .map(name => byChore.get(name)!)
+    .map(row => ({ chore: row.chore, phrasing: short[row.chore] ?? row.phrasing, count: row.count, human: 'highlight' in row }))
+    .sort((a, b) => b.count - a.count)
+  return { ...group, rows, total: rows.reduce((sum, row) => sum + row.count, 0) }
+}).sort((a, b) => b.total - a.total)
+
+/** Every bar shares one scale, so a short bar in one group means the same as in another. */
+const max = Math.max(...groups.flatMap(group => group.rows.map(row => row.count)))
 
 defineSlide({
   title: 'Babysitting',
   chapter: 'Why',
-  notes: `1:55 → 2:40
-
-Read the top row slowly, then sweep down. Every row is a chore the factory later took over. Slow down on the amber row and read the typo as written.
-
-Say
-This is what babysitting looked like: my own prompt history from before the factory, across Claude Code, Codex and Gemini CLI. The top one: "continue". Twelve hundred times, I typed one word to get an agent moving again. Make a PR, almost five hundred. Fix CI and lint, three hundred. Watch CI. Push it up.
-
-And this one, typo and all: do adverisal review of, then a URL. A hundred and twelve times.
-
-Then the rest: conflicts, Sentry, review comments, and my daily check-in, by hand, every morning.
-
-Surely I can build this myself.
-
-If asked
-Each row counts prompts I typed before 15 August 2026 that ask for that chore, once per prompt, whatever the length, summed across Claude Code, Codex and Gemini CLI. Pasted lint and build output is left out, and so are slash commands and sessions another tool started. Codex logs each prompt twice, in a history file and a session log; each counts once. A prompt can match more than one row. "continue" counts prompts whose whole line is continue, keep going, go on, carry on, proceed or resume. The check-in row also counts slash commands, because a check-in is a Skill I ran by hand: 52 daily-checkin and 2 sentry-checkin, on 24 days from 17 July to 14 August. Codex history only starts on 26 March 2026. I read random samples of each row: about one in eight sampled CI and lint matches is pasted text; about one in five push and Sentry matches is not a request.
-
-Sources
-data/prompts/prompt-patterns-2026-12-01.json, scripts/count-chore-prompts.ts and EVIDENCE.md E25.`,
 })
 </script>
 
@@ -41,54 +47,89 @@ data/prompts/prompt-patterns-2026-12-01.json, scripts/count-chore-prompts.ts and
   <DeckHeading size="md">
     Babysitting
   </DeckHeading>
-  <ul class="rows">
-    <li
-      v-for="(row, index) in rows"
-      :key="row.chore"
-      class="row deck-rise"
-      :data-owner="row.human ? 'human' : 'neutral'"
-      :style="{ '--i': index }"
-    >
-      <q class="phrasing">{{ row.phrasing }}</q>
-      <DeckCellBar
-        class="deck-grow"
-        :style="{ '--i': index }"
-        :owner="row.human ? 'human' : 'neutral'"
-        :value="row.count"
-        :max="max"
-        :cells="24"
-        :label="`${row.chore}: ${row.count} prompts`"
-      />
-      <b class="deck-fig count">{{ number.format(row.count) }}</b>
+  <ul class="groups">
+    <li v-for="(group, index) in groups" :key="group.title" class="group deck-rise" :style="{ '--i': index }">
+      <h3 class="head">
+        <UIcon :name="group.icon" class="icon" aria-hidden="true" />
+        {{ group.title }}
+      </h3>
+      <ul class="rows deck-panel">
+        <li v-for="row in group.rows" :key="row.chore" class="row" :data-owner="row.human ? 'human' : 'neutral'">
+          <q class="phrasing">{{ row.phrasing }}</q>
+          <b class="deck-fig count">{{ number.format(row.count) }}</b>
+          <DeckCellBar
+            class="bar"
+            :owner="row.human ? 'human' : 'neutral'"
+            :value="row.count"
+            :max="max"
+            :cells="16"
+            :label="`${row.chore}: ${row.count} prompts`"
+          />
+        </li>
+      </ul>
     </li>
   </ul>
 </template>
 
 <style scoped>
-/* Sized to its columns and centred, so the block sits in the middle of the slide. */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--deck-s-6) var(--deck-s-5);
+  margin-top: var(--deck-s-4);
+}
+
+.group {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--deck-s-3);
+}
+
+/* The group's name sits above its card, so the card holds only what I typed. */
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--deck-s-3);
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-display);
+  font-size: var(--deck-fs-body);
+  font-weight: 620;
+}
+
+.icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  color: var(--ui-text-toned);
+}
+
 .rows {
   display: grid;
-  gap: var(--deck-s-3);
-  width: fit-content;
-  margin-inline: auto;
+  align-content: start;
+  gap: var(--deck-s-4);
+  padding: var(--deck-s-5);
 }
 
 .row {
   display: grid;
-  grid-template-columns: 560px 760px 150px;
-  align-items: center;
-  gap: var(--deck-s-6);
-  --cell-h: 22px;
-  --cell-gap: 5px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  row-gap: var(--deck-s-2);
+  column-gap: var(--deck-s-3);
+  --cell-h: 10px;
+  --cell-gap: 3px;
+}
+
+.bar {
+  grid-column: 1 / -1;
 }
 
 /* Typed prompts, as typed: mono, lower case, no fixes. */
 .phrasing {
   color: var(--ui-text-highlighted);
   font-family: var(--font-mono);
-  font-size: var(--deck-fs-small);
+  font-size: 24px;
   line-height: 1.2;
-  white-space: nowrap;
 }
 
 .phrasing::before,
@@ -97,8 +138,9 @@ data/prompts/prompt-patterns-2026-12-01.json, scripts/count-chore-prompts.ts and
 }
 
 .count {
-  font-size: var(--deck-fs-card);
-  text-align: right;
+  color: var(--ui-text-highlighted);
+  font-size: var(--deck-fs-body);
+  line-height: 1;
 }
 
 /* The prompt that made me build it. */

@@ -5,12 +5,6 @@ defineSlide({
   title: 'Shipped up, your attention down',
   layout: 'hero',
   chapter: 'Spare',
-  notes: `Spare. Cut from the main run on 1 December 2026 after the story interview. Kept for its visual.
-
-Read the two arrows, then point at the question mark and leave it open. The talk fills it in, and the closing slide shows the finished equation.
-
-Say
-Because it lets you ship more, with less of your attention. But something else moves too, and that's what this talk is about. Hold on to that question mark.`,
 })
 </script>
 

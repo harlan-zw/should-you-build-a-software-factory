@@ -11,28 +11,14 @@ const totalMinutes = jobMinutes.reduce((sum, runner) => sum + runner.value, 0)
 /** One row of cells. Each runner gets its share of the cells. */
 const cellCount = 20
 const runnerCells = jobMinutes.map(runner => ({ ...runner, cells: Math.round(runner.value / totalMinutes * cellCount) }))
-const hogwild = { jobMinutes: 110_700, githubHostedEquivalentUsd: 777.11 }
+/** Hogwild runner ledger, read from its dashboard on 2 December 2026 (EVIDENCE.md). */
+const hogwild = { jobMinutes: 131_124.1, githubHostedEquivalentUsd: 948.92 }
 const usd = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol' })
 
 defineSlide({
   title: 'The CI bill took off',
   chapter: 'Learnings',
   loop: 'factory',
-  notes: `16:45 → 17:10
-
-Proof for learning five. Point to the Hogwild numbers, then the August split.
-
-Say
-My GitHub Actions bill jumped. I moved jobs to my own runners: my desktop, then Hogwild. Hogwild logged over a hundred thousand job minutes. At hosted rates, that’s about seven hundred and seventy-seven US dollars.
-
-The biggest cost on my meter wasn't CI, though. It was Review.
-
-If asked
-The bill I remember was about US$100. The August chart samples five repositories and both self-hosted machines. August is undercounted. The Hogwild runner ledger covers 2 June to the 20 November snapshot. It recorded 110,700 job minutes. The dashboard rounds each job up before pricing it at US$0.006 per minute. The US$777.11 estimate excludes included minutes, public repo allowances, hardware, and power. At the time of the snapshot, 3 jobs were running and 10 were queued.
-
-Sources
-EVIDENCE.md E13.
-Hogwild status snapshot supplied on 20 November 2026. Calculation checked against src/runner-insights.ts.`,
 })
 </script>
 

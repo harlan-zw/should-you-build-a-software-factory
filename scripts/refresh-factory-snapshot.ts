@@ -339,6 +339,10 @@ function buildSnapshot(options: Options, stats: Stats, payback: Payback, journal
   const to = iso(options.to)
   const openings = journal.openings
   const merged = mergedPullRequests(openings, to)
+  /** CI issues fixed: merges from the CI review Routine plus broken main branches repaired, by merge day. */
+  const ciFixedOn = new Map<string, number>()
+  for (const m of merged.filter(m => m.routine === 'ci-review' || m.source === 'baseline-repair'))
+    ciFixedOn.set(m.mergedAt.slice(0, 10), (ciFixedOn.get(m.mergedAt.slice(0, 10)) ?? 0) + 1)
   const mergedCount = openings.filter(o => o.pr !== null && o.mergedAt !== null && o.mergedAt < to).length
   const fixedBefore = (at: string | null) => at !== null && at < to
   const routineKinds = payback.kinds.filter(k => k.work._tag === 'Routine')
@@ -438,6 +442,7 @@ function buildSnapshot(options: Options, stats: Stats, payback: Payback, journal
       fixCommits: day.fixCommits,
       conflictResolutions: day.conflictResolutions,
       reviewFindings: day.reviewFindings,
+      ciFixed: ciFixedOn.get(day.date) ?? 0,
     })),
   }
 

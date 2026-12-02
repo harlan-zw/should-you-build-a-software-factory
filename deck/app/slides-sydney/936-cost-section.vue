@@ -8,12 +8,6 @@ defineSlide({
   title: 'What it cost',
   layout: 'hero',
   chapter: 'Spare',
-  notes: `Spare. Cut from the main run on 1 December 2026 after the story interview. Kept for its visual.
-
-Pause. Three losses on the ledger: a run I had to stop, retries I paid for, and a CI bill.
-
-If asked
-The ridges behind the title are the conflicts the factory resolved each day, 15 August to 29 November.`,
 })
 </script>
 

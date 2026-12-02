@@ -85,6 +85,127 @@
       }
     },
     {
+      "chore": "nudge the agent",
+      "before": 21.2,
+      "after": 32,
+      "codexBefore": 27.9,
+      "codexAfter": 34.8,
+      "counts": {
+        "before": 1225,
+        "after": 707
+      }
+    },
+    {
+      "chore": "watch CI",
+      "before": 4.2,
+      "after": 1.1,
+      "codexBefore": 11.2,
+      "codexAfter": 1.2,
+      "counts": {
+        "before": 243,
+        "after": 25
+      }
+    },
+    {
+      "chore": "push it up",
+      "before": 3.1,
+      "after": 1.9,
+      "codexBefore": 4.1,
+      "codexAfter": 1.5,
+      "counts": {
+        "before": 180,
+        "after": 42
+      }
+    },
+    {
+      "chore": "check Sentry",
+      "before": 1.4,
+      "after": 1,
+      "codexBefore": 1.9,
+      "codexAfter": 1.2,
+      "counts": {
+        "before": 83,
+        "after": 23
+      }
+    },
+    {
+      "chore": "ask what next",
+      "before": 15.2,
+      "after": 32,
+      "codexBefore": 16.9,
+      "codexAfter": 34.9,
+      "counts": {
+        "before": 880,
+        "after": 707
+      }
+    },
+    {
+      "chore": "close it off",
+      "before": 2.6,
+      "after": 7.6,
+      "codexBefore": 4.6,
+      "codexAfter": 6,
+      "counts": {
+        "before": 151,
+        "after": 169
+      }
+    },
+    {
+      "chore": "design pass",
+      "before": 7.9,
+      "after": 2.3,
+      "codexBefore": 0.7,
+      "codexAfter": 1.9,
+      "counts": {
+        "before": 457,
+        "after": 50
+      }
+    },
+    {
+      "chore": "design review",
+      "before": 4.1,
+      "after": 0.1,
+      "codexBefore": 0.4,
+      "codexAfter": 0.1,
+      "counts": {
+        "before": 237,
+        "after": 2
+      }
+    },
+    {
+      "chore": "call it ugly",
+      "before": 0.9,
+      "after": 1,
+      "codexBefore": 0.7,
+      "codexAfter": 0.6,
+      "counts": {
+        "before": 51,
+        "after": 23
+      }
+    },
+    {
+      "chore": "humanize copy",
+      "before": 0.9,
+      "after": 5.5,
+      "codexBefore": 3.5,
+      "codexAfter": 5.6,
+      "counts": {
+        "before": 52,
+        "after": 122
+      }
+    },
+    {
+      "chore": "no em dashes",
+      "before": 0.4,
+      "after": 0.3,
+      "codexBefore": 0.4,
+      "codexAfter": 0.5,
+      "counts": {
+        "before": 23,
+        "after": 7
+      }
+    },
+    {
       "chore": "run a check-in",
       "before": 0.9,
       "after": 3.1,

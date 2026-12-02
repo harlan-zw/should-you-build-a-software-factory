@@ -9,13 +9,6 @@ defineSlide({
   layout: 'hero',
   chapter: 'Why',
   clicks: 1,
-  notes: `0:50 → 1:00
-
-Point to your own face first, then click to the agent.
-
-Say
-So I automated myself.
-[click] And this is the Harlan GitHub Agent: me, automated. Here's why I built it.`,
 })
 </script>
 

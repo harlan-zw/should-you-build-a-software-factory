@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import { useDeckClickCount } from '~/composables/useDeckClicks'
 import snapshot from '../../../data/npm/downloads-2026-11.json'
-
-const click = useDeckClickCount()
 
 const chartMax = 30_000_000
 const ticks = [0, 10_000_000, 20_000_000, chartMax]
@@ -42,39 +39,9 @@ const sites = [
   { name: 'Request Indexing', logo: 'request-indexing.svg' },
 ]
 
-/**
- * The plan I pay for in each tool, US list price per month, checked 1 Dec 2026.
- * Claude and ChatGPT from their own pricing pages. Google hides the number on its
- * plans page, so Google AI Ultra 20x comes from third-party pricing guides.
- */
-const plans = [
-  { name: 'Claude Ultra', price: 200 },
-  { name: 'ChatGPT Pro 200', price: 200 },
-  { name: 'Google AI Ultra (Antigravity)', price: 199.99 },
-]
-const subscriptions = plans.reduce((total, plan) => total + plan.price, 0)
-const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
-
 defineSlide({
   title: 'What I maintain',
   chapter: 'Why',
-  clicks: 1,
-  notes: `1:00 → 1:30
-
-This is the name introduction. Read the two roles like a CV, deadpan. Click for the money, and let the empty API bar land.
-
-Say
-I'm Harlan Wilton. Open-source developer: no money. Unhead alone drew almost thirty million npm downloads in a month. SaaS founder: less money. All of these send work back to my GitHub queue.
-[click] My Claude, ChatGPT and Antigravity plans come to about six hundred dollars a month. My budget for API prices is this. Flat plans only.
-
-If asked
-Nuxt SEO sums nine modules and excludes the bundle. npm counts repeat installs, CI, and shared dependencies.
-The subscriptions row is the plan I pay for in each, US list price per month on 1 Dec 2026: Claude Ultra $200 and ChatGPT Pro 200 $200 from their pricing pages; Google AI Ultra 20x $199.99 from third-party pricing guides, since Google's plans page hides the number.
-Every dollar figure later in the talk is the API list price of what the factory used, so you can compare jobs. What I actually pay is the flat plans.
-
-Sources
-https://registry.npmjs.org/-/v1/search?text=maintainer%3Aharlan_zw&size=250
-https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
 })
 </script>
 
@@ -139,18 +106,6 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
           </li>
         </ul>
       </section>
-      <div class="ledger" :data-on="click >= 1 || undefined">
-        <div class="budget">
-          <span class="budget-label">Money spent on AI subscriptions</span>
-          <DeckCellBar owner="human" :value="subscriptions" :max="subscriptions" :cells="24" :label="`AI subscriptions: ${dollars.format(subscriptions)} a month`" />
-          <b class="deck-fig money">{{ dollars.format(subscriptions) }}<small>/mo</small></b>
-        </div>
-        <div class="budget">
-          <span class="budget-label">Budget for API prices</span>
-          <DeckCellBar owner="human" :value="0" :max="subscriptions" :cells="24" label="Budget for API prices: none" />
-          <b class="deck-fig money">$0</b>
-        </div>
-      </div>
     </div>
   </div>
 </template>
@@ -279,55 +234,5 @@ https://github.com/harlan-zw/nuxt-seo/tree/main/packages/nuxt-seo`,
 
 .site img {
   object-fit: contain;
-}
-
-/* The money arrives on the click. Its space is held, so nothing above moves. */
-.ledger {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) 200px;
-  row-gap: var(--deck-s-4);
-  opacity: 0;
-  translate: 0 var(--deck-s-3);
-  transition: opacity 0.4s ease, translate 0.4s ease;
-}
-
-.ledger[data-on] {
-  opacity: 1;
-  translate: 0 0;
-}
-
-/* Both rows share the ledger's columns, so the bars line up on one scale. */
-.budget {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: center;
-  gap: var(--deck-s-5);
-  --cell-h: 22px;
-  --cell-gap: 5px;
-}
-
-.budget-label {
-  color: var(--ui-text-toned);
-  font-size: var(--deck-fs-body);
-  white-space: nowrap;
-}
-
-/* The only amber on the slide: my money, and where it goes. */
-.money {
-  color: var(--deck-human);
-  font-size: var(--deck-fs-card);
-  text-align: right;
-}
-
-.money small {
-  color: var(--ui-text-toned);
-  font-size: var(--deck-fs-small);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ledger {
-    transition: none;
-  }
 }
 </style>

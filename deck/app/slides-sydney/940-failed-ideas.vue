@@ -14,19 +14,6 @@ defineSlide({
   title: '18 failed runs. One PR.',
   chapter: 'Spare',
   loop: 'factory',
-  notes: `Spare. Cut from the main run on 1 December 2026 after the story interview. Kept for its visual.
-
-Point to the eighteen failures, then the one PR.
-
-Say
-Each mark is one attempt on the same issue. Eighteen failed. The nineteenth opened a PR. If I only count the PR, this looks like one successful job.
-
-I limit retries and hand the issue back. An interrupted job is different. When a worker disappears, the factory can recover ownership after the lease expires and keep the issue's triage decision.
-
-More runs also meant a bigger CI bill.
-
-Source
-Nuxt SEO Utils #138 and Harlan Agent Kit #145, #151, and #183. EVIDENCE.md E24.`,
 })
 </script>
 

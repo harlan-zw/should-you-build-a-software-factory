@@ -5,12 +5,6 @@ defineSlide({
   title: 'You are the software factory...',
   layout: 'hero',
   chapter: 'Why',
-  notes: `0:25 → 0:35
-
-Point at the room on "You".
-
-Say
-Here's the thing. You already have a software factory. It's you. Every PR you babysit, every check you run by hand, every time you tell an agent the same thing again. That's factory work, done by a person.`,
 })
 </script>
 

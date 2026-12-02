@@ -12,15 +12,6 @@ defineSlide({
   title: 'Money, attention, speed',
   layout: 'hero',
   chapter: 'Spare',
-  notes: `Spare. Cut from the main run on 1 December 2026 after the story interview. Kept for its visual.
-
-Point down the three words. Pause on the last two.
-
-Say
-Three budgets. Money: tokens, plans, CI minutes, hardware. Attention: my review time and merge calls. Speed: how long a fix waits before it ships. You spend two to buy one.
-
-If asked
-Violet marks what the factory spends. Amber marks what only a person can spend. That colour rule holds for the whole talk.`,
 })
 </script>
 

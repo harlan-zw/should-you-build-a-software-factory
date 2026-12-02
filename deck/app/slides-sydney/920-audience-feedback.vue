@@ -18,21 +18,6 @@ const steps = [
 defineSlide({
   title: 'Shall we try it?',
   chapter: 'Spare',
-  notes: `Spare. Cut from the main run on 1 December 2026. Kept for its visual.
-
-Point to the form. Say the URL and leave time for people to scan. The QR stays up through the issue counts.
-
-Say
-Pick one small fix at ai hyphen engineer dot harlan z w dot com. It creates a public GitHub issue, so leave out personal details. Keep the number. We'll check how far it got at the end.
-
-At the QR
-Try a heading colour or a clearer link. Allow the factory the rest of the talk to pick it up.
-
-If asked
-If the site is unavailable, show the form and use the recorded example at the end.
-
-Source
-https://ai-engineer.harlanzw.com/`,
 })
 </script>
 

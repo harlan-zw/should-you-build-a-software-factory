@@ -10,20 +10,6 @@ defineSlide({
   title: 'The tests passed without proving much',
   chapter: 'Learnings',
   loop: 'code',
-  notes: `15:55 → 16:30
-
-Proof for learning four. Point to the unit-tests Skill, then compare both tests. Finish on the lint rule.
-
-Say
-I kept seeing tests that passed while the behaviour could still be wrong.
-
-The left test looks for a function name in the source. It would pass even if the function accepted a path it should reject. The right test calls the function and checks the result. I asked for this in a shared skill and added a lint rule.
-
-Every one of those tests runs in CI. And CI has a bill.
-
-Sources
-Saved examples in data/trees/talk-evidence/eslint/no-test-file-reads.md and EVIDENCE.md E17.
-https://github.com/harlan-zw/harlan-agent-kit/tree/main/harlan-agent-kit/skills/unit-tests`,
 })
 </script>
 

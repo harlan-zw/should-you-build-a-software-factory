@@ -8,18 +8,6 @@ const opened = snapshot.days.map(day => day.opened)
 defineSlide({
   title: 'Anyone can build a software factory. Only you can build yours.',
   layout: 'hero',
-  notes: `21:25 → 21:55
-
-Face the audience. Say it. Stop. Leave the QR up so people can photograph it.
-
-Say
-Anyone can build a software factory. Only you can build yours.
-
-If asked
-The QR takes you to the factory source.
-
-If asked
-The ridges are the pull requests the factory opened each day, 15 August to 29 November.`,
 })
 </script>
 

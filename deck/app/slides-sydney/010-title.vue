@@ -5,12 +5,6 @@ import series from '../../../data/github/title-terrain.json'
 defineSlide({
   title: 'Should You Build a Software Factory? Tales from an Open-Source Maintainer',
   layout: 'hero',
-  notes: `0:00 → 0:15
-
-Ask the title question. Pause. Go straight to the next slide.
-
-Say
-Should you build a software factory?`,
 })
 </script>
 

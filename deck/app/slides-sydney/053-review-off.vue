@@ -25,24 +25,6 @@ const sides = [
 defineSlide({
   title: 'I turned Review off.',
   chapter: 'Learnings',
-  notes: `18:10 → 19:00
-
-Still learning six. This explains the move on the room's triangle. Read the two medians. Then point to the columns after the amber line.
-
-Say
-Remember the ledger: most of my money goes on checking work, and that check is where my speed goes. That's why I moved on the triangle. I turned Review off for three days, 26 to 28 November. The factory sat idle those days, so this is my own PRs, the ones I drive with agents myself.
-
-With Review on, the median PR waited thirty-eight minutes from open to merge. With Review off, fourteen minutes. The slow tail got shorter too, from nine and a half hours to under six.
-
-Has anything broken? Not yet. But I didn't measure escaped bugs, and three days is not proof.
-
-Last learning.
-
-If asked
-My own merged PRs, author harlan-zw, public repositories only, from GitHub search, bucketed by UTC merge date. 491 PRs from 17 to 25 November, 174 from 26 to 28 November. p90 9.6 hours before, 5.6 hours after. The factory opened and merged no PRs from 26 to 28 November, so its numbers do not move here. About 55 a day before, 58 a day after. Do not compare these with the factory PR times on the ledger ("The trade I made"): a different set of PRs.
-
-Sources
-data/github/harlan-prs-2026-11.json, scripts/refresh-harlan-prs.ts and EVIDENCE.md E26.`,
 })
 </script>
 

@@ -5,12 +5,6 @@ defineSlide({
   title: 'I built a software factory so I could ship quicker and more confidently.',
   layout: 'hero',
   chapter: 'Why',
-  notes: `2:40 → 3:05
-
-Say the line. It turns the problem into the plan. The room console follows.
-
-Say
-I wanted to stop telling agents to do the obvious parts of my workflow, so I could focus on other work. So I built a software factory: so I could ship quicker and more confidently. It's built around how I work. Yours would look different.`,
 })
 </script>
 

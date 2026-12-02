@@ -5,12 +5,6 @@ defineSlide({
   title: 'And you must automate yourself',
   layout: 'hero',
   chapter: 'Why',
-  notes: `0:35 → 0:50
-
-The explainer for "You are the software factory". Say it dead straight, like a CEO at an all-hands.
-
-Say
-And you must automate yourself. Anything that makes you more efficient with agents, and buys back some of your attention, is a win.`,
 })
 </script>
 

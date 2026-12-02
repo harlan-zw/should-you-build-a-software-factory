@@ -8,15 +8,6 @@ defineSlide({
   title: 'Building a software factory',
   layout: 'hero',
   chapter: 'How',
-  notes: `3:20 → 3:30
-
-Bridge into How. Pause on the title.
-
-Say
-That was the why. Here's what I built.
-
-If asked
-The ridges are the blocking findings Review raised each day, counted per Review run, 15 August to 29 November.`,
 })
 </script>
 

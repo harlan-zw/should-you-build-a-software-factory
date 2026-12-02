@@ -1,0 +1,79 @@
+<script setup lang="ts">
+import type { DeckStep } from '~/components/DeckSteps.vue'
+import { defineSlide } from '#imports'
+
+/** Regions of the 1766x447 capture, in percent, with what each one tells me. */
+const marks = [
+  { n: 1, box: { left: 7.8, top: 26.5, width: 17.4, height: 13 }, title: 'Ready, with a score', detail: 'Ready, with a score' },
+  { n: 2, box: { left: 7.8, top: 44, width: 24.5, height: 13 }, title: 'The exact commit', detail: 'New commits get a fresh Review' },
+  { n: 3, box: { left: 7.8, top: 61, width: 29, height: 13 }, title: 'What can wait', detail: 'Follow-ups stay folded' },
+  { n: 4, box: { left: 7.8, top: 79, width: 79, height: 13 }, title: 'I merge', detail: 'A person. Rerun or stop from a comment' },
+]
+
+/** The callouts under the capture. The last one names who merges: a person. */
+const steps: DeckStep[] = marks.map(mark => ({ n: mark.n, title: mark.title, owner: mark.n === 4 ? 'human' : 'neutral' }))
+
+defineSlide({
+  title: 'What I see before I merge',
+  chapter: 'How',
+  loop: 'review',
+})
+</script>
+
+<template>
+  <WorkflowStep step="Ship" />
+  <DeckHeading size="md">
+    What I see before I merge
+  </DeckHeading>
+  <div class="shot-block grid gap-[var(--deck-s-6)]">
+    <DeckShot
+      src="/sources/sydney/unhead-1104-review.png"
+      alt="Harlan Agent Kit Review comment on Unhead pull request 1104. It reads: Ready, 94 out of 100. No issues found in d424b95. 2 follow-ups, none block merge. Automated review, not Harlan's; a person merges."
+      :width="1766"
+      :height="447"
+      url="github.com/unjs/unhead/pull/1104"
+      class="deck-rise"
+    >
+      <span
+        v-for="mark in marks"
+        :key="mark.n"
+        class="mark deck-fade"
+        :style="{ 'left': `${mark.box.left}%`, 'top': `${mark.box.top}%`, 'width': `${mark.box.width}%`, 'height': `${mark.box.height}%`, '--i': mark.n }"
+        aria-hidden="true"
+      >
+        <b>{{ mark.n }}</b>
+      </span>
+    </DeckShot>
+    <DeckSteps :steps direction="row" />
+  </div>
+</template>
+
+<style scoped>
+/* The vote chip sits in the corner above the capture, so the capture starts below it. */
+.shot-block {
+  margin-top: var(--deck-s-8);
+}
+
+/* Marks on the capture match the numbered cells below: square, ink, no glow. */
+.mark {
+  position: absolute;
+  border: 3px solid var(--ui-text-highlighted);
+}
+
+.mark b {
+  position: absolute;
+  top: 50%;
+  right: -20px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--ui-text-highlighted);
+  color: var(--ui-bg);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-meta);
+  font-weight: 500;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+</style>

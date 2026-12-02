@@ -13,12 +13,6 @@ defineSlide({
   title: 'The equation, resolved',
   layout: 'hero',
   chapter: 'Spare',
-  notes: `Spare. Cut from the main run on 1 December 2026 after the story interview. Kept for its visual.
-
-Point back to the opening question mark. Read the four arrows, then the last line.
-
-Say
-Remember the question mark? Here it is filled in. More shipped, less of my attention. Paid for in speed and money. It's worth it when the factory is shaped like you.`,
 })
 </script>
 

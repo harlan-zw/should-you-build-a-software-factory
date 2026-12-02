@@ -40,6 +40,15 @@ export const chores = [
   { chore: 'watch CI', match: /\b(?:check|watch|wait for|monitor)\b[^.\n]{0,10}\b(?:ci|checks|pipeline|actions|the build)\b/i },
   { chore: 'push it up', match: /\b(?:push (?:it |this |them |that |your |the )?(?:up|changes)|commit (?:and|&|\/) ?push)\b|^\s*push\s*$/i },
   { chore: 'check Sentry', match: /\b(?:fix|check|pull|look at)\b[^.\n]{0,20}\bsentry\b|\bsentry\b[^.\n]{0,20}\b(?:issues|errors)\b/i },
+  { chore: 'ask what next', match: /\bwhat(?:'?s| is| are)? (?:next|left|remaining)\b|\bwhat (?:else|now)\b|\bnext steps?\b|\banything else\b/i },
+  /** Closing the loop on a task. "finish off X" is left out: it asks for real work, not a wrap-up. */
+  { chore: 'close it off', match: /\b(?:close (?:it |this |things |everything )?off|wrap (?:it |this |things |everything )?up)\b|\bfollow[ -]?ups?\b[^.\n]{0,20}\bclose\b/i },
+  /** A design pass is a Skill too, so typed requests and its slash command both count. */
+  { chore: 'design pass', match: /nuxt[- ]frontend[- ]design|frontend[- ]design (?:skill|pass)|(?:^|\s)\/(?:nuxt-)?frontend-design\b/i, slash: true },
+  { chore: 'design review', match: /nuxt[- ]frontend[- ]review|(?:^|\s)\/(?:nuxt-)?frontend-review\b/i, slash: true },
+  { chore: 'call it ugly', match: /\bugly\b/i },
+  { chore: 'humanize copy', match: /\bhumani[sz]e\b|im-part-human|part[- ]human/i, slash: true },
+  { chore: 'no em dashes', match: /\bem[- ]?dash/i },
   /** A check-in is a Skill I ran by hand, so its slash command counts too. */
   { chore: 'run a check-in', match: /(?:^|\s|[$/])(?:daily|sentry|notification)-checkin\b/i, slash: true },
 ] as const

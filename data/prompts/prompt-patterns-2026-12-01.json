@@ -114,7 +114,7 @@
   ],
   "chores": {
     "unit": "Pre-factory prompts (before 15 Aug 2026), any length, typed by hand, that ask for each chore the factory later took over. A prompt counts once per chore when any of its lines match, after pasted tool output lines are dropped. Slash commands and automated or tool-started sessions are excluded. A prompt logged twice by one tool (history file and session log) counts once. A prompt can count for more than one chore.",
-    "method": "scripts/count-chore-prompts.ts on the local mined log, 1 December 2026. Checked by reading 8 random matches per chore: about 1 in 8 sampled failing CI and fix lint matches is pasted text or a checklist line rather than a request; the other rows sampled clean. Four rows were added on 2 December 2026 after a sweep for other repeated chores: nudge the agent, watch CI, push it up and check Sentry. Broader candidates (analytics, support, email, deploy, release, retry) were dropped: their samples were mostly product work, not chores.",
+    "method": "scripts/count-chore-prompts.ts on the local mined log, 1 December 2026. Checked by reading 8 random matches per chore: about 1 in 8 sampled failing CI and fix lint matches is pasted text or a checklist line rather than a request; the other rows sampled clean. Four rows were added on 2 December 2026 after a sweep for other repeated chores: nudge the agent, watch CI, push it up and check Sentry. Broader candidates (analytics, support, email, deploy, release, retry) were dropped: their samples were mostly product work, not chores. Two more rows were added on 2 December 2026: ask what next and close it off. A design pass row was added on 2 December 2026. Design review, call it ugly, humanize copy and no em dashes were added on 2 December 2026 after a sweep of copy and design prompts.",
     "rows": [
       {
         "chore": "make a PR",
@@ -227,6 +227,80 @@
         "byTool": {
           "codex": 15,
           "claudeCode": 68
+        }
+      },
+      {
+        "chore": "ask what next",
+        "phrasing": "whats next",
+        "count": 880,
+        "note": "What's next, what's left, what else, what now, next steps or anything else. 9 of 10 sampled matches were real requests.",
+        "byTool": {
+          "geminiCli": 15,
+          "codex": 136,
+          "claudeCode": 729
+        }
+      },
+      {
+        "chore": "close it off",
+        "phrasing": "close off",
+        "count": 151,
+        "note": "Close it off, wrap it up, or follow-ups or close. \"finish off X\" is left out because it asks for real work.",
+        "byTool": {
+          "codex": 37,
+          "claudeCode": 114
+        }
+      },
+      {
+        "chore": "design pass",
+        "phrasing": "use nuxt-frontend-design",
+        "count": 457,
+        "note": "Typed requests for the nuxt-frontend-design Skill, plus its slash command.",
+        "byTool": {
+          "geminiCli": 8,
+          "codex": 6,
+          "claudeCode": 443
+        }
+      },
+      {
+        "chore": "design review",
+        "phrasing": "frontend-review",
+        "count": 237,
+        "note": "Typed requests for the nuxt-frontend-review Skill, plus its slash command.",
+        "byTool": {
+          "codex": 3,
+          "claudeCode": 234
+        }
+      },
+      {
+        "chore": "call it ugly",
+        "phrasing": "ugly clean it up pls",
+        "count": 51,
+        "note": "Any prompt with the word ugly. Sampled matches were all complaints about a UI.",
+        "byTool": {
+          "geminiCli": 4,
+          "codex": 6,
+          "claudeCode": 41
+        }
+      },
+      {
+        "chore": "humanize copy",
+        "phrasing": "humanize writing",
+        "count": 52,
+        "note": "Humanize, im-part-human or part human, plus the slash command.",
+        "byTool": {
+          "codex": 28,
+          "claudeCode": 24
+        }
+      },
+      {
+        "chore": "no em dashes",
+        "phrasing": "dont use em dash",
+        "count": 23,
+        "note": "Any prompt that mentions em dashes, almost always asking to remove them.",
+        "byTool": {
+          "geminiCli": 2,
+          "codex": 3,
+          "claudeCode": 18
         }
       },
       {

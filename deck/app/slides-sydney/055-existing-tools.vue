@@ -13,20 +13,6 @@ const jobs = [
 defineSlide({
   title: 'Start with what your tools already ship',
   chapter: 'Learnings',
-  notes: `19:15 → 19:45
-
-Proof for learning seven. Read the left column as the factory's jobs. Point across to the right.
-
-Say
-Before you build any of this, check what your tools already do. Claude Code now ships a ship command. It opens the PR, reviews it, then watches it: failing checks, conflicts, review comments. You still merge. Scheduled tasks cover the recurring checks. If that covers your work, you may not need a factory. So why did I build mine?
-
-If asked
-/ship reviews with /code-review, then starts a watch. /steward starts the watch on a PR that is already open. Cloud scheduled tasks run while your laptop is closed and can also fire on GitHub events. Desktop scheduled tasks and /loop run on your machine.
-
-Sources
-https://code.claude.com/docs/en/ship-command
-https://code.claude.com/docs/en/scheduled-tasks
-https://code.claude.com/docs/en/routines`,
 })
 </script>
 

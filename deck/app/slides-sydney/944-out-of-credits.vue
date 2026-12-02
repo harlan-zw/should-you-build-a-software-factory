@@ -8,14 +8,6 @@ defineSlide({
   title: 'Out of credits.',
   layout: 'hero',
   chapter: 'Spare',
-  notes: `Spare. Cut from the main run on 1 December 2026. Kept for its visual.
-
-Say the line. Point at the zero, then the row of PRs.
-
-Say
-I was using free CodeRabbit credits to review my PRs. Then they ran out. And I had PRs I wasn't confident in.
-
-[your line: one more sentence on those PRs, if you want it]`,
 })
 </script>
 
