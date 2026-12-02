@@ -24,7 +24,7 @@ const sides = [
 
 defineSlide({
   title: 'I turned Review off.',
-  chapter: 'Learnings',
+  chapter: 'What\'s next',
 })
 </script>
 

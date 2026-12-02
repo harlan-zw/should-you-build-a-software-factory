@@ -67,7 +67,7 @@ const average = { issues: averageOf(0), prs: averageOf(1) }
 
 defineSlide({
   title: '296 issues and 152 PRs a month',
-  chapter: 'Why',
+  chapter: 'Spare',
 })
 </script>
 

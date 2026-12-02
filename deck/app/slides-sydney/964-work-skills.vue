@@ -6,7 +6,7 @@ const growth = { issues: growthSince2025('skills', issues), prs: growthSince2025
 
 defineSlide({
   title: 'Skills: same issues, 6× the PRs',
-  chapter: 'Why',
+  chapter: 'Spare',
 })
 </script>
 

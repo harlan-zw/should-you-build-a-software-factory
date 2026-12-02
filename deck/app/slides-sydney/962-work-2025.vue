@@ -3,7 +3,7 @@ import { defineSlide } from '#imports'
 
 defineSlide({
   title: '2025',
-  chapter: 'Why',
+  chapter: 'Spare',
 })
 </script>
 

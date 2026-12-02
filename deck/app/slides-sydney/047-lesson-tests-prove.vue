@@ -9,7 +9,7 @@ defineSlide({
 </script>
 
 <template>
-  <DeckLesson :n="1" :total="5">
+  <DeckLesson :n="3" :total="8">
     Tests are transactional
   </DeckLesson>
 </template>

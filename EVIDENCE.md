@@ -189,3 +189,10 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 ## E37. Measuring is difficult
 
 - "Every number had a catch" uses E34 (merges), E35 (PRs under Harlan's name), E31 (adversarial review requests per 1,000 prompts: 1.9 to 6.2 across all tools, 11.8 to 6.4 for Codex alone) and E13 (US$948.92 at hosted rates).
+
+## E38. PRs closed without a merge, 15 August to 30 November 2026
+
+- `data/github/closed-prs-2026-12-02.json` counts PRs closed in the same repositories as E34, by the month they closed. `scripts/count-closed-prs.ts` produced it on 2 December 2026 from GitHub GraphQL search counts with the local `gh` login.
+- Everyone but automation bots: 192 of 8,189 closed PRs closed without a merge (2.3%). By month: 44 of 1,091, 67 of 1,965, 45 of 2,869, and 36 of 2,264.
+- The factory's own account alone: 5 of 21 in August (from 15 August), 27 of 310 in September, 7 of 196 in October, and 1 of 129 in November.
+- The counts do not say who closed a PR or why.

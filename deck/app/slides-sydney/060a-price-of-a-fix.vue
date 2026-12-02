@@ -34,7 +34,7 @@ const liveFlow: FlowNode[] = [
 
 defineSlide({
   title: 'Prevent before merge, or fix it live?',
-  chapter: 'Learnings',
+  chapter: 'What\'s next',
   loop: 'factory',
 })
 </script>

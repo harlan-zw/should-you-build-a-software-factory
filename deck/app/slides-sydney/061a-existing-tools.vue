@@ -12,7 +12,7 @@ const jobs = [
 
 defineSlide({
   title: 'Start with what your tools already ship',
-  chapter: 'Learnings',
+  chapter: 'Final remarks',
 })
 </script>
 

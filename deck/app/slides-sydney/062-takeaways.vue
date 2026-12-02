@@ -12,7 +12,7 @@ const verdicts = [
 
 defineSlide({
   title: 'How I would start',
-  chapter: 'Learnings',
+  chapter: 'Final remarks',
 })
 </script>
 

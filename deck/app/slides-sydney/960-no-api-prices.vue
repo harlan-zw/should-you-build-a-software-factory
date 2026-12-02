@@ -24,7 +24,7 @@ const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'U
 defineSlide({
   title: 'I refuse to pay API prices',
   layout: 'hero',
-  chapter: 'Why',
+  chapter: 'Spare',
 })
 </script>
 

@@ -12,7 +12,7 @@ const steps: { step: LadderStep, title: string }[] = [
 
 defineSlide({
   title: 'Nail the basics first',
-  chapter: 'Learnings',
+  chapter: 'Spare',
   loop: 'factory',
 })
 </script>

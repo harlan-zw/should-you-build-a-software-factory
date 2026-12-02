@@ -12,7 +12,7 @@ const steps: DeckStep[] = [
 defineSlide({
   layout: 'hero',
   title: 'It costs more than I can afford',
-  chapter: 'Learnings',
+  chapter: 'What\'s next',
 })
 </script>
 

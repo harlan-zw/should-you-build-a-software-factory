@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import snapshot from '../../../data/factory/agent-2026-11-30.json'
+import SectionSoWhatArt from '~/components/SectionSoWhatArt.vue'
+import merges from '../../../data/github/merges-2026-12-02.json'
 
-const merges = snapshot.days.map(day => day.merged)
+const weeks = merges.weeks
+const series = weeks.map(week => week.merged)
 
 defineSlide({
   title: 'So, did it work?',
@@ -12,7 +14,10 @@ defineSlide({
 </script>
 
 <template>
-  <DeckSection :series="merges">
+  <DeckSection :series>
+    <template #art>
+      <SectionSoWhatArt :weeks start="2026-08-15" />
+    </template>
     So, did it work?
   </DeckSection>
 </template>
