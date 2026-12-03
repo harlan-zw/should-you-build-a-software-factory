@@ -9,7 +9,7 @@ defineSlide({
 </script>
 
 <template>
-  <DeckLesson :n="8" :total="8">
+  <DeckLesson :n="9" :total="9">
     Build only what's shaped like you
   </DeckLesson>
 </template>

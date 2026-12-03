@@ -10,7 +10,7 @@ defineSlide({
 </script>
 
 <template>
-  <DeckLesson :n="4" :total="8">
+  <DeckLesson :n="4" :total="9">
     Agents run a lot of CI
   </DeckLesson>
 </template>

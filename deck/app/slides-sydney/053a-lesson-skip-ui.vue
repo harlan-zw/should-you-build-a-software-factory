@@ -10,7 +10,7 @@ defineSlide({
 </script>
 
 <template>
-  <DeckLesson :n="6" :total="8">
+  <DeckLesson :n="6" :total="9">
     Skip the UI
   </DeckLesson>
 </template>

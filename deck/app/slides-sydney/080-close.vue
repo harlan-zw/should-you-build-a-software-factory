@@ -1,22 +1,25 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import snapshot from '../../../data/factory/agent-2026-11-30.json'
+import series from '../../../data/github/title-terrain.json'
 
+/**
+ * The close bookends the title: the same skyline from the same data, with the amber cell on its summit.
+ * The talk opened on "You are the software factory" and "you must automate yourself"; it closes on that line.
+ */
 const factoryRepo = 'https://github.com/harlan-zw/harlan-agent-kit/tree/main/packages/harlan-github-agent'
-const opened = snapshot.days.map(day => day.opened)
 
 defineSlide({
-  title: 'Anyone can build a software factory. Only you can build yours.',
+  title: 'Automate yourself.',
   layout: 'hero',
 })
 </script>
 
 <template>
-  <UiRangeTerrain class="absolute inset-0 opacity-70" :series="opened" sun="dawn" :ridges="4" :columns="96" :height="420" :animate="false" fill />
+  <DeckSkyline class="absolute inset-0" :series="series" />
   <div class="close">
     <div class="lead">
-      <DeckHeading>
-        Anyone can build a software factory.<br><em>Only you can build yours.</em>
+      <DeckHeading size="xl">
+        Automate <span class="you">yourself</span>.
       </DeckHeading>
       <div class="speaker deck-rise" :style="{ '--i': 2 }">
         <img src="/harlan.png" alt="" width="112" height="112">
@@ -29,36 +32,33 @@ defineSlide({
           </p>
         </div>
       </div>
-      <ul class="links deck-rise" :style="{ '--i': 3 }">
-        <li>
-          <a href="https://harlanzw.com/" target="_blank" rel="noopener noreferrer"><DeckChip mono>harlanzw.com</DeckChip></a>
-        </li>
-        <li>
-          <a href="https://bsky.app/profile/harlanzw.com" target="_blank" rel="noopener noreferrer"><DeckChip mono>Bluesky · @harlanzw.com</DeckChip></a>
-        </li>
-        <li>
-          <a href="https://x.com/harlan_zw" target="_blank" rel="noopener noreferrer"><DeckChip mono>X · @harlan_zw</DeckChip></a>
-        </li>
-      </ul>
+      <div class="reach deck-rise" :style="{ '--i': 3 }">
+        <ul class="links">
+          <li>
+            <a :href="factoryRepo" target="_blank" rel="noopener noreferrer"><DeckChip mono>github.com/harlan-zw/harlan-agent-kit</DeckChip></a>
+          </li>
+          <li>
+            <a href="https://harlanzw.com/" target="_blank" rel="noopener noreferrer"><DeckChip mono>harlanzw.com</DeckChip></a>
+          </li>
+          <li>
+            <a href="https://bsky.app/profile/harlanzw.com" target="_blank" rel="noopener noreferrer"><DeckChip mono>Bluesky · @harlanzw.com</DeckChip></a>
+          </li>
+          <li>
+            <a href="https://x.com/harlan_zw" target="_blank" rel="noopener noreferrer"><DeckChip mono>X · @harlan_zw</DeckChip></a>
+          </li>
+        </ul>
+      </div>
     </div>
-    <figure class="source deck-rise" :style="{ '--i': 3 }">
-      <DeckQr src="/sources/sydney/factory-repo-qr.svg" alt="QR code for the Harlan GitHub Agent source on GitHub" :size="320" :href="factoryRepo" :invert="false" />
-      <figcaption>
-        <span class="deck-eyebrow">Harlan GitHub Agent source</span>
-        <span class="deck-source">github.com/harlan-zw/harlan-agent-kit</span>
-      </figcaption>
-    </figure>
   </div>
 </template>
 
 <style scoped>
 .close {
   position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--deck-s-8);
-  margin-bottom: 180px;
+  margin-bottom: auto;
+  padding-top: var(--deck-s-6);
 }
 
 .lead {
@@ -68,6 +68,10 @@ defineSlide({
 
 .lead :deep(.deck-head) {
   margin-bottom: 0;
+}
+
+.you {
+  color: var(--deck-human);
 }
 
 .speaker {
@@ -87,10 +91,16 @@ defineSlide({
   font-size: var(--deck-fs-card);
 }
 
-.links {
+.reach {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--deck-s-3);
+  align-items: center;
+  gap: var(--deck-s-5);
+}
+
+.links {
+  display: grid;
+  justify-items: start;
+  gap: var(--deck-s-2);
 }
 
 .links a {
@@ -104,22 +114,5 @@ defineSlide({
 
 .links :deep(.swatch) {
   display: none;
-}
-
-.source {
-  display: grid;
-  justify-items: center;
-  gap: var(--deck-s-4);
-  margin: 0;
-}
-
-.source figcaption {
-  display: grid;
-  justify-items: center;
-  gap: var(--deck-s-1);
-}
-
-.source .deck-eyebrow {
-  color: var(--ui-text-highlighted);
 }
 </style>

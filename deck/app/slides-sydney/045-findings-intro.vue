@@ -11,7 +11,7 @@ defineSlide({
 </script>
 
 <template>
-  <DeckLesson :n="2" :total="8">
+  <DeckLesson :n="2" :total="9">
     Most review findings aren’t that important
   </DeckLesson>
 </template>

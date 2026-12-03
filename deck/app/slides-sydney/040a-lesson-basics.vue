@@ -10,7 +10,7 @@ defineSlide({
 </script>
 
 <template>
-  <DeckLesson :n="1" :total="8">
+  <DeckLesson :n="1" :total="9">
     Nail the basics first
   </DeckLesson>
 </template>

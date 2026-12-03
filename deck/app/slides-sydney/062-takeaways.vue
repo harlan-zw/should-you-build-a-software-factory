@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import snapshot from '../../../data/factory/agent-2026-11-30.json'
-
-const fromRoutines = snapshot.mergedBySource.filter(source => source.routine).reduce((sum, source) => sum + source.merged, 0)
-
+/**
+ * What I would tell someone starting today, after the lessons and the frontier timeline.
+ * The old three cards (scheduled job, trusted workflow, room to fix) are in spare 999e.
+ */
 const verdicts = [
-  { title: 'Start with a scheduled job.', detail: 'In a tool you already use, on work where you know a good result.', evidence: `${fromRoutines} of ${snapshot.pullRequests.merged} merges started on a schedule` },
-  { title: 'Build around a workflow you trust.', detail: 'When the same handoffs repeat every week.', evidence: 'One Review comment, a person merges' },
-  { title: 'Leave room to fix the factory.', detail: 'Keep developer time or an agent slot free for when it breaks.', evidence: 'One rogue night: the whole Nuxt org on my token' },
+  { title: 'Use what your tools already ship.', detail: '/ship, /schedule, GitHub Actions. Most of my factory exists off the shelf now.' },
+  { title: 'Skill, then CLI or MCP, then automate.', detail: 'Wrap it in code before you put it on a schedule.' },
+  { title: 'Keep the merge decision.', detail: 'Agents propose. You decide what ships.' },
+  { title: 'Leave room to fix the factory.', detail: 'Keep time or an agent slot free for when it breaks.' },
 ]
 
 defineSlide({
@@ -27,7 +28,6 @@ defineSlide({
       </span>
       <strong class="deck-card-title">{{ verdict.title }}</strong>
       <span class="deck-label">{{ verdict.detail }}</span>
-      <span class="evidence deck-source">{{ verdict.evidence }}</span>
     </li>
   </ol>
 </template>
@@ -35,7 +35,7 @@ defineSlide({
 <style scoped>
 .verdicts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--deck-s-5);
 }
 
@@ -43,7 +43,7 @@ defineSlide({
   display: flex;
   flex-direction: column;
   gap: var(--deck-s-4);
-  min-height: 520px;
+  min-height: 460px;
   padding: var(--deck-s-7) var(--deck-s-6);
 }
 
@@ -67,12 +67,5 @@ defineSlide({
 
 .verdict .deck-card-title {
   font-size: var(--deck-fs-card);
-}
-
-.evidence {
-  min-height: calc(2 * 1.4em + var(--deck-s-4));
-  margin-top: auto;
-  padding-top: var(--deck-s-4);
-  border-top: 1px solid var(--ui-border);
 }
 </style>

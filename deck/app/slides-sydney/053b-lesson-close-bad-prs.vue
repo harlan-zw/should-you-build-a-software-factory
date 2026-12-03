@@ -10,7 +10,7 @@ defineSlide({
 </script>
 
 <template>
-  <DeckLesson :n="7" :total="8">
+  <DeckLesson :n="7" :total="9">
     Closing bad PRs is difficult but essential
   </DeckLesson>
 </template>

@@ -196,3 +196,9 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 - Everyone but automation bots: 192 of 8,189 closed PRs closed without a merge (2.3%). By month: 44 of 1,091, 67 of 1,965, 45 of 2,869, and 36 of 2,264.
 - The factory's own account alone: 5 of 21 in August (from 15 August), 27 of 310 in September, 7 of 196 in October, and 1 of 129 in November.
 - The counts do not say who closed a PR or why.
+
+## E39. The frontier moves quickly
+
+- "My factory, shipped by someone else" dates each vendor feature from its official post or changelog, checked on 3 December 2026. The sources are in the slide's comment. The Claude Ship (23 November 2026), routines (14 April 2026), Agent Merge (28 October 2026), desktop CI auto-fix (20 February 2026) and Code Review (9 March 2026) pages were each read to confirm the date.
+- Harlan's dates are first commits in harlan-agent-kit: issue work, Review and Baseline repair on 15 August 2026, Routines in #51 on 27 August, and PR watching in #408 on 5 October.
+- The prompt log shows no use of `/ship`, `/schedule` or `/steward` up to 2 December 2026. Harlan noted on 24 November that `/ship` covers the factory's Review, Repair, conflict and PR-watching steps.
