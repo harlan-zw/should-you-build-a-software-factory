@@ -7,10 +7,10 @@ defineSlide({
   layout: 'hero',
   notes: `0:00 → 0:20
 
-Ask the title question. Pause, then say the second line.
+Ask the title question. Pause. Go straight to the next slide for the hook.
 
 Say
-Should you build a software factory? Well, I did. I wanted to open GitHub and get straight to deciding what should merge.`,
+Should you build a software factory? I built one. It turned out to be a question about money.`,
 })
 </script>
 

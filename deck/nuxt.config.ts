@@ -14,7 +14,11 @@ export default defineNuxtConfig({
   alias: { '#design/rangi': resolve(designSystem, 'shared/rangi.ts') },
   deck: { slidesDir: resolve(here, 'app/slides-sydney') },
   runtimeConfig: {
-    public: { feedbackUrl: 'https://ai-engineer.harlanzw.com/' },
+    roomStageKey: '',
+    public: {
+      feedbackUrl: 'https://ai-engineer.harlanzw.com/',
+      roomUrl: 'http://localhost:3031/room',
+    },
   },
   routeRules: { '/**': { headers: { 'x-robots-tag': 'noindex, nofollow' } } },
   devServer: { port: 3031 },
