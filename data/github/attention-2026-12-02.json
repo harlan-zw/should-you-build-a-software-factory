@@ -1,0 +1,56 @@
+{
+  "snapshotDate": "2026-12-01",
+  "scope": "Issues and PRs created in my repositories (public and private), skilld-dev, nuxt-modules og-image, robots and sitemap, and unjs/unhead. Everyone counts but automation bots. Until September 2026 the factory opened PRs as harlan-zw, so \"mine\" includes factory work.",
+  "periods": [
+    {
+      "period": "2025",
+      "range": "2025-01-01..2025-12-31",
+      "days": 365,
+      "issue": {
+        "total": 369,
+        "perDay": 1,
+        "private": 0,
+        "byAuthor": {
+          "mine": 12,
+          "factory": 0,
+          "others": 357
+        }
+      },
+      "pr": {
+        "total": 277,
+        "perDay": 0.8,
+        "private": 2,
+        "byAuthor": {
+          "mine": 169,
+          "factory": 0,
+          "others": 108
+        }
+      }
+    },
+    {
+      "period": "factory",
+      "range": "2026-09-01..2026-11-30",
+      "days": 91,
+      "issue": {
+        "total": 1055,
+        "perDay": 11.6,
+        "private": 335,
+        "byAuthor": {
+          "mine": 100,
+          "factory": 860,
+          "others": 95
+        }
+      },
+      "pr": {
+        "total": 7128,
+        "perDay": 78.3,
+        "private": 3190,
+        "byAuthor": {
+          "mine": 6262,
+          "factory": 647,
+          "others": 219
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,594 @@
+{
+  "snapshotDate": "2026-12-01",
+  "fetchedAt": "2026-12-01T13:10:07.619Z",
+  "scope": "Public repositories I maintain from the issue intake snapshot, without the Nuxt team's nuxt/ repositories. GitHub GraphQL search, local gh login, UTC months. Automation bots are excluded.",
+  "repos": [
+    "harlan-zw/nuxt-ai-ready",
+    "harlan-zw/nuxt-link-checker",
+    "harlan-zw/nuxt-schema-org",
+    "harlan-zw/nuxt-seo",
+    "harlan-zw/nuxt-seo-utils",
+    "harlan-zw/nuxt-site-config",
+    "harlan-zw/nuxt-skew-protection",
+    "nuxt-modules/og-image",
+    "nuxt-modules/robots",
+    "nuxt-modules/sitemap",
+    "harlan-zw/unhead.unjs.io",
+    "unjs/unhead",
+    "skilld-dev/retriv",
+    "skilld-dev/skilld",
+    "skilld-dev/skilld.dev",
+    "skilld-dev/skills",
+    "skilld-dev/vue-ecosystem-skills",
+    "harlan-zw/ai-engineer-demo",
+    "harlan-zw/brundlefly",
+    "harlan-zw/eslint-plugin-harlanzw",
+    "harlan-zw/gscdump",
+    "harlan-zw/harlan-agent-kit",
+    "harlan-zw/harlan-nuxt",
+    "harlan-zw/harlanzw.com",
+    "harlan-zw/mdream",
+    "harlan-zw/octorun",
+    "harlan-zw/requestindexing.com",
+    "harlan-zw/ripide",
+    "harlan-zw/static",
+    "harlan-zw/unlighthouse",
+    "harlan-zw/unlighthouse.dev",
+    "harlan-zw/which-nuxt",
+    "harlan-zw/zhead"
+  ],
+  "months": [
+    {
+      "month": "2025-01",
+      "issuesOpened": 48,
+      "outsidePrsOpened": 6,
+      "prsOpened": 37,
+      "merged": {
+        "mine": 25,
+        "factory": 0,
+        "outside": 5
+      },
+      "closedUnmerged": 2,
+      "resolveHours": {
+        "all": {
+          "count": 32,
+          "mean": 61.6,
+          "median": 2.2
+        },
+        "outside": {
+          "count": 6,
+          "mean": 69.4,
+          "median": 4
+        }
+      }
+    },
+    {
+      "month": "2025-02",
+      "issuesOpened": 20,
+      "outsidePrsOpened": 9,
+      "prsOpened": 37,
+      "merged": {
+        "mine": 26,
+        "factory": 0,
+        "outside": 9
+      },
+      "closedUnmerged": 6,
+      "resolveHours": {
+        "all": {
+          "count": 41,
+          "mean": 138,
+          "median": 2.7
+        },
+        "outside": {
+          "count": 9,
+          "mean": 223.3,
+          "median": 4.8
+        }
+      }
+    },
+    {
+      "month": "2025-03",
+      "issuesOpened": 65,
+      "outsidePrsOpened": 16,
+      "prsOpened": 40,
+      "merged": {
+        "mine": 21,
+        "factory": 0,
+        "outside": 15
+      },
+      "closedUnmerged": 1,
+      "resolveHours": {
+        "all": {
+          "count": 37,
+          "mean": 26.7,
+          "median": 1.4
+        },
+        "outside": {
+          "count": 16,
+          "mean": 11.6,
+          "median": 2
+        }
+      }
+    },
+    {
+      "month": "2025-04",
+      "issuesOpened": 36,
+      "outsidePrsOpened": 5,
+      "prsOpened": 7,
+      "merged": {
+        "mine": 1,
+        "factory": 0,
+        "outside": 6
+      },
+      "closedUnmerged": 0,
+      "resolveHours": {
+        "all": {
+          "count": 7,
+          "mean": 45.3,
+          "median": 16.3
+        },
+        "outside": {
+          "count": 6,
+          "mean": 50.9,
+          "median": 27
+        }
+      }
+    },
+    {
+      "month": "2025-05",
+      "issuesOpened": 23,
+      "outsidePrsOpened": 8,
+      "prsOpened": 12,
+      "merged": {
+        "mine": 3,
+        "factory": 0,
+        "outside": 7
+      },
+      "closedUnmerged": 2,
+      "resolveHours": {
+        "all": {
+          "count": 12,
+          "mean": 62.6,
+          "median": 21.8
+        },
+        "outside": {
+          "count": 8,
+          "mean": 91,
+          "median": 29.4
+        }
+      }
+    },
+    {
+      "month": "2025-06",
+      "issuesOpened": 28,
+      "outsidePrsOpened": 13,
+      "prsOpened": 24,
+      "merged": {
+        "mine": 5,
+        "factory": 0,
+        "outside": 13
+      },
+      "closedUnmerged": 3,
+      "resolveHours": {
+        "all": {
+          "count": 21,
+          "mean": 24.7,
+          "median": 4.9
+        },
+        "outside": {
+          "count": 13,
+          "mean": 37.9,
+          "median": 11.9
+        }
+      }
+    },
+    {
+      "month": "2025-07",
+      "issuesOpened": 31,
+      "outsidePrsOpened": 6,
+      "prsOpened": 12,
+      "merged": {
+        "mine": 6,
+        "factory": 0,
+        "outside": 6
+      },
+      "closedUnmerged": 0,
+      "resolveHours": {
+        "all": {
+          "count": 12,
+          "mean": 34.8,
+          "median": 0.5
+        },
+        "outside": {
+          "count": 6,
+          "mean": 2.6,
+          "median": 0.6
+        }
+      }
+    },
+    {
+      "month": "2025-08",
+      "issuesOpened": 22,
+      "outsidePrsOpened": 2,
+      "prsOpened": 3,
+      "merged": {
+        "mine": 1,
+        "factory": 0,
+        "outside": 2
+      },
+      "closedUnmerged": 0,
+      "resolveHours": {
+        "all": {
+          "count": 3,
+          "mean": 63.7,
+          "median": 78.7
+        },
+        "outside": {
+          "count": 2,
+          "mean": 56.1,
+          "median": 56.1
+        }
+      }
+    },
+    {
+      "month": "2025-09",
+      "issuesOpened": 27,
+      "outsidePrsOpened": 6,
+      "prsOpened": 9,
+      "merged": {
+        "mine": 3,
+        "factory": 0,
+        "outside": 4
+      },
+      "closedUnmerged": 1,
+      "resolveHours": {
+        "all": {
+          "count": 8,
+          "mean": 8.2,
+          "median": 1.9
+        },
+        "outside": {
+          "count": 5,
+          "mean": 12.7,
+          "median": 4.5
+        }
+      }
+    },
+    {
+      "month": "2025-10",
+      "issuesOpened": 29,
+      "outsidePrsOpened": 18,
+      "prsOpened": 35,
+      "merged": {
+        "mine": 10,
+        "factory": 0,
+        "outside": 9
+      },
+      "closedUnmerged": 2,
+      "resolveHours": {
+        "all": {
+          "count": 21,
+          "mean": 14.4,
+          "median": 2.2
+        },
+        "outside": {
+          "count": 11,
+          "mean": 23.7,
+          "median": 6.6
+        }
+      }
+    },
+    {
+      "month": "2025-11",
+      "issuesOpened": 17,
+      "outsidePrsOpened": 14,
+      "prsOpened": 22,
+      "merged": {
+        "mine": 2,
+        "factory": 0,
+        "outside": 13
+      },
+      "closedUnmerged": 2,
+      "resolveHours": {
+        "all": {
+          "count": 17,
+          "mean": 57.8,
+          "median": 58.4
+        },
+        "outside": {
+          "count": 15,
+          "mean": 58.7,
+          "median": 68.6
+        }
+      }
+    },
+    {
+      "month": "2025-12",
+      "issuesOpened": 10,
+      "outsidePrsOpened": 8,
+      "prsOpened": 35,
+      "merged": {
+        "mine": 21,
+        "factory": 0,
+        "outside": 9
+      },
+      "closedUnmerged": 8,
+      "resolveHours": {
+        "all": {
+          "count": 38,
+          "mean": 267.6,
+          "median": 1.8
+        },
+        "outside": {
+          "count": 9,
+          "mean": 40.8,
+          "median": 12.1
+        }
+      }
+    },
+    {
+      "month": "2026-01",
+      "issuesOpened": 26,
+      "outsidePrsOpened": 11,
+      "prsOpened": 91,
+      "merged": {
+        "mine": 74,
+        "factory": 0,
+        "outside": 7
+      },
+      "closedUnmerged": 18,
+      "resolveHours": {
+        "all": {
+          "count": 99,
+          "mean": 637.6,
+          "median": 1
+        },
+        "outside": {
+          "count": 11,
+          "mean": 699.2,
+          "median": 8.5
+        }
+      }
+    },
+    {
+      "month": "2026-02",
+      "issuesOpened": 30,
+      "outsidePrsOpened": 17,
+      "prsOpened": 81,
+      "merged": {
+        "mine": 62,
+        "factory": 0,
+        "outside": 15
+      },
+      "closedUnmerged": 5,
+      "resolveHours": {
+        "all": {
+          "count": 82,
+          "mean": 51.2,
+          "median": 0.3
+        },
+        "outside": {
+          "count": 16,
+          "mean": 52.5,
+          "median": 6.6
+        }
+      }
+    },
+    {
+      "month": "2026-03",
+      "issuesOpened": 61,
+      "outsidePrsOpened": 56,
+      "prsOpened": 207,
+      "merged": {
+        "mine": 132,
+        "factory": 0,
+        "outside": 52
+      },
+      "closedUnmerged": 25,
+      "resolveHours": {
+        "all": {
+          "count": 209,
+          "mean": 186.4,
+          "median": 1.4
+        },
+        "outside": {
+          "count": 57,
+          "mean": 207.9,
+          "median": 4.3
+        }
+      }
+    },
+    {
+      "month": "2026-04",
+      "issuesOpened": 49,
+      "outsidePrsOpened": 18,
+      "prsOpened": 114,
+      "merged": {
+        "mine": 87,
+        "factory": 0,
+        "outside": 19
+      },
+      "closedUnmerged": 16,
+      "resolveHours": {
+        "all": {
+          "count": 122,
+          "mean": 182.1,
+          "median": 1.2
+        },
+        "outside": {
+          "count": 20,
+          "mean": 113,
+          "median": 8.6
+        }
+      }
+    },
+    {
+      "month": "2026-05",
+      "issuesOpened": 25,
+      "outsidePrsOpened": 68,
+      "prsOpened": 102,
+      "merged": {
+        "mine": 30,
+        "factory": 0,
+        "outside": 65
+      },
+      "closedUnmerged": 5,
+      "resolveHours": {
+        "all": {
+          "count": 100,
+          "mean": 105.2,
+          "median": 0.2
+        },
+        "outside": {
+          "count": 66,
+          "mean": 16.6,
+          "median": 0.1
+        }
+      }
+    },
+    {
+      "month": "2026-06",
+      "issuesOpened": 38,
+      "outsidePrsOpened": 15,
+      "prsOpened": 148,
+      "merged": {
+        "mine": 126,
+        "factory": 0,
+        "outside": 11
+      },
+      "closedUnmerged": 10,
+      "resolveHours": {
+        "all": {
+          "count": 147,
+          "mean": 38.4,
+          "median": 1.2
+        },
+        "outside": {
+          "count": 17,
+          "mean": 194,
+          "median": 49.4
+        }
+      }
+    },
+    {
+      "month": "2026-07",
+      "issuesOpened": 45,
+      "outsidePrsOpened": 49,
+      "prsOpened": 228,
+      "merged": {
+        "mine": 159,
+        "factory": 0,
+        "outside": 41
+      },
+      "closedUnmerged": 13,
+      "resolveHours": {
+        "all": {
+          "count": 213,
+          "mean": 30.2,
+          "median": 2.2
+        },
+        "outside": {
+          "count": 45,
+          "mean": 14.9,
+          "median": 4.8
+        }
+      }
+    },
+    {
+      "month": "2026-08",
+      "issuesOpened": 29,
+      "outsidePrsOpened": 39,
+      "prsOpened": 729,
+      "merged": {
+        "mine": 653,
+        "factory": 5,
+        "outside": 34
+      },
+      "closedUnmerged": 31,
+      "resolveHours": {
+        "all": {
+          "count": 723,
+          "mean": 26.3,
+          "median": 0.5
+        },
+        "outside": {
+          "count": 38,
+          "mean": 210.4,
+          "median": 11.7
+        }
+      }
+    },
+    {
+      "month": "2026-09",
+      "issuesOpened": 12,
+      "outsidePrsOpened": 23,
+      "prsOpened": 1060,
+      "merged": {
+        "mine": 855,
+        "factory": 122,
+        "outside": 28
+      },
+      "closedUnmerged": 36,
+      "resolveHours": {
+        "all": {
+          "count": 1041,
+          "mean": 23.4,
+          "median": 1.3
+        },
+        "outside": {
+          "count": 31,
+          "mean": 302,
+          "median": 36.7
+        }
+      }
+    },
+    {
+      "month": "2026-10",
+      "issuesOpened": 39,
+      "outsidePrsOpened": 100,
+      "prsOpened": 1778,
+      "merged": {
+        "mine": 1505,
+        "factory": 129,
+        "outside": 74
+      },
+      "closedUnmerged": 34,
+      "resolveHours": {
+        "all": {
+          "count": 1742,
+          "mean": 12.2,
+          "median": 0.5
+        },
+        "outside": {
+          "count": 79,
+          "mean": 41.9,
+          "median": 18.4
+        }
+      }
+    },
+    {
+      "month": "2026-11",
+      "issuesOpened": 44,
+      "outsidePrsOpened": 96,
+      "prsOpened": 1016,
+      "merged": {
+        "mine": 799,
+        "factory": 98,
+        "outside": 96
+      },
+      "closedUnmerged": 14,
+      "resolveHours": {
+        "all": {
+          "count": 1007,
+          "mean": 36,
+          "median": 0.8
+        },
+        "outside": {
+          "count": 99,
+          "mean": 101.5,
+          "median": 17.6
+        }
+      }
+    }
+  ]
+}

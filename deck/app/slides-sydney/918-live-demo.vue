@@ -15,23 +15,6 @@ const videoFailed = ref(false)
 defineSlide({
   title: 'Where did your issue get to?',
   chapter: 'Spare',
-  notes: `Spare. Cut from the main run on 1 December 2026. Kept for its visual.
-
-Start the minute as the slide opens. Use the list or select one issue. Keep the suggestion text hidden.
-0:00–0:05 · If the board is unavailable or empty, start the recorded MelbJS example.
-0:05–0:25 · Point to one issue number and its status.
-0:25–0:50 · Say who acts next. Point to a linked PR if one exists.
-0:50–1:00 · Click the slide heading to return focus, then advance. Stop at one minute.
-
-Say
-Here's where the work is now. Submitted means it needs triage. Queued means the factory has work to pick up. A linked PR lets me see what changed. The status tells me who acts next.
-
-If using the recording
-Someone at MelbJS requested Papyrus. Issue eighty-seven led to PR one fourteen. That last shot is the site at the merge commit. If the clip fails, use the saved still to tell the same story.
-
-Sources
-https://ai-engineer.harlanzw.com/board/
-https://github.com/harlan-zw/melbjs-clone/pull/114`,
 })
 </script>
 

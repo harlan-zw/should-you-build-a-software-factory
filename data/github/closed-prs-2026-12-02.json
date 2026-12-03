@@ -1,0 +1,54 @@
+{
+  "snapshotDate": "2026-12-02",
+  "scope": "Pull requests closed in my repositories (public and private), skilld-dev, nuxt-modules og-image, robots and sitemap, unjs/unhead and nuxt/scripts, from 15 August to 30 November 2026, by the month they closed. \"factory\" is the harlan-github-agent app; \"everyone\" is everyone but automation bots, including the factory.",
+  "months": [
+    {
+      "month": "2026-08",
+      "range": "2026-08-15..2026-08-31",
+      "factory": {
+        "merged": 16,
+        "closedUnmerged": 5
+      },
+      "everyone": {
+        "merged": 1047,
+        "closedUnmerged": 44
+      }
+    },
+    {
+      "month": "2026-09",
+      "range": "2026-09-01..2026-09-30",
+      "factory": {
+        "merged": 283,
+        "closedUnmerged": 27
+      },
+      "everyone": {
+        "merged": 1898,
+        "closedUnmerged": 67
+      }
+    },
+    {
+      "month": "2026-10",
+      "range": "2026-10-01..2026-10-31",
+      "factory": {
+        "merged": 189,
+        "closedUnmerged": 7
+      },
+      "everyone": {
+        "merged": 2824,
+        "closedUnmerged": 45
+      }
+    },
+    {
+      "month": "2026-11",
+      "range": "2026-11-01..2026-11-30",
+      "factory": {
+        "merged": 128,
+        "closedUnmerged": 1
+      },
+      "everyone": {
+        "merged": 2228,
+        "closedUnmerged": 36
+      }
+    }
+  ]
+}

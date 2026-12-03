@@ -1,0 +1,343 @@
+{
+  "generated": "2026-12-01",
+  "source": "Harlan's local agent prompt logs, mined on 1 December 2026. Aggregates only: no messages, sessions or paths from the logs.",
+  "factoryCutoff": "2026-08-15",
+  "totals": {
+    "preFactory": {
+      "instructions": 53531,
+      "from": "2025-07-08",
+      "to": "2026-08-14"
+    },
+    "postFactory": {
+      "instructions": 19953,
+      "from": "2026-08-15",
+      "to": "2026-12-01"
+    },
+    "preFactoryClaudeCliHistoryPercent": 84
+  },
+  "kept": {
+    "unit": "Pre-factory messages of 8 words or fewer that match the pattern. Almost all are direct commands. A message can match more than one pattern.",
+    "rows": [
+      {
+        "pattern": "what's next?",
+        "phrasing": "whats next",
+        "shortCount": 507
+      },
+      {
+        "pattern": "do all of them",
+        "phrasing": "fix all",
+        "shortCount": 424
+      },
+      {
+        "pattern": "make a PR",
+        "phrasing": "use my pr skill",
+        "shortCount": 312
+      },
+      {
+        "pattern": "fix lint and typecheck",
+        "phrasing": "fix lint issues",
+        "shortCount": 268
+      },
+      {
+        "pattern": "simplify / remove dead code",
+        "phrasing": "did we over engineer this?",
+        "shortCount": 49
+      }
+    ]
+  },
+  "handover": {
+    "pattern": "do an adversarial review",
+    "phrasing": "do adverisal review of <url>",
+    "unit": "All matching messages in the window, any length.",
+    "from": "2026-08-01",
+    "to": "2026-08-14",
+    "count": 68,
+    "per1000": 19.8,
+    "lateNovemberPer1000": 0,
+    "lateNovemberNote": "0 of 3,941 instructions, 17 to 30 November. It follows a month with no data and comes from different tools, so it is suggestive only."
+  },
+  "calls": {
+    "unit": "Messages per 1,000 human instructions, before and after the factory cutoff.",
+    "rows": [
+      {
+        "pattern": "merged, what's next?",
+        "phrasing": "merged",
+        "pre": 2.8,
+        "post": 70.5,
+        "codexPre": 10.7,
+        "codexPost": 76
+      },
+      {
+        "pattern": "merge it when ready",
+        "phrasing": "merge when ready",
+        "pre": 2.2,
+        "post": 32.9,
+        "codexPre": 4.1,
+        "codexPost": 30
+      }
+    ],
+    "levelOrUp": [
+      {
+        "pattern": "fix CI / the failing checks",
+        "pre": 6.2,
+        "post": 13.5,
+        "codexPre": 9.6,
+        "codexPost": 14.5
+      },
+      {
+        "pattern": "rebase and fix the conflicts",
+        "pre": 4,
+        "post": 10.4,
+        "codexPre": 8.7,
+        "codexPost": 9.4
+      },
+      {
+        "pattern": "review this PR",
+        "pre": 5.6,
+        "post": 7.6,
+        "codexPre": 10.4,
+        "codexPost": 8.3
+      }
+    ]
+  },
+  "coverageGaps": [
+    "No messages in any source for 2025-08, 2025-11, or 15 October to 16 November 2026.",
+    "2025-07 and 2025-09 hold only a few test prompts.",
+    "Claude desktop sessions before 17 November 2026 were lost to retention; the Claude CLI history does not record them."
+  ],
+  "caveats": [
+    "The source mix changes across the cutoff: pre-factory data is about 84% Claude CLI history; post-factory data is mostly Codex, plus Claude desktop and Antigravity from late November. Codex-only rates are the check.",
+    "Compare rates, not totals: the pre window is about 11 months, the post window about 3.5 months with a one-month hole.",
+    "Patterns are keyword and fuzzy-cluster matches. Precision ranges from about 40% to 100% on eyeball samples of 20 to 25 messages. Counts overlap.",
+    "Acknowledgements, slash commands, desktop reply-button clicks and automated sessions are excluded.",
+    "Months and half months are UTC."
+  ],
+  "chores": {
+    "unit": "Pre-factory prompts (before 15 Aug 2026), any length, typed by hand, that ask for each chore the factory later took over. A prompt counts once per chore when any of its lines match, after pasted tool output lines are dropped. Slash commands and automated or tool-started sessions are excluded. A prompt logged twice by one tool (history file and session log) counts once. A prompt can count for more than one chore.",
+    "method": "scripts/count-chore-prompts.ts on the local mined log, 1 December 2026. Checked by reading 8 random matches per chore: about 1 in 8 sampled failing CI and fix lint matches is pasted text or a checklist line rather than a request; the other rows sampled clean. Four rows were added on 2 December 2026 after a sweep for other repeated chores: nudge the agent, watch CI, push it up and check Sentry. Broader candidates (analytics, support, email, deploy, release, retry) were dropped: their samples were mostly product work, not chores. Two more rows were added on 2 December 2026: ask what next and close it off. A design pass row was added on 2 December 2026. Design review, call it ugly, humanize copy and no em dashes were added on 2 December 2026 after a sweep of copy and design prompts.",
+    "rows": [
+      {
+        "chore": "make a PR",
+        "phrasing": "make a pr using my pr skill",
+        "count": 489,
+        "byTool": {
+          "codex": 77,
+          "claudeCode": 412
+        }
+      },
+      {
+        "chore": "adversarial review",
+        "phrasing": "do adverisal review of <url>",
+        "count": 112,
+        "highlight": true,
+        "note": "Includes every spelling of adversarial, and review this/that PR.",
+        "byTool": {
+          "codex": 95,
+          "claudeCode": 17
+        }
+      },
+      {
+        "chore": "rebase and fix conflicts",
+        "phrasing": "fix conflicts",
+        "count": 104,
+        "byTool": {
+          "geminiCli": 2,
+          "codex": 43,
+          "claudeCode": 59
+        }
+      },
+      {
+        "chore": "fix CI or lint",
+        "phrasing": "fix ci and lint",
+        "count": 306,
+        "note": "One intent: make the checks pass. Failing CI (179) and fix lint (127) prompts, no prompt in both.",
+        "byTool": {
+          "geminiCli": 24,
+          "codex": 74,
+          "claudeCode": 208
+        }
+      },
+      {
+        "chore": "failing CI",
+        "phrasing": "ci is failing",
+        "count": 179,
+        "byTool": {
+          "geminiCli": 6,
+          "codex": 29,
+          "claudeCode": 144
+        }
+      },
+      {
+        "chore": "fix lint",
+        "phrasing": "fix lint issues",
+        "count": 127,
+        "byTool": {
+          "geminiCli": 18,
+          "codex": 45,
+          "claudeCode": 64
+        }
+      },
+      {
+        "chore": "address review comments",
+        "phrasing": "resolve comments",
+        "count": 70,
+        "note": "Mostly CodeRabbit review comments.",
+        "byTool": {
+          "codex": 7,
+          "claudeCode": 63
+        }
+      },
+      {
+        "chore": "nudge the agent",
+        "phrasing": "continue",
+        "count": 1225,
+        "note": "The whole line is just continue, keep going, go on, carry on, proceed or resume: an agent that stopped and needed a push.",
+        "byTool": {
+          "geminiCli": 40,
+          "codex": 224,
+          "claudeCode": 961
+        }
+      },
+      {
+        "chore": "watch CI",
+        "phrasing": "watch ci",
+        "count": 243,
+        "note": "Check, watch, wait for or monitor CI, checks or the build. 10 of 10 sampled matches were real requests, mostly after I pushed.",
+        "byTool": {
+          "geminiCli": 2,
+          "codex": 90,
+          "claudeCode": 151
+        }
+      },
+      {
+        "chore": "push it up",
+        "phrasing": "push it up",
+        "count": 180,
+        "note": "Push it up, push changes, commit and push, or a bare push. About 8 in 10 sampled matches were real requests.",
+        "byTool": {
+          "codex": 33,
+          "claudeCode": 147
+        }
+      },
+      {
+        "chore": "check Sentry",
+        "phrasing": "check sentry for issues to fix",
+        "count": 83,
+        "note": "Fix, check, pull or look at Sentry, or Sentry issues and errors. About 8 in 10 sampled matches were real requests; the rest discuss Sentry setup.",
+        "byTool": {
+          "codex": 15,
+          "claudeCode": 68
+        }
+      },
+      {
+        "chore": "ask what next",
+        "phrasing": "whats next",
+        "count": 880,
+        "note": "What's next, what's left, what else, what now, next steps or anything else. 9 of 10 sampled matches were real requests.",
+        "byTool": {
+          "geminiCli": 15,
+          "codex": 136,
+          "claudeCode": 729
+        }
+      },
+      {
+        "chore": "close it off",
+        "phrasing": "close off",
+        "count": 151,
+        "note": "Close it off, wrap it up, or follow-ups or close. \"finish off X\" is left out because it asks for real work.",
+        "byTool": {
+          "codex": 37,
+          "claudeCode": 114
+        }
+      },
+      {
+        "chore": "design pass",
+        "phrasing": "use nuxt-frontend-design",
+        "count": 457,
+        "note": "Typed requests for the nuxt-frontend-design Skill, plus its slash command.",
+        "byTool": {
+          "geminiCli": 8,
+          "codex": 6,
+          "claudeCode": 443
+        }
+      },
+      {
+        "chore": "design review",
+        "phrasing": "frontend-review",
+        "count": 237,
+        "note": "Typed requests for the nuxt-frontend-review Skill, plus its slash command.",
+        "byTool": {
+          "codex": 3,
+          "claudeCode": 234
+        }
+      },
+      {
+        "chore": "call it ugly",
+        "phrasing": "ugly clean it up pls",
+        "count": 51,
+        "note": "Any prompt with the word ugly. Sampled matches were all complaints about a UI.",
+        "byTool": {
+          "geminiCli": 4,
+          "codex": 6,
+          "claudeCode": 41
+        }
+      },
+      {
+        "chore": "humanize copy",
+        "phrasing": "humanize writing",
+        "count": 52,
+        "note": "Humanize, im-part-human or part human, plus the slash command.",
+        "byTool": {
+          "codex": 28,
+          "claudeCode": 24
+        }
+      },
+      {
+        "chore": "no em dashes",
+        "phrasing": "dont use em dash",
+        "count": 23,
+        "note": "Any prompt that mentions em dashes, almost always asking to remove them.",
+        "byTool": {
+          "geminiCli": 2,
+          "codex": 3,
+          "claudeCode": 18
+        }
+      },
+      {
+        "chore": "run a check-in",
+        "phrasing": "/daily-checkin",
+        "count": 54,
+        "note": "Typed or run as a slash command: 52 daily-checkin, 2 sentry-checkin, on 24 days from 17 July to 14 August 2026.",
+        "byTool": {
+          "codex": 15,
+          "claudeCode": 39
+        }
+      }
+    ],
+    "tools": {
+      "claudeCode": {
+        "label": "Claude Code",
+        "sources": [
+          "claude-history"
+        ],
+        "from": "2025-09-30"
+      },
+      "codex": {
+        "label": "Codex",
+        "sources": [
+          "codex-sessions",
+          "codex-history"
+        ],
+        "from": "2026-03-26"
+      },
+      "geminiCli": {
+        "label": "Gemini CLI",
+        "sources": [
+          "gemini-cli"
+        ],
+        "from": "2025-07-08"
+      }
+    },
+    "prompts": 57919
+  }
+}

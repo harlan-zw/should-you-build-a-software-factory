@@ -1,9 +1,9 @@
 import type { H3Event } from 'h3'
 import type { RoomState, Stage } from '../../shared/room'
-import type { BudgetResponse, Result, Submission, VoteResponse } from './room'
+import type { Result, Submission, SurveyResponse, VoteResponse } from './room'
 import { createError, getHeader } from 'h3'
 import { useRuntimeConfig, useStorage } from 'nitropack/runtime'
-import { checkStageKey, parseBudgetResponse, parseVoteResponse, readStage, summarize } from './room'
+import { checkStageKey, parseSurveyResponse, parseVoteResponse, readStage, summarize } from './room'
 
 /**
  * Effectful shell of the room console. One storage key per device and
@@ -20,17 +20,17 @@ export async function setStage(stage: Stage) {
 }
 
 export async function saveSubmission(submission: Submission) {
-  const prefix = submission._tag === 'Budget' ? 'budget' : 'vote'
+  const prefix = submission._tag === 'Survey' ? 'survey' : 'vote'
   await storage().setItem(`${prefix}:${submission.response.deviceId}`, submission.response)
 }
 
 export async function getRoomState(): Promise<RoomState> {
-  const [stage, budgets, votes] = await Promise.all([
+  const [stage, surveys, votes] = await Promise.all([
     getStage(),
-    readAll('budget', parseBudgetResponse),
+    readAll('survey', parseSurveyResponse),
     readAll('vote', parseVoteResponse),
   ])
-  return { stage, summary: summarize(budgets, votes) }
+  return { stage, summary: summarize(surveys, votes) }
 }
 
 /** Removes every key by name: `clear()` on a prefixed memory mount left keys behind. */
@@ -47,7 +47,7 @@ export function requireStageKey(event: H3Event) {
     throw createError({ statusCode: 401, statusMessage: 'Unauthorized', message: allowed.message })
 }
 
-async function readAll<T extends BudgetResponse | VoteResponse>(
+async function readAll<T extends SurveyResponse | VoteResponse>(
   prefix: string,
   parse: (value: unknown) => Result<T>,
 ): Promise<T[]> {

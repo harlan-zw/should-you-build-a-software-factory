@@ -11,14 +11,33 @@
   --deck-pad-y: 72px;
   --deck-pad-x: 112px;
 
+  /* Type scale. Every text size on a slide is one of these ten. */
+  --deck-fs-caption: 20px;
   --deck-fs-meta: 24px;
   --deck-fs-small: 28px;
   --deck-fs-body: 34px;
   --deck-fs-lead: 44px;
+  --deck-fs-card: 52px;
+  --deck-fs-heading: 64px;
   --deck-fs-stat: 72px;
+  --deck-fs-stat-lg: 120px;
   --deck-fs-hero: 156px;
 
+  /* Spacing scale. Gaps and padding come from these eight. */
+  --deck-s-1: 8px;
+  --deck-s-2: 12px;
+  --deck-s-3: 16px;
+  --deck-s-4: 24px;
+  --deck-s-5: 32px;
+  --deck-s-6: 40px;
+  --deck-s-7: 56px;
+  --deck-s-8: 80px;
+
+  /* The cell. One dither dot is --deck-dot; a texture tile is two dots. */
+  --deck-dot: 3px;
+
   --deck-radius: 20px;
+  --deck-radius-chip: 6px;
   --deck-factory: var(--ui-color-primary-300);
   --deck-factory-ink: var(--ui-color-primary-200);
   --deck-human: oklch(81% 0.13 70);
@@ -131,7 +150,15 @@ body {
 }
 
 .deck-footer-act {
+  display: flex;
+  align-items: center;
+  gap: var(--deck-s-3);
   color: var(--ui-text-toned);
+}
+
+.deck-footer-mark {
+  width: 28px;
+  height: 28px;
 }
 
 .deck-acts {
@@ -141,21 +168,16 @@ body {
 
 .deck-acts li {
   flex: 1 1 0;
-  height: 4px;
+  height: 6px;
   overflow: hidden;
-  border-radius: 2px;
   background: var(--deck-track);
 }
 
+/* Done acts are ░, the current act is ▓: progress drawn in the cell texture. */
 .deck-acts span {
   display: block;
   height: 100%;
-  background: color-mix(in oklab, var(--deck-factory) 55%, transparent);
   transform-origin: left;
-}
-
-.deck-acts li[data-current] span {
-  background: var(--deck-factory);
 }
 
 /* Primitives sit in a layer, so a Tailwind utility on a slide can override them.
@@ -321,5 +343,128 @@ body {
 @keyframes deck-fade {
   from {
     opacity: 0;
+  }
+}
+
+/*
+  Owner language. Violet texture is the factory's work. Flat amber is a
+  person's decision, and nothing else. The room (the audience) is plain ink.
+  Neutral data with no owner is toned text colour.
+*/
+[data-owner] {
+  --tone: var(--ui-text-toned);
+}
+
+[data-owner='factory'] {
+  --tone: var(--deck-factory);
+}
+
+[data-owner='human'] {
+  --tone: var(--deck-human);
+}
+
+[data-owner='room'] {
+  --tone: var(--ui-text-highlighted);
+}
+
+@layer components {
+  /* The texture atom: ░ ▒ ▓ █ as data-d 1 to 4. Only the factory wears it. */
+  .deck-tex {
+    background: var(--tone, var(--deck-factory));
+  }
+
+  .deck-tex[data-d='1'] {
+    background: repeating-conic-gradient(var(--tone, var(--deck-factory)) 0 25%, transparent 0 100%) 0 0 / calc(var(--deck-dot) * 2) calc(var(--deck-dot) * 2);
+  }
+
+  .deck-tex[data-d='2'] {
+    background: repeating-conic-gradient(var(--tone, var(--deck-factory)) 0 25%, transparent 0 50%) 0 0 / calc(var(--deck-dot) * 2) calc(var(--deck-dot) * 2);
+  }
+
+  .deck-tex[data-d='3'] {
+    background: repeating-conic-gradient(var(--tone, var(--deck-factory)) 0 75%, transparent 0 100%) 0 0 / calc(var(--deck-dot) * 2) calc(var(--deck-dot) * 2);
+  }
+
+  /* Text roles on the type scale. */
+  .deck-eyebrow {
+    color: var(--ui-text-dimmed);
+    font-family: var(--font-mono);
+    font-size: var(--deck-fs-meta);
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .deck-fig {
+    color: var(--ui-text-highlighted);
+    font-family: var(--font-display);
+    font-size: var(--deck-fs-stat);
+    font-stretch: 112%;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+  }
+
+  .deck-fig small {
+    margin-left: 0.04em;
+    color: var(--ui-text-toned);
+    font-size: 0.42em;
+    font-weight: 600;
+    vertical-align: 0.95em;
+  }
+
+  .deck-t-caption { font-size: var(--deck-fs-caption); }
+  .deck-t-meta { font-size: var(--deck-fs-meta); }
+  .deck-t-small { font-size: var(--deck-fs-small); }
+  .deck-t-body { font-size: var(--deck-fs-body); }
+  .deck-t-lead { font-size: var(--deck-fs-lead); }
+  .deck-t-card { font-size: var(--deck-fs-card); }
+  .deck-t-heading { font-size: var(--deck-fs-heading); }
+
+  /* A card title: display face, one weight. */
+  .deck-card-title {
+    color: var(--ui-text-highlighted);
+    font-family: var(--font-display);
+    font-size: var(--deck-fs-lead);
+    font-stretch: var(--wdth-heading);
+    font-weight: var(--wght-title);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  /* A quote: display face at card size, with a mono source line under it. */
+  .deck-quote {
+    display: grid;
+    gap: var(--deck-s-3);
+    margin: 0;
+    padding-top: var(--deck-s-6);
+    border-top: 1px solid var(--ui-border);
+  }
+
+  .deck-quote blockquote {
+    margin: 0;
+    color: var(--ui-text-highlighted);
+    font-family: var(--font-display);
+    font-size: var(--deck-fs-card);
+    font-weight: var(--wght-title);
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.15;
+    text-indent: -0.4em;
+    text-wrap: balance;
+  }
+
+  .deck-quote-source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--deck-s-2);
+  }
+
+  /* A chip pinned to the top right of the slide body, beside the heading. */
+  .deck-corner {
+    position: absolute;
+    top: -8px;
+    right: 0;
+    z-index: 10;
   }
 }

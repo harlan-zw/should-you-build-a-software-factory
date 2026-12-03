@@ -1,0 +1,119 @@
+{
+  "window": {
+    "from": "2026-11-17",
+    "to": "2026-11-30"
+  },
+  "scope": "Merged PRs authored by harlan-zw in public repositories, from GitHub search. Bucketed by UTC merge date. Open to merge, wall clock.",
+  "fetchedAt": "2026-12-01T01:42:13Z",
+  "context": "Review was off from 26 to 28 November 2026. The factory opened and merged no PRs on those days (data/factory/agent-2026-11-30.json). Escaped bugs are not measured.",
+  "days": [
+    {
+      "date": "2026-11-17",
+      "merged": 88,
+      "p50Minutes": 39,
+      "p90Minutes": 509
+    },
+    {
+      "date": "2026-11-18",
+      "merged": 42,
+      "p50Minutes": 32,
+      "p90Minutes": 221
+    },
+    {
+      "date": "2026-11-19",
+      "merged": 57,
+      "p50Minutes": 79,
+      "p90Minutes": 1590
+    },
+    {
+      "date": "2026-11-20",
+      "merged": 45,
+      "p50Minutes": 24,
+      "p90Minutes": 1232
+    },
+    {
+      "date": "2026-11-21",
+      "merged": 17,
+      "p50Minutes": 151,
+      "p90Minutes": 1175
+    },
+    {
+      "date": "2026-11-22",
+      "merged": 25,
+      "p50Minutes": 63,
+      "p90Minutes": 1524
+    },
+    {
+      "date": "2026-11-23",
+      "merged": 72,
+      "p50Minutes": 29,
+      "p90Minutes": 360
+    },
+    {
+      "date": "2026-11-24",
+      "merged": 113,
+      "p50Minutes": 24,
+      "p90Minutes": 145
+    },
+    {
+      "date": "2026-11-25",
+      "merged": 32,
+      "p50Minutes": 78,
+      "p90Minutes": 163
+    },
+    {
+      "date": "2026-11-26",
+      "merged": 103,
+      "p50Minutes": 15,
+      "p90Minutes": 170
+    },
+    {
+      "date": "2026-11-27",
+      "merged": 14,
+      "p50Minutes": 14,
+      "p90Minutes": 95
+    },
+    {
+      "date": "2026-11-28",
+      "merged": 57,
+      "p50Minutes": 12,
+      "p90Minutes": 424
+    },
+    {
+      "date": "2026-11-29",
+      "merged": 22,
+      "p50Minutes": 8,
+      "p90Minutes": 1382
+    },
+    {
+      "date": "2026-11-30",
+      "merged": 28,
+      "p50Minutes": 16,
+      "p90Minutes": 48
+    }
+  ],
+  "windows": [
+    {
+      "id": "reviewOn",
+      "label": "Review on",
+      "from": "2026-11-17",
+      "to": "2026-11-25",
+      "days": 9,
+      "merged": 491,
+      "p50Minutes": 38,
+      "p90Minutes": 578,
+      "perDay": 54.6
+    },
+    {
+      "id": "reviewOff",
+      "label": "Review off",
+      "from": "2026-11-26",
+      "to": "2026-11-28",
+      "days": 3,
+      "merged": 174,
+      "p50Minutes": 14,
+      "p90Minutes": 339,
+      "perDay": 58
+    }
+  ]
+}

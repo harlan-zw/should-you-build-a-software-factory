@@ -13,7 +13,7 @@ const { src, alt, width, height, url } = defineProps<{
   <figure class="shot">
     <div class="shot-frame deck-panel">
       <div v-if="url" class="shot-bar">
-        <UIcon name="i-lucide-lock" class="size-[18px] shrink-0" aria-hidden="true" />
+        <span class="shot-dot" aria-hidden="true" />
         <span>{{ url }}</span>
       </div>
       <div class="shot-body">
@@ -40,14 +40,22 @@ const { src, alt, width, height, url } = defineProps<{
 .shot-bar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 22px;
+  gap: var(--deck-s-2);
+  padding: var(--deck-s-2) var(--deck-s-4);
   border-bottom: 1px solid var(--ui-border);
   background: var(--ui-bg-muted);
   color: var(--ui-text-dimmed);
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: var(--deck-fs-caption);
   line-height: 1;
+}
+
+/* One small square cell where a browser would put its padlock. */
+.shot-dot {
+  flex: none;
+  width: var(--deck-s-2);
+  height: var(--deck-s-2);
+  background: var(--ui-border-accented);
 }
 
 .shot-body {
@@ -61,6 +69,6 @@ const { src, alt, width, height, url } = defineProps<{
 }
 
 .shot-caption {
-  margin-top: 18px;
+  margin-top: var(--deck-s-3);
 }
 </style>

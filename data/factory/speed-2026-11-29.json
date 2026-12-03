@@ -1,0 +1,61 @@
+{
+  "window": {
+    "from": "2026-08-15",
+    "to": "2026-11-29"
+  },
+  "scope": "Public repositories only. Factory-authored merged PRs from GitHub search, release PRs excluded. Open to merge, wall clock.",
+  "searched": 381,
+  "releaseExcluded": 20,
+  "groups": {
+    "all": {
+      "label": "All factory PRs (no releases)",
+      "count": 361,
+      "p50Minutes": 452,
+      "p90Minutes": 13113
+    },
+    "oneCommit": {
+      "label": "One commit: no Repair round",
+      "count": 255,
+      "p50Minutes": 317,
+      "p90Minutes": 10501
+    },
+    "repaired": {
+      "label": "2+ commits: Repair or rework",
+      "count": 106,
+      "p50Minutes": 1257,
+      "p90Minutes": 22115
+    },
+    "autoMerged": {
+      "label": "Merged by the factory",
+      "count": 44,
+      "p50Minutes": 7,
+      "p90Minutes": 136
+    },
+    "humanMerged": {
+      "label": "Merged by me",
+      "count": 314,
+      "p50Minutes": 665,
+      "p90Minutes": 15777
+    },
+    "humanOne": {
+      "label": "Merged by me, one commit",
+      "count": 221,
+      "p50Minutes": 469,
+      "p90Minutes": 13490
+    },
+    "humanRepaired": {
+      "label": "Merged by me, 2+ commits",
+      "count": 93,
+      "p50Minutes": 1302,
+      "p90Minutes": 24128
+    }
+  },
+  "mergedByOthers": {
+    "count": 3,
+    "byLogin": {
+      "BernardoPe": 1,
+      "edevil": 2
+    },
+    "note": "Counted after the release exclusion. Merged by neither the factory nor me."
+  }
+}
