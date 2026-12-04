@@ -9,7 +9,7 @@ const weekly = merges.weeks.map(week => week.merged)
 defineSlide({
   title: 'What’s next for my factory?',
   layout: 'hero',
-  chapter: 'What\'s next',
+  chapter: 'Spare',
 })
 </script>
 

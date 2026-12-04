@@ -17,7 +17,7 @@ const usd = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'USD',
 
 defineSlide({
   title: 'The CI bill took off',
-  chapter: 'Learnings',
+  chapter: 'What went wrong',
   loop: 'factory',
 })
 </script>
@@ -29,13 +29,16 @@ defineSlide({
   <div class="grid gap-[var(--deck-s-7)]">
     <div class="grid gap-[var(--deck-s-4)]">
       <div class="hero deck-rise">
-        <DeckStat size="xl" label="Job minutes on Hogwild" :value="format.format(hogwild.jobMinutes)" />
+        <DeckStat size="xl" label="Job minutes on Hogwild (Jun to Dec 2026)" :value="format.format(hogwild.jobMinutes)" />
         <span class="hero-equals" aria-label="equals">=</span>
         <DeckStat size="xl" label="At GitHub-hosted Linux rates" :value="`US${usd.format(hogwild.githubHostedEquivalentUsd)}`" />
       </div>
     </div>
     <div class="detail deck-rise" :style="{ '--i': 2 }">
       <figure class="m-0 grid gap-[var(--deck-s-4)]">
+        <figcaption class="deck-label">
+          August 2026 five-repo sample · 65% offloaded to Hogwild
+        </figcaption>
         <div class="split" :style="{ '--cols': runnerCells.map(runner => `${runner.cells}fr`).join(' ') }">
           <span v-for="runner in runnerCells" :key="runner.label" class="segment" :style="{ '--cells': runner.cells }" aria-hidden="true">
             <span v-for="cell in runner.cells" :key="cell" class="cell deck-tex deck-rise" :data-d="runner.d" :style="{ '--i': cell * 0.15 + 2 }" />

@@ -5,7 +5,7 @@ import { defineSlide } from '#imports'
 defineSlide({
   title: 'Closing bad PRs is difficult but essential',
   layout: 'hero',
-  chapter: 'Learnings',
+  chapter: 'Spare',
 })
 </script>
 

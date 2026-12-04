@@ -18,17 +18,14 @@ const date = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', y
 const number = new Intl.NumberFormat('en-AU')
 
 defineSlide({
-  title: 'Effort to build',
+  title: '3.5 months, 571 merged PRs',
   layout: 'hero',
-  chapter: 'So what',
+  chapter: 'How',
 })
 </script>
 
 <template>
   <div class="built">
-    <h2 class="title deck-rise">
-      Effort to build
-    </h2>
     <p class="dates deck-rise">
       {{ date.format(started) }}
       <UIcon name="i-lucide-arrow-right" class="arrow" aria-hidden="true" />
@@ -42,8 +39,13 @@ defineSlide({
       <p class="figure deck-rise" :style="{ '--i': 2 }">
         <b class="deck-fig">{{ number.format(build.merged) }}</b>
         <span>Merged PRs</span>
+        <small class="deck-label fixes">{{ number.format(build.fixes) }} were bug fixes</small>
       </p>
     </div>
+    <p class="monolith deck-panel deck-rise" :style="{ '--i': 3 }">
+      <span class="ver">v1 monolith</span>
+      <span><b>82,041</b> lines · <b>275</b> files</span>
+    </p>
   </div>
 </template>
 
@@ -51,18 +53,8 @@ defineSlide({
 .built {
   display: grid;
   justify-items: center;
-  gap: var(--deck-s-6);
+  gap: var(--deck-s-7);
   text-align: center;
-}
-
-.title {
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: var(--deck-fs-heading);
-  font-stretch: var(--wdth-heading);
-  font-weight: var(--wght-title);
-  letter-spacing: var(--tracking-tight);
-  line-height: 1;
 }
 
 .dates {
@@ -102,5 +94,33 @@ defineSlide({
   font-family: var(--font-display);
   font-size: var(--deck-fs-lead);
   font-weight: var(--wght-title);
+}
+
+.fixes {
+  margin-top: var(--deck-s-1);
+}
+
+.monolith {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--deck-s-4);
+  margin: var(--deck-s-2) 0 0;
+  padding: var(--deck-s-3) var(--deck-s-5);
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-meta);
+}
+
+.monolith b {
+  color: var(--ui-text-highlighted);
+  font-weight: 600;
+}
+
+.ver {
+  padding: 2px 10px;
+  border: 1px solid var(--ui-border-accented);
+  border-radius: 999px;
+  color: var(--ui-text-highlighted);
+  font-size: 18px;
 }
 </style>

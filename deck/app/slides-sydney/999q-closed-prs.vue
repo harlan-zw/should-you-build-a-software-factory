@@ -25,7 +25,7 @@ const total = months.reduce((sum, month) => sum + month.total, 0)
 
 defineSlide({
   title: 'Factory PRs closed without a merge',
-  chapter: 'Learnings',
+  chapter: 'Spare',
 })
 </script>
 

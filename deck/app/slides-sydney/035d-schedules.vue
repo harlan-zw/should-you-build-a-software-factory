@@ -5,19 +5,17 @@ import routines from '../../../data/trees/today/.github/routines.yml?raw'
 
 const schedule = routines.split('\n').slice(9).join('\n')
 const sources = snapshot.mergedBySource
-const merged = snapshot.pullRequests.merged
-const fromRoutines = sources.filter(source => source.routine).reduce((sum, source) => sum + source.merged, 0)
 const max = Math.max(...sources.map(source => source.merged))
 
 defineSlide({
-  title: '379 of 547 merges started on a schedule',
+  title: 'Boring work = scheduled skills',
   chapter: 'So what',
 })
 </script>
 
 <template>
   <DeckHeading size="md">
-    <em>{{ fromRoutines }}</em> of {{ merged }} merges started on a schedule
+    Boring work = <em>scheduled skills</em>
   </DeckHeading>
   <div class="schedule">
     <figure class="m-0 min-w-0 deck-rise">

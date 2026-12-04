@@ -1,6 +1,11 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { defineSlide } from '#imports'
+import { useDeckClickCount } from '~/composables/useDeckClicks'
 import snapshot from '../../../data/factory/agent-2026-11-30.json'
+
+const click = useDeckClickCount()
+const revealed = computed(() => click.value >= 1)
 
 const { findingScores } = snapshot
 const number = new Intl.NumberFormat('en-AU')
@@ -39,24 +44,29 @@ const lineLeft = edge(line)
 defineSlide({
   title: 'Findings by impact score',
   layout: 'center',
-  chapter: 'Learnings',
+  chapter: 'What went wrong',
   loop: 'review',
+  clicks: 1,
 })
 </script>
 
 <template>
   <div class="findings">
+    <p v-if="!revealed" class="total deck-rise">
+      <b class="deck-fig">{{ number.format(findingScores.distinct) }}</b>
+      <span>distinct review findings</span>
+    </p>
     <figure class="chart deck-rise" :style="{ '--plot-h': `${plotHeight}px` }">
       <div class="plot" role="img" :aria-label="`${number.format(findingScores.distinct)} distinct Review findings by impact score. ${number.format(followUps)} scored ${line} or below and became follow-ups. ${number.format(findingScores.blocking)} scored above ${line} and blocked the merge.`">
         <span v-for="bar in bars" :key="bar.index" class="col">
           <span
             class="bar deck-tex deck-grow-y"
-            :data-d="bar.blocks ? undefined : 1"
-            :data-blocks="bar.blocks || undefined"
+            :data-d="revealed && !bar.blocks ? 1 : undefined"
+            :data-blocks="(revealed && bar.blocks) || undefined"
             :style="{ 'height': `${bar.height}px`, '--i': bar.index * 4 }"
           />
         </span>
-        <span class="cut deck-fade" :style="{ left: lineLeft }" aria-hidden="true">
+        <span v-if="revealed" class="cut deck-fade" :style="{ left: lineLeft }" aria-hidden="true">
           <span class="cut-label" data-side="quiet"><em>{{ quietShare }}%</em><span><b>{{ number.format(followUps) }}</b> low impact bugs</span></span>
           <span class="cut-label" data-side="block"><em>{{ blockShare }}%</em><span><b>{{ number.format(findingScores.blocking) }}</b> high impact bugs</span></span>
         </span>
@@ -73,7 +83,26 @@ defineSlide({
 
 <style scoped>
 .findings {
+  position: relative;
   width: 100%;
+}
+
+.total {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--deck-s-4);
+  margin: 0;
+  color: var(--ui-text-toned);
+  font-size: var(--deck-fs-lead);
+  line-height: 1;
+}
+
+.total b {
+  color: var(--ui-text-highlighted);
+  font-size: var(--deck-fs-stat-lg);
 }
 
 .chart {

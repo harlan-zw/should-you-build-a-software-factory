@@ -34,7 +34,7 @@ const liveFlow: FlowNode[] = [
 
 defineSlide({
   title: 'Prevent before merge, or fix it live?',
-  chapter: 'What\'s next',
+  chapter: 'Spare',
   loop: 'factory',
 })
 </script>
@@ -93,6 +93,9 @@ defineSlide({
         </div>
       </section>
     </div>
+    <p class="verdict deck-rise" :style="{ '--i': 5 }">
+      Match the gate to the blast radius. Hospitals and banks gate every PR; most of my repos can fix live.
+    </p>
   </div>
 </template>
 
@@ -141,5 +144,11 @@ defineSlide({
 
 .chain .node:not([data-owner='human']) {
   color: var(--ui-text-highlighted);
+}
+
+.verdict {
+  color: var(--ui-text-toned);
+  font-size: var(--deck-fs-body);
+  line-height: 1.3;
 }
 </style>

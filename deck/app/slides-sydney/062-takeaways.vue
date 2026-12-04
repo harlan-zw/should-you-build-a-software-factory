@@ -6,14 +6,14 @@ import { defineSlide } from '#imports'
  */
 const verdicts = [
   { title: 'Use what your tools already ship.', detail: '/ship, /schedule, GitHub Actions. Most of my factory exists off the shelf now.' },
-  { title: 'Skill, then CLI or MCP, then automate.', detail: 'Wrap it in code before you put it on a schedule.' },
-  { title: 'Keep the merge decision.', detail: 'Agents propose. You decide what ships.' },
+  { title: 'Automate what you already repeat.', detail: 'Prompt it by hand, turn it into a skill, then put it on a schedule.' },
+  { title: 'Fix live when you can.', detail: 'Hospitals and banks gate every PR. Most of my repos can ship and fix fast.' },
   { title: 'Leave room to fix the factory.', detail: 'Keep time or an agent slot free for when it breaks.' },
 ]
 
 defineSlide({
   title: 'How I would start',
-  chapter: 'Final remarks',
+  chapter: 'What next?',
 })
 </script>
 

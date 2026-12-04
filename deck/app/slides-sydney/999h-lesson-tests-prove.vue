@@ -1,16 +1,15 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
 
-/** The UI lesson. */
 defineSlide({
-  title: 'Skip the UI',
+  title: 'Tests are transactional',
   layout: 'hero',
-  chapter: 'Learnings',
+  chapter: 'Spare',
 })
 </script>
 
 <template>
-  <DeckLesson :n="6" :total="9">
-    Skip the UI
+  <DeckLesson :n="3" :total="9">
+    Tests are transactional
   </DeckLesson>
 </template>

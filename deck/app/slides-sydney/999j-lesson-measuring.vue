@@ -5,7 +5,7 @@ import { defineSlide } from '#imports'
 defineSlide({
   title: 'Measuring is difficult',
   layout: 'hero',
-  chapter: 'Learnings',
+  chapter: 'Spare',
 })
 </script>
 
