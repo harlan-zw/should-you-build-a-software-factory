@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
+import { useDeckClickCount } from '~/composables/useDeckClicks'
+
+const click = useDeckClickCount()
+const postMineVendors = new Set(['Agent Merge', 'Claude /ship'])
 
 /**
  * Each part of my factory, against the vendor features that do the same job.
@@ -142,21 +146,27 @@ const ticks = [
 const factory = x('2026-08-15')
 
 defineSlide({
-  title: 'My factory, shipped by someone else',
-  chapter: 'Learnings',
+  title: 'My moat lasted 3 weeks.',
+  chapter: 'What went wrong',
+  clicks: 1,
 })
 </script>
 
 <template>
   <DeckHeading size="md">
-    My factory, shipped by someone else
+    {{ click >= 1 ? 'My moat lasted 3 weeks.' : 'At least I beat them on one.' }}
   </DeckHeading>
-  <ul class="legend deck-rise" aria-label="Marks">
-    <li v-for="item in legend" :key="item.who">
-      <span class="mark" :data-who="item.who" aria-hidden="true"><span :class="{ 'deck-tex': item.who === 'vendor' }" data-d="3" /></span>
-      {{ item.title }}
-    </li>
-  </ul>
+  <div class="legend-row deck-rise">
+    <ul class="legend" aria-label="Marks">
+      <li v-for="item in legend" :key="item.who">
+        <span class="mark" :data-who="item.who" aria-hidden="true"><span :class="{ 'deck-tex': item.who === 'vendor' }" data-d="3" /></span>
+        {{ item.title }}
+      </li>
+    </ul>
+    <p class="deck-label">
+      4 of 5 existed before I started.
+    </p>
+  </div>
   <div class="chart deck-rise" :style="{ '--i': 1, '--track': `${trackWidth}px`, '--mark': `${mark}px` }">
     <span class="factory" :style="{ left: `${factory}px` }" aria-hidden="true">Factory</span>
     <template v-for="row in placed" :key="row.part">
@@ -164,10 +174,19 @@ defineSlide({
         {{ row.part }}
       </p>
       <div class="track" role="list" :aria-label="row.part">
-        <span v-for="item in row.marks" :key="`${item.label}-${item.left}`" class="point" role="listitem" :aria-label="item.label" :style="{ left: `${item.left}px` }">
-          <span class="mark" :data-who="item.who" aria-hidden="true"><span :class="{ 'deck-tex': item.who === 'vendor' }" data-d="3" /></span>
-          <span v-if="item.who === 'vendor'" class="label" :data-lane="item.lane" :data-align="item.align" aria-hidden="true">{{ item.label }}</span>
-        </span>
+        <template v-for="item in row.marks" :key="`${item.label}-${item.left}`">
+          <span
+            v-if="click >= 1 || !postMineVendors.has(item.label)"
+            class="point"
+            :class="{ 'deck-rise': postMineVendors.has(item.label) }"
+            role="listitem"
+            :aria-label="item.label"
+            :style="{ left: `${item.left}px` }"
+          >
+            <span class="mark" :data-who="item.who" aria-hidden="true"><span :class="{ 'deck-tex': item.who === 'vendor' }" data-d="3" /></span>
+            <span v-if="item.who === 'vendor'" class="label" :data-lane="item.lane" :data-align="item.align" aria-hidden="true">{{ item.label }}</span>
+          </span>
+        </template>
       </div>
     </template>
     <span />
@@ -178,10 +197,17 @@ defineSlide({
 </template>
 
 <style scoped>
+.legend-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--deck-s-6);
+  margin-top: var(--deck-s-4);
+}
+
 .legend {
   display: flex;
   gap: var(--deck-s-7);
-  margin-top: var(--deck-s-4);
   color: var(--ui-text-toned);
   font-size: var(--deck-fs-body);
 }

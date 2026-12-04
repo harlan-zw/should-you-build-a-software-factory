@@ -7,15 +7,15 @@ const overGiB = limitsGiB - installedGiB
 const workflow = '      max-parallel: 1\n      matrix:'
 
 defineSlide({
-  title: 'The runner ran out of memory',
-  chapter: 'Learnings',
+  title: 'Did you know we\'re in a memory crisis?',
+  chapter: 'What went wrong',
   loop: 'factory',
 })
 </script>
 
 <template>
   <DeckHeading size="md">
-    The runner ran out of memory
+    Did you know we're in a memory crisis?
   </DeckHeading>
   <div class="grid gap-16">
     <figure class="m-0 deck-rise" aria-label="The earlier CI runner had 60 GiB installed. Container limits added up to 164 GiB.">
@@ -42,7 +42,7 @@ defineSlide({
     <div class="fix deck-rise" :style="{ '--i': 2 }">
       <p class="text-[40px] font-semibold text-highlighted">
         One heavy build at a time
-        <span class="deck-label block font-normal">Nuxt SEO PR #753. The runner also checks free memory before it takes a job.</span>
+        <span class="deck-label block font-normal">Cheaper than buying RAM in 2026. Nuxt SEO PR #753; the runner also checks free memory before taking a job.</span>
       </p>
       <DeckSnippet :code="workflow" lang="yaml" path=".github/workflows/nuxt-dx-budget.yml" :start-line="117" :focus="[117]" />
     </div>

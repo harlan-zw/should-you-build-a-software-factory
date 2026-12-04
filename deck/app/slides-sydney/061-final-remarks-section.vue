@@ -7,9 +7,9 @@ import snapshot from '../../../data/factory/agent-2026-11-30.json'
 const cumulative = snapshot.days.reduce<number[]>((out, day) => [...out, (out.at(-1) ?? 0) + day.merged], [])
 
 defineSlide({
-  title: 'Final remarks',
+  title: 'So, what next?',
   layout: 'hero',
-  chapter: 'Final remarks',
+  chapter: 'What next?',
 })
 </script>
 
@@ -18,6 +18,6 @@ defineSlide({
     <template #art>
       <SectionFinalArt :days="snapshot.days" />
     </template>
-    Final remarks
+    So, what next?
   </DeckSection>
 </template>

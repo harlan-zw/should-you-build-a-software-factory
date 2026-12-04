@@ -146,7 +146,7 @@ const factory = x('2026-08-15')
 
 defineSlide({
   title: 'An iterative process',
-  chapter: 'Learnings',
+  chapter: 'Spare',
 })
 </script>
 

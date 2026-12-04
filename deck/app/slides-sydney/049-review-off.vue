@@ -1,6 +1,18 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
+import { useDeckClickCount } from '~/composables/useDeckClicks'
+import snapshot from '../../../data/factory/agent-2026-11-30.json'
 import prs from '../../../data/github/harlan-prs-2026-11.json'
+
+const click = useDeckClickCount()
+
+const { payback } = snapshot
+const byRole = new Map(payback.roles.map(role => [role.role, role]))
+const reviewUsd = byRole.get('adversarial_review')!.estimatedUsd
+const repairUsd = byRole.get('review_fix')!.estimatedUsd
+const gateShare = Math.round((reviewUsd + repairUsd) / payback.estimatedUsd * 100)
+const apiMonthlyUsd = Math.round(payback.estimatedUsd / payback.windowDays * 30 / 100) * 100
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
 
 const date = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const day = (iso: string) => date.format(new Date(iso))
@@ -24,7 +36,8 @@ const sides = [
 
 defineSlide({
   title: 'I turned Review off.',
-  chapter: 'What\'s next',
+  chapter: 'What went wrong',
+  clicks: 2,
 })
 </script>
 
@@ -32,7 +45,7 @@ defineSlide({
   <DeckHeading size="md">
     I turned Review off.
   </DeckHeading>
-  <div class="off">
+  <div v-if="click >= 1" class="off">
     <div class="medians">
       <DeckStat
         v-for="(side, index) in sides"
@@ -47,12 +60,12 @@ defineSlide({
       >
         <b>{{ side.label }}</b> · {{ range(side.window.from, side.window.to) }} · median open to merge · {{ Math.round(side.window.perDay) }} a day · p90 {{ hours(side.window.p90Minutes!) }}
       </DeckStat>
-      <p class="yet deck-rise" :style="{ '--i': 2 }">
+      <p v-if="click >= 2" class="yet deck-rise">
         <span class="deck-label">Anything broken?</span>
         Not yet.
       </p>
     </div>
-    <figure class="m-0 grid gap-[var(--deck-s-3)] deck-rise" :style="{ '--i': 2 }">
+    <figure class="m-0 grid gap-[var(--deck-s-4)] deck-rise" :style="{ '--i': 2 }">
       <DeckCellHistogram
         class="daily"
         owner="neutral"
@@ -63,6 +76,9 @@ defineSlide({
         :marker="{ index: offAt, label: 'Review off' }"
         :label="`My merged PRs per day, ${range(on.from, off.to)}. Review off from ${day(off.from)}.`"
       />
+      <figcaption class="quota deck-label">
+        <b>{{ gateShare }}% of quota</b> went to Review + Repair · ~US{{ dollars.format(apiMonthlyUsd) }}/mo at API prices (~$100 to $150/mo on subscriptions)
+      </figcaption>
     </figure>
   </div>
 </template>
@@ -110,5 +126,14 @@ defineSlide({
   --cell: 40px;
   --gap-x: var(--deck-s-2);
   --gap-y: 4px;
+}
+
+.quota {
+  max-width: 34em;
+  color: var(--ui-text-toned);
+}
+
+.quota b {
+  color: var(--ui-text-highlighted);
 }
 </style>

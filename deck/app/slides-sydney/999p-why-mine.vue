@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
 
-/** Live role-to-model configuration, read from the agent on 24 November 2026. */
+/** Live role-to-model configuration (24 November 2026) and supported providers (EVIDENCE.md E16). */
 const roles = [
-  { role: 'Review', model: 'GPT-6.2 Sol' },
-  { role: 'Issue work', model: 'GPT-6.1 Sol' },
-  { role: 'Repair', model: 'GPT-6.1 Sol' },
-  { role: 'Conflicts', model: 'GPT-6.1 Sol' },
-  { role: 'Routines', model: 'GPT-6.1 Sol' },
+  { role: 'Review (highest stakes)', model: 'GPT-6.2 Sol' },
+  { role: 'Issue, Repair, Conflicts, Routines', model: 'GPT-6.1 Sol' },
+  { role: 'Provider backends', model: 'Codex · OpenCode (GLM)' },
 ]
 
 const controls = [
@@ -19,7 +17,7 @@ const controls = [
 
 defineSlide({
   title: 'What only my workflow needed',
-  chapter: 'Learnings',
+  chapter: 'Spare',
 })
 </script>
 
@@ -30,7 +28,21 @@ defineSlide({
   <div class="reasons">
     <section class="reason deck-panel deck-rise">
       <h2 class="deck-card-title">
-        Any model, per job
+        Doesn't speak for me
+      </h2>
+      <ul class="controls">
+        <li v-for="item in controls" :key="item.text" class="control">
+          <DeckOwnerMark owner="factory" :size="28" />
+          {{ item.text }}
+        </li>
+      </ul>
+      <p class="deck-label mt-auto">
+        My name sits on every public issue, comment, and PR.
+      </p>
+    </section>
+    <section class="reason deck-panel deck-rise" :style="{ '--i': 1 }">
+      <h2 class="deck-card-title">
+        My models, my budget
       </h2>
       <dl class="roles">
         <div v-for="item in roles" :key="item.role">
@@ -44,20 +56,6 @@ defineSlide({
       </dl>
       <p class="deck-label mt-auto">
         Through Codex or OpenCode, including GLM. Switch providers without rewriting the factory.
-      </p>
-    </section>
-    <section class="reason deck-panel deck-rise" :style="{ '--i': 1 }">
-      <h2 class="deck-card-title">
-        Control over what ships
-      </h2>
-      <ul class="controls">
-        <li v-for="item in controls" :key="item.text" class="control">
-          <DeckOwnerMark owner="factory" :size="28" />
-          {{ item.text }}
-        </li>
-      </ul>
-      <p class="deck-label mt-auto">
-        Some of what it writes posts under my account.
       </p>
     </section>
   </div>

@@ -7,9 +7,9 @@ const fixes = snapshot.days.map(day => day.fixCommits)
 const { findingScores } = snapshot
 
 defineSlide({
-  title: 'What did I learn?',
+  title: 'What went wrong',
   layout: 'hero',
-  chapter: 'Learnings',
+  chapter: 'What went wrong',
 })
 </script>
 
@@ -18,6 +18,6 @@ defineSlide({
     <template #art>
       <SectionLearningsArt :scores="findingScores.byScore" :line="findingScores.blockingAbove" />
     </template>
-    What did I learn?
+    What went wrong
   </DeckSection>
 </template>

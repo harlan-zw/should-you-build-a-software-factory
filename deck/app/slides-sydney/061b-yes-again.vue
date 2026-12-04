@@ -11,7 +11,7 @@ const click = useDeckClickCount()
 defineSlide({
   title: 'Build automation around your existing workflow',
   layout: 'hero',
-  chapter: 'Final remarks',
+  chapter: 'What next?',
   clicks: 1,
 })
 </script>

@@ -55,6 +55,12 @@ defineSlide({
   <DeckHeading size="md">
     187 agent runs in one afternoon
   </DeckHeading>
+  <ul class="key deck-fade" aria-label="Timeline key">
+    <li><i class="swatch sw-repair" aria-hidden="true" />Repair</li>
+    <li><i class="swatch sw-review" aria-hidden="true" />Review</li>
+    <li><i class="swatch sw-conflict" aria-hidden="true" />Conflict</li>
+    <li><i class="tick-mark sw-pass" aria-hidden="true" /><i class="tick-mark sw-fail" aria-hidden="true" />Ready / Blocked</li>
+  </ul>
   <figure class="timeline deck-rise">
     <svg :viewBox="`0 0 ${width} ${height}`" role="img" :aria-label="`The factory's Timeline on 23 November 2026, 2 to 8 pm: ${timeline.runs.length} agent runs across ${timeline.rows} pull requests, under a strip of webhook deliveries per minute.`">
       <defs>
@@ -78,6 +84,43 @@ defineSlide({
 </template>
 
 <style scoped>
+.key {
+  display: flex;
+  align-items: center;
+  gap: var(--deck-s-6);
+  margin-bottom: var(--deck-s-4);
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-meta);
+}
+
+.key li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--deck-s-2);
+}
+
+.swatch {
+  display: inline-block;
+  width: 28px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--deck-factory);
+}
+
+.sw-repair { opacity: 1; }
+.sw-review { opacity: 0.7; }
+.sw-conflict { opacity: 0.4; }
+
+.tick-mark {
+  display: inline-block;
+  width: 5px;
+  height: 16px;
+}
+
+.sw-pass { background: var(--deck-pass); }
+.sw-fail { background: var(--deck-fail); }
+
 .timeline {
   margin: 0;
 }

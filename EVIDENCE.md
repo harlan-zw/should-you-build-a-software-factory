@@ -13,7 +13,7 @@ The chart inputs live in `data/`. The title terrain uses monthly commit totals f
 
 ## E14. Runner memory
 
-- Not in the main run since 1 December 2026. The spare slide "The runner ran out of memory" keeps the memory chart.
+- In the main run (`035g-runner-memory.vue`).
 
 - The earlier CI host had 60 GiB of RAM. Container limits added up to 164 GiB.
 - The recorded Nuxt SEO deploy peak was 10.7 GiB.

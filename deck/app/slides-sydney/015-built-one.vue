@@ -20,13 +20,25 @@ defineSlide({
     <div class="faces">
       <figure class="face deck-rise" data-owner="human" :style="{ '--i': 1 }">
         <img src="/harlan.png" alt="" width="240" height="240">
-        <figcaption>Harlan Wilton</figcaption>
+        <figcaption class="caption">
+          <span>Harlan Wilton</span>
+          <span class="sub">
+            <span class="sub-emoji" aria-hidden="true">🧑</span>
+            Human
+          </span>
+        </figcaption>
       </figure>
       <div class="become" :data-on="click >= 1 || undefined" :aria-hidden="click < 1">
         <span class="arrow" aria-hidden="true">→</span>
         <figure class="face" data-owner="factory">
           <img src="/sources/sydney/harlan-github-agent.png" alt="" width="240" height="240">
-          <figcaption>Harlan GitHub Agent</figcaption>
+          <figcaption class="caption">
+            <span>Harlan Agent</span>
+            <span class="sub">
+              <UIcon name="i-simple-icons-github" class="sub-icon" aria-hidden="true" />
+              GitHub App
+            </span>
+          </figcaption>
         </figure>
       </div>
     </div>
@@ -91,6 +103,34 @@ defineSlide({
   letter-spacing: var(--tracking-tight);
   line-height: 1.1;
   white-space: nowrap;
+}
+
+.caption {
+  display: grid;
+  justify-items: center;
+  gap: var(--deck-s-2);
+}
+
+.sub {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--deck-s-2);
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-meta);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.sub-emoji {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.sub-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--ui-text-highlighted);
 }
 
 /* Sits level with the faces, not the names. */

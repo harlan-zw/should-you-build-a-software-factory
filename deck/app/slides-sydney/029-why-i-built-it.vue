@@ -1,35 +1,50 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
 
+const traits = [
+  { label: 'Run locally', icon: 'i-lucide-server' },
+  { label: 'Subscription models', icon: 'i-lucide-credit-card' },
+  { label: 'My own skills', icon: 'i-lucide-sparkles' },
+]
+
 defineSlide({
-  title: 'I built a software factory so I could ship quicker and more confidently.',
+  title: 'Copy CodeRabbit',
   layout: 'hero',
   chapter: 'How',
 })
 </script>
 
 <template>
-  <div class="why">
+  <div class="copy">
     <p class="lead deck-rise">
-      I built a software factory so I could
+      Starting point:
     </p>
-    <p class="goal deck-rise" :style="{ '--i': 1 }">
-      <span class="mark deck-tex" data-owner="factory" data-d="2" aria-hidden="true" />ship quicker
-    </p>
-    <p class="goal deck-rise" :style="{ '--i': 2 }">
-      <span class="mark" data-owner="human" aria-hidden="true" />and more confidently.
-    </p>
+    <div class="headline deck-rise" :style="{ '--i': 1 }">
+      <span>Copy</span>
+      <span class="brand">
+        <span class="logo-box" aria-hidden="true">
+          <UIcon name="i-simple-icons-coderabbit" class="logo" />
+        </span>
+        CodeRabbit
+      </span>
+    </div>
+    <ul class="traits">
+      <li v-for="(trait, index) in traits" :key="trait.label" class="trait deck-panel deck-rise" :style="{ '--i': index + 2 }">
+        <UIcon :name="trait.icon" class="icon" aria-hidden="true" />
+        <span>{{ trait.label }}</span>
+      </li>
+    </ul>
   </div>
 </template>
 
 <style scoped>
-.why {
+.copy {
   display: grid;
-  gap: var(--deck-s-2);
+  gap: var(--deck-s-5);
+  width: 100%;
 }
 
 .lead {
-  margin-bottom: var(--deck-s-3);
   color: var(--ui-text-toned);
   font-family: var(--font-display);
   font-size: var(--deck-fs-heading);
@@ -39,8 +54,9 @@ defineSlide({
   line-height: 1.1;
 }
 
-.goal {
+.headline {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--deck-s-5);
   color: var(--ui-text-highlighted);
@@ -52,14 +68,49 @@ defineSlide({
   line-height: 1;
 }
 
-/* One small cell per goal: speed is the factory's work (violet texture), confidence is mine (flat amber). */
-.mark {
-  flex: none;
-  width: 0.42em;
-  height: 0.42em;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--deck-s-4);
 }
 
-.mark[data-owner='human'] {
-  background: var(--tone);
+.logo-box {
+  display: grid;
+  place-items: center;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 26px;
+  background: #ff570a;
+  color: #fff;
+}
+
+.logo {
+  width: 0.62em;
+  height: 0.62em;
+}
+
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--deck-s-4);
+  margin-top: var(--deck-s-5);
+}
+
+.trait {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--deck-s-3);
+  padding: var(--deck-s-4) var(--deck-s-6);
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-display);
+  font-size: var(--deck-fs-lead);
+  font-weight: var(--wght-title);
+  line-height: 1.1;
+}
+
+.icon {
+  width: 34px;
+  height: 34px;
+  color: var(--deck-factory);
 }
 </style>

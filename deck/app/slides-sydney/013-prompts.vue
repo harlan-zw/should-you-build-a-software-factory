@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
+import { useDeckClickCount } from '~/composables/useDeckClicks'
 import prompts from '../../../data/prompts/prompt-patterns-2026-12-01.json'
 
+const click = useDeckClickCount()
+const spotlight = new Set(['nudge the agent', 'call it ugly', 'adversarial review'])
 const number = new Intl.NumberFormat('en-AU')
 const byChore = new Map(prompts.chores.rows.map(row => [row.chore, row]))
 
@@ -40,6 +43,7 @@ const max = Math.max(...groups.flatMap(group => group.rows.map(row => row.count)
 defineSlide({
   title: 'Babysitting',
   chapter: 'Why',
+  clicks: 1,
 })
 </script>
 
@@ -47,14 +51,20 @@ defineSlide({
   <DeckHeading size="md">
     Babysitting
   </DeckHeading>
-  <ul class="groups">
+  <ul class="groups" :data-spotlight="click >= 1 || undefined">
     <li v-for="(group, index) in groups" :key="group.title" class="group deck-rise" :style="{ '--i': index }">
       <h3 class="head">
         <UIcon :name="group.icon" class="icon" aria-hidden="true" />
         {{ group.title }}
       </h3>
       <ul class="rows deck-panel">
-        <li v-for="row in group.rows" :key="row.chore" class="row" :data-owner="row.human ? 'human' : 'neutral'">
+        <li
+          v-for="row in group.rows"
+          :key="row.chore"
+          class="row"
+          :data-owner="row.human ? 'human' : 'neutral'"
+          :data-focus="spotlight.has(row.chore) || undefined"
+        >
           <q class="phrasing">{{ row.phrasing }}</q>
           <b class="deck-fig count">{{ number.format(row.count) }}</b>
           <DeckCellBar
@@ -147,5 +157,13 @@ defineSlide({
 .row[data-owner='human'] .phrasing,
 .row[data-owner='human'] .count {
   color: var(--tone);
+}
+
+.row {
+  transition: opacity 0.25s var(--deck-ease);
+}
+
+.groups[data-spotlight] .row:not([data-focus]) {
+  opacity: 0.2;
 }
 </style>

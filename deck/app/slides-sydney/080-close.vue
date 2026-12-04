@@ -6,7 +6,17 @@ import series from '../../../data/github/title-terrain.json'
  * The close bookends the title: the same skyline from the same data, with the amber cell on its summit.
  * The talk opened on "You are the software factory" and "you must automate yourself"; it closes on that line.
  */
-const factoryRepo = 'https://github.com/harlan-zw/harlan-agent-kit/tree/main/packages/harlan-github-agent'
+const githubProfile = 'https://github.com/harlan-zw'
+const factoryRepo = 'https://github.com/harlan-zw/harlan-agent-kit'
+
+const brands = [
+  { name: 'Nuxt', logo: 'nuxt.svg' },
+  { name: 'Unhead', logo: 'unhead.svg' },
+  { name: 'Nuxt SEO', logo: 'nuxt-seo.png' },
+  { name: 'gscdump', logo: 'gscdump.svg' },
+  { name: 'skilld', logo: 'skilld.svg' },
+  { name: 'mdream', logo: 'mdream.png' },
+]
 
 defineSlide({
   title: 'Automate yourself.',
@@ -15,7 +25,7 @@ defineSlide({
 </script>
 
 <template>
-  <DeckSkyline class="absolute inset-0" :series="series" />
+  <DeckSkyline class="skyline absolute inset-0" :series="series" />
   <div class="close">
     <div class="lead">
       <DeckHeading size="xl">
@@ -33,29 +43,64 @@ defineSlide({
         </div>
       </div>
       <div class="reach deck-rise" :style="{ '--i': 3 }">
-        <ul class="links">
-          <li>
-            <a :href="factoryRepo" target="_blank" rel="noopener noreferrer"><DeckChip mono>github.com/harlan-zw/harlan-agent-kit</DeckChip></a>
-          </li>
-          <li>
-            <a href="https://harlanzw.com/" target="_blank" rel="noopener noreferrer"><DeckChip mono>harlanzw.com</DeckChip></a>
-          </li>
-          <li>
-            <a href="https://bsky.app/profile/harlanzw.com" target="_blank" rel="noopener noreferrer"><DeckChip mono>Bluesky · @harlanzw.com</DeckChip></a>
-          </li>
-          <li>
-            <a href="https://x.com/harlan_zw" target="_blank" rel="noopener noreferrer"><DeckChip mono>X · @harlan_zw</DeckChip></a>
-          </li>
-        </ul>
+        <div class="identity">
+          <ul class="links">
+            <li>
+              <a :href="githubProfile" target="_blank" rel="noopener noreferrer" class="gh-link">
+                <DeckChip mono>
+                  <UIcon name="i-simple-icons-github" class="gh-icon" aria-hidden="true" />
+                  @harlan-zw
+                </DeckChip>
+              </a>
+            </li>
+            <li>
+              <a :href="factoryRepo" target="_blank" rel="noopener noreferrer" class="gh-link">
+                <DeckChip mono>
+                  <UIcon name="i-simple-icons-github" class="gh-icon" aria-hidden="true" />
+                  harlan-zw/harlan-agent-kit
+                </DeckChip>
+              </a>
+            </li>
+          </ul>
+          <ul class="brands" aria-label="Projects and products">
+            <li v-for="brand in brands" :key="brand.name" class="brand">
+              <img :src="`/sources/sydney/${brand.logo}`" width="38" height="38" alt="">
+              <span>{{ brand.name }}</span>
+            </li>
+          </ul>
+        </div>
+        <a :href="factoryRepo" target="_blank" rel="noopener noreferrer" class="qr-monolith">
+          <span class="chimney" aria-hidden="true">
+            <i class="deck-tex" data-d="1" />
+            <i class="deck-tex" data-d="2" />
+            <i class="deck-tex" data-d="1" />
+            <i class="deck-tex" data-d="3" />
+            <i class="deck-tex" data-d="2" />
+            <i class="deck-tex" data-d="1" />
+          </span>
+          <span class="deck-source qr-caption">scan · harlan-agent-kit</span>
+          <img
+            src="/factory-qr.svg"
+            alt="QR code for github.com/harlan-zw/harlan-agent-kit"
+            width="310"
+            height="310"
+            class="qr-img"
+          >
+        </a>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
+.skyline {
+  z-index: 0;
+  pointer-events: none;
+}
+
 .close {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   margin-bottom: auto;
   padding-top: var(--deck-s-6);
@@ -93,8 +138,15 @@ defineSlide({
 
 .reach {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: var(--deck-s-7);
+}
+
+.identity {
+  display: grid;
   gap: var(--deck-s-5);
+  width: 620px;
 }
 
 .links {
@@ -109,10 +161,76 @@ defineSlide({
 
 /* Links have no owner, so the chip drops its owner swatch. */
 .links :deep(.chip) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--deck-s-2);
   padding-left: var(--deck-s-3);
 }
 
 .links :deep(.swatch) {
   display: none;
+}
+
+.gh-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--ui-text-highlighted);
+}
+
+.brands {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--deck-s-4) var(--deck-s-5);
+  padding-top: var(--deck-s-4);
+  border-top: 1px solid var(--ui-border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--deck-s-3);
+  color: var(--ui-text-highlighted);
+  font-size: var(--deck-fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.brand img {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.qr-monolith {
+  display: grid;
+  justify-items: center;
+  gap: var(--deck-s-2);
+  text-decoration: none;
+}
+
+/* Faint factory smoke cells rising above the monolith, strictly outside the QR's 4-module quiet zone. */
+.chimney {
+  display: grid;
+  grid-template-columns: repeat(6, 18px);
+  gap: 5px;
+  --tone: var(--deck-factory);
+  opacity: 0.7;
+}
+
+.chimney i {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.qr-img {
+  display: block;
+  width: 310px;
+  height: 310px;
+}
+
+.qr-caption {
+  letter-spacing: 0.04em;
 }
 </style>
