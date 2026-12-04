@@ -35,6 +35,7 @@ dist-ssr
 .nuxt-sydney
 .output-sydney
 .nuxt-typecheck
+.wrangler
 
 # PR Lens writes its previews here. They are rebuilt on demand.
 .pr-lens/

@@ -9,7 +9,18 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui', '@vueuse/nuxt', resolve(here, 'modules/deck/module')],
   components: [{ path: resolve(here, 'app/components'), pathPrefix: false }],
   imports: { autoImport: false },
-  nitro: { imports: { autoImport: false } },
+  nitro: {
+    imports: { autoImport: false },
+    preset: 'cloudflare-module',
+    compatibilityDate: {
+      cloudflare: '2026-12-01',
+    },
+    cloudflare: {
+      deployConfig: true,
+      nodeCompat: true,
+    },
+  },
+  sourcemap: { server: false },
   css: [resolve(here, 'app/assets/main.css')],
   alias: { '#design/rangi': resolve(designSystem, 'shared/rangi.ts') },
   deck: { slidesDir: resolve(here, 'app/slides-sydney') },
@@ -19,7 +30,7 @@ export default defineNuxtConfig({
     roomStageKey: '',
     public: {
       feedbackUrl: 'https://ai-engineer.harlanzw.com/',
-      roomUrl: 'http://localhost:3031/room',
+      roomUrl: 'https://software-factory.harlanzw.com/room',
     },
   },
   routeRules: { '/**': { headers: { 'x-robots-tag': 'noindex, nofollow' } } },
