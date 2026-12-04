@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   deck:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: deck
@@ -31,9 +31,13 @@ jobs:
       - run: pnpm test
       - run: pnpm typecheck
       - run: pnpm build
+      - name: Verify Worker startup and bundle
+        run: |
+          pnpm exec wrangler check startup --outfile "$RUNNER_TEMP/worker-startup.cpuprofile"
+          pnpm exec wrangler deploy --dry-run
       - name: Check the deck
         run: |
-          NITRO_HOST=127.0.0.1 NITRO_PORT=3031 node .output/server/index.mjs &
+          pnpm exec wrangler dev --ip 127.0.0.1 --port 3031 --show-interactive-dev-session=false &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
           for attempt in {1..30}; do
