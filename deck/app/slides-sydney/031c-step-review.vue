@@ -1,15 +1,12 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
 
-/** Impact bands from the agent's GLOSSARY: Logged findings sit at 80 or below; below 40 is only counted. */
-const bands = [
-  { cells: 8, value: 0, owner: 'neutral', range: 'Below 40', meaning: 'Counted, never shown' },
-  { cells: 8, value: 8, owner: 'neutral', range: '40 to 80', meaning: 'Follow-up, folded' },
-  { cells: 4, value: 4, owner: 'factory', range: 'Above 80', meaning: 'Blocks merge; Repair fixes it' },
-] as const
-
-/** Hogwild's service-wide Auto merge bar, read 1 December 2026. */
-const autoMergeBar = 95
+/** Impact bands from the agent's GLOSSARY: > 80 blocks merge and triggers Repair. */
+const bands: Array<{ cells: number, value: number, owner: 'neutral' | 'factory', range: string, meaning: string, fix?: boolean }> = [
+  { cells: 8, value: 0, owner: 'neutral', range: '0 – 40', meaning: 'Ignored' },
+  { cells: 8, value: 8, owner: 'neutral', range: '40 – 80', meaning: 'Follow-up' },
+  { cells: 4, value: 4, owner: 'factory', range: '> 80', meaning: 'Requires a fix', fix: true },
+]
 
 defineSlide({
   title: 'Every finding gets a score',
@@ -24,22 +21,14 @@ defineSlide({
     Every finding gets a score
   </DeckHeading>
   <div class="scores grid gap-[var(--deck-s-6)]">
-    <div class="meters deck-rise">
-      <div class="meter">
-        <span class="deck-label">Finding impact</span>
-        <div class="bands">
-          <div v-for="(band, index) in bands" :key="band.range" class="band" :style="{ '--cells': band.cells }">
-            <DeckCellBar class="deck-grow" :style="{ '--i': index }" :owner="band.owner" :value="band.value" :max="band.cells" :cells="band.cells" :label="`${band.range}: ${band.meaning}`" />
+    <div class="meter deck-rise">
+      <div class="bands">
+        <div v-for="(band, index) in bands" :key="band.range" class="band" :data-fix="band.fix || undefined">
+          <DeckCellBar class="deck-grow" :style="{ '--i': index }" :owner="band.owner" :value="band.value" :max="band.cells" :cells="band.cells" :label="`${band.range}: ${band.meaning}`" />
+          <div class="band-meta">
             <span class="band-range deck-fig">{{ band.range }}</span>
+            <span class="band-meaning">{{ band.meaning }}</span>
           </div>
-        </div>
-      </div>
-      <div class="meter">
-        <span class="deck-label">Review confidence</span>
-        <div class="confidence">
-          <DeckCellBar class="deck-grow" owner="factory" :value="94" :max="100" :cells="20" label="A READY Review at 94 out of 100" />
-          <span class="bar-mark" data-owner="human" :style="{ left: `${autoMergeBar}%` }" aria-hidden="true" />
-          <span class="band-range deck-fig">94 waits for me</span>
         </div>
       </div>
     </div>
@@ -67,17 +56,9 @@ defineSlide({
 </template>
 
 <style scoped>
-.meters {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: var(--deck-s-8);
-  --cell-h: 24px;
-  --cell-gap: 5px;
-}
-
 .meter {
-  display: grid;
-  gap: var(--deck-s-3);
+  --cell-h: 28px;
+  --cell-gap: 6px;
 }
 
 .bands {
@@ -86,12 +67,16 @@ defineSlide({
   gap: var(--deck-s-4);
 }
 
-.band,
-.confidence {
-  position: relative;
+.band {
   display: grid;
   align-content: start;
-  gap: var(--deck-s-2);
+  gap: var(--deck-s-3);
+}
+
+.band-meta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--deck-s-3);
 }
 
 .band-range {
@@ -99,18 +84,15 @@ defineSlide({
   font-size: var(--deck-fs-body);
 }
 
-/* The bar Harlan set: the one amber mark on the slide. */
-.bar-mark {
-  position: absolute;
-  top: calc(var(--deck-s-2) * -1);
-  width: 4px;
-  height: calc(var(--cell-h) + var(--deck-s-2) * 2);
-  background: var(--tone);
-  translate: -50% 0;
+.band-meaning {
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-meta);
 }
 
-.confidence .deck-source[data-owner='human'] {
-  color: var(--tone);
+.band[data-fix] .band-range,
+.band[data-fix] .band-meaning {
+  color: var(--deck-factory);
 }
 
 .shots {

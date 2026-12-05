@@ -4,7 +4,9 @@ import { defineSlide } from '#imports'
 const traits = [
   { label: 'Run locally', icon: 'i-lucide-server' },
   { label: 'Subscription models', icon: 'i-lucide-credit-card' },
-  { label: 'My own skills', icon: 'i-lucide-sparkles' },
+  // Same workflow logic locally as the factory runs unattended.
+  { label: 'Workflow parity', icon: 'i-lucide-arrow-left-right' },
+  { label: 'GitHub source of truth', icon: 'i-simple-icons-github' },
 ]
 
 defineSlide({

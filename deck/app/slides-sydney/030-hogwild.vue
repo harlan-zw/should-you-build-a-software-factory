@@ -18,8 +18,8 @@ const scheduled = [
 /** What comes back out onto GitHub from the v1 factory. */
 const outputs = [
   { label: 'Merge-ready PRs', icon: 'i-lucide-git-pull-request' },
+  { label: 'Review findings', icon: 'i-lucide-scan-search' },
   { label: 'Triaged issues', icon: 'i-lucide-circle-dot' },
-  { label: 'State labels', icon: 'i-lucide-tag' },
 ]
 
 const steps = [
@@ -87,7 +87,7 @@ defineSlide({
       <div class="group">
         <p class="col-label cron-label">
           <UIcon name="i-lucide-clock" class="lbl-ico" aria-hidden="true" />
-          Scheduled (cron)
+          Scheduled
         </p>
         <ul class="group-list">
           <li v-for="(item, index) in scheduled" :key="item.label" class="node cron-node deck-panel deck-rise" :style="{ '--i': 0.5 + index * 0.2 }">
@@ -95,9 +95,6 @@ defineSlide({
             <span>{{ item.label }}</span>
           </li>
         </ul>
-        <p class="more-cron">
-          + 5 more routines
-        </p>
       </div>
     </section>
 
@@ -111,7 +108,6 @@ defineSlide({
         <UIcon name="i-simple-icons-cloudflare" class="cf-ico" />
         <span>CF Tunnel<br><small>Caddy /webhook</small></span>
       </div>
-      <span class="cron-tag">cron</span>
     </div>
 
     <section class="hub deck-panel deck-rise" data-owner="factory" :style="{ '--i': 1 }">
@@ -150,8 +146,9 @@ defineSlide({
     </svg>
 
     <section class="col right">
-      <p class="col-label">
-        GitHub
+      <p class="col-label truth-label">
+        <UIcon name="i-simple-icons-github" class="lbl-ico" aria-hidden="true" />
+        GitHub · source of truth
       </p>
       <ul class="group-list outputs">
         <li v-for="(output, index) in outputs" :key="output.label" class="node deck-panel deck-rise" data-owner="factory" :style="{ '--i': 1.4 + index * 0.25 }">
@@ -184,8 +181,16 @@ defineSlide({
 }
 
 .col.right {
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: var(--deck-s-3);
+}
+
+.truth-label {
+  color: var(--ui-text-highlighted);
+}
+
+.truth-note {
+  color: var(--ui-text-toned);
 }
 
 .group {

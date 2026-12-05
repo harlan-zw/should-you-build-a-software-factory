@@ -2,49 +2,83 @@
 import { defineSlide } from '#imports'
 
 defineSlide({
-  title: 'make software factory, no mistakes',
+  title: 'make sure PRs are always merge ready',
   layout: 'hero',
   chapter: 'How',
 })
 </script>
 
 <template>
-  <p class="prompt deck-rise">
+  <div class="prompt deck-rise">
     <span class="chevron" aria-hidden="true">❯</span>
-    <span class="text">make software factory, <em data-owner="human">no mistakes</em><span class="cursor" aria-hidden="true" /></span>
-  </p>
+    <div class="lines">
+      <p class="ask">
+        make sure PRs are always merge ready
+      </p>
+      <p class="detail">
+        (fix ci, resolve comments, etc)
+      </p>
+      <p class="punch">
+        <em data-owner="human">make no mistakes</em><span class="cursor" aria-hidden="true" />
+      </p>
+    </div>
+  </div>
 </template>
 
 <style scoped>
 .prompt {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: var(--deck-s-5);
-  max-width: 1540px;
+  max-width: 1620px;
   color: var(--ui-text-highlighted);
   font-family: var(--font-mono);
-  font-size: 88px;
-  font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 1.18;
 }
 
 .chevron {
   flex: none;
   color: var(--deck-human);
+  font-size: 64px;
   font-weight: 700;
+  line-height: 1.2;
 }
 
-.text em {
+.lines {
+  display: grid;
+  gap: var(--deck-s-3);
+}
+
+.ask {
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.detail {
+  color: var(--ui-text-toned);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.punch {
+  margin-top: var(--deck-s-5);
+  font-size: 72px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.punch em {
   color: var(--tone);
   font-style: normal;
 }
 
 .cursor {
   display: inline-block;
-  width: 0.55em;
-  height: 0.9em;
-  margin-left: 0.12em;
+  width: 0.52em;
+  height: 0.88em;
+  margin-left: 0.14em;
   vertical-align: -0.1em;
   background: var(--deck-human);
   animation: blink 1s steps(2) infinite;

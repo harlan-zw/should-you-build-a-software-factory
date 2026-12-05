@@ -11,14 +11,9 @@ const byRole = new Map(payback.roles.map(role => [role.role, role]))
 const reviewUsd = byRole.get('adversarial_review')!.estimatedUsd
 const repairUsd = byRole.get('review_fix')!.estimatedUsd
 const gateShare = Math.round((reviewUsd + repairUsd) / payback.estimatedUsd * 100)
-const apiMonthlyUsd = Math.round(payback.estimatedUsd / payback.windowDays * 30 / 100) * 100
-const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
 
 const date = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const day = (iso: string) => date.format(new Date(iso))
-const range = (from: string, to: string) => `${day(from).split(' ')[0]} to ${day(to)}`
-/** Tenths of an hour, rounded down: 339 min reads 5.6 h, as in EVIDENCE.md E26. */
-const hours = (minutes: number) => `${Math.floor(minutes / 6) / 10} h`
 
 const on = prs.windows.find(window => window.id === 'reviewOn')!
 const off = prs.windows.find(window => window.id === 'reviewOff')!
@@ -35,36 +30,40 @@ const sides = [
 ] as const
 
 defineSlide({
-  title: 'I turned Review off.',
-  chapter: 'What went wrong',
+  title: 'Do we need to review PRs?',
+  chapter: 'What next?',
   clicks: 2,
 })
 </script>
 
 <template>
   <DeckHeading size="md">
-    I turned Review off.
+    Do we need to review PRs?
   </DeckHeading>
   <div v-if="click >= 1" class="off">
     <div class="medians">
-      <DeckStat
-        v-for="(side, index) in sides"
-        :key="side.label"
-        class="median deck-rise"
-        :data-owner="side.owner"
-        size="xl"
-        :value="side.window.p50Minutes!"
-        unit="min"
-        :owner="side.owner"
-        :style="{ '--i': index }"
-      >
-        <b>{{ side.label }}</b> · {{ range(side.window.from, side.window.to) }} · median open to merge · {{ Math.round(side.window.perDay) }} a day · p90 {{ hours(side.window.p90Minutes!) }}
-      </DeckStat>
+      <div class="stat-pair">
+        <DeckStat
+          v-for="(side, index) in sides"
+          :key="side.label"
+          class="median deck-rise"
+          :data-owner="side.owner"
+          size="xl"
+          :label="side.label"
+          :value="side.window.p50Minutes!"
+          unit="min"
+          :owner="side.owner"
+          :style="{ '--i': index }"
+        >
+          median to merge · {{ Math.round(side.window.perDay) }}/day
+        </DeckStat>
+      </div>
       <p v-if="click >= 2" class="yet deck-rise">
         <span class="deck-label">Anything broken?</span>
-        Not yet.
+        <strong>Not yet.</strong>
       </p>
     </div>
+
     <figure class="m-0 grid gap-[var(--deck-s-4)] deck-rise" :style="{ '--i': 2 }">
       <DeckCellHistogram
         class="daily"
@@ -74,10 +73,10 @@ defineSlide({
         axis
         :ticks
         :marker="{ index: offAt, label: 'Review off' }"
-        :label="`My merged PRs per day, ${range(on.from, off.to)}. Review off from ${day(off.from)}.`"
+        :label="`Merged PRs per day. Review off from ${day(off.from)}.`"
       />
       <figcaption class="quota deck-label">
-        <b>{{ gateShare }}% of quota</b> went to Review + Repair · ~US{{ dollars.format(apiMonthlyUsd) }}/mo at API prices (~$100 to $150/mo on subscriptions)
+        <b>{{ gateShare }}% of token quota</b> went to Review + Repair
       </figcaption>
     </figure>
   </div>
@@ -93,19 +92,16 @@ defineSlide({
 
 .medians {
   display: grid;
+  gap: var(--deck-s-7);
+}
+
+.stat-pair {
+  display: grid;
   gap: var(--deck-s-6);
 }
 
-.median :deep(.deck-label) {
-  max-width: 34em;
-}
-
-.median :deep(.deck-label b) {
-  color: var(--ui-text-highlighted);
-}
-
 .median[data-owner='human'] :deep(.deck-fig),
-.median[data-owner='human'] :deep(.deck-label b) {
+.median[data-owner='human'] :deep(.deck-eyebrow) {
   color: var(--tone);
 }
 
@@ -116,10 +112,16 @@ defineSlide({
 .yet {
   display: grid;
   gap: var(--deck-s-1);
-  color: var(--ui-text-toned);
+  padding-top: var(--deck-s-4);
+  border-top: 1px solid var(--ui-border);
+}
+
+.yet strong {
+  color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: var(--deck-fs-lead);
+  font-size: var(--deck-fs-card);
   font-weight: var(--wght-title);
+  line-height: 1.1;
 }
 
 .daily {
@@ -129,7 +131,6 @@ defineSlide({
 }
 
 .quota {
-  max-width: 34em;
   color: var(--ui-text-toned);
 }
 

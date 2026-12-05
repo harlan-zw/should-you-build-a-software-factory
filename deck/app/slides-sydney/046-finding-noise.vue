@@ -10,12 +10,17 @@ const revealed = computed(() => click.value >= 1)
 const { findingScores } = snapshot
 const number = new Intl.NumberFormat('en-AU')
 const counts = new Map(findingScores.byScore.map(([score, count]) => [score!, count!]))
+const ignoreLine = 40
 const line = findingScores.blockingAbove
-const followUps = findingScores.distinct - findingScores.blocking
-const quietShare = Math.round(followUps / findingScores.distinct * 100)
-const blockShare = 100 - quietShare
+const ignored = findingScores.byScore
+  .filter(([score]) => score! <= ignoreLine)
+  .reduce((sum, [, count]) => sum + count!, 0)
+const followUps = findingScores.distinct - findingScores.blocking - ignored
+const ignoreShare = Math.round(ignored / findingScores.distinct * 100)
+const followUpShare = Math.round(followUps / findingScores.distinct * 100)
+const blockShare = 100 - ignoreShare - followUpShare
 
-/** Five-point bins: 0 to 5, 6 to 10, and so on, so the 80 line falls on a bin edge. */
+/** Five-point bins: 0 to 5, 6 to 10, and so on, so the 40 and 80 lines fall on bin edges. */
 const binCount = 20
 /** Plot height in px. Bar heights snap to the 6px texture tile, so the dither never clips. */
 const plotHeight = 540
@@ -26,7 +31,8 @@ const bins = Array.from({ length: binCount }, (_, index) => {
   let count = 0
   for (let score = low; score <= high; score++)
     count += counts.get(score) ?? 0
-  return { index, low, high, count, blocks: low > line }
+  const band = high <= ignoreLine ? 'ignored' : low > line ? 'blocks' : 'followup'
+  return { index, low, high, count, band }
 })
 const peak = Math.max(...bins.map(bin => bin.count))
 const bars = bins.map(bin => ({ ...bin, height: bin.count ? Math.max(tile, Math.round(bin.count / peak * plotHeight / tile) * tile) : 0 }))
@@ -39,6 +45,7 @@ function edge(score: number) {
   return `calc(${score / 5} * (100% + var(--gap)) / ${binCount} - var(--gap) / 2)`
 }
 const ticks = [0, 20, 40, 60, 80, 100].map(score => ({ score, left: edge(score) }))
+const ignoreLeft = edge(ignoreLine)
 const lineLeft = edge(line)
 
 defineSlide({
@@ -57,22 +64,40 @@ defineSlide({
       <span>distinct review findings</span>
     </p>
     <figure class="chart deck-rise" :style="{ '--plot-h': `${plotHeight}px` }">
-      <div class="plot" role="img" :aria-label="`${number.format(findingScores.distinct)} distinct Review findings by impact score. ${number.format(followUps)} scored ${line} or below and became follow-ups. ${number.format(findingScores.blocking)} scored above ${line} and blocked the merge.`">
+      <div class="plot" role="img" :aria-label="`${number.format(findingScores.distinct)} distinct Review findings by impact score. ${number.format(ignored)} scored ${ignoreLine} or below and were ignored. ${number.format(followUps)} scored between ${ignoreLine + 1} and ${line} as follow-ups. ${number.format(findingScores.blocking)} scored above ${line} and required a fix.`">
         <span v-for="bar in bars" :key="bar.index" class="col">
           <span
             class="bar deck-tex deck-grow-y"
-            :data-d="revealed && !bar.blocks ? 1 : undefined"
-            :data-blocks="(revealed && bar.blocks) || undefined"
+            :data-d="revealed && bar.band === 'ignored' ? 1 : revealed && bar.band === 'followup' ? 2 : undefined"
+            :data-band="revealed ? bar.band : undefined"
             :style="{ 'height': `${bar.height}px`, '--i': bar.index * 4 }"
           />
         </span>
-        <span v-if="revealed" class="cut deck-fade" :style="{ left: lineLeft }" aria-hidden="true">
-          <span class="cut-label" data-side="quiet"><em>{{ quietShare }}%</em><span><b>{{ number.format(followUps) }}</b> low impact bugs</span></span>
-          <span class="cut-label" data-side="block"><em>{{ blockShare }}%</em><span><b>{{ number.format(findingScores.blocking) }}</b> high impact bugs</span></span>
-        </span>
+        <span v-if="revealed" class="cut-ignore deck-fade" :style="{ left: ignoreLeft }" aria-hidden="true" />
+        <span v-if="revealed" class="cut deck-fade" :style="{ left: lineLeft }" aria-hidden="true" />
+        <div v-if="revealed" class="zones deck-fade" aria-hidden="true">
+          <span class="zone-label" data-band="ignored">
+            <em>{{ ignoreShare }}%</em>
+            <span><b>{{ number.format(ignored) }}</b> ignored</span>
+          </span>
+          <span class="zone-label" data-band="followup">
+            <em>{{ followUpShare }}%</em>
+            <span><b>{{ number.format(followUps) }}</b> follow-ups</span>
+          </span>
+          <span class="zone-label" data-band="blocks">
+            <em>{{ blockShare }}%</em>
+            <span><b>{{ number.format(findingScores.blocking) }}</b> require a fix</span>
+          </span>
+        </div>
       </div>
       <div class="ticks deck-axis" aria-hidden="true">
-        <span v-for="tick in ticks" :key="tick.score" :data-line="tick.score === line || undefined" :style="{ left: tick.left }">{{ tick.score }}</span>
+        <span
+          v-for="tick in ticks"
+          :key="tick.score"
+          :data-line="tick.score === line || undefined"
+          :data-ignore-line="(revealed && tick.score === ignoreLine) || undefined"
+          :style="{ left: tick.left }"
+        >{{ tick.score }}</span>
       </div>
       <figcaption class="deck-axis text-right">
         impact score
@@ -128,10 +153,22 @@ defineSlide({
 }
 
 /* Every finding is the factory's work, so every bar wears the texture.
-   Folded findings are ░. Blocking findings are solid █. */
+   Ignored (0-40) is muted ░. Follow-ups (41-80) are ▒. Blocking (> 80) is solid █. */
 .bar {
   display: block;
   width: 100%;
+  transition: opacity 0.25s ease;
+}
+
+.bar[data-band='ignored'] {
+  opacity: 0.45;
+}
+
+.cut-ignore {
+  position: absolute;
+  top: -210px;
+  bottom: calc(var(--deck-s-2) * -1);
+  border-left: 2px dashed var(--ui-border-accented);
 }
 
 /* The line a person drew. Flat amber, the one hero on the slide. */
@@ -144,18 +181,33 @@ defineSlide({
   background: var(--deck-human);
 }
 
-.cut-label {
+.zones {
   position: absolute;
-  top: 0;
+  top: -210px;
+  right: 0;
+  left: 0;
   display: grid;
+  grid-template-columns: 8fr 8fr 4fr;
+}
+
+.zone-label {
+  display: grid;
+  align-content: start;
+  justify-items: start;
   gap: var(--deck-s-2);
   color: var(--ui-text-toned);
   font-size: var(--deck-fs-body);
   line-height: 1;
+  text-align: left;
   white-space: nowrap;
 }
 
-.cut-label b {
+.zone-label[data-band='followup'],
+.zone-label[data-band='blocks'] {
+  padding-left: var(--deck-s-4);
+}
+
+.zone-label b {
   display: block;
   color: var(--ui-text-highlighted);
   font-family: var(--font-mono);
@@ -163,7 +215,7 @@ defineSlide({
   font-weight: 600;
 }
 
-.cut-label em {
+.zone-label em {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
   font-size: var(--deck-fs-stat);
@@ -172,21 +224,21 @@ defineSlide({
   line-height: 1;
 }
 
-.cut-label[data-side='quiet'] {
-  right: var(--deck-s-4);
-  justify-items: end;
-  text-align: right;
+.zone-label[data-band='ignored'] {
+  color: var(--ui-text-dimmed);
 }
 
-.cut-label[data-side='block'] {
-  left: var(--deck-s-4);
-  justify-items: start;
-  text-align: left;
+.zone-label[data-band='ignored'] em,
+.zone-label[data-band='ignored'] b {
+  color: var(--ui-text-toned);
+}
+
+.zone-label[data-band='blocks'] {
   color: var(--deck-factory);
 }
 
-.cut-label[data-side='block'] b,
-.cut-label[data-side='block'] em {
+.zone-label[data-band='blocks'] b,
+.zone-label[data-band='blocks'] em {
   color: inherit;
 }
 
@@ -208,6 +260,11 @@ defineSlide({
 
 .ticks span:last-child {
   translate: -100% 0;
+}
+
+.ticks span[data-ignore-line] {
+  color: var(--ui-text-highlighted);
+  font-weight: 600;
 }
 
 .ticks span[data-line] {

@@ -31,7 +31,7 @@ const skills = [
 ]
 
 defineSlide({
-  title: 'My skills, on a schedule',
+  title: 'Routines',
   chapter: 'How',
   loop: 'factory',
 })
@@ -39,7 +39,7 @@ defineSlide({
 
 <template>
   <DeckHeading size="md">
-    My skills, on a schedule
+    Routines
   </DeckHeading>
   <div class="routines">
     <DeckSnippet :code="spec" lang="yaml" path="nuxtseo.com/.github/routines.yml" :focus="[6, 11]" class="deck-rise" />

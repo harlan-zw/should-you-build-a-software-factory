@@ -4,9 +4,40 @@ import { defineSlide } from '#imports'
 import { highlightLines } from '~/utils/highlightLines'
 
 /**
- * Show, don't tell: starts calm in Ghostty, then 28 native OS notifications
- * accelerate from the right edge until they swallow the entire desktop (bell -> 99+).
+ * Show, don't tell: starts in a modern desktop agentic chat UI with ~20 parallel
+ * agent threads all running at once, then 28 native OS notifications accelerate
+ * from the right edge until they swallow the entire desktop (bell -> 99+).
  */
+interface AgentThread {
+  title: string
+  repo: string
+  status: 'working' | 'input'
+  active?: boolean
+}
+
+const threads: AgentThread[] = [
+  { title: 'Stream SSR head entries', repo: 'unhead', status: 'working', active: true },
+  { title: 'Fix i18n sitemap 404s', repo: 'nuxt-seo', status: 'working' },
+  { title: 'D1 query timeout spike', repo: 'gscdump', status: 'input' },
+  { title: 'Hydration N+1 count query', repo: 'skilld', status: 'working' },
+  { title: 'Bun font loader fallback', repo: 'og-image', status: 'working' },
+  { title: 'Chromium hang on Node 24', repo: 'unlighthouse', status: 'working' },
+  { title: 'Rust WASM OOM in CI', repo: 'mdream', status: 'working' },
+  { title: 'Trailing slash redirect loop', repo: 'sitemap', status: 'input' },
+  { title: 'Preview robots.txt cache', repo: 'robots', status: 'working' },
+  { title: 'Review #488 script loader', repo: 'nuxt/scripts', status: 'working' },
+  { title: 'Rebase #1104 lockfile', repo: 'unhead', status: 'working' },
+  { title: 'LCP regression on /docs', repo: 'nuxtseo.com', status: 'working' },
+  { title: 'Registry sync 429 backoff', repo: 'skilld', status: 'working' },
+  { title: 'Vite 8.1 Renovate batch', repo: 'nuxt-seo', status: 'working' },
+  { title: 'Svelte 5 adapter tests', repo: 'unhead', status: 'working' },
+  { title: 'CF Workers stream buffer', repo: 'mdream', status: 'working' },
+  { title: 'Invoice PDF export route', repo: 'gscdump', status: 'input' },
+  { title: 'FAQPage schema types', repo: 'schema-org', status: 'working' },
+  { title: 'Flaky Node 22 timeout', repo: 'nuxt-seo', status: 'working' },
+  { title: 'Indexing API quota retry', repo: 'req-index', status: 'working' },
+]
+
 interface NativeNotification {
   icon: string
   bg: string
@@ -106,7 +137,7 @@ defineSlide({
     What does my day look like?
   </DeckHeading>
 
-  <div class="desktop deck-panel deck-rise" role="img" aria-label="A desktop running one Ghostty Claude CLI window gets completely buried by twenty-eight native OS notifications flooding across the entire screen from GitHub Actions, Sentry, GitHub, Discord, Mail, Renovate, and site monitoring while the unread badge hits 99+.">
+  <div class="desktop deck-panel deck-rise" role="img" aria-label="A desktop running a modern agentic chat workspace with 20 concurrent agent threads working in the left sidebar and an active coding chat in the middle gets completely buried by twenty-eight native OS notifications flooding across the entire screen from GitHub Actions, Sentry, GitHub, Discord, Mail, Renovate, and site monitoring while the unread badge hits 99+.">
     <header class="os-bar" aria-hidden="true">
       <div class="os-left">
         <span class="ws active" />
@@ -125,40 +156,118 @@ defineSlide({
     </header>
 
     <div class="wallpaper" aria-hidden="true">
-      <div class="term" :data-buried="visibleCount >= 10 || undefined">
-        <div class="term-chrome">
+      <div class="agent-app" :data-buried="visibleCount >= 10 || undefined">
+        <div class="app-chrome">
           <span class="lights">
             <span class="dot" /><span class="dot" /><span class="dot" />
           </span>
-          <div class="term-tabs">
-            <span class="tab active">~/pkg/unhead · claude</span>
-            <span class="tab">~/sites/gscdump.com</span>
-            <span class="tab">~/pkg/nuxt-seo</span>
+          <span class="app-title">
+            <UIcon name="i-lucide-panel-left" class="chrome-ico" />
+            <span>Agents</span>
+          </span>
+          <div class="app-status">
+            <span class="status-pill running">
+              <span class="mini-spin" />
+              17 working
+            </span>
+            <span class="status-pill waiting">
+              <span class="wait-dot" />
+              3 need input
+            </span>
           </div>
         </div>
-        <div class="term-body">
-          <p class="prompt-row">
-            <span class="chevron">❯</span>
-            <span>ship streaming SSR head entries for Vue and React</span>
-          </p>
-          <p class="agent-step">
-            <span class="bullet">●</span> Read <span class="path">packages/unhead/src/server/renderSSRHead.ts</span>
-          </p>
-          <p class="agent-step">
-            <span class="bullet">●</span> Edit <span class="path">packages/unhead/src/server/stream.ts</span>
-          </p>
-          <pre class="snippet"><code v-for="(line, idx) in diffPreview" :key="idx" class="snip-line"><span class="plus">+</span><span v-html="line" /></code></pre>
-          <p class="agent-step">
-            <span class="bullet">●</span> Bash <span class="cmd">pnpm test packages/unhead</span>
-          </p>
-          <p class="agent-out">
-            ✓ 42 passed (4 files)
-          </p>
-          <p class="prompt-row next">
-            <span class="chevron">❯</span>
-            <span>fix the flaky CI on nuxt-seo too, and check Sentry</span>
-            <span class="cursor" />
-          </p>
+
+        <div class="app-body">
+          <aside class="sidebar">
+            <div class="side-head">
+              <span class="side-label">Threads</span>
+              <span class="side-count">20 active</span>
+            </div>
+            <ul class="thread-list">
+              <li
+                v-for="(thread, idx) in threads"
+                :key="`${thread.repo}-${idx}`"
+                class="thread"
+                :class="{ active: thread.active }"
+              >
+                <span v-if="thread.status === 'working'" class="mini-spin" :style="{ animationDelay: `${(idx % 6) * -140}ms` }" />
+                <span v-else class="wait-dot" />
+                <span class="thread-title">{{ thread.title }}</span>
+                <span class="thread-repo">{{ thread.repo }}</span>
+              </li>
+            </ul>
+          </aside>
+
+          <section class="chat">
+            <header class="chat-head">
+              <div class="chat-meta">
+                <span class="chat-name">Stream SSR head entries</span>
+                <span class="branch-pill">
+                  <UIcon name="i-lucide-git-branch" class="branch-ico" />
+                  unjs/unhead · feat/ssr-stream
+                </span>
+              </div>
+              <span class="working-tag">
+                <span class="mini-spin" />
+                Working
+              </span>
+            </header>
+
+            <div class="chat-stream">
+              <div class="user-msg">
+                ship streaming SSR head entries for Vue and React
+              </div>
+
+              <div class="agent-turn">
+                <p class="thought">
+                  <UIcon name="i-lucide-chevron-down" class="step-ico" />
+                  Thought for 8s
+                </p>
+                <div class="tool-list">
+                  <p class="tool-row">
+                    <UIcon name="i-lucide-file-code" class="step-ico" />
+                    <span class="tool-verb">Read</span>
+                    <span class="path">packages/unhead/src/server/renderSSRHead.ts</span>
+                  </p>
+                  <p class="tool-row">
+                    <UIcon name="i-lucide-pencil" class="step-ico" />
+                    <span class="tool-verb">Edited</span>
+                    <span class="path">packages/unhead/src/server/stream.ts</span>
+                    <span class="diff-stat"><span class="add">+14</span> <span class="del">-3</span></span>
+                  </p>
+                </div>
+
+                <pre class="snippet"><code v-for="(line, idx) in diffPreview" :key="idx" class="snip-line"><span class="plus">+</span><span v-html="line" /></code></pre>
+
+                <div class="tool-list">
+                  <p class="tool-row">
+                    <UIcon name="i-lucide-terminal" class="step-ico" />
+                    <span class="tool-verb">Ran</span>
+                    <span class="cmd">pnpm test packages/unhead</span>
+                    <span class="pass-pill">✓ 42 passed</span>
+                  </p>
+                </div>
+
+                <p class="streaming">
+                  <span class="mini-spin" />
+                  <span>Updating Vue &amp; React streaming adapter tests…</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="composer">
+              <p class="composer-text">
+                <span>fix the flaky CI on nuxt-seo too, and check Sentry</span>
+                <span class="cursor" />
+              </p>
+              <div class="composer-bar">
+                <span class="model-chip">Opus · High</span>
+                <span class="send-btn">
+                  <UIcon name="i-lucide-arrow-up" class="send-ico" />
+                </span>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
 
@@ -278,36 +387,40 @@ defineSlide({
 .wallpaper {
   position: relative;
   min-height: 0;
-  padding: 28px 34px;
+  padding: 24px 30px;
   background:
     radial-gradient(ellipse at 20% 80%, rgb(88 64 168 / 0.14), transparent 55%),
     radial-gradient(ellipse at 85% 20%, rgb(30 41 59 / 0.35), transparent 50%),
     #0b0d13;
 }
 
-.term {
-  width: 1020px;
+/* Modern desktop agentic chat window (Antigravity / Codex / Claude Desktop / Cursor style). */
+.agent-app {
+  display: grid;
+  grid-template-rows: 40px minmax(0, 1fr);
+  width: 1170px;
   height: 100%;
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 0.11);
   border-radius: 12px;
-  background: #101219;
+  background: #0f1117;
   box-shadow: 0 28px 64px rgb(0 0 0 / 0.6);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', sans-serif;
   transition: opacity 0.45s ease;
 }
 
-.term[data-buried] {
+.agent-app[data-buried] {
   opacity: 0.28;
 }
 
-.term-chrome {
-  display: flex;
+.app-chrome {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 18px;
-  height: 42px;
+  gap: 16px;
   padding: 0 16px;
-  border-bottom: 1px solid #1e222e;
-  background: #151822;
+  border-bottom: 1px solid #1d212d;
+  background: #141720;
 }
 
 .lights {
@@ -322,67 +435,266 @@ defineSlide({
   background: #303647;
 }
 
-.term-tabs {
+.app-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chrome-ico {
+  width: 15px;
+  height: 15px;
+  color: #6b7280;
+}
+
+.app-status {
   display: flex;
   align-items: center;
-  gap: 4px;
-  height: 100%;
+  gap: 8px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-pill.running {
+  border: 1px solid color-mix(in oklab, var(--deck-factory) 40%, transparent);
+  background: color-mix(in oklab, var(--deck-factory) 14%, transparent);
+  color: #d8cfff;
+}
+
+.status-pill.waiting {
+  border: 1px solid color-mix(in oklab, var(--deck-human) 42%, transparent);
+  background: color-mix(in oklab, var(--deck-human) 14%, transparent);
+  color: var(--deck-human);
+}
+
+.app-body {
+  display: grid;
+  grid-template-columns: 332px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.sidebar {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  border-right: 1px solid #1d212d;
+  background: #11141c;
+}
+
+.side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid #1a1e29;
+}
+
+.side-label {
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.side-count {
+  color: #6b7280;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.thread-list {
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  padding: 6px 8px;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, #000 0%, #000 92%, transparent 100%);
+}
+
+.thread {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 6px;
+  color: #94a3b8;
+  font-size: 12.5px;
+}
+
+.thread.active {
+  background: #1c2030;
+  color: #f3f4f6;
+  font-weight: 600;
+}
+
+.thread-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.thread-repo {
+  color: #5b6478;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.thread.active .thread-repo {
+  color: #94a3b8;
+}
+
+.mini-spin {
+  display: inline-block;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border: 1.8px solid rgb(196 181 253 / 0.25);
+  border-top-color: var(--deck-factory);
+  border-radius: 50%;
+  animation: spin 1.05s linear infinite;
+}
+
+.wait-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: 1px;
+  border-radius: 50%;
+  background: var(--deck-human);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.chat {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  background: #0d0f15;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 1px solid #1b1f2b;
+}
+
+.chat-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.chat-name {
+  color: #f3f4f6;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.branch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid #242938;
+  border-radius: 6px;
+  background: #141822;
+  color: #8b95a8;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.branch-ico {
+  width: 12px;
+  height: 12px;
+}
+
+.working-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c4b5fd;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chat-stream {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 20px 26px;
+}
+
+.user-msg {
+  justify-self: end;
+  max-width: 82%;
+  padding: 11px 16px;
+  border: 1px solid #282e3f;
+  border-radius: 12px;
+  background: #181c28;
+  color: #f3f4f6;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.agent-turn {
+  display: grid;
+  gap: 12px;
+}
+
+.thought {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #7c8598;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.tool-list {
+  display: grid;
+  gap: 8px;
+}
+
+.tool-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cbd5e1;
   font-family: var(--font-mono);
   font-size: 14px;
 }
 
-.tab {
-  display: inline-flex;
-  align-items: center;
-  height: 100%;
-  padding: 0 14px;
+.step-ico {
+  width: 15px;
+  height: 15px;
   color: #6b7280;
 }
 
-.tab.active {
-  border-bottom: 2px solid var(--deck-factory);
-  color: #e5e7eb;
-}
-
-.term-body {
-  display: grid;
-  align-content: start;
-  gap: 15px;
-  padding: 24px 28px;
-  font-family: var(--font-mono);
-  font-size: 19px;
-  line-height: 1.45;
-}
-
-.prompt-row {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: 8px;
-  background: #171b26;
-  color: #f3f4f6;
-}
-
-.prompt-row.next {
-  margin-top: 6px;
-}
-
-.chevron {
-  color: var(--deck-human);
-  font-weight: 700;
-}
-
-.agent-step {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding-left: 8px;
-  color: #c5cddc;
-}
-
-.bullet {
-  color: var(--deck-factory);
+.tool-verb {
+  color: #94a3b8;
 }
 
 .path {
@@ -393,20 +705,39 @@ defineSlide({
   color: #9ece6a;
 }
 
-.agent-out {
-  padding-left: 30px;
+.diff-stat {
+  margin-left: auto;
+  font-size: 12.5px;
+}
+
+.add {
+  color: #34d399;
+}
+
+.del {
+  color: #f87171;
+}
+
+.pass-pill {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(52 211 153 / 0.14);
   color: #73daca;
-  font-size: 17px;
+  font-size: 12px;
 }
 
 .snippet {
   display: grid;
-  gap: 4px;
-  margin: 0 0 0 28px;
+  gap: 3px;
+  margin: 0;
   padding: 12px 16px;
-  border-left: 2px solid #2e3447;
-  background: #131620;
-  font-size: 17px;
+  border: 1px solid #222736;
+  border-left: 2px solid var(--deck-factory);
+  border-radius: 8px;
+  background: #12151e;
+  font-family: var(--font-mono);
+  font-size: 15px;
   line-height: 1.45;
 }
 
@@ -421,11 +752,66 @@ defineSlide({
   user-select: none;
 }
 
+.streaming {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 2px;
+  color: #a5b4fc;
+  font-size: 14px;
+}
+
+.composer {
+  display: grid;
+  gap: 10px;
+  margin: 0 24px 20px;
+  padding: 12px 14px;
+  border: 1px solid #262c3d;
+  border-radius: 12px;
+  background: #131620;
+}
+
+.composer-text {
+  color: #e5e7eb;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.composer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.model-chip {
+  padding: 3px 9px;
+  border: 1px solid #262c3d;
+  border-radius: 6px;
+  color: #8b95a8;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.send-btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--deck-human);
+  color: #0b0d13;
+}
+
+.send-ico {
+  width: 15px;
+  height: 15px;
+}
+
 .cursor {
   display: inline-block;
-  width: 10px;
-  height: 20px;
-  margin-left: 2px;
+  width: 8px;
+  height: 17px;
+  margin-left: 3px;
   vertical-align: -3px;
   background: var(--deck-human);
   animation: blink 1s steps(2) infinite;
@@ -516,11 +902,12 @@ defineSlide({
 
 @media (prefers-reduced-motion: reduce) {
   .notif,
-  .term {
+  .agent-app {
     transition: none;
   }
 
-  .cursor {
+  .cursor,
+  .mini-spin {
     animation: none;
   }
 }

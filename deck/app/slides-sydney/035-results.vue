@@ -25,6 +25,8 @@ const dateTicks = [
 ]
 /** The factory's first commit, 15 August 2026. */
 const factoryStart = { index: weekOf('2026-08-15'), label: 'Factory' }
+/** Travelling in China: 15 October to 16 November 2026 (four quiet weeks: 149–331 merges). */
+const chinaDip = { from: weekOf('2026-10-19'), to: weekOf('2026-11-09'), label: 'In China' }
 
 /**
  * Average merges a month, September to November 2026. No 2025 comparison: before the factory I
@@ -68,7 +70,8 @@ defineSlide({
         axis
         :ticks="dateTicks"
         :marker="factoryStart"
-        :label="`Pull requests merged per week in my repositories from 5 January to ${dateTicks.at(-1)!.label} 2026; the factory started on 15 August. One cell holds ${perCell} merges.`"
+        :span="chinaDip"
+        :label="`Pull requests merged per week in my repositories from 5 January to ${dateTicks.at(-1)!.label} 2026; the factory started on 15 August, with a dip while in China from mid-October to mid-November. One cell holds ${perCell} merges.`"
       />
     </div>
     <div class="daily">

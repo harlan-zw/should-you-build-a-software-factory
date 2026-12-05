@@ -5,7 +5,7 @@ import { useDeckClickCount } from '~/composables/useDeckClicks'
 const click = useDeckClickCount()
 
 defineSlide({
-  title: 'So I automated myself',
+  title: 'So I went multi-threaded.',
   layout: 'hero',
   chapter: 'Why',
   clicks: 1,
@@ -15,7 +15,7 @@ defineSlide({
 <template>
   <div class="intro">
     <p class="line deck-rise">
-      So I automated <em data-owner="human">myself</em>.
+      So I went <em data-owner="human">multi-threaded</em>.
     </p>
     <div class="faces">
       <figure class="face deck-rise" data-owner="human" :style="{ '--i': 1 }">
@@ -24,19 +24,22 @@ defineSlide({
           <span>Harlan Wilton</span>
           <span class="sub">
             <span class="sub-emoji" aria-hidden="true">🧑</span>
-            Human
+            Main thread · Building
           </span>
         </figcaption>
       </figure>
       <div class="become" :data-on="click >= 1 || undefined" :aria-hidden="click < 1">
-        <span class="arrow" aria-hidden="true">→</span>
+        <span class="parallel" aria-label="running in parallel with">
+          <i aria-hidden="true" />
+          <i aria-hidden="true" />
+        </span>
         <figure class="face" data-owner="factory">
           <img src="/sources/sydney/harlan-github-agent.png" alt="" width="240" height="240">
           <figcaption class="caption">
             <span>Harlan Agent</span>
             <span class="sub">
               <UIcon name="i-simple-icons-github" class="sub-icon" aria-hidden="true" />
-              GitHub App
+              Background · Triage, CI &amp; cron
             </span>
           </figcaption>
         </figure>
@@ -133,14 +136,29 @@ defineSlide({
   color: var(--ui-text-highlighted);
 }
 
-/* Sits level with the faces, not the names. */
-.arrow {
+/* Parallel bars (||) sitting level with the faces: running alongside, not replacing. */
+.parallel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
   height: 220px;
-  display: grid;
-  place-items: center;
-  color: var(--ui-text-dimmed);
-  font-size: var(--deck-fs-stat-lg);
-  line-height: 1;
+  padding-inline: var(--deck-s-2);
+}
+
+.parallel i {
+  display: block;
+  width: 10px;
+  height: 92px;
+  background: var(--ui-border-accented);
+}
+
+.parallel i:first-child {
+  background: var(--deck-human);
+}
+
+.parallel i:last-child {
+  background: var(--deck-factory);
 }
 
 /* Space is held before the click, so my face does not jump when the agent arrives. */

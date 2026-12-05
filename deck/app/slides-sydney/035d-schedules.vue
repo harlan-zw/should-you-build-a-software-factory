@@ -1,51 +1,41 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
 import snapshot from '../../../data/factory/agent-2026-11-30.json'
-import routines from '../../../data/trees/today/.github/routines.yml?raw'
 
-const schedule = routines.split('\n').slice(9).join('\n')
 const sources = snapshot.mergedBySource
 const max = Math.max(...sources.map(source => source.merged))
+const routineMerged = sources.filter(source => source.routine).reduce((sum, source) => sum + source.merged, 0)
+const totalMerged = sources.reduce((sum, source) => sum + source.merged, 0)
+const routineShare = Math.round(routineMerged / totalMerged * 100)
 
 defineSlide({
-  title: 'Boring work = scheduled skills',
+  title: 'Offloaded maintenance',
   chapter: 'So what',
 })
 </script>
 
 <template>
   <DeckHeading size="md">
-    Boring work = <em>scheduled skills</em>
+    Offloaded maintenance
   </DeckHeading>
   <div class="schedule">
     <figure class="m-0 min-w-0 deck-rise">
       <ul class="sources">
         <li v-for="source in sources" :key="source.source" class="source">
-          <span class="min-w-0">
-            <strong>{{ source.label }}</strong>
-            <span class="deck-source block truncate">{{ source.detail }}</span>
-          </span>
+          <strong>{{ source.label }}</strong>
           <DeckCellBar :value="source.merged" :max="max" :cells="16" :owner="source.routine ? 'factory' : 'neutral'" :label="`${source.label}: ${source.merged} merges`" />
           <b class="deck-fig">{{ source.merged }}</b>
         </li>
       </ul>
-      <p class="legend">
-        <DeckChip owner="factory">
-          Scheduled job
-        </DeckChip>
-        <DeckChip owner="neutral">
-          GitHub or repair
-        </DeckChip>
+      <p class="legend deck-source">
+        <span class="key"><i class="sw deck-tex" data-owner="factory" aria-hidden="true" />Routine</span>
+        <span class="key"><i class="sw neutral" aria-hidden="true" />Issues &amp; main</span>
       </p>
     </figure>
-    <div class="side deck-rise" :style="{ '--i': 1 }">
+    <div class="payoff deck-rise" :style="{ '--i': 1 }">
+      <b class="big deck-fig">{{ routineShare }}<small>%</small></b>
       <p class="deck-label">
-        Daily check · <span class="time">08:40</span> Sydney
-      </p>
-      <DeckSnippet :code="schedule" lang="yaml" path=".github/routines.yml" :start-line="10" :focus="[14, 16]" caption="Saved schedule for a daily check" />
-      <p class="deck-label">
-        CI review filed
-        <a href="https://github.com/harlan-zw/unlighthouse/issues/456" target="_blank" rel="noopener noreferrer" class="deck-link">Unlighthouse #456</a>
+        {{ routineMerged }} of {{ totalMerged }} from routines
       </p>
     </div>
   </div>
@@ -54,33 +44,27 @@ defineSlide({
 <style scoped>
 .schedule {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.4fr) auto;
   align-items: center;
   gap: var(--deck-s-8);
 }
 
-.caption {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: var(--deck-s-4);
-}
-
 .sources {
   display: grid;
-  gap: var(--deck-s-3);
+  gap: var(--deck-s-4);
 }
 
 .source {
   display: grid;
-  grid-template-columns: 330px minmax(0, 1fr) 96px;
+  grid-template-columns: 360px minmax(0, 1fr) 90px;
   align-items: center;
-  gap: var(--deck-s-4);
+  gap: var(--deck-s-5);
 }
 
 .source strong {
   color: var(--ui-text-highlighted);
-  font-size: var(--deck-fs-small);
+  font-size: var(--deck-fs-body);
+  font-weight: 500;
   line-height: 1.2;
 }
 
@@ -90,28 +74,43 @@ defineSlide({
 }
 
 .source :deep(.cell-bar) {
-  --cell-h: 22px;
+  --cell-h: 24px;
   --cell-gap: 5px;
 }
 
 .legend {
   display: flex;
-  gap: var(--deck-s-4);
-  margin-top: var(--deck-s-4);
+  gap: var(--deck-s-6);
+  margin-top: var(--deck-s-6);
 }
 
-.side {
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--deck-s-2);
+}
+
+.sw {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.sw.neutral {
+  background: var(--ui-text-toned);
+}
+
+.payoff {
   display: grid;
-  gap: var(--deck-s-4);
+  justify-items: start;
+  gap: var(--deck-s-3);
+  padding-left: var(--deck-s-8);
+  border-left: 1px solid var(--ui-border);
 }
 
-.time {
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-small);
-}
-
-.schedule :deep(pre) {
-  font-size: var(--deck-fs-meta);
+.big {
+  color: var(--deck-factory);
+  font-size: var(--deck-fs-hero);
+  line-height: 0.95;
 }
 </style>

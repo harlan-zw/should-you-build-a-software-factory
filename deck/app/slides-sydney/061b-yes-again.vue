@@ -9,7 +9,7 @@ const click = useDeckClickCount()
  * with the answer the talk actually gives.
  */
 defineSlide({
-  title: 'Build automation around your existing workflow',
+  title: 'Automate the factory you already are.',
   layout: 'hero',
   chapter: 'What next?',
   clicks: 1,
@@ -22,7 +22,7 @@ defineSlide({
       <span>Should you build a software factory?</span>
     </p>
     <p class="line" :data-on="click >= 1 || undefined">
-      Build automation around your <em data-owner="human">existing workflow</em>.
+      Automate the factory <em data-owner="human">you already are</em>.
     </p>
   </div>
 </template>

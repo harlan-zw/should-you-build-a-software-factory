@@ -2,38 +2,41 @@
 import { defineSlide } from '#imports'
 
 /**
- * Where my bespoke factory diverges from an off-the-shelf PR reviewer like CodeRabbit.
+ * Where my bespoke factory actually diverges from CodeRabbit (fact-checked Dec 2026):
+ * CodeRabbit now ships a Coding Agent (CI/conflict fixes) and PR Triage, so the real
+ * differences are workflow parity, arbitrary cron skills, self-hosting without 500-seat
+ * Enterprise, and running private + public repos on flat-rate personal AI subscriptions.
  */
 const rows = [
   {
-    area: 'PRs',
-    theirs: 'Comments and suggests',
-    mine: 'Keeps PRs merge-ready',
+    area: 'State',
+    theirs: 'Separate SaaS dashboard',
+    mine: 'GitHub source of truth',
     owner: 'factory' as const,
   },
   {
-    area: 'Issues',
-    theirs: 'PRs only',
-    mine: 'Triages and fixes issues',
+    area: 'Workflow',
+    theirs: 'Proprietary engine & prompts',
+    mine: 'Same local skills & CLIs',
     owner: 'factory' as const,
   },
   {
-    area: 'Between PRs',
-    theirs: 'Waits for a PR',
-    mine: 'Runs my skills on a schedule',
+    area: 'Cron & ops',
+    theirs: 'PRs, digests & security scans',
+    mine: 'Any skill on cron (SEO, D1, vitals)',
     owner: 'factory' as const,
   },
   {
-    area: 'Models & cost',
-    theirs: 'Cloud SaaS, per seat',
-    mine: 'Local, any model per job',
+    area: 'Hosting & cost',
+    theirs: 'Cloud SaaS · 500+ to self-host',
+    mine: 'Home box, existing AI subs',
     owner: 'human' as const,
   },
 ]
 
 defineSlide({
   title: 'Built around my workflow',
-  chapter: 'How',
+  chapter: 'Spare',
 })
 </script>
 

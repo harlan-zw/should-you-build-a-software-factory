@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import { useDeckClickCount } from '~/composables/useDeckClicks'
-
-const click = useDeckClickCount()
 
 /**
  * Four real merged test-purge pull requests across my sites (verified from git history):
@@ -17,7 +14,6 @@ interface PurgePr {
   filesDeleted: number
   additions: number
   deletions: number
-  tag?: string
 }
 
 const prs: PurgePr[] = [
@@ -56,7 +52,6 @@ const prs: PurgePr[] = [
     filesDeleted: 214,
     additions: 716,
     deletions: 52_305,
-    tag: '7 weeks later',
   },
 ]
 
@@ -66,16 +61,15 @@ const totalDeletions = prs.reduce((sum, pr) => sum + pr.deletions, 0)
 const num = new Intl.NumberFormat('en-AU')
 
 defineSlide({
-  title: 'Tests get in the way',
+  title: 'Tests getting in the way? Delete them.',
   chapter: 'What went wrong',
   loop: 'code',
-  clicks: 1,
 })
 </script>
 
 <template>
   <DeckHeading size="md">
-    Tests get in the way
+    Tests getting in the way? Delete them.
   </DeckHeading>
   <div class="purge">
     <figure class="gh deck-rise" aria-label="Four merged GitHub pull requests purging 1,283 test files and 258,775 lines across nuxtseo.com, skilld.dev, and gscdump.com">
@@ -101,7 +95,6 @@ defineSlide({
             <p class="gh-title-line">
               <span class="repo">{{ pr.repo }}</span>
               <strong class="pr-title">{{ pr.title }}</strong>
-              <span v-if="pr.tag" class="again">{{ pr.tag }}</span>
             </p>
             <p class="gh-meta">
               #{{ pr.number }} merged on {{ pr.date }} by harlan-zw · {{ num.format(pr.filesDeleted) }} test files deleted
@@ -117,18 +110,12 @@ defineSlide({
         </li>
       </ul>
     </figure>
-
-    <p class="payoff deck-panel" data-owner="human" :data-on="click >= 1 || undefined" :aria-hidden="click < 1 || undefined">
-      <DeckOwnerMark owner="human" :size="32" />
-      <span>Or just delete all your tests. <em>What's the worst that could happen?</em></span>
-    </p>
   </div>
 </template>
 
 <style scoped>
 .purge {
   display: grid;
-  gap: var(--deck-s-6);
   margin-top: var(--deck-s-5);
 }
 
@@ -158,10 +145,10 @@ defineSlide({
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 16px 26px;
+  padding: 18px 28px;
   border-bottom: 1px solid var(--gh-border);
   background: var(--gh-head);
-  font-size: 21px;
+  font-size: 22px;
 }
 
 .gh-bar-left,
@@ -192,7 +179,7 @@ defineSlide({
   grid-template-columns: 28px minmax(0, 1fr) auto;
   align-items: center;
   gap: 18px;
-  padding: 20px 26px;
+  padding: 24px 28px;
 }
 
 .gh-item + .gh-item {
@@ -216,7 +203,7 @@ defineSlide({
   align-items: baseline;
   gap: 10px;
   min-width: 0;
-  font-size: 23px;
+  font-size: 24px;
   line-height: 1.3;
 }
 
@@ -234,21 +221,9 @@ defineSlide({
   white-space: nowrap;
 }
 
-.again {
-  flex: none;
-  padding: 2px 11px;
-  border: 1px solid color-mix(in oklab, var(--deck-human) 65%, transparent);
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--deck-human) 16%, transparent);
-  color: var(--deck-human);
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 600;
-}
-
 .gh-meta {
   color: var(--gh-muted);
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.3;
 }
 
@@ -257,7 +232,7 @@ defineSlide({
   align-items: center;
   gap: 12px;
   font-family: var(--font-mono);
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -291,37 +266,5 @@ defineSlide({
 
 .del-block {
   background: var(--gh-danger);
-}
-
-.payoff {
-  display: flex;
-  align-items: center;
-  gap: var(--deck-s-4);
-  margin: 0;
-  padding: var(--deck-s-5) var(--deck-s-6);
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: var(--deck-fs-lead);
-  font-weight: var(--wght-title);
-  line-height: 1.2;
-  opacity: 0;
-  translate: 0 var(--deck-s-3);
-  transition: opacity 0.35s ease, translate 0.35s ease;
-}
-
-.payoff[data-on] {
-  opacity: 1;
-  translate: 0 0;
-}
-
-.payoff em {
-  color: var(--deck-human);
-  font-style: normal;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .payoff {
-    transition: none;
-  }
 }
 </style>

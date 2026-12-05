@@ -19,7 +19,7 @@ const brands = [
 ]
 
 defineSlide({
-  title: 'Automate yourself.',
+  title: 'Free your main thread.',
   layout: 'hero',
 })
 </script>
@@ -29,7 +29,7 @@ defineSlide({
   <div class="close">
     <div class="lead">
       <DeckHeading size="xl">
-        Automate <span class="you">yourself</span>.
+        Free your <span class="you">main thread</span>.
       </DeckHeading>
       <div class="speaker deck-rise" :style="{ '--i': 2 }">
         <img src="/harlan.png" alt="" width="112" height="112">

@@ -2,7 +2,7 @@
 import { defineSlide } from '#imports'
 
 defineSlide({
-  title: 'Focus on automating yourself',
+  title: 'You\'re just single-threaded.',
   layout: 'hero',
   chapter: 'Why',
 })
@@ -10,7 +10,7 @@ defineSlide({
 
 <template>
   <p class="line deck-rise">
-    Focus on automating <em data-owner="human">yourself</em>.
+    You're just <em data-owner="human">single-threaded</em>.
   </p>
 </template>
 

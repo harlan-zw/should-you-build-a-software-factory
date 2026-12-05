@@ -39,13 +39,8 @@ defineSlide({
       <p class="figure deck-rise" :style="{ '--i': 2 }">
         <b class="deck-fig">{{ number.format(build.merged) }}</b>
         <span>Merged PRs</span>
-        <small class="deck-label fixes">{{ number.format(build.fixes) }} were bug fixes</small>
       </p>
     </div>
-    <p class="monolith deck-panel deck-rise" :style="{ '--i': 3 }">
-      <span class="ver">v1 monolith</span>
-      <span><b>82,041</b> lines · <b>275</b> files</span>
-    </p>
   </div>
 </template>
 
@@ -94,33 +89,5 @@ defineSlide({
   font-family: var(--font-display);
   font-size: var(--deck-fs-lead);
   font-weight: var(--wght-title);
-}
-
-.fixes {
-  margin-top: var(--deck-s-1);
-}
-
-.monolith {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--deck-s-4);
-  margin: var(--deck-s-2) 0 0;
-  padding: var(--deck-s-3) var(--deck-s-5);
-  color: var(--ui-text-toned);
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-meta);
-}
-
-.monolith b {
-  color: var(--ui-text-highlighted);
-  font-weight: 600;
-}
-
-.ver {
-  padding: 2px 10px;
-  border: 1px solid var(--ui-border-accented);
-  border-radius: 999px;
-  color: var(--ui-text-highlighted);
-  font-size: 18px;
 }
 </style>

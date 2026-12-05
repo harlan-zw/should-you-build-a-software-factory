@@ -8,7 +8,7 @@ import { computed } from 'vue'
  * keep a dot, so the scale stays visible. Density rises one row at a time.
  * Size it with `--cell`, `--gap-x` and `--gap-y`.
  */
-const { values, per = 1, rows, owner = 'factory', label, axis = false, ticks = [], marker } = defineProps<{
+const { values, per = 1, rows, owner = 'factory', label, axis = false, ticks = [], marker, span } = defineProps<{
   values: number[]
   /** Units one whole cell holds. */
   per?: number
@@ -23,6 +23,8 @@ const { values, per = 1, rows, owner = 'factory', label, axis = false, ticks = [
   ticks?: { index: number, label: string }[]
   /** A column where a person decided. Flat amber, never textured. */
   marker?: { index: number, label: string }
+  /** A contiguous range of columns to annotate (e.g. a dip while travelling). */
+  span?: { from: number, to: number, label: string }
 }>()
 
 const peak = computed(() => Math.max(0, ...values))
@@ -42,6 +44,12 @@ const columns = computed(() => values.map(value => Array.from({ length: slots.va
 
 /** The peak label sits at the top of the tallest column's top cell. */
 const peakAt = computed(() => Math.min(1, Math.ceil(peak.value / per) / slots.value))
+const spanTopRow = computed(() => {
+  if (!span)
+    return 0
+  const maxInSpan = Math.max(0, ...values.slice(span.from, span.to + 1))
+  return Math.ceil(maxInSpan / per) + 2
+})
 const textured = computed(() => owner === 'factory')
 </script>
 
@@ -54,6 +62,14 @@ const textured = computed(() => owner === 'factory')
     <div class="plot" role="img" :aria-label="label">
       <span v-if="marker" class="marker" :style="{ '--x': marker.index }">
         <span class="marker-label deck-axis">{{ marker.label }}</span>
+      </span>
+      <span
+        v-if="span"
+        class="span-note"
+        :style="{ '--from': span.from, '--to': span.to, '--row': spanTopRow }"
+      >
+        <span class="span-label deck-axis">{{ span.label }}</span>
+        <span class="span-bracket" aria-hidden="true" />
       </span>
       <span v-for="(column, x) in columns" :key="x" class="col">
         <span
@@ -189,6 +205,47 @@ const textured = computed(() => owner === 'factory')
   color: var(--deck-human);
   white-space: nowrap;
   translate: -50% calc(var(--deck-s-1) * -1);
+}
+
+/* Range annotation: bracket right above the dipped columns, stem lifting label clear of all bars. */
+.span-note {
+  position: absolute;
+  top: calc(var(--deck-s-5) * -1);
+  bottom: calc(var(--deck-s-2) + var(--row) * (var(--cell) + var(--gap-y)));
+  left: calc(var(--from) * var(--pitch));
+  width: calc((var(--to) - var(--from)) * var(--pitch) + var(--cell));
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.span-note::before {
+  content: '';
+  grid-row: 1;
+  width: 0;
+  height: 100%;
+  border-left: 2px dashed var(--ui-text-toned);
+}
+
+.span-label {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  color: var(--ui-text-highlighted);
+  white-space: nowrap;
+  translate: -50% calc(var(--deck-s-1) * -1);
+}
+
+.span-bracket {
+  grid-row: 2;
+  display: block;
+  width: 100%;
+  height: 10px;
+  border-top: 2px solid var(--ui-text-toned);
+  border-right: 2px solid var(--ui-text-toned);
+  border-left: 2px solid var(--ui-text-toned);
 }
 
 /* Density rises one row at a time: each cell switches on, never fades.

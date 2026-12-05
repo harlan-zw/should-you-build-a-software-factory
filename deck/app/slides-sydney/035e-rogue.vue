@@ -128,8 +128,8 @@ defineSlide({
         </p>
       </div>
 
-      <!-- Click 1+: accelerating runaway triage feed (freezes & dims when Hugo pops in at click 2) -->
-      <div v-else class="flood-wrap">
+      <!-- Click 1-2: runaway triage feed (+ Hugo Discord overlay on click 2) -->
+      <div v-else-if="!showLimits" class="flood-wrap">
         <div class="flood deck-panel" :data-frozen="showHugo || undefined" aria-label="Runaway agent triaging pull requests across the Nuxt organisation">
           <header class="flood-head">
             <span class="flood-status" data-owner="factory">
@@ -151,7 +151,7 @@ defineSlide({
           </ul>
         </div>
 
-        <!-- Click 2+: Hugo pops in over the frozen flood -->
+        <!-- Click 2: Hugo pops in over the frozen flood -->
         <div v-if="showHugo" class="hugo-overlay">
           <DeckShot
             class="hugo-shot"
@@ -161,6 +161,61 @@ defineSlide({
             :height="830"
           />
         </div>
+      </div>
+
+      <!-- Click 3: instant hand-drawn joke — two thumbs up + WOW! for adding rate limits -->
+      <div v-else class="doodle-card deck-rise" role="img" aria-label="A hand-drawn sketch showing two thumbs up, a jagged WOW starburst, a green checkmark, and RATE LIMITS written across the canvas.">
+        <svg viewBox="0 0 880 540" class="paint-svg" aria-hidden="true">
+          <!-- Jagged comic WOW! starburst -->
+          <g transform="translate(748 118) rotate(-11)">
+            <polygon
+              points="0,-92 24,-42 78,-64 52,-18 106,0 52,22 80,68 24,44 0,92 -24,44 -78,68 -52,22 -106,0 -52,-18 -78,-64 -24,-42"
+              fill="#ffe600"
+              stroke="#e60000"
+              stroke-width="7"
+              stroke-linejoin="round"
+            />
+            <text x="0" y="16" text-anchor="middle" class="paint-wow">WOW!</text>
+          </g>
+
+          <!-- Hand-drawn RATE LIMITS title + wobbly green underline -->
+          <text x="330" y="138" text-anchor="middle" class="paint-h1">RATE LIMITS</text>
+          <path d="M 78 162 Q 215 148, 340 165 T 582 156" fill="none" stroke="#00a800" stroke-width="10" stroke-linecap="round" />
+
+          <!-- Left chunky thumbs up -->
+          <g transform="translate(118 205) rotate(-7)">
+            <rect x="0" y="128" width="66" height="106" rx="8" fill="#1d4ed8" stroke="#111" stroke-width="8" />
+            <path
+              d="M 64 134 C 90 132, 114 96, 120 46 C 124 14, 158 14, 162 46 C 165 76, 154 106, 150 124 L 222 124 C 242 124, 246 154, 224 158 C 242 162, 244 188, 220 192 C 236 196, 234 220, 210 222 C 222 228, 216 248, 194 248 L 88 248 C 72 248, 64 238, 64 226 Z"
+              fill="#ffdc3d"
+              stroke="#111"
+              stroke-width="8"
+              stroke-linejoin="round"
+            />
+            <path d="M 164 158 L 220 158 M 164 192 L 216 192 M 164 222 L 208 222" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" />
+            <path d="M 140 -8 L 144 -34 M 182 8 L 206 -12 M 96 14 L 74 -4" fill="none" stroke="#ff6b00" stroke-width="7" stroke-linecap="round" />
+          </g>
+
+          <!-- Right chunky thumbs up (mirrored) -->
+          <g transform="translate(762 205) scale(-1, 1) rotate(-7)">
+            <rect x="0" y="128" width="66" height="106" rx="8" fill="#1d4ed8" stroke="#111" stroke-width="8" />
+            <path
+              d="M 64 134 C 90 132, 114 96, 120 46 C 124 14, 158 14, 162 46 C 165 76, 154 106, 150 124 L 222 124 C 242 124, 246 154, 224 158 C 242 162, 244 188, 220 192 C 236 196, 234 220, 210 222 C 222 228, 216 248, 194 248 L 88 248 C 72 248, 64 238, 64 226 Z"
+              fill="#ffdc3d"
+              stroke="#111"
+              stroke-width="8"
+              stroke-linejoin="round"
+            />
+            <path d="M 164 158 L 220 158 M 164 192 L 216 192 M 164 222 L 208 222" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" />
+            <path d="M 140 -8 L 144 -34 M 182 8 L 206 -12 M 96 14 L 74 -4" fill="none" stroke="#ff6b00" stroke-width="7" stroke-linecap="round" />
+          </g>
+
+          <!-- Big green checkmark in the middle -->
+          <path d="M 398 345 L 434 388 L 500 282" fill="none" stroke="#00a800" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Scrawled caption -->
+          <text x="440" y="505" text-anchor="middle" class="paint-sub">problem solved :)</text>
+        </svg>
       </div>
     </div>
 
@@ -385,6 +440,45 @@ defineSlide({
   max-height: 100%;
   border: 2px solid var(--deck-human);
   border-radius: var(--deck-radius);
+}
+
+/* Click 3: clean hand-drawn MS Paint-style doodle card (no window chrome) */
+.doodle-card {
+  display: grid;
+  place-items: center;
+  height: 740px;
+  padding: var(--deck-s-5);
+  border-radius: var(--deck-radius);
+  background: #ffffff;
+  box-shadow: 0 28px 56px -24px rgb(0 0 0 / 0.75);
+  overflow: hidden;
+}
+
+.paint-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.paint-h1 {
+  fill: #111111;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif;
+  font-size: 74px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.paint-wow {
+  fill: #e60000;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif;
+  font-size: 46px;
+  font-weight: 900;
+}
+
+.paint-sub {
+  fill: #1d4ed8;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif;
+  font-size: 46px;
+  font-weight: 700;
 }
 
 .night {
