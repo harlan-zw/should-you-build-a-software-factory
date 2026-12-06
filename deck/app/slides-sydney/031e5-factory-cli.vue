@@ -6,9 +6,9 @@ import { defineSlide } from '#imports'
  * terse real transcript, and hairline command index (zero boxed cards or filler prose).
  */
 const groups = [
-  { label: 'Inspect', commands: ['ps', 'status', 'incidents'] },
-  { label: 'Coordinate', commands: ['watch', 'handoffs'] },
-  { label: 'Control', commands: ['pause', 'cancel', 'restart'] },
+  { label: 'Inspect', commands: ['ps', 'digest'] },
+  { label: 'Run', commands: ['watch', 'submit', 'start'] },
+  { label: 'Control', commands: ['cancel', 'pause', 'restart'] },
 ] as const
 
 defineSlide({
@@ -38,6 +38,11 @@ defineSlide({
       <div class="turn">
         <code class="cmd">factory watch 1104</code>
         <span class="out ok">Ready · W4 C96 E5</span>
+      </div>
+
+      <div class="turn">
+        <code class="cmd">factory digest</code>
+        <span class="out">Pinned "Needs you" · 0 LLM tokens</span>
       </div>
     </div>
 

@@ -43,7 +43,7 @@ defineSlide({
     </div>
 
     <!-- Bottom three hairline boundaries (zero boxes) -->
-    <ol class="rules" aria-label="Three boundaries: hard caps (4 workers, 8 PRs, 3 rounds), bounded queue pauses at amber gate, untrusted input runs with zero Bash and zero GitHub token">
+    <ol class="rules" aria-label="Three boundaries: hard caps (4 workers, 8 PRs, 3 rounds), bounded queue pauses at amber gate, untrusted input runs read-only with zero Bash, zero writes, and zero MCP">
       <li class="rule deck-rise" :style="{ '--i': 0.25 }">
         <span class="deck-eyebrow">Hard caps</span>
         <p class="big deck-fig">
@@ -64,7 +64,7 @@ defineSlide({
       <li class="rule deck-rise" :style="{ '--i': 0.65 }">
         <span class="deck-eyebrow">Untrusted tier</span>
         <p class="big-mono">
-          0 Bash · 0 writes
+          0 Bash · 0 writes · 0 MCP
         </p>
         <DeckChip owner="neutral" mono size="meta">
           read-only
@@ -159,7 +159,7 @@ defineSlide({
 .big-mono {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: var(--deck-fs-lead);
+  font-size: var(--deck-fs-body);
   font-stretch: var(--wdth-heading);
   font-weight: var(--wght-title);
   letter-spacing: var(--tracking-tight);

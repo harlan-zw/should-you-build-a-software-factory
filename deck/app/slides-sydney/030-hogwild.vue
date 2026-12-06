@@ -27,13 +27,13 @@ const outputs = [
 const loopSteps = [
   { label: 'CI', icon: 'i-lucide-circle-x' },
   { label: 'Review', icon: 'i-lucide-scan-search' },
-  { label: 'Fix', icon: 'i-lucide-wrench' },
+  { label: 'Repair', icon: 'i-lucide-wrench' },
 ]
 
 const drivers: { name: string, logo?: string, icon?: string }[] = [
   { name: 'Claude', logo: 'claude.svg' },
   { name: 'Codex', logo: 'codex.svg' },
-  { name: 'Gemini', icon: 'i-logos-google-gemini-icon' },
+  { name: 'Antigravity', icon: 'i-lucide-sparkles' },
   { name: 'OpenCode', icon: 'i-simple-icons-opencode' },
 ]
 
@@ -74,7 +74,7 @@ defineSlide({
 </script>
 
 <template>
-  <div class="arch deck-rise" aria-label="Architecture: GitHub Actions events and automations (Sentry and user feedback, app health checks, dependencies) mint an OIDC JWT and stream jobs through the Cloudflare Relay over outbound WebSockets to the Home server bwrap worker pool running Claude, Codex, Gemini, and OpenCode with local AI logins only. Typed safe outputs return to GitHub Actions to publish.">
+  <div class="arch deck-rise" aria-label="Architecture: GitHub Actions events and automations (Sentry and user feedback, app health checks, dependencies) mint an OIDC JWT and stream jobs through the Cloudflare Relay over outbound WebSockets to the Home server bwrap worker pool running Claude, Codex, Antigravity, and OpenCode on a stripped snapshot with no .git or tokens. Typed safe outputs return to GitHub Actions to publish.">
     <section class="col left">
       <div class="group">
         <p class="col-label input-label">
@@ -132,14 +132,14 @@ defineSlide({
         </ul>
       </header>
 
-      <div class="pool" aria-label="Worker pool running isolated git worktrees inside a bwrap container">
+      <div class="pool" aria-label="Worker pool running isolated stripped snapshots inside a bwrap container with no .git or tokens">
         <div class="pool-head">
           <span class="pool-title">Worker pool</span>
-          <span class="pool-sub"><code>git worktree</code></span>
+          <span class="pool-sub"><code>stripped snapshot</code></span>
         </div>
 
         <div class="bwrap-box">
-          <span class="bwrap-pill">bwrap / worker</span>
+          <span class="bwrap-pill">bwrap / no .git · no tokens</span>
           <ul class="slots">
             <li v-for="slot in poolSlots" :key="slot.id" class="slot" :data-active="slot.active || undefined">
               <template v-if="slot.active">
@@ -153,7 +153,7 @@ defineSlide({
         </div>
       </div>
 
-      <div class="pipeline" aria-label="Triage into the CI, Review, Fix PR loop, then Ship and verify">
+      <div class="pipeline" aria-label="Triage into the CI, Review, Repair PR loop, then Ship and verify">
         <span class="step">
           <UIcon name="i-lucide-list-filter" class="step-ico" aria-hidden="true" />
           <span>Triage</span>
