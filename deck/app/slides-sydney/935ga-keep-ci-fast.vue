@@ -9,7 +9,7 @@ const cheapChecks = ['lint', 'types', 'unit']
 
 defineSlide({
   title: 'Keep CI fast',
-  chapter: 'Lessons',
+  chapter: 'Spare',
   loop: 'factory',
 })
 </script>

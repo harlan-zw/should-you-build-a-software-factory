@@ -10,6 +10,23 @@ const hogwild = { jobMinutes: 131_124, githubHostedEquivalentUsd: 949 }
 const usd = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 })
 
 /**
+ * Verified Hogwild memory figures (EVIDENCE.md E14 + hogwild-gh-runner):
+ * - 60 GiB installed RAM vs 164 GiB summed container limits (+104 GiB overcommit)
+ * - 10.7 GiB recorded Nuxt SEO deploy peak
+ * - 8 GiB systemd memory limit per agent (no swap)
+ */
+const mem = {
+  installedGiB: 60,
+  limitsGiB: 164,
+  installedCells: 6,
+  overCells: 10,
+  rows: [
+    { label: 'Nuxt SEO deploy peak', value: '10.7 GiB' },
+    { label: 'Per coding agent', value: '8 GiB' },
+  ],
+}
+
+/**
  * Verified Australian retail anchors (AUD) for a 64GB (2x32GB) DDR5 desktop kit, 2022–2026:
  * - 2022: ~$650 · 2023: ~$300 · 2024: ~$280 · Nov 2025: $420 · Late 2026: $1,099+
  */
@@ -29,9 +46,9 @@ const raw: Point[] = [
   { t: 4, aud: 1099, year: '2026', callout: '$1,099+', crisis: true },
 ]
 
-const W = 1360
-const H = 500
-const pad = { top: 68, right: 120, bottom: 56, left: 108 }
+const W = 1040
+const H = 480
+const pad = { top: 68, right: 112, bottom: 52, left: 96 }
 const plotW = W - pad.left - pad.right
 const plotH = H - pad.top - pad.bottom
 const maxT = 4
@@ -72,53 +89,88 @@ defineSlide({
     <DeckStat size="xl" label="GitHub-hosted" :value="`US${usd.format(hogwild.githubHostedEquivalentUsd)}`" />
   </div>
 
-  <figure v-else class="ram-chart deck-panel deck-rise" aria-label="Line chart of Australian retail price for a 64GB DDR5 RAM kit from 2022 to 2026: A$650 in 2022, A$300 in 2023, A$280 in 2024, A$420 in late 2025, spiking to A$1,099+ in 2026.">
-    <figcaption class="ram-head">
-      <span class="deck-eyebrow">Tried self-hosting CI → 64GB DDR5 (2×32GB)</span>
-      <span class="deck-source">~AUD retail · AU stores</span>
-    </figcaption>
-    <svg :viewBox="`0 0 ${W} ${H}`" class="deck-chart svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="ram-crisis-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="var(--deck-fail)" stop-opacity="0.28" />
-          <stop offset="100%" stop-color="var(--deck-fail)" stop-opacity="0" />
-        </linearGradient>
-      </defs>
+  <div v-else class="ram-split">
+    <!-- Left: verified Hogwild memory pressure -->
+    <section
+      class="hogwild-mem deck-rise"
+      aria-label="Hogwild runner memory: 60 GiB installed RAM versus 164 GiB of configured container limits, 10.7 GiB Nuxt SEO deploy peak, and 8 GiB cap per coding agent."
+    >
+      <span class="deck-eyebrow">Hogwild · self-hosted CI</span>
 
-      <g v-for="tick in yTicks" :key="tick.value">
-        <line class="deck-grid" :x1="pad.left" :x2="W - pad.right" :y1="tick.y" :y2="tick.y" />
-        <text :x="pad.left - 20" :y="tick.y + 7" text-anchor="end">{{ tick.label }}</text>
-      </g>
+      <div class="mem-ratio">
+        <b class="deck-fig">{{ mem.installedGiB }}<span class="slash">/</span><span class="over-num">{{ mem.limitsGiB }}</span></b>
+        <span class="mem-unit">GiB · RAM vs limits</span>
+      </div>
 
-      <path :d="spikeArea" fill="url(#ram-crisis-fill)" class="deck-fade" />
-      <path :d="calmPath" class="line calm deck-draw" pathLength="1" />
-      <path :d="spikePath" class="line spike deck-draw" :style="{ '--i': 2 }" pathLength="1" />
+      <!-- 16 square cells (~10 GiB each): 6 installed (violet) vs 10 overcommitted (red) -->
+      <div class="mem-bar" aria-hidden="true">
+        <span v-for="n in mem.installedCells" :key="`in-${n}`" class="mcell in deck-tex" data-d="3" />
+        <span class="mwall" />
+        <span v-for="n in mem.overCells" :key="`ov-${n}`" class="mcell ov" />
+      </div>
 
-      <g v-for="pt in callouts" :key="pt.callout">
-        <rect
-          :x="pt.x - (pt.crisis ? 9 : 6)"
-          :y="pt.y - (pt.crisis ? 9 : 6)"
-          :width="pt.crisis ? 18 : 12"
-          :height="pt.crisis ? 18 : 12"
-          :class="pt.crisis ? 'node crisis' : 'node'"
-        />
+      <div class="mem-legend" aria-hidden="true">
+        <span>{{ mem.installedGiB }} GiB installed</span>
+        <span class="over-leg">+{{ mem.limitsGiB - mem.installedGiB }} GiB overcommit</span>
+      </div>
+
+      <ul class="mem-rows">
+        <li v-for="row in mem.rows" :key="row.label" class="mem-row">
+          <span class="mem-label">{{ row.label }}</span>
+          <strong class="mem-val">{{ row.value }}</strong>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Right: 64GB DDR5 retail price spike -->
+    <figure class="ram-chart deck-panel deck-rise" :style="{ '--i': 0.2 }" aria-label="Line chart of Australian retail price for a 64GB DDR5 RAM kit from 2022 to 2026: A$650 in 2022, A$300 in 2023, A$280 in 2024, A$420 in late 2025, spiking to A$1,099+ in 2026.">
+      <figcaption class="ram-head">
+        <span class="deck-eyebrow">64GB DDR5 (2×32GB)</span>
+        <span class="deck-source">~AUD retail · AU stores</span>
+      </figcaption>
+      <svg :viewBox="`0 0 ${W} ${H}`" class="deck-chart svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="ram-crisis-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--deck-fail)" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="var(--deck-fail)" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+
+        <g v-for="tick in yTicks" :key="tick.value">
+          <line class="deck-grid" :x1="pad.left" :x2="W - pad.right" :y1="tick.y" :y2="tick.y" />
+          <text :x="pad.left - 18" :y="tick.y + 7" text-anchor="end">{{ tick.label }}</text>
+        </g>
+
+        <path :d="spikeArea" fill="url(#ram-crisis-fill)" class="deck-fade" />
+        <path :d="calmPath" class="line calm deck-draw" pathLength="1" />
+        <path :d="spikePath" class="line spike deck-draw" :style="{ '--i': 2 }" pathLength="1" />
+
+        <g v-for="pt in callouts" :key="pt.callout">
+          <rect
+            :x="pt.x - (pt.crisis ? 9 : 6)"
+            :y="pt.y - (pt.crisis ? 9 : 6)"
+            :width="pt.crisis ? 18 : 12"
+            :height="pt.crisis ? 18 : 12"
+            :class="pt.crisis ? 'node crisis' : 'node'"
+          />
+          <text
+            :x="pt.x"
+            :y="pt.y - (pt.crisis ? 24 : 20)"
+            :text-anchor="pt.t === 0 ? 'start' : 'middle'"
+            :class="pt.crisis ? 'val crisis' : 'val'"
+          >{{ pt.callout }}</text>
+        </g>
+
         <text
+          v-for="pt in points"
+          :key="pt.year"
           :x="pt.x"
-          :y="pt.y - (pt.crisis ? 24 : 20)"
-          :text-anchor="pt.t === 0 ? 'start' : 'middle'"
-          :class="pt.crisis ? 'val crisis' : 'val'"
-        >{{ pt.callout }}</text>
-      </g>
-
-      <text
-        v-for="pt in points"
-        :key="pt.year"
-        :x="pt.x"
-        :y="H - 12"
-        text-anchor="middle"
-      >{{ pt.year }}</text>
-    </svg>
-  </figure>
+          :y="H - 10"
+          text-anchor="middle"
+        >{{ pt.year }}</text>
+      </svg>
+    </figure>
+  </div>
 </template>
 
 <style scoped>
@@ -136,13 +188,125 @@ defineSlide({
   line-height: 1;
 }
 
+.ram-split {
+  display: grid;
+  grid-template-columns: 560px minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--deck-s-7);
+  width: 100%;
+  margin-top: var(--deck-s-4);
+}
+
+/* Left: Hogwild memory usage */
+.hogwild-mem {
+  display: grid;
+  align-content: start;
+  gap: var(--deck-s-5);
+  padding-top: var(--deck-s-5);
+  border-top: 1px solid var(--ui-border-accented);
+}
+
+.mem-ratio {
+  display: grid;
+  gap: var(--deck-s-2);
+}
+
+.mem-ratio b {
+  color: var(--ui-text-highlighted);
+  font-size: 96px;
+  line-height: 0.92;
+}
+
+.slash {
+  margin: 0 8px;
+  color: var(--ui-text-dimmed);
+}
+
+.over-num {
+  color: var(--deck-fail);
+}
+
+.mem-unit {
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-meta);
+}
+
+.mem-bar {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr) 4px repeat(10, 1fr);
+  align-items: center;
+  gap: 5px;
+}
+
+.mcell {
+  display: block;
+  height: 44px;
+}
+
+.mcell.in {
+  border: 1px solid color-mix(in oklab, var(--deck-factory) 60%, transparent);
+}
+
+.mcell.ov {
+  border: 1px solid color-mix(in oklab, var(--deck-fail) 65%, transparent);
+  background: color-mix(in oklab, var(--deck-fail) 24%, transparent);
+}
+
+.mwall {
+  display: block;
+  width: 4px;
+  height: 60px;
+  background: var(--deck-fail);
+}
+
+.mem-legend {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-caption);
+}
+
+.over-leg {
+  color: var(--deck-fail);
+  font-weight: 600;
+}
+
+.mem-rows {
+  display: grid;
+  margin-top: var(--deck-s-2);
+  border-top: 1px solid var(--ui-border);
+}
+
+.mem-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--deck-s-4);
+  padding: var(--deck-s-4) 0;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.mem-label {
+  color: var(--ui-text-toned);
+  font-size: var(--deck-fs-small);
+}
+
+.mem-val {
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-body);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Right: 64GB DDR5 price chart */
 .ram-chart {
   display: grid;
   gap: var(--deck-s-4);
-  width: 100%;
-  max-width: 1480px;
-  margin: var(--deck-s-4) auto 0;
-  padding: var(--deck-s-6) var(--deck-s-7);
+  margin: 0;
+  padding: var(--deck-s-5) var(--deck-s-6);
 }
 
 .ram-head {
@@ -191,6 +355,6 @@ defineSlide({
 
 .deck-chart .val.crisis {
   fill: var(--deck-fail);
-  font-size: 52px;
+  font-size: 50px;
 }
 </style>

@@ -10,6 +10,8 @@ export interface SlideDefinition {
   notes?: string
   /** Override the scanned click count when steps live inside a child component. */
   clicks?: number
+  /** Mark a slide as a cut candidate; dims it during rehearsal and in overview. */
+  optional?: boolean
 }
 
 /**

@@ -1,68 +1,31 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { defineSlide } from '#imports'
 import { useDeckClickCount } from '~/composables/useDeckClicks'
 import { highlightLines } from '~/utils/highlightLines'
 
-const click = useDeckClickCount()
-
 /**
- * Exact desktop mirror of 011aa-my-day.vue: the same modern agentic chat workspace,
- * now down to 2 calm threads instead of 20 spinning fires, while Harlan Agent quietly
- * handles background work in the top bar — until Click 1 slides in one Action required alert.
+ * Direct desktop callback to 011aa-my-day.vue ("What does my day look like?"):
+ * Same OS bar, same Agents chat window (down from 20 spinning threads to 2 calm ones),
+ * and the exact same native OS notification cards — no extra status pills, no colored
+ * alert borders, no invented UI chrome.
+ * Click 0: 2 calm notifications on the right half.
+ * Click 1: 5 native Harlan Agent OS notifications slide in below them.
  */
+const click = useDeckClickCount()
+const showAlerts = computed(() => click.value >= 1)
+
 const activeThreads = [
   { title: 'Stream SSR head entries', repo: 'unhead', active: true },
   { title: 'Svelte 5 adapter tests', repo: 'unhead', active: false },
 ]
 
-const factoryHandled = [
-  { title: 'Fix i18n sitemap 404s', repo: 'nuxt-seo' },
-  { title: 'Rebase #1104 lockfile', repo: 'unhead' },
-  { title: 'Vite 8.1 Renovate batch', repo: 'nuxt-seo' },
-  { title: 'Flaky Node 22 timeout', repo: 'nuxt-seo' },
-]
-
 const factoryAlerts = [
-  {
-    icon: 'i-lucide-triangle-alert',
-    bg: '#dc2626',
-    title: 'Harlan Agent · Worker crashed',
-    text: 'Exit 137 (OOM) · nuxt-seo',
-    time: 'now',
-    severity: 'fail' as const,
-  },
-  {
-    icon: 'i-lucide-gauge',
-    bg: '#d97706',
-    title: 'Harlan Agent · Rate limit hit',
-    text: 'Claude limit · 6 PRs paused',
-    time: '1m',
-    severity: 'warn' as const,
-  },
-  {
-    icon: 'i-lucide-repeat',
-    bg: '#d97706',
-    title: 'Harlan Agent · Repair loop stuck',
-    text: 'unhead#1172 · 3× failed',
-    time: '3m',
-    severity: 'warn' as const,
-  },
-  {
-    icon: 'i-lucide-git-merge',
-    bg: '#d97706',
-    title: 'Harlan Agent · Conflict loop',
-    text: 'gscdump#1548 · lockfile 3×',
-    time: '6m',
-    severity: 'warn' as const,
-  },
-  {
-    icon: 'i-lucide-server-off',
-    bg: '#dc2626',
-    title: 'Harlan Agent · Relay disconnected',
-    text: '19 queued · WS offline',
-    time: '9m',
-    severity: 'fail' as const,
-  },
+  { body: 'Worker crashed · OOM on nuxt-seo', time: 'now' },
+  { body: 'Rate limit hit · 6 PRs paused', time: '1m' },
+  { body: 'Repair loop stuck · unhead #1172', time: '3m' },
+  { body: 'Conflict loop · gscdump #1548', time: '6m' },
+  { body: 'Relay disconnected · 19 queued', time: '9m' },
 ]
 
 const diffPreview = highlightLines([
@@ -83,7 +46,13 @@ defineSlide({
     What does my day look like now?
   </DeckHeading>
 
-  <div class="desktop deck-panel deck-rise" role="img" aria-label="The exact same desktop agentic chat workspace from earlier, now calm with only two focused threads while Harlan Agent quietly handles background work in the top bar. Only two native notifications sit in the top-right corner, until Click 1 cascades five factory issue alerts from Harlan Agent.">
+  <div
+    class="desktop deck-panel deck-rise"
+    role="img"
+    :aria-label="showAlerts
+      ? 'Callback to the earlier desktop: compact Agents window on the left with 2 calm threads instead of 20, while 5 native OS notifications from Harlan Agent stack down the right half and the bell badge turns red.'
+      : 'Callback to the earlier desktop: compact Agents window on the left with 2 calm threads instead of 20, and only 2 quiet native OS notifications on the right half.'"
+  >
     <header class="os-bar" aria-hidden="true">
       <div class="os-left">
         <span class="ws active" />
@@ -92,20 +61,17 @@ defineSlide({
       </div>
       <span class="os-clock">Thu 14:20</span>
       <div class="os-right">
-        <span class="tray-pill" :data-alert="click >= 1 || undefined">
-          <img src="/sources/sydney/harlan-github-agent.png" alt="" width="18" height="18" class="tray-avatar">
-          <span :class="click >= 1 ? 'amber-dot' : 'green-dot'" />
-          <span>{{ click >= 1 ? '5 factory issues' : '3 · 9 handled' }}</span>
-        </span>
         <UIcon name="i-lucide-wifi" class="os-ico" />
-        <span class="bell">
+        <UIcon name="i-lucide-volume-2" class="os-ico" />
+        <span class="bell" :data-hot="showAlerts || undefined">
           <UIcon name="i-lucide-bell" class="os-ico" />
-          <span class="badge" :data-alert="click >= 1 || undefined">{{ click >= 1 ? 7 : 2 }}</span>
+          <span v-if="showAlerts" class="badge">5</span>
         </span>
       </div>
     </header>
 
     <div class="wallpaper" aria-hidden="true">
+      <!-- Left half: compact Agents chat window (exact Slide 5 UI, calm with 2 threads) -->
       <div class="agent-app">
         <div class="app-chrome">
           <span class="lights">
@@ -115,60 +81,27 @@ defineSlide({
             <UIcon name="i-lucide-panel-left" class="chrome-ico" />
             <span>Agents</span>
           </span>
-          <div class="app-status">
-            <span class="status-pill calm">
-              <span class="green-dot" />
-              2 active
-            </span>
-          </div>
+          <span />
         </div>
 
         <div class="app-body">
           <aside class="sidebar">
-            <div class="lane-group human-lane">
-              <div class="side-head">
-                <span class="side-owner">
-                  <img src="/harlan.png" alt="" width="24" height="24" class="lane-avatar human-ring">
-                  <span class="side-label human-label">Main thread</span>
-                </span>
-                <span class="side-count">2 active</span>
-              </div>
-              <ul class="thread-list">
-                <li
-                  v-for="thread in activeThreads"
-                  :key="thread.title"
-                  class="thread"
-                  :class="{ active: thread.active }"
-                >
-                  <span class="calm-dot" :class="{ active: thread.active }" />
-                  <span class="thread-title">{{ thread.title }}</span>
-                  <span class="thread-repo">{{ thread.repo }}</span>
-                </li>
-              </ul>
+            <div class="side-head">
+              <span class="side-label">Threads</span>
+              <span class="side-count">2</span>
             </div>
-
-            <div class="parallel-divider" aria-hidden="true">
-              <span class="p-bar human" />
-              <span class="p-bar factory" />
-              <span class="p-label">in parallel</span>
-            </div>
-
-            <div class="lane-group factory-lane">
-              <div class="side-head handled-head">
-                <span class="side-owner">
-                  <img src="/sources/sydney/harlan-github-agent.png" alt="" width="24" height="24" class="lane-avatar factory-ring">
-                  <span class="side-label factory-label">Boring work</span>
-                </span>
-                <span class="side-count factory-count">9 handled</span>
-              </div>
-              <ul class="thread-list handled-list">
-                <li v-for="item in factoryHandled" :key="item.title" class="thread handled">
-                  <UIcon name="i-lucide-check" class="check-ico" />
-                  <span class="thread-title">{{ item.title }}</span>
-                  <span class="thread-repo">{{ item.repo }}</span>
-                </li>
-              </ul>
-            </div>
+            <ul class="thread-list">
+              <li
+                v-for="thread in activeThreads"
+                :key="thread.title"
+                class="thread"
+                :class="{ active: thread.active }"
+              >
+                <span class="calm-dot" :class="{ active: thread.active }" />
+                <span class="thread-title">{{ thread.title }}</span>
+                <span class="thread-repo">{{ thread.repo }}</span>
+              </li>
+            </ul>
           </aside>
 
           <section class="chat">
@@ -177,13 +110,9 @@ defineSlide({
                 <span class="chat-name">Stream SSR head entries</span>
                 <span class="branch-pill">
                   <UIcon name="i-lucide-git-branch" class="branch-ico" />
-                  unjs/unhead · feat/ssr-stream
+                  unjs/unhead
                 </span>
               </div>
-              <span class="ready-tag">
-                <span class="green-dot" />
-                Ready
-              </span>
             </header>
 
             <div class="chat-stream">
@@ -196,7 +125,7 @@ defineSlide({
                   <p class="tool-row">
                     <UIcon name="i-lucide-pencil" class="step-ico" />
                     <span class="tool-verb">Edited</span>
-                    <span class="path">packages/unhead/src/server/stream.ts</span>
+                    <span class="path">src/server/stream.ts</span>
                     <span class="diff-stat"><span class="add">+14</span> <span class="del">-3</span></span>
                   </p>
                 </div>
@@ -211,11 +140,6 @@ defineSlide({
                     <span class="pass-pill">✓ 42 passed</span>
                   </p>
                 </div>
-
-                <p class="handed">
-                  <img src="/sources/sydney/harlan-github-agent.png" alt="" width="18" height="18" class="handed-avatar">
-                  <span>Opened <b>unjs/unhead#1172</b> · CI &amp; conflicts handed to factory</span>
-                </p>
               </div>
             </div>
 
@@ -235,56 +159,55 @@ defineSlide({
         </div>
       </div>
 
+      <!-- Right half: exact Slide 5 native OS notifications (2 calm -> +5 from Harlan Agent) -->
       <div class="notif-stack">
-        <article class="notif deck-rise" :style="{ '--i': 1 }">
+        <article class="notif deck-rise" :style="{ '--i': 0.5 }">
           <span class="app-icon avatar-icon">
-            <img src="/sources/sydney/harlan-github-agent.png" alt="" width="42" height="42">
+            <img src="/sources/sydney/harlan-github-agent.png" alt="" width="44" height="44">
           </span>
           <div class="notif-body">
             <div class="notif-head">
-              <strong class="notif-title">Harlan Agent · 4 PRs ready</strong>
+              <strong class="notif-title">Harlan Agent</strong>
               <span class="notif-time">08:45</span>
             </div>
             <p class="notif-text">
-              CI green · conflicts cleared · sites checked
+              4 PRs ready to merge · CI green
             </p>
           </div>
         </article>
 
-        <article class="notif deck-rise" :style="{ '--i': 2 }">
+        <article class="notif deck-rise" :style="{ '--i': 1 }">
           <span class="app-icon" style="background: #5865f2">
             <UIcon name="i-simple-icons-discord" class="app-svg" />
           </span>
           <div class="notif-body">
             <div class="notif-head">
-              <strong class="notif-title">Discord &amp; Mail · 2 unread</strong>
+              <strong class="notif-title">Discord</strong>
               <span class="notif-time">09:10</span>
             </div>
             <p class="notif-text">
-              User questions · still answered by a human
+              2 unread messages
             </p>
           </div>
         </article>
 
         <article
           v-for="(alert, idx) in factoryAlerts"
-          :key="alert.title"
+          :key="alert.body"
           class="notif factory-alert"
-          :data-severity="alert.severity"
-          :data-on="click >= 1 || undefined"
-          :aria-hidden="click < 1 || undefined"
-          :style="{ transitionDelay: click >= 1 ? `${idx * 65}ms` : '0ms' }"
+          :data-in="showAlerts || undefined"
+          :style="{ transitionDelay: showAlerts ? `${idx * 75}ms` : '0ms' }"
         >
-          <span class="app-icon" :style="{ background: alert.bg }">
-            <UIcon :name="alert.icon" class="app-svg" />
+          <span class="app-icon avatar-icon">
+            <img src="/sources/sydney/harlan-github-agent.png" alt="" width="44" height="44">
           </span>
           <div class="notif-body">
             <div class="notif-head">
-              <strong class="notif-title" :class="alert.severity === 'fail' ? 'fail-title' : 'alert-title'">{{ alert.title }}</strong>
+              <strong class="notif-title">Harlan Agent</strong>
               <span class="notif-time">{{ alert.time }}</span>
             </div>
             <p class="notif-text">
-              {{ alert.text }}
+              {{ alert.body }}
             </p>
           </div>
         </article>
@@ -294,6 +217,7 @@ defineSlide({
 </template>
 
 <style scoped>
+/* Exact OS desktop frame from 011aa-my-day.vue */
 .desktop {
   display: grid;
   grid-template-rows: 36px minmax(0, 1fr);
@@ -353,94 +277,54 @@ defineSlide({
   height: 16px;
 }
 
-.tray-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 24px;
-  padding: 0 9px 0 4px;
-  border: 1px solid color-mix(in oklab, var(--deck-factory) 55%, transparent);
-  border-radius: 6px;
-  background: color-mix(in oklab, var(--deck-factory) 18%, #141720);
-  color: #e5e7eb;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.tray-pill[data-alert] {
-  border-color: color-mix(in oklab, var(--deck-human) 65%, transparent);
-  background: color-mix(in oklab, var(--deck-human) 20%, #141720);
-  color: var(--deck-human);
-}
-
-.tray-avatar {
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.green-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #34d399;
-}
-
-.amber-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--deck-human);
-}
-
 .bell {
   position: relative;
   display: inline-flex;
   align-items: center;
-  color: #a6aebf;
+  color: #8c95a6;
+}
+
+.bell[data-hot] {
+  color: #f3f4f6;
 }
 
 .badge {
   position: absolute;
   top: -7px;
-  right: -10px;
+  right: -11px;
   display: grid;
   place-items: center;
-  min-width: 19px;
+  min-width: 20px;
   height: 19px;
   padding: 0 5px;
   border-radius: 999px;
-  background: #2f3545;
-  color: #e5e7eb;
+  background: #e5484d;
+  color: #fff;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.badge[data-alert] {
-  background: var(--deck-human);
-  color: var(--ui-bg);
-}
-
+/* Split wallpaper: compact Agents window on left, native OS notifications on right */
 .wallpaper {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px;
   min-height: 0;
-  padding: 24px 30px;
+  padding: 22px 26px;
   background:
     radial-gradient(ellipse at 20% 80%, rgb(88 64 168 / 0.14), transparent 55%),
     radial-gradient(ellipse at 85% 20%, rgb(30 41 59 / 0.35), transparent 50%),
     #0b0d13;
 }
 
+/* Compact Agents chat window — exact Slide 5 chrome */
 .agent-app {
   display: grid;
   grid-template-rows: 40px minmax(0, 1fr);
-  width: 1140px;
+  min-width: 0;
   height: 100%;
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 0.11);
@@ -454,7 +338,7 @@ defineSlide({
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   padding: 0 16px;
   border-bottom: 1px solid #1d212d;
   background: #141720;
@@ -487,124 +371,26 @@ defineSlide({
   color: #6b7280;
 }
 
-.app-status {
-  display: flex;
-  align-items: center;
-}
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.status-pill.calm {
-  border: 1px solid rgb(52 211 153 / 0.35);
-  background: rgb(52 211 153 / 0.12);
-  color: #73daca;
-}
-
 .app-body {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: 248px minmax(0, 1fr);
   min-height: 0;
 }
 
 .sidebar {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
   min-height: 0;
   border-right: 1px solid #1d212d;
   background: #11141c;
-}
-
-.lane-group {
-  display: flex;
-  flex-direction: column;
-  margin: 8px;
-  border-radius: 10px;
-  border: 1px solid #1d212d;
-  background: #141822;
-}
-
-.human-lane {
-  border-left: 3px solid var(--deck-human);
-}
-
-.factory-lane {
-  border-left: 3px solid var(--deck-factory);
-  background: color-mix(in oklab, var(--deck-factory) 6%, #11141c);
-}
-
-.parallel-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 2px 14px;
-}
-
-.p-bar {
-  display: block;
-  width: 3px;
-  height: 14px;
-  border-radius: 1px;
-}
-
-.p-bar.human {
-  background: var(--deck-human);
-}
-
-.p-bar.factory {
-  background: var(--deck-factory);
-}
-
-.p-label {
-  margin-left: 4px;
-  color: #6b7280;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .side-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 12px 8px;
-  border-bottom: 1px solid #1d212d;
-}
-
-.side-owner {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.lane-avatar {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.human-ring {
-  box-shadow: 0 0 0 2px var(--deck-human);
-}
-
-.factory-ring {
-  box-shadow: 0 0 0 2px var(--deck-factory);
-}
-
-.handled-head {
-  border-bottom-color: color-mix(in oklab, var(--deck-factory) 22%, #1d212d);
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid #1a1e29;
 }
 
 .side-label {
@@ -615,41 +401,29 @@ defineSlide({
   text-transform: uppercase;
 }
 
-.human-label {
-  color: var(--deck-human);
-}
-
-.factory-label {
-  color: var(--deck-factory);
-}
-
 .side-count {
   color: #6b7280;
   font-family: var(--font-mono);
   font-size: 11px;
 }
 
-.factory-count {
-  color: color-mix(in oklab, var(--deck-factory) 80%, #cbd5e1);
-}
-
 .thread-list {
   display: grid;
   align-content: start;
-  gap: 2px;
+  gap: 4px;
   padding: 8px;
 }
 
 .thread {
   display: grid;
-  grid-template-columns: 14px minmax(0, 1fr) auto;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
   height: 32px;
   padding: 0 9px;
   border-radius: 6px;
   color: #94a3b8;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .thread.active {
@@ -658,9 +432,16 @@ defineSlide({
   font-weight: 600;
 }
 
-.thread.handled {
-  color: #64748b;
-  font-size: 12.5px;
+.calm-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #475569;
+}
+
+.calm-dot.active {
+  background: var(--deck-human);
 }
 
 .thread-title {
@@ -679,26 +460,10 @@ defineSlide({
   color: #94a3b8;
 }
 
-.calm-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #475569;
-}
-
-.calm-dot.active {
-  background: #34d399;
-}
-
-.check-ico {
-  width: 13px;
-  height: 13px;
-  color: var(--deck-factory);
-}
-
 .chat {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
   min-height: 0;
   background: #0d0f15;
 }
@@ -707,35 +472,39 @@ defineSlide({
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 24px;
+  gap: 10px;
+  padding: 12px 18px;
   border-bottom: 1px solid #1b1f2b;
 }
 
 .chat-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
 }
 
 .chat-name {
+  overflow: hidden;
   color: #f3f4f6;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .branch-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  flex: none;
   padding: 2px 8px;
   border: 1px solid #242938;
   border-radius: 6px;
   background: #141822;
   color: #8b95a8;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
 }
 
 .branch-ico {
@@ -743,38 +512,28 @@ defineSlide({
   height: 12px;
 }
 
-.ready-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: #73daca;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-}
-
 .chat-stream {
   display: grid;
   align-content: start;
-  gap: 18px;
-  padding: 22px 26px;
+  gap: 16px;
+  padding: 18px 20px;
 }
 
 .user-msg {
   justify-self: end;
-  max-width: 82%;
-  padding: 11px 16px;
+  max-width: 88%;
+  padding: 10px 14px;
   border: 1px solid #282e3f;
   border-radius: 12px;
   background: #181c28;
   color: #f3f4f6;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.4;
 }
 
 .agent-turn {
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .tool-list {
@@ -785,15 +544,17 @@ defineSlide({
 .tool-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  min-width: 0;
   color: #cbd5e1;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .step-ico {
-  width: 15px;
-  height: 15px;
+  flex: none;
+  width: 14px;
+  height: 14px;
   color: #6b7280;
 }
 
@@ -802,16 +563,23 @@ defineSlide({
 }
 
 .path {
+  overflow: hidden;
   color: #7aa2f7;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cmd {
+  overflow: hidden;
   color: #9ece6a;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .diff-stat {
+  flex: none;
   margin-left: auto;
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .add {
@@ -823,31 +591,33 @@ defineSlide({
 }
 
 .pass-pill {
+  flex: none;
   margin-left: auto;
   padding: 2px 8px;
   border-radius: 999px;
   background: rgb(52 211 153 / 0.14);
   color: #73daca;
-  font-size: 12px;
+  font-size: 11.5px;
 }
 
 .snippet {
   display: grid;
   gap: 3px;
   margin: 0;
-  padding: 12px 16px;
+  padding: 12px 14px;
+  overflow: hidden;
   border: 1px solid #222736;
   border-left: 2px solid var(--deck-factory);
   border-radius: 8px;
   background: #12151e;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 13.5px;
   line-height: 1.45;
 }
 
 .snip-line {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   white-space: pre;
 }
 
@@ -856,35 +626,11 @@ defineSlide({
   user-select: none;
 }
 
-.handed {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border: 1px solid color-mix(in oklab, var(--deck-factory) 35%, #222736);
-  border-radius: 8px;
-  background: color-mix(in oklab, var(--deck-factory) 10%, #12151e);
-  color: #cbd5e1;
-  font-size: 14px;
-}
-
-.handed b {
-  color: #f3f4f6;
-  font-family: var(--font-mono);
-}
-
-.handed-avatar {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
 .composer {
   display: grid;
   gap: 10px;
-  margin: 0 24px 20px;
-  padding: 12px 14px;
+  margin: 0 18px 18px;
+  padding: 11px 14px;
   border: 1px solid #262c3d;
   border-radius: 12px;
   background: #131620;
@@ -892,7 +638,7 @@ defineSlide({
 
 .composer-text {
   color: #e5e7eb;
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.4;
 }
 
@@ -929,7 +675,7 @@ defineSlide({
 .cursor {
   display: inline-block;
   width: 8px;
-  height: 17px;
+  height: 16px;
   margin-left: 3px;
   vertical-align: -3px;
   background: var(--deck-human);
@@ -940,48 +686,55 @@ defineSlide({
   50% { opacity: 0; }
 }
 
+/* Right half: exact Slide 5 native OS notifications (neutral glass, no colored borders or titles) */
 .notif-stack {
-  position: absolute;
-  top: 18px;
-  right: 22px;
-  display: grid;
-  gap: 10px;
-  width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
 }
 
 .notif {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-columns: 42px minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
-  padding: 11px 15px;
+  gap: 14px;
+  padding: 13px 16px;
   border: 1px solid rgb(255 255 255 / 0.14);
   border-top-color: rgb(255 255 255 / 0.24);
   border-radius: 14px;
-  background: rgb(32 35 44 / 0.94);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.52), 0 1px 0 rgb(255 255 255 / 0.06) inset;
+  background: rgb(32 35 44 / 0.96);
+  box-shadow: 0 14px 36px rgb(0 0 0 / 0.58), 0 1px 0 rgb(255 255 255 / 0.06) inset;
   backdrop-filter: blur(20px);
+}
+
+.factory-alert {
+  opacity: 0;
+  transform: translate3d(52px, -4px, 0) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.2s cubic-bezier(0.2, 0.9, 0.2, 1), transform 0.24s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.factory-alert[data-in] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .app-icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
   border-radius: 10px;
   color: #fff;
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
 }
 
-.avatar-icon {
-  overflow: hidden;
-  padding: 0;
-  background: transparent;
-}
-
 .avatar-icon img {
-  width: 42px;
-  height: 42px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -1007,19 +760,11 @@ defineSlide({
 .notif-title {
   overflow: hidden;
   color: #f3f4f6;
-  font-size: 16px;
+  font-size: 16.5px;
   font-weight: 650;
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.alert-title {
-  color: var(--deck-human);
-}
-
-.fail-title {
-  color: #f87171;
 }
 
 .notif-time {
@@ -1031,31 +776,14 @@ defineSlide({
 .notif-text {
   overflow: hidden;
   color: #b4bccb;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.factory-alert {
-  border-color: color-mix(in oklab, var(--deck-human) 55%, rgb(255 255 255 / 0.14));
-  opacity: 0;
-  transform: translate3d(52px, 0, 0) scale(0.97);
-  transition: opacity 0.24s cubic-bezier(0.2, 0.9, 0.2, 1), transform 0.26s cubic-bezier(0.2, 0.9, 0.2, 1);
-}
-
-.factory-alert[data-severity='fail'] {
-  border-color: color-mix(in oklab, #f87171 60%, rgb(255 255 255 / 0.14));
-}
-
-.factory-alert[data-on] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .factory-alert,
-  .badge {
+  .factory-alert {
     transition: none;
   }
 

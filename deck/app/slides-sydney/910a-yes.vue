@@ -16,7 +16,7 @@ const beers = Array.from({ length: 28 }, (_, index) => ({
 defineSlide({
   title: 'Yes.',
   layout: 'hero',
-  chapter: 'Why',
+  chapter: 'Spare',
 })
 </script>
 

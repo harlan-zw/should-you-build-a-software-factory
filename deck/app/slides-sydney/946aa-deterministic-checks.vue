@@ -21,7 +21,7 @@ const checks: CheckRow[] = [
 
 defineSlide({
   title: 'Code first, prompt on failure',
-  chapter: 'Lessons',
+  chapter: 'Spare',
   loop: 'factory',
 })
 </script>

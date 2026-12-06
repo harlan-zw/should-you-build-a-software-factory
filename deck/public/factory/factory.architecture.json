@@ -4,478 +4,265 @@
   "layout": {
     "mode": "grid",
     "cols": 8,
-    "cellW": 120,
+    "cellW": 130,
     "cellH": 64,
-    "gapX": 80,
-    "gapY": 60
+    "gapX": 68,
+    "gapY": 56
   },
   "meta": {
-    "title": "Harlan GitHub Agent software factory",
+    "title": "Software factory architecture (pulld + fleet)",
     "locale": "en",
     "output": "deck/public/factory/index.html",
     "quality_profile": "showcase",
-    "repository": {
-      "url": "https://github.com/harlan-zw/harlan-agent-kit",
-      "revision": "5326a594db872f7d28f5e7b2fb3dc51b42d24605"
-    },
     "views": [
       {
         "id": "intake",
-        "label": "Intake",
+        "label": "Triggers & Automations",
         "focus": [
-          "gh-items",
-          "gh-checks",
-          "gh-webhooks",
-          "webhook",
-          "poller",
-          "journal"
+          "gh-events",
+          "gh-cmds",
+          "automations",
+          "signals",
+          "checkin",
+          "action",
+          "policy"
         ],
-        "note": "Every poll pass reads GitHub into Revisions. A signed webhook only asks for an earlier pass."
+        "note": "GitHub events, @pulld commands, and code-first Automations (nuxt-checkin, Sentry, feedback) trigger the Action."
       },
       {
-        "id": "decide",
-        "label": "Triage and scheduling",
+        "id": "sandbox",
+        "label": "Relay & Isolation",
         "focus": [
-          "journal",
-          "classify",
-          "prtriage",
-          "approval",
-          "routines",
-          "scheduler",
-          "selection",
-          "recovery",
-          "jev"
+          "action",
+          "snapshot",
+          "oidc",
+          "relay",
+          "ws-stream",
+          "daemon",
+          "bwrap-worker"
         ],
-        "note": "Jev, a cheap model, makes the quick calls. The Scheduler leases Tasks to a provider with capacity."
+        "note": "Action mints an OIDC JWT and ships a stripped snapshot over Cloudflare Relay outbound WebSockets—zero inbound ports."
       },
       {
-        "id": "work",
-        "label": "Agents at work",
+        "id": "engine",
+        "label": "Scoring, Review & Repair",
         "focus": [
-          "issuework",
+          "bwrap-worker",
+          "triage",
+          "scoring",
+          "model-tier",
           "review",
           "repair",
-          "fixups",
-          "routinescan",
-          "worktrees"
+          "fleet",
+          "digest",
+          "claude",
+          "codex",
+          "antigravity",
+          "opencode"
         ],
-        "note": "Each Task runs in its own worktree. Review findings go to Repair, up to three rounds per contributor commit."
+        "note": "Local CLI subscriptions run inside bwrap: 2-stage triage, RICE/W·C·E gates, model escalation, Review → Repair (max 3 rounds)."
       },
       {
         "id": "publish",
-        "label": "Back to GitHub",
+        "label": "Verify & Safe Outputs",
         "focus": [
-          "status",
-          "publication",
+          "ws-stream",
+          "conformance",
+          "bwrap-verify",
+          "scrubber",
+          "publisher",
           "automerge",
-          "candidates",
-          "followups",
-          "delivery"
+          "gh-prs",
+          "gh-reviews",
+          "gh-checks",
+          "gh-issues",
+          "harlan"
         ],
-        "note": "Every write passes the write gate at the head SHA the Agent saw. Auto merge needs a label, a READY Review, and enough confidence."
+        "note": "Returned patches re-verify in Actions bwrap, scrub secrets, pass the SHA write gate, and publish—or escalate to Harlan."
       }
     ]
   },
   "components": [
     {
-      "id": "gh-items",
+      "id": "gh-events",
       "type": "external",
-      "label": "Issues, PRs",
-      "sublabel": "reviews, comments",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/github.ts",
-          "line": 341
-        }
-      ],
-      "row": 1,
-      "col": 0,
-      "brand": "GitHub"
-    },
-    {
-      "id": "gh-checks",
-      "type": "external",
-      "label": "Check runs",
-      "sublabel": "deploys, job logs",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/take-ownership-github.ts",
-          "line": 12
-        }
-      ],
-      "row": 2,
-      "col": 0,
-      "brand": "GitHub Actions"
-    },
-    {
-      "id": "gh-webhooks",
-      "type": "external",
-      "label": "Deliveries",
-      "sublabel": "signed, hint only",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/webhook.ts",
-          "line": 56,
-          "end_line": 63
-        }
-      ],
+      "label": "GH events",
+      "sublabel": "issues, PRs, CI",
+      "brand": "GitHub",
       "row": 0,
-      "col": 0,
-      "brand": "GitHub"
+      "col": 0
     },
     {
-      "id": "src-sentry",
+      "id": "gh-cmds",
       "type": "external",
-      "label": "Sentry",
-      "sublabel": "sentry-checkin",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/routines/sentry-checkin.ts",
-          "line": 5,
-          "end_line": 26
-        }
-      ],
+      "label": "Commands",
+      "sublabel": "@pulld, checkboxes",
+      "brand": "GitHub",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "automations",
+      "type": "backend",
+      "label": "Automations",
+      "sublabel": "0 tokens green",
+      "brand": "GitHub Actions",
+      "row": 2,
+      "col": 0
+    },
+    {
+      "id": "signals",
+      "type": "external",
+      "label": "Prod signals",
+      "sublabel": "Sentry, feedback",
       "brand": "Sentry",
-      "row": 2,
-      "col": 4
-    },
-    {
-      "id": "src-cloudflare",
-      "type": "external",
-      "label": "Cloudflare",
-      "sublabel": "daily-checkin, D1",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/checkin-environment.ts",
-          "line": 13,
-          "end_line": 41
-        }
-      ],
-      "brand": "Cloudflare",
-      "row": 2,
-      "col": 5
-    },
-    {
-      "id": "src-npm",
-      "type": "external",
-      "label": "npm registry",
-      "sublabel": "dependency-updates",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/routines/dependency-updates.ts",
-          "line": 55,
-          "end_line": 66
-        }
-      ],
-      "row": 2,
-      "col": 6
-    },
-    {
-      "id": "src-nuxtseo",
-      "type": "external",
-      "label": "NuxtSEO",
-      "sublabel": "seo, vitals, perf",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/routines/seo-review.ts",
-          "line": 6,
-          "end_line": 33
-        },
-        {
-          "path": "packages/harlan-github-agent/src/routines/vitals-review.ts",
-          "line": 600
-        },
-        {
-          "path": "packages/harlan-github-agent/src/routines/perf-review.ts",
-          "line": 23
-        }
-      ],
-      "row": 2,
-      "col": 7
-    },
-    {
-      "id": "harlan",
-      "type": "external",
-      "label": "Harlan",
-      "sublabel": "approves, merges",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/approval-controller.ts",
-          "line": 48
-        }
-      ],
       "row": 3,
       "col": 0
     },
     {
-      "id": "webhook",
+      "id": "checkin",
       "type": "backend",
-      "label": "Webhooks",
-      "sublabel": "hint, then poll",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/webhook.ts",
-          "line": 163
-        },
-        {
-          "path": "packages/harlan-github-agent/src/webhook.ts",
-          "line": 255
-        }
-      ],
-      "row": 0,
-      "col": 1
-    },
-    {
-      "id": "poller",
-      "type": "backend",
-      "label": "Poller",
-      "sublabel": "one pass per repo",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/poller.ts",
-          "line": 37,
-          "end_line": 111
-        },
-        {
-          "path": "packages/harlan-github-agent/src/poll-pass.ts",
-          "line": 25
-        }
-      ],
-      "row": 1,
-      "col": 1
-    },
-    {
-      "id": "journal",
-      "type": "database",
-      "label": "Journal",
-      "sublabel": "SQLite: Items, Tasks",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/store.ts",
-          "line": 1643,
-          "end_line": 1658
-        },
-        {
-          "path": "packages/harlan-github-agent/src/store.ts",
-          "line": 8082
-        }
-      ],
-      "row": 1,
-      "col": 2,
-      "brand": "SQLite"
-    },
-    {
-      "id": "classify",
-      "type": "backend",
-      "label": "Issue triage",
-      "sublabel": "ready, spec, wait",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/issue-classification.ts",
-          "line": 181
-        },
-        {
-          "path": "packages/harlan-github-agent/src/item-agent.ts",
-          "line": 1964
-        }
-      ],
-      "row": 0,
-      "col": 3
-    },
-    {
-      "id": "prtriage",
-      "type": "backend",
-      "label": "PR triage",
-      "sublabel": "review, skip, hold",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/pull-request-triage.ts",
-          "line": 283
-        }
-      ],
-      "row": 1,
-      "col": 3
-    },
-    {
-      "id": "approval",
-      "type": "security",
-      "label": "Approval",
-      "sublabel": "authorizes work",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/approval-controller.ts",
-          "line": 48
-        }
-      ],
+      "label": "nuxt-checkin",
+      "sublabel": "D1, queues, catalog",
       "row": 4,
+      "col": 0
+    },
+    {
+      "id": "action",
+      "type": "backend",
+      "label": "pulld action",
+      "sublabel": "OIDC JWT, dispatch",
+      "brand": "GitHub Actions",
+      "row": 0,
       "col": 1
     },
     {
-      "id": "routines",
-      "type": "backend",
-      "label": "Routines",
-      "sublabel": "13, on cron",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/routine-controller.ts",
-          "line": 202
-        },
-        {
-          "path": "packages/harlan-github-agent/src/routines/index.ts",
-          "line": 15,
-          "end_line": 30
-        },
-        {
-          "path": "packages/harlan-github-agent/src/routine-task-scheduler.ts",
-          "line": 15
-        }
-      ],
-      "row": 0,
-      "col": 4
-    },
-    {
-      "id": "scheduler",
-      "type": "backend",
-      "label": "Scheduler",
-      "sublabel": "leases Tasks",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/task-scheduler.ts",
-          "line": 138
-        },
-        {
-          "path": "packages/harlan-github-agent/src/worker-task-scheduler.ts",
-          "line": 52
-        },
-        {
-          "path": "packages/harlan-github-agent/src/batch-scheduler.ts",
-          "line": 31
-        }
-      ],
+      "id": "policy",
+      "type": "security",
+      "label": "Repo policy",
+      "sublabel": ".pulld.yaml baseRef",
       "row": 1,
-      "col": 4
+      "col": 1
     },
     {
-      "id": "selection",
-      "type": "backend",
-      "label": "Agent selection",
-      "sublabel": "capacity, Reserve",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/provider-capacity.ts",
-          "line": 18
-        },
-        {
-          "path": "packages/harlan-github-agent/src/provider-circuit.ts",
-          "line": 90
-        },
-        {
-          "path": "packages/harlan-github-agent/src/host-slot-policy.ts",
-          "line": 6
-        }
-      ],
-      "row": 1,
-      "col": 5
-    },
-    {
-      "id": "recovery",
-      "type": "backend",
-      "label": "Incidents",
-      "sublabel": "runner, Repair",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/runner-lost-recovery.ts",
-          "line": 30
-        },
-        {
-          "path": "packages/harlan-github-agent/src/repair-recovery.ts",
-          "line": 136
-        }
-      ],
+      "id": "snapshot",
+      "type": "security",
+      "label": "Snapshot",
+      "sublabel": "stripped, no .git",
       "row": 0,
       "col": 2
     },
     {
-      "id": "codex",
-      "type": "external",
-      "label": "Codex",
-      "sublabel": "gpt-6.1-sol",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/agent-profile.ts",
-          "line": 6,
-          "end_line": 21
-        }
-      ],
-      "row": 0,
-      "col": 5,
-      "brand": "OpenAI"
+      "id": "conformance",
+      "type": "security",
+      "label": "PR checks",
+      "sublabel": "scope, diff floor",
+      "row": 1,
+      "col": 2
     },
     {
-      "id": "opencode",
-      "type": "external",
-      "label": "OpenCode",
-      "sublabel": "GLM 5.3 Flash",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/agent-profile.ts",
-          "line": 27,
-          "end_line": 42
-        }
-      ],
-      "row": 0,
-      "col": 6
+      "id": "bwrap-verify",
+      "type": "security",
+      "label": "Verify bwrap",
+      "sublabel": "patch, test, build",
+      "row": 2,
+      "col": 2
     },
     {
-      "id": "agy",
-      "type": "external",
-      "label": "Antigravity",
-      "sublabel": "agy, 1 active",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/agent-profile.ts",
-          "line": 44,
-          "end_line": 50
-        }
-      ],
-      "row": 0,
-      "col": 7,
-      "brand": "Gemini"
+      "id": "scrubber",
+      "type": "security",
+      "label": "Scrubber",
+      "sublabel": "strip tokens, PII",
+      "row": 2,
+      "col": 1
     },
     {
-      "id": "issuework",
-      "type": "backend",
-      "label": "Issue work",
-      "sublabel": "issue to PR",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/issue-work-worker.ts",
-          "line": 402
-        },
-        {
-          "path": "packages/harlan-github-agent/src/batch-worker.ts",
-          "line": 186
-        }
-      ],
+      "id": "publisher",
+      "type": "security",
+      "label": "Safe outputs",
+      "sublabel": "SHA write gate",
       "row": 3,
+      "col": 1
+    },
+    {
+      "id": "automerge",
+      "type": "security",
+      "label": "Auto-merge",
+      "sublabel": "opt-in preset bar",
+      "row": 3,
+      "col": 2
+    },
+    {
+      "id": "oidc",
+      "type": "security",
+      "label": "OIDC verify",
+      "sublabel": "repo, ref, actor",
+      "row": 0,
       "col": 3
+    },
+    {
+      "id": "relay",
+      "type": "cloud",
+      "label": "CF Relay",
+      "sublabel": "Durable Object",
+      "brand": "Cloudflare",
+      "row": 1,
+      "col": 3
+    },
+    {
+      "id": "ws-stream",
+      "type": "cloud",
+      "label": "WS stream",
+      "sublabel": "outbound, live logs",
+      "row": 2,
+      "col": 3
+    },
+    {
+      "id": "daemon",
+      "type": "backend",
+      "label": "pulld daemon",
+      "sublabel": "queue, concurrency",
+      "row": 0,
+      "col": 4
+    },
+    {
+      "id": "bwrap-worker",
+      "type": "security",
+      "label": "Worker bwrap",
+      "sublabel": "no .git, no token",
+      "row": 1,
+      "col": 4
+    },
+    {
+      "id": "triage",
+      "type": "backend",
+      "label": "Issue triage",
+      "sublabel": "2-stage, drift guard",
+      "row": 0,
+      "col": 5
+    },
+    {
+      "id": "scoring",
+      "type": "backend",
+      "label": "RICE / W·C·E",
+      "sublabel": "merge-risk floor",
+      "row": 1,
+      "col": 5
+    },
+    {
+      "id": "model-tier",
+      "type": "backend",
+      "label": "Model tier",
+      "sublabel": "fast → flagship",
+      "row": 2,
+      "col": 5
     },
     {
       "id": "review",
       "type": "backend",
       "label": "Review",
-      "sublabel": "adversarial",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/item-agent.ts",
-          "line": 1686
-        },
-        {
-          "path": "packages/harlan-github-agent/src/review-proof-controller.ts",
-          "line": 53
-        }
-      ],
-      "row": 3,
+      "sublabel": "adversarial, scope",
+      "row": 2,
       "col": 4
     },
     {
@@ -483,682 +270,439 @@
       "type": "backend",
       "label": "Repair",
       "sublabel": "max 3 rounds",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/review-fix-worker.ts",
-          "line": 197
-        },
-        {
-          "path": "packages/harlan-github-agent/src/repair-rounds.ts",
-          "line": 13
-        }
-      ],
       "row": 3,
-      "col": 5
-    },
-    {
-      "id": "fixups",
-      "type": "backend",
-      "label": "Conflicts",
-      "sublabel": "and red main",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/conflict-worker.ts",
-          "line": 298
-        },
-        {
-          "path": "packages/harlan-github-agent/src/baseline-repair-worker.ts",
-          "line": 313
-        }
-      ],
-      "row": 4,
-      "col": 6
-    },
-    {
-      "id": "routinescan",
-      "type": "backend",
-      "label": "Routine scan",
-      "sublabel": "finds Candidates",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/routine-worker.ts",
-          "line": 51
-        }
-      ],
-      "row": 3,
-      "col": 6
-    },
-    {
-      "id": "worktrees",
-      "type": "cloud",
-      "label": "Worktrees",
-      "sublabel": "wt, one per Task",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/worktree.ts",
-          "line": 530,
-          "end_line": 545
-        },
-        {
-          "path": "packages/harlan-github-agent/src/worktree.ts",
-          "line": 1034
-        }
-      ],
-      "row": 4,
-      "col": 5
-    },
-    {
-      "id": "status",
-      "type": "backend",
-      "label": "Review status",
-      "sublabel": "verdict, score",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/review-status-controller.ts",
-          "line": 348
-        },
-        {
-          "path": "packages/harlan-github-agent/src/review-check-run.ts",
-          "line": 35
-        }
-      ],
-      "row": 5,
       "col": 4
     },
     {
-      "id": "publication",
-      "type": "security",
-      "label": "Publication",
-      "sublabel": "write gate, SHA",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/publication-scheduler.ts",
-          "line": 91,
-          "end_line": 135
-        },
-        {
-          "path": "packages/harlan-github-agent/src/github-write-gate.ts",
-          "line": 28,
-          "end_line": 48
-        }
-      ],
-      "row": 5,
-      "col": 3
-    },
-    {
-      "id": "automerge",
-      "type": "security",
-      "label": "Auto merge",
-      "sublabel": "label, READY, score",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/auto-merge.ts",
-          "line": 148,
-          "end_line": 155
-        },
-        {
-          "path": "packages/harlan-github-agent/src/auto-merge.ts",
-          "line": 174,
-          "end_line": 244
-        },
-        {
-          "path": "packages/harlan-github-agent/src/auto-merge-controller.ts",
-          "line": 138,
-          "end_line": 175
-        }
-      ],
-      "row": 5,
-      "col": 2
-    },
-    {
-      "id": "candidates",
+      "id": "fleet",
       "type": "backend",
-      "label": "Candidates",
-      "sublabel": "one issue each",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/candidate-issue-controller.ts",
-          "line": 121
-        }
-      ],
+      "label": "Fleet ops",
+      "sublabel": "conflicts, red main",
+      "row": 3,
+      "col": 5
+    },
+    {
+      "id": "digest",
+      "type": "backend",
+      "label": "Digest",
+      "sublabel": "Needs you issue",
+      "row": 3,
+      "col": 6
+    },
+    {
+      "id": "claude",
+      "type": "external",
+      "label": "Claude",
+      "sublabel": "flagship / std",
+      "brand": "Anthropic",
+      "row": 0,
+      "col": 7
+    },
+    {
+      "id": "codex",
+      "type": "external",
+      "label": "Codex",
+      "sublabel": "gpt-6.1 / 6.2",
+      "brand": "OpenAI",
+      "row": 1,
+      "col": 7
+    },
+    {
+      "id": "antigravity",
+      "type": "external",
+      "label": "Antigravity",
+      "sublabel": "agy CLI",
+      "brand": "Gemini",
+      "row": 2,
+      "col": 7
+    },
+    {
+      "id": "opencode",
+      "type": "external",
+      "label": "OpenCode",
+      "sublabel": "fast / std",
       "row": 3,
       "col": 7
     },
     {
-      "id": "followups",
-      "type": "backend",
-      "label": "Follow-ups",
-      "sublabel": "Harlan ticks them",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/logged-finding-sweep.ts",
-          "line": 19
-        }
-      ],
-      "row": 5,
-      "col": 5
-    },
-    {
-      "id": "delivery",
-      "type": "backend",
-      "label": "Take Ownership",
-      "sublabel": "checks the deploy",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/take-ownership-completion.ts",
-          "line": 143
-        },
-        {
-          "path": "packages/harlan-github-agent/src/take-ownership-github.ts",
-          "line": 12
-        }
-      ],
-      "row": 2,
-      "col": 1
-    },
-    {
-      "id": "dashboard",
-      "type": "backend",
-      "label": "Dashboard",
-      "sublabel": "Stats, Payback",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/app.ts",
-          "line": 851,
-          "end_line": 881
-        },
-        {
-          "path": "packages/harlan-github-agent/src/server.ts",
-          "line": 49
-        }
-      ],
-      "row": 3,
-      "col": 1
-    },
-    {
-      "id": "gh-comments",
+      "id": "gh-reviews",
       "type": "external",
-      "label": "Comments",
-      "sublabel": "status, threads",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/github-agent-source.ts",
-          "line": 885,
-          "end_line": 895
-        },
-        {
-          "path": "packages/harlan-github-agent/src/finding-thread-sync.ts",
-          "line": 9
-        }
-      ],
-      "row": 6,
-      "col": 4,
-      "brand": "GitHub"
-    },
-    {
-      "id": "gh-labels",
-      "type": "external",
-      "label": "Labels",
-      "sublabel": "and a check run",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/agent-label.ts",
-          "line": 44,
-          "end_line": 58
-        },
-        {
-          "path": "packages/harlan-github-agent/src/github-agent-source.ts",
-          "line": 1570,
-          "end_line": 1599
-        }
-      ],
-      "row": 6,
-      "col": 5,
-      "brand": "GitHub"
+      "label": "Reviews",
+      "sublabel": "verdict, threads",
+      "brand": "GitHub",
+      "row": 4,
+      "col": 1
     },
     {
       "id": "gh-prs",
       "type": "external",
-      "label": "Pull requests",
-      "sublabel": "push, auto-merge",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/github.ts",
-          "line": 925
-        },
-        {
-          "path": "packages/harlan-github-agent/src/github.ts",
-          "line": 1127
-        }
-      ],
-      "row": 6,
-      "col": 3,
-      "brand": "GitHub"
+      "label": "Ready PRs",
+      "sublabel": "action-ready, merge",
+      "brand": "GitHub",
+      "row": 4,
+      "col": 2
+    },
+    {
+      "id": "gh-checks",
+      "type": "external",
+      "label": "Check runs",
+      "sublabel": "status, [logs]",
+      "brand": "GitHub",
+      "row": 4,
+      "col": 3
     },
     {
       "id": "gh-issues",
       "type": "external",
-      "label": "New issues",
-      "sublabel": "Candidates, follow-ups",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/github.ts",
-          "line": 721
-        }
-      ],
-      "row": 6,
-      "col": 6,
-      "brand": "GitHub"
+      "label": "Issues",
+      "sublabel": "labels, plans",
+      "brand": "GitHub",
+      "row": 4,
+      "col": 4
     },
     {
-      "id": "jev",
+      "id": "harlan",
       "type": "external",
-      "label": "Jev",
-      "sublabel": "cheap decisions",
-      "sources": [
-        {
-          "path": "packages/harlan-github-agent/src/classification.ts",
-          "line": 10,
-          "end_line": 14
-        },
-        {
-          "path": "packages/harlan-github-agent/src/service.ts",
-          "line": 826,
-          "end_line": 835
-        }
-      ],
-      "row": 2,
-      "col": 3
+      "label": "Harlan",
+      "sublabel": "merges, overrides",
+      "row": 4,
+      "col": 6
     }
   ],
   "boundaries": [
     {
       "kind": "region",
-      "label": "GitHub: read",
+      "label": "Triggers & signals",
       "wraps": [
-        "gh-items",
-        "gh-checks",
-        "gh-webhooks"
+        "gh-events",
+        "gh-cmds",
+        "automations",
+        "signals",
+        "checkin"
       ]
     },
     {
       "kind": "region",
-      "label": "Routine sources",
+      "label": "GitHub Actions control plane",
       "wraps": [
-        "src-sentry",
-        "src-cloudflare",
-        "src-npm",
-        "src-nuxtseo"
+        "action",
+        "policy",
+        "snapshot",
+        "conformance",
+        "bwrap-verify",
+        "scrubber",
+        "publisher",
+        "automerge"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Cloudflare Edge",
+      "wraps": [
+        "oidc",
+        "relay",
+        "ws-stream"
       ]
     },
     {
       "kind": "security-group",
-      "label": "Agent permit pool: 4 active",
+      "label": "Home server · Hogwild (0 inbound ports)",
       "wraps": [
-        "issuework",
+        "daemon",
+        "bwrap-worker",
+        "triage",
+        "scoring",
+        "model-tier",
         "review",
         "repair",
-        "fixups",
-        "routinescan",
-        "worktrees"
+        "fleet",
+        "digest"
       ]
     },
     {
       "kind": "region",
-      "label": "Agent providers",
+      "label": "Local AI subs",
       "wraps": [
+        "claude",
         "codex",
-        "opencode",
-        "agy"
+        "antigravity",
+        "opencode"
       ]
     },
     {
       "kind": "region",
-      "label": "GitHub: write",
+      "label": "GitHub outputs",
       "wraps": [
-        "gh-comments",
-        "gh-labels",
         "gh-prs",
+        "gh-reviews",
+        "gh-checks",
         "gh-issues"
       ]
     }
   ],
   "connections": [
     {
-      "id": "delivery-in",
-      "from": "gh-webhooks",
-      "to": "webhook",
-      "label": "delivery"
+      "id": "ev-action",
+      "from": "gh-events",
+      "to": "action",
+      "label": "event",
+      "variant": "emphasis"
     },
     {
-      "id": "hint",
-      "from": "webhook",
-      "to": "poller",
-      "label": "hint",
+      "id": "cmd-action",
+      "from": "gh-cmds",
+      "to": "action",
+      "label": "trigger",
       "variant": "dashed"
     },
     {
-      "id": "items-in",
-      "from": "gh-items",
-      "to": "poller",
-      "label": "items",
-      "variant": "emphasis"
+      "id": "checkin-sig",
+      "from": "checkin",
+      "to": "signals",
+      "label": "report"
     },
     {
-      "id": "checks-in",
-      "from": "gh-checks",
-      "to": "poller",
-      "label": "conclusions"
-    },
-    {
-      "id": "observe",
-      "from": "poller",
-      "to": "journal",
-      "label": "Revisions",
-      "variant": "emphasis"
-    },
-    {
-      "id": "to-triage",
-      "from": "journal",
-      "to": "classify",
-      "label": "issue"
-    },
-    {
-      "id": "to-prtriage",
-      "from": "journal",
-      "to": "prtriage",
-      "label": "head"
-    },
-    {
-      "id": "approve",
-      "from": "harlan",
-      "to": "approval",
-      "label": "approve"
-    },
-    {
-      "id": "ready",
-      "from": "classify",
-      "to": "scheduler",
-      "label": "ready"
-    },
-    {
-      "id": "authorize",
-      "from": "approval",
-      "to": "scheduler",
-      "label": "work"
-    },
-    {
-      "id": "review-task",
-      "from": "prtriage",
-      "to": "scheduler",
-      "label": "Review",
-      "variant": "emphasis"
-    },
-    {
-      "id": "routine-run",
-      "from": "routines",
-      "to": "scheduler",
-      "label": "run"
-    },
-    {
-      "id": "recover",
-      "from": "recovery",
-      "to": "scheduler",
-      "label": "retry",
+      "id": "sig-auto",
+      "from": "signals",
+      "to": "automations",
+      "label": "check",
       "variant": "dashed"
     },
     {
-      "id": "pick",
-      "from": "scheduler",
-      "to": "selection",
-      "label": "lease"
+      "id": "auto-action",
+      "from": "automations",
+      "to": "action",
+      "label": "on fail"
     },
     {
-      "id": "turn-codex",
-      "from": "selection",
-      "to": "codex",
-      "label": "turns"
+      "id": "pol-action",
+      "from": "policy",
+      "to": "action",
+      "label": "preset"
     },
     {
-      "id": "turn-opencode",
-      "from": "selection",
+      "id": "act-snap",
+      "from": "action",
+      "to": "snapshot",
+      "label": "pack",
+      "variant": "emphasis"
+    },
+    {
+      "id": "snap-oidc",
+      "from": "snapshot",
+      "to": "oidc",
+      "label": "JWT",
+      "variant": "emphasis"
+    },
+    {
+      "id": "oidc-relay",
+      "from": "oidc",
+      "to": "relay",
+      "label": "auth",
+      "variant": "emphasis"
+    },
+    {
+      "id": "relay-daemon",
+      "from": "relay",
+      "to": "daemon",
+      "label": "outbound WS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "daemon-worker",
+      "from": "daemon",
+      "to": "bwrap-worker",
+      "label": "isolate",
+      "variant": "emphasis"
+    },
+    {
+      "id": "daemon-triage",
+      "from": "daemon",
+      "to": "triage",
+      "label": "issues"
+    },
+    {
+      "id": "triage-score",
+      "from": "triage",
+      "to": "scoring",
+      "label": "W·C·E"
+    },
+    {
+      "id": "worker-score",
+      "from": "bwrap-worker",
+      "to": "scoring",
+      "label": "diff"
+    },
+    {
+      "id": "score-tier",
+      "from": "scoring",
+      "to": "model-tier",
+      "label": "escalate"
+    },
+    {
+      "id": "tier-claude",
+      "from": "model-tier",
+      "to": "claude"
+    },
+    {
+      "id": "tier-codex",
+      "from": "model-tier",
+      "to": "codex"
+    },
+    {
+      "id": "tier-agy",
+      "from": "model-tier",
+      "to": "antigravity"
+    },
+    {
+      "id": "tier-opencode",
+      "from": "model-tier",
       "to": "opencode"
     },
     {
-      "id": "turn-agy",
-      "from": "selection",
-      "to": "agy"
-    },
-    {
-      "id": "run-issue",
-      "from": "selection",
-      "to": "issuework"
-    },
-    {
-      "id": "run-review",
-      "from": "selection",
+      "id": "worker-review",
+      "from": "bwrap-worker",
       "to": "review",
+      "label": "audit",
       "variant": "emphasis"
     },
     {
-      "id": "run-fixups",
-      "from": "selection",
-      "to": "fixups"
-    },
-    {
-      "id": "run-routine",
-      "from": "selection",
-      "to": "routinescan"
-    },
-    {
-      "id": "checkout",
-      "from": "issuework",
-      "to": "worktrees",
-      "label": "wt switch"
-    },
-    {
-      "id": "repair-checkout",
-      "from": "repair",
-      "to": "worktrees"
-    },
-    {
-      "id": "findings",
+      "id": "rev-repair",
       "from": "review",
       "to": "repair",
-      "label": "findings",
+      "label": "blocking",
       "variant": "emphasis"
     },
     {
-      "id": "verdict",
-      "from": "review",
-      "to": "status",
-      "label": "verdict"
-    },
-    {
-      "id": "pr",
-      "from": "issuework",
-      "to": "publication",
-      "label": "PR"
-    },
-    {
-      "id": "commits",
+      "id": "rep-fleet",
       "from": "repair",
-      "to": "publication",
-      "label": "commits"
+      "to": "fleet",
+      "label": "rebase",
+      "variant": "dashed"
     },
     {
-      "id": "fixup-commits",
-      "from": "fixups",
-      "to": "publication",
-      "label": "commits"
+      "id": "fleet-digest",
+      "from": "fleet",
+      "to": "digest",
+      "label": "stuck"
     },
     {
-      "id": "push",
-      "from": "publication",
-      "to": "gh-prs",
-      "label": "push",
+      "id": "digest-harlan",
+      "from": "digest",
+      "to": "harlan",
+      "label": "Needs you"
+    },
+    {
+      "id": "rev-stream",
+      "from": "review",
+      "to": "ws-stream",
+      "label": "proposals",
       "variant": "emphasis"
     },
     {
-      "id": "upsert",
-      "from": "status",
-      "to": "gh-comments",
-      "label": "upsert"
+      "id": "stream-verify",
+      "from": "ws-stream",
+      "to": "bwrap-verify",
+      "label": "patch",
+      "variant": "emphasis"
     },
     {
-      "id": "outcome",
-      "from": "status",
-      "to": "gh-labels",
-      "label": "outcome"
+      "id": "conf-verify",
+      "from": "conformance",
+      "to": "bwrap-verify",
+      "label": "rules"
     },
     {
-      "id": "ready-head",
-      "from": "journal",
+      "id": "ver-scrub",
+      "from": "bwrap-verify",
+      "to": "scrubber",
+      "label": "verified",
+      "variant": "emphasis"
+    },
+    {
+      "id": "scrub-pub",
+      "from": "scrubber",
+      "to": "publisher",
+      "label": "clean",
+      "variant": "emphasis"
+    },
+    {
+      "id": "pub-merge",
+      "from": "publisher",
       "to": "automerge",
-      "label": "READY"
+      "label": "ready"
     },
     {
-      "id": "enable",
+      "id": "pub-prs",
+      "from": "publisher",
+      "to": "gh-prs",
+      "label": "PR",
+      "variant": "emphasis"
+    },
+    {
+      "id": "merge-prs",
       "from": "automerge",
       "to": "gh-prs",
-      "label": "auto-merge"
+      "label": "merge"
     },
     {
-      "id": "logged",
-      "from": "status",
-      "to": "followups",
-      "label": "logged"
+      "id": "pub-rev",
+      "from": "publisher",
+      "to": "gh-reviews",
+      "label": "comment"
     },
     {
-      "id": "file-followups",
-      "from": "followups",
+      "id": "stream-chk",
+      "from": "ws-stream",
+      "to": "gh-checks",
+      "label": "logs",
+      "variant": "dashed"
+    },
+    {
+      "id": "pub-iss",
+      "from": "publisher",
       "to": "gh-issues",
-      "label": "file"
+      "label": "triage"
     },
     {
-      "id": "scan-findings",
-      "from": "routinescan",
-      "to": "candidates",
-      "label": "findings"
-    },
-    {
-      "id": "file-candidates",
-      "from": "candidates",
-      "to": "gh-issues",
-      "label": "file"
-    },
-    {
-      "id": "read-sentry",
-      "from": "src-sentry",
-      "to": "routinescan",
-      "variant": "dashed"
-    },
-    {
-      "id": "read-cloudflare",
-      "from": "src-cloudflare",
-      "to": "routinescan",
-      "variant": "dashed"
-    },
-    {
-      "id": "read-npm",
-      "from": "src-npm",
-      "to": "routinescan",
-      "variant": "dashed"
-    },
-    {
-      "id": "read-nuxtseo",
-      "from": "src-nuxtseo",
-      "to": "routinescan",
-      "label": "read",
-      "variant": "dashed"
-    },
-    {
-      "id": "deploys",
-      "from": "gh-checks",
-      "to": "delivery",
-      "label": "deploys"
-    },
-    {
-      "id": "metrics",
-      "from": "journal",
-      "to": "dashboard",
-      "label": "metrics"
-    },
-    {
-      "id": "reads",
-      "from": "dashboard",
-      "to": "harlan",
-      "label": "Timeline"
-    },
-    {
-      "id": "next-poll",
-      "from": "gh-issues",
-      "to": "gh-items",
-      "label": "next poll",
-      "variant": "dashed"
-    },
-    {
-      "id": "verified",
-      "from": "delivery",
-      "to": "journal",
-      "label": "verified"
-    },
-    {
-      "id": "jev-route",
-      "from": "classify",
-      "to": "jev",
-      "label": "route?",
-      "variant": "dashed"
-    },
-    {
-      "id": "jev-skip",
-      "from": "prtriage",
-      "to": "jev",
-      "label": "skip review?",
-      "variant": "dashed"
-    },
-    {
-      "id": "jev-infra",
-      "from": "fixups",
-      "to": "jev",
-      "label": "infra or bug?",
+      "id": "harlan-prs",
+      "from": "harlan",
+      "to": "gh-prs",
+      "label": "approve",
       "variant": "dashed"
     }
   ],
   "cards": [
     {
       "dot": "emerald",
-      "title": "Where it runs",
+      "title": "Zero inbound ports",
       "items": [
-        "Everything outside the GitHub, provider, and source boxes is one systemd service on Hogwild",
-        "Each Agent turn runs in its own wt worktree"
+        "Cloudflare Durable Object relay verifies OIDC JWTs and streams jobs to Hogwild over outbound WebSockets",
+        "Zero GITHUB_TOKEN on the home server; Actions holds all write credentials"
       ]
     },
     {
       "dot": "cyan",
-      "title": "GitHub primitives",
+      "title": "Two-stage sandbox",
       "items": [
-        "Read: issues, pull requests, reviews, check runs, deploy runs, job logs",
-        "Write: comments, labels, a Review check run, branches, pull requests, issues",
-        "Every write passes the write gate at the head SHA the Agent saw"
+        "Inference runs in bwrap on a stripped tarball snapshot (no .git, no repo secrets)",
+        "Returned patches re-verify in GitHub Actions bwrap, scrub tokens, and pass the SHA write gate"
       ]
     },
     {
       "dot": "violet",
-      "title": "Default models",
+      "title": "Code-first automations",
       "items": [
-        "codex: gpt-6.1-sol medium; Review on gpt-6.2-sol high",
-        "opencode: pinned live to opencode-go/glm-5.3-flash; repo default beam-free",
-        "agy: Antigravity CLI, one active Agent"
+        "nuxt-checkin, Sentry, and user feedback run deterministically—0 tokens when green",
+        "Only failures wake Review & Repair; stuck PRs escalate to a pinned Needs you digest"
       ]
     },
     {
       "dot": "amber",
-      "title": "Limits",
+      "title": "Presets & model tiers",
       "items": [
-        "4 active Agents on codex or opencode, 1 on agy",
-        "3 Repair rounds per contributor commit",
-        "A webhook is a hint; the Poller re-reads GitHub on a timer"
+        ".pulld.yaml is read strictly from baseRef (strict, balanced, frugal, rapid)",
+        "RICE/W·C·E gates escalate fast → standard → flagship and route sensitive paths to Harlan"
       ]
     }
   ]

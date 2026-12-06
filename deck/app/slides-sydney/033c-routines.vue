@@ -2,30 +2,10 @@
 import { defineSlide } from '#imports'
 
 /**
- * Automations follow the OpenCode automation spec: deterministic code/scripts run first
- * and return null (0 tokens) when everything is healthy, only invoking an agent prompt
- * when a check fails or new feedback/errors arrive.
+ * Pure visual explanation of an automation: a deterministic binary check runs first
+ * (0 tokens when healthy) and only wakes an agent to investigate when something is wrong.
  */
-const spec = `export default async function (ctx) {
-  const report = await runCheckin(ctx)
-  if (report.ok)
-    return null // 0 tokens
-
-  return {
-    prompt: 'Triage failing checks & feedback',
-    context: report.failures,
-  }
-}`
-
-const automations = [
-  { name: 'daily-checkin', when: 'Health · feedback' },
-  { name: 'ci-watch', when: 'Failed runs' },
-  { name: 'sentry-watch', when: 'Prod errors' },
-  { name: 'seo-review', when: 'Tuesdays' },
-  { name: 'd1-query-review', when: 'Mondays' },
-  { name: 'dependency-updates', when: 'Weekly' },
-  { name: 'agent-retro', when: 'Mondays', self: true },
-]
+const checks = ['CI', 'Sentry', 'User feedback', 'Health checks', 'Deps']
 
 defineSlide({
   title: 'Automations',
@@ -36,77 +16,212 @@ defineSlide({
 
 <template>
   <DeckChip class="deck-corner deck-fade" owner="factory" mono size="meta">
-    script first · 0 tokens when green
+    deterministic check first
   </DeckChip>
 
   <DeckHeading size="md">
     Automations
   </DeckHeading>
 
-  <div class="automations">
-    <DeckSnippet :code="spec" lang="ts" path="automations/daily-checkin.ts" :focus="[3, 4, 7]" class="deck-rise" />
-    <ul class="skills deck-rise" :style="{ '--i': 0.5 }" aria-label="Automations that run deterministic checks first and prompt only on failure or feedback">
-      <li v-for="item in automations" :key="item.name" class="skill" :data-self="item.self || undefined">
-        <code>{{ item.name }}</code>
-        <span class="when">{{ item.when }}</span>
-        <span v-if="item.self" class="self">
-          <UIcon name="i-lucide-refresh-cw" aria-hidden="true" />
-          Improves the others
-        </span>
-      </li>
-    </ul>
+  <div class="auto" role="img" aria-label="An automation runs a deterministic code check on CI, Sentry, user feedback, health checks, and dependencies. If healthy, it stops using 0 tokens. If something is wrong, an agent steps in to investigate.">
+    <!-- Left: deterministic check -->
+    <section class="check deck-rise">
+      <span class="deck-eyebrow">1 · Code runs first</span>
+      <strong class="check-title">Binary check</strong>
+      <ul class="signals">
+        <li v-for="item in checks" :key="item" class="signal">
+          <span class="dot" aria-hidden="true" />
+          <span>{{ item }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Connector -->
+    <svg class="wires deck-fade" viewBox="0 0 120 320" width="120" height="320" aria-hidden="true">
+      <path d="M 0 160 H 54 V 72 H 112" class="wire pass-wire" />
+      <polygon points="106,66 118,72 106,78" class="tip pass-tip" />
+      <path d="M 54 160 V 248 H 112" class="wire fail-wire" />
+      <polygon points="106,242 118,248 106,254" class="tip fail-tip" />
+      <rect x="49" y="155" width="10" height="10" class="node-sq" />
+    </svg>
+
+    <!-- Right: binary outcome -->
+    <div class="outcomes deck-rise" :style="{ '--i': 0.35 }">
+      <section class="branch">
+        <div class="b-head">
+          <span class="sq pass" aria-hidden="true" />
+          <strong class="b-title">Healthy</strong>
+        </div>
+        <p class="b-stat">
+          <b class="deck-fig">0</b> tokens · done
+        </p>
+        <DeckCellBar :value="0" :max="12" :cells="12" owner="neutral" label="0 LLM tokens spent" />
+      </section>
+
+      <section class="branch divided">
+        <div class="b-head">
+          <span class="sq fail" aria-hidden="true" />
+          <strong class="b-title">Something's wrong</strong>
+        </div>
+        <p class="b-stat hot">
+          <b class="deck-fig">Agent investigates</b>
+        </p>
+        <DeckCellBar :value="12" :max="12" :cells="12" owner="factory" label="Agent steps in to investigate" />
+      </section>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.automations {
+.auto {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: 440px 120px minmax(0, 1fr);
   align-items: center;
-  gap: var(--deck-s-8);
-  margin-top: var(--deck-s-5);
-}
-
-.skills {
-  display: grid;
-  gap: var(--deck-s-4);
-}
-
-.skill {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: var(--deck-s-5);
-  padding-bottom: var(--deck-s-3);
+  width: 100%;
+  margin-top: var(--deck-s-6);
+  padding: var(--deck-s-6) 0;
+  border-top: 1px solid var(--ui-border-accented);
   border-bottom: 1px solid var(--ui-border);
 }
 
-.skill code {
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-small);
+.check {
+  display: grid;
+  align-content: center;
+  gap: var(--deck-s-4);
+  padding-right: var(--deck-s-6);
 }
 
-.when {
+.check-title {
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-display);
+  font-size: var(--deck-fs-card);
+  font-stretch: var(--wdth-heading);
+  font-weight: var(--wght-title);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+}
+
+.signals {
+  display: grid;
+  gap: var(--deck-s-3);
+  margin-top: var(--deck-s-2);
+  padding-top: var(--deck-s-4);
+  border-top: 1px solid var(--ui-border);
+}
+
+.signal {
+  display: flex;
+  align-items: center;
+  gap: var(--deck-s-3);
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
   font-size: var(--deck-fs-meta);
-  white-space: nowrap;
 }
 
-.skill[data-self] code {
-  color: var(--deck-factory);
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--ui-border-accented);
 }
 
-.self {
-  display: inline-flex;
-  grid-column: 1 / -1;
+/* Orthogonal hairline fork */
+.wires {
+  display: block;
+  width: 120px;
+  height: 320px;
+  overflow: visible;
+}
+
+.wire {
+  fill: none;
+  stroke-width: 2;
+}
+
+.pass-wire {
+  stroke: var(--ui-border-accented);
+}
+
+.fail-wire {
+  stroke: var(--deck-factory);
+}
+
+.pass-tip {
+  fill: var(--ui-border-accented);
+}
+
+.fail-tip {
+  fill: var(--deck-factory);
+}
+
+.node-sq {
+  fill: var(--ui-text-highlighted);
+}
+
+/* Right outcomes */
+.outcomes {
+  display: grid;
+  gap: var(--deck-s-6);
+  padding-left: var(--deck-s-6);
+}
+
+.branch {
+  display: grid;
+  gap: var(--deck-s-4);
+  --cell-h: 24px;
+  --cell-gap: 6px;
+}
+
+.branch.divided {
+  padding-top: var(--deck-s-6);
+  border-top: 1px solid var(--ui-border);
+}
+
+.b-head {
+  display: flex;
   align-items: center;
-  gap: var(--deck-s-2);
-  margin-top: var(--deck-s-1);
-  color: var(--deck-factory);
+  gap: var(--deck-s-3);
+}
+
+.sq {
+  flex: none;
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.sq.pass {
+  background: var(--deck-pass);
+}
+
+.sq.fail {
+  background: var(--deck-fail);
+}
+
+.b-title {
+  color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: var(--deck-fs-meta);
-  font-weight: 620;
+  font-size: var(--deck-fs-lead);
+  font-stretch: var(--wdth-heading);
+  font-weight: var(--wght-title);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+}
+
+.b-stat {
+  margin: 0;
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-small);
+  line-height: 1;
+}
+
+.b-stat b {
+  color: var(--ui-text-highlighted);
+  font-size: var(--deck-fs-card);
+}
+
+.b-stat.hot b {
+  color: var(--deck-factory);
 }
 </style>

@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
-import { useDeckClickCount } from '~/composables/useDeckClicks'
 import prs from '../../../data/github/harlan-prs-2026-11.json'
-
-const click = useDeckClickCount()
 
 const date = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const day = (iso: string) => date.format(new Date(iso))
@@ -25,18 +22,14 @@ const sides = [
 defineSlide({
   title: 'Do we need to review every PR?',
   chapter: 'What next?',
-  clicks: 1,
 })
 </script>
 
 <template>
-  <DeckChip class="deck-corner deck-fade" owner="neutral" mono size="meta">
-    12d window · 3d review off
-  </DeckChip>
   <DeckHeading size="md">
     Do we need to review every PR?
   </DeckHeading>
-  <div v-if="click >= 1" class="off">
+  <div class="off">
     <div class="stat-pair">
       <DeckStat
         v-for="(side, index) in sides"
@@ -52,7 +45,7 @@ defineSlide({
       />
     </div>
 
-    <figure class="m-0 deck-rise" :style="{ '--i': 2 }">
+    <figure class="chart-wrap deck-rise" :style="{ '--i': 2 }">
       <DeckCellHistogram
         class="daily"
         owner="neutral"
@@ -70,14 +63,20 @@ defineSlide({
 <style scoped>
 .off {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
+  grid-template-columns: minmax(420px, 1fr) auto;
+  align-items: center;
   gap: var(--deck-s-8);
+  width: 100%;
 }
 
 .stat-pair {
   display: grid;
   gap: var(--deck-s-6);
+}
+
+.median + .median {
+  padding-top: var(--deck-s-6);
+  border-top: 1px solid var(--ui-border);
 }
 
 .median[data-owner='human'] :deep(.deck-fig),
@@ -89,9 +88,15 @@ defineSlide({
   color: var(--ui-text-toned);
 }
 
+.chart-wrap {
+  margin: 0;
+  padding: var(--deck-s-6) 0 0 var(--deck-s-8);
+  border-left: 1px solid var(--ui-border);
+}
+
 .daily {
-  --cell: 40px;
-  --gap-x: var(--deck-s-2);
+  --cell: 44px;
+  --gap-x: var(--deck-s-3);
   --gap-y: 4px;
 }
 </style>

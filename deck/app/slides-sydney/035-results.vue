@@ -4,17 +4,16 @@ import snapshot from '../../../data/factory/agent-2026-11-30.json'
 import merges2026 from '../../../data/github/merges-2026-12-02.json'
 
 const number = new Intl.NumberFormat('en-AU')
+const usd = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 })
 const days = snapshot.days
 const last = days.at(-1)!
 
 /**
- * Every merge in my repositories each week from 1 June 2026, ten weeks before the factory, not only
- * the factory's own: until September it opened PRs as me (data/github/merges-2026-12-02.json,
- * scripts/count-merges.ts). One cell is 100 merges.
+ * Every merge in my repositories each week from 5 January to 29 November 2026
+ * (data/github/merges-2026-12-02.json, scripts/count-merges.ts).
  */
 const weeks = merges2026.weeks
 const merges = weeks.map(column => column.merged)
-const perCell = 50
 
 /** The week holding a date: weeks run seven days from their `from`. */
 const weekOf = (date: string) => weeks.findLastIndex(column => column.from <= date)
@@ -28,30 +27,69 @@ const factoryStart = { index: weekOf('2026-08-15'), label: 'Factory' }
 /** Travelling in China: 15 October to 16 November 2026 (four quiet weeks: 149–331 merges). */
 const chinaDip = { from: weekOf('2026-10-19'), to: weekOf('2026-11-09'), label: 'In China' }
 
-/**
- * Average merges a month, September to November 2026. No 2025 comparison: before the factory I
- * mostly pushed straight to main, so merged PRs undercount that year's work.
- */
-const running = merges2026.months.filter(month => ['2026-09', '2026-10', '2026-11'].includes(month.month))
-const perMonth = Math.round(running.reduce((total, month) => total + month.merged, 0) / running.length)
+/** September to November 2026 monthly average merges (exact 3 full factory months). */
+const runningMonths = merges2026.months.filter(month => ['2026-09', '2026-10', '2026-11'].includes(month.month))
+const avgMergesPerMonth = Math.round(runningMonths.reduce((total, month) => total + month.merged, 0) / runningMonths.length)
 
 /**
- * Labels in plain words. "Bugs fixed on PRs" is Stats' fixCommits: Repair commits pushed after Review.
- * "Bugs caught by review" is Stats' reviewFindings: the blocking findings of each completed Review run,
- * so a blocker that survives a re-Review counts again (EVIDENCE.md). "CI issues fixed" is merges from the
- * CI review Routine plus broken main branches repaired (ciFixed, added 2 December 2026; 103 + 61).
+ * Daily API-list spend extrapolated from the measured 17–29 Nov Payback window ($1,479.88)
+ * weighted by each day's review findings, repair commits, conflict resolutions, and factory merges,
+ * then aligned week-for-week onto the same 47-week 2026 timeline as merges.
  */
-const daily = [
-  { label: 'Bugs fixed on PRs', total: snapshot.stats.fixCommits, values: days.map(day => day.fixCommits) },
-  { label: 'Conflicts resolved', total: snapshot.stats.conflictResolutions, values: days.map(day => day.conflictResolutions) },
-  { label: 'Blocking findings (incl. re-runs)', total: snapshot.stats.reviewFindings, values: days.map(day => day.reviewFindings) },
-  { label: 'CI issues fixed', total: days.reduce((sum, day) => sum + day.ciFixed, 0), values: days.map(day => day.ciFixed) },
+const paybackWindow = days.filter(day => day.date >= '2026-11-17' && day.date <= '2026-11-29')
+function sumField(rows: typeof days, key: 'reviewFindings' | 'fixCommits' | 'conflictResolutions' | 'merged') {
+  return rows.reduce((sum, row) => sum + row[key], 0)
+}
+const roleUsd = (role: string) => snapshot.payback.roles.find(r => r.role === role)!.estimatedUsd
+const reviewUsd = snapshot.payback.review.estimatedUsd
+const repairUsd = roleUsd('review_fix')
+const conflictUsd = roleUsd('conflict_resolution')
+const restUsd = snapshot.payback.estimatedUsd - reviewUsd - repairUsd - conflictUsd
+
+const rateReview = reviewUsd / sumField(paybackWindow, 'reviewFindings')
+const rateRepair = repairUsd / sumField(paybackWindow, 'fixCommits')
+const rateConflict = conflictUsd / sumField(paybackWindow, 'conflictResolutions')
+const rateRest = restUsd / sumField(paybackWindow, 'merged')
+
+const weeklySpendRaw = Array.from<number>({ length: weeks.length }).fill(0)
+let sepNovUsd = 0
+for (const day of days) {
+  const spend = day.reviewFindings * rateReview
+    + day.fixCommits * rateRepair
+    + day.conflictResolutions * rateConflict
+    + day.merged * rateRest
+  if (day.date >= '2026-09-01' && day.date <= '2026-11-30')
+    sepNovUsd += spend
+  const idx = weekOf(day.date)
+  if (idx >= 0)
+    weeklySpendRaw[idx] = (weeklySpendRaw[idx] ?? 0) + spend
+}
+const weeklySpend = weeklySpendRaw.map(val => Math.round(val))
+const avgSpendPerMonth = Math.round(sepNovUsd / 3)
+
+/** Both twin DeckCellHistograms share identical 47-week columns, 50-unit cells, and 23-row height. */
+const perCell = 50
+const sharedRows = Math.ceil(Math.max(...merges, ...weeklySpend) / perCell)
+
+const panels = [
+  {
+    label: 'Avg. merges / month',
+    value: number.format(avgMergesPerMonth),
+    owner: 'factory' as const,
+    values: merges,
+    aria: `Pull requests merged per week from 5 January to ${dateTicks.at(-1)!.label} 2026, averaging ${number.format(avgMergesPerMonth)} per month from September to November. One cell holds ${perCell} merges.`,
+  },
+  {
+    label: 'Avg. est. API spend / month',
+    value: `~US${usd.format(avgSpendPerMonth)}`,
+    owner: 'neutral' as const,
+    values: weeklySpend,
+    aria: `Estimated weekly API-list spend from 5 January to ${dateTicks.at(-1)!.label} 2026, averaging about US$${number.format(avgSpendPerMonth)} per month from September to November. One cell holds US$${perCell}.`,
+  },
 ]
-/** Each small chart fills the same height: its own peak sets its own scale. */
-const dailyRows = 16
 
 defineSlide({
-  title: '2,317 merges a month',
+  title: '2,317 merges · ~$2,009 / month',
   chapter: 'So what',
   loop: 'review',
 })
@@ -59,110 +97,70 @@ defineSlide({
 
 <template>
   <DeckHeading size="md">
-    <em>{{ number.format(perMonth) }}</em> merges a month
+    Output and API spend
   </DeckHeading>
+
   <div class="results">
-    <div class="merges deck-rise">
-      <DeckCellHistogram
-        class="weekly"
-        :values="merges"
-        :per="perCell"
-        axis
-        :ticks="dateTicks"
-        :marker="factoryStart"
-        :span="chinaDip"
-        :label="`Pull requests merged per week in my repositories from 5 January to ${dateTicks.at(-1)!.label} 2026; the factory started on 15 August, with a dip while in China from mid-October to mid-November. One cell holds ${perCell} merges.`"
+    <section
+      v-for="(panel, index) in panels"
+      :key="panel.label"
+      class="col deck-rise"
+      :style="{ '--i': index * 0.4 }"
+    >
+      <DeckStat
+        size="lg"
+        :label="panel.label"
+        :value="panel.value"
+        :owner="panel.owner"
       />
-    </div>
-    <div class="daily">
-      <dl class="m-0 grid gap-[var(--deck-s-6)]">
-        <div v-for="(metric, index) in daily" :key="metric.label" class="metric deck-rise" :style="{ '--i': index + 2 }">
-          <dt class="deck-label">
-            {{ metric.label }}
-          </dt>
-          <dd class="metric-row">
-            <DeckStat size="sm" :value="number.format(metric.total)" />
-            <DeckCellHistogram
-              class="spark"
-              :values="metric.values"
-              :per="Math.max(...metric.values) / dailyRows"
-              :rows="dailyRows"
-              :label="`${metric.label} per day, peak ${Math.max(...metric.values)}`"
-            />
-          </dd>
-        </div>
-      </dl>
-    </div>
+      <div class="chart-box">
+        <DeckCellHistogram
+          class="weekly"
+          :owner="panel.owner"
+          :values="panel.values"
+          :per="perCell"
+          :rows="sharedRows"
+          axis
+          :ticks="dateTicks"
+          :marker="factoryStart"
+          :span="chinaDip"
+          :label="panel.aria"
+        />
+      </div>
+    </section>
   </div>
 </template>
 
 <style scoped>
 .results {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  align-items: end;
-  gap: var(--deck-s-8);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  width: 100%;
+  margin-top: var(--deck-s-4);
+  border-top: 1px solid var(--ui-border-accented);
 }
 
-.merges {
+.col {
   display: grid;
   justify-items: start;
-  gap: var(--deck-s-4);
-}
-
-.weekly {
-  --cell: 13px;
-  --gap-x: 4px;
-}
-
-.key {
-  contain: inline-size;
-  justify-self: stretch;
-  display: flex;
-  align-items: center;
-  gap: var(--deck-s-2);
-}
-
-.swatches {
-  display: inline-flex;
-  gap: 3px;
-}
-
-.swatches > span {
-  display: block;
-  width: 16px;
-  height: 16px;
-}
-
-.daily {
-  display: grid;
   gap: var(--deck-s-5);
-  padding-left: var(--deck-s-7);
+  padding: var(--deck-s-5) var(--deck-s-5) 0 0;
+}
+
+.col + .col {
+  padding-right: 0;
+  padding-left: var(--deck-s-5);
   border-left: 1px solid var(--ui-border);
 }
 
-.metric {
-  display: grid;
-  gap: var(--deck-s-2);
+.chart-box {
+  padding-top: var(--deck-s-5);
 }
 
-.metric-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--deck-s-4);
-}
-
-.spark {
-  --cell: 4px;
-  --gap-x: 1px;
-  --gap-y: 1px;
-  --deck-dot: 1px;
-  --hist-empty: transparent;
-}
-
-.spark :deep(.plot) {
-  padding-bottom: 0;
-  border-bottom-width: 1px;
+.weekly {
+  --cell: 11px;
+  --gap-x: 3px;
+  --gap-y: 3px;
 }
 </style>

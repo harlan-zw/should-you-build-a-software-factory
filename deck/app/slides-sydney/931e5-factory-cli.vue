@@ -13,7 +13,7 @@ const groups = [
 
 defineSlide({
   title: 'Agents manage the factory',
-  chapter: 'How',
+  chapter: 'Spare',
   loop: 'factory',
 })
 </script>

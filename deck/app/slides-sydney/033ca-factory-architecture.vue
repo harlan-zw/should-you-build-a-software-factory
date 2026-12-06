@@ -4,7 +4,7 @@ import { defineSlide } from '#imports'
 defineSlide({
   title: 'How it works...',
   layout: 'center',
-  chapter: 'Spare',
+  chapter: 'How',
   loop: 'factory',
 })
 </script>
@@ -12,9 +12,9 @@ defineSlide({
 <template>
   <DeckFrame
     src="/factory/index.html?theme=dark&present=1&embed=1"
-    label="Harlan GitHub Agent software factory architecture"
-    :size="[1696, 1025]"
-    :scale="0.87"
+    label="Software factory architecture (pulld + fleet)"
+    :size="[1760, 960]"
+    :scale="0.94"
     class="factory-frame deck-rise"
   />
 </template>

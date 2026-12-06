@@ -69,6 +69,14 @@ export function numberValue(node: StaticAstNode | undefined): number | undefined
   return undefined
 }
 
+export function booleanValue(node: StaticAstNode | undefined): boolean | undefined {
+  if (!node)
+    return undefined
+  if ((node.type === 'BooleanLiteral' || node.type === 'Literal') && typeof node.value === 'boolean')
+    return node.value
+  return undefined
+}
+
 function walk(input: unknown, visit: (node: StaticAstNode) => void): void {
   if (Array.isArray(input)) {
     for (const v of input) walk(v, visit)

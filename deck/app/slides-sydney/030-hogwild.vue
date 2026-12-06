@@ -19,7 +19,7 @@ const scheduled = [
 ]
 
 const outputs = [
-  { label: 'Merge-ready PRs', icon: 'i-lucide-git-pull-request' },
+  { label: 'Action-ready PRs', icon: 'i-lucide-git-pull-request' },
   { label: 'Review findings', icon: 'i-lucide-scan-search' },
   { label: 'Triaged issues', icon: 'i-lucide-circle-dot' },
 ]

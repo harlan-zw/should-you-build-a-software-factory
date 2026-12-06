@@ -18,7 +18,7 @@ const tools = [
 
 defineSlide({
   title: 'Cheap worktree isolation',
-  chapter: 'Lessons',
+  chapter: 'Spare',
   loop: 'factory',
 })
 </script>

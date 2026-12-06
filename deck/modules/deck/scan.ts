@@ -1,5 +1,5 @@
 import { parse as parseSfc } from '@vue/compiler-sfc'
-import { findObjectCalls, getObjectValue, numberValue, parseStaticModule, stringValue } from './static-ast'
+import { booleanValue, findObjectCalls, getObjectValue, numberValue, parseStaticModule, stringValue } from './static-ast'
 
 export type SlideLayout = 'default' | 'hero' | 'center'
 export type Loop = 'code' | 'review' | 'close-off' | 'monitor' | 'outer' | 'factory'
@@ -21,6 +21,8 @@ export interface SlideMeta {
   notes: string
   /** Number of click steps in the template (`DeckClick` occurrences). */
   clicks: number
+  /** Cut candidate: dimmed on stage and in overview during run-throughs. */
+  optional?: boolean
 }
 
 export type ScanResult
@@ -67,8 +69,9 @@ export function scanSlideSource(file: string, source: string): ScanResult {
   // An explicit `clicks` wins: needed when steps live inside a child component.
   const explicit = def ? numberValue(getObjectValue(def, 'clicks')) : undefined
   const clicks = explicit ?? countClicks(descriptor.template?.ast as TemplateNode | undefined)
+  const optional = def ? booleanValue(getObjectValue(def, 'optional')) : undefined
 
-  return { _tag: 'Ok', meta: { id, file, title, layout: layout as SlideLayout, chapter, loop, notes, clicks } }
+  return { _tag: 'Ok', meta: { id, file, title, layout: layout as SlideLayout, chapter, loop, notes, clicks, ...(optional ? { optional } : {}) } }
 }
 
 interface TemplateNode { type: number, tag?: string, props?: Array<{ type: number, name: string, value?: { content?: string }, exp?: { content?: string }, arg?: { content?: string } }>, children?: TemplateNode[] }

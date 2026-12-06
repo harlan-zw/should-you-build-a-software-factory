@@ -99,6 +99,24 @@ body {
   text-align: center;
 }
 
+/* Cut-candidate slides: dulled out in place during rehearsal run-throughs. */
+.deck-slide[data-optional] .deck-body {
+  opacity: 0.36;
+  filter: saturate(0.25);
+}
+
+.deck-opt-tag {
+  margin-left: var(--deck-s-3);
+  padding: 2px 10px;
+  border: 1px dashed var(--ui-border-accented);
+  border-radius: var(--deck-radius-chip);
+  color: var(--ui-text-dimmed);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
 /* Heading. A number in a title is the claim, so it takes the factory colour. */
 .deck-head {
   margin-bottom: 40px;

@@ -41,12 +41,12 @@ provideDeckClicks(toRef(props, 'click'))
 </script>
 
 <template>
-  <section class="deck-slide" :data-layout="meta.layout" :data-slide="meta.id">
+  <section class="deck-slide" :data-layout="meta.layout" :data-slide="meta.id" :data-optional="meta.optional || undefined">
     <div class="deck-body">
       <Slide v-if="Slide" :key="meta.id" />
     </div>
     <footer v-if="footer && act && meta.layout !== 'hero'" class="deck-footer" data-owner="factory">
-      <span class="deck-footer-act"><DeckGate class="deck-footer-mark" />{{ act.name }}</span>
+      <span class="deck-footer-act"><DeckGate class="deck-footer-mark" />{{ act.name }}<span v-if="meta.optional" class="deck-opt-tag">optional</span></span>
       <ol class="deck-acts" :aria-label="`Part ${acts.indexOf(act) + 1} of ${acts.length}`">
         <li v-for="a in acts" :key="a.first" :style="{ flexGrow: a.last - a.first + 1 }" :data-current="a === act || undefined">
           <span class="deck-tex" :data-d="a === act ? 3 : 1" :style="{ transform: `scaleX(${progress(a)})` }" />

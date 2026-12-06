@@ -1,20 +1,9 @@
 <script setup lang="ts">
-import type { Owner } from '~/utils/owner'
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { defineSlide } from '#imports'
 import { useDeckClickCount } from '~/composables/useDeckClicks'
 
 const click = useDeckClickCount()
-
-/** The night of 20 August 2026. My two decisions are amber; Hugo's message has no owner. */
-const night: { time: string, title: string, detail: string, owner: Owner, mono?: boolean }[] = [
-  { time: '20:58', title: 'allowed_owners: nuxt', detail: 'v1 · whole org on my personal token', owner: 'human', mono: true },
-  { time: '22:51', title: 'Hugo', detail: 'Nuxt team, on Discord', owner: 'neutral' },
-  { time: 'Then', title: 'Scoped OIDC + limits', detail: 'No personal token on the host', owner: 'human' },
-]
-
-/** The factory's work between the two times, drawn as cells rising in density. */
-const burst = [1, 2, 3, 4, 4, 4, 3]
 
 /** Real nuxt/nuxt.com PRs from Hugo's 20 August 2026 screenshot, plus org repos touched by allowed_owners: nuxt. */
 const realPrs = [
@@ -110,167 +99,132 @@ defineSlide({
 </script>
 
 <template>
-  <div class="rogue">
-    <div class="stage-left">
-      <!-- Click 0: calm config diff -->
-      <div v-if="!showFlood" class="config-card deck-panel deck-rise">
-        <div class="config-bar">
-          <span class="deck-eyebrow">hogwild.yml · v1</span>
-          <DeckChip owner="human" mono>
-            20:58
-          </DeckChip>
-        </div>
-        <pre class="config-code"><code>allowed_owners:
+  <div class="stage">
+    <!-- Click 0: calm config diff -->
+    <div v-if="!showFlood" class="config-card deck-panel deck-rise">
+      <div class="config-bar">
+        <span class="deck-eyebrow">hogwild.yml · v1</span>
+        <DeckChip owner="human" mono>
+          20 Aug 2026 · 20:58
+        </DeckChip>
+      </div>
+      <pre class="config-code"><code>allowed_owners:
   - harlan-zw
 <span class="added">+ - nuxt</span></code></pre>
-        <p class="deck-label">
-          v1 watching <code class="mono-inline">nuxt/*</code> on my personal GitHub token.
-        </p>
+      <p class="deck-label">
+        v1 watching <code class="mono-inline">nuxt/*</code> on my personal GitHub token.
+      </p>
+    </div>
+
+    <!-- Click 1-2: runaway triage feed (+ Hugo Discord overlay on click 2) -->
+    <div v-else-if="!showLimits" class="flood-wrap">
+      <div class="flood deck-panel" :data-frozen="showHugo || undefined" aria-label="Runaway agent triaging pull requests across the Nuxt organisation">
+        <header class="flood-head">
+          <span class="flood-status" data-owner="factory">
+            <span class="cell deck-tex" aria-hidden="true" />
+            harlan-github-agent · nuxt/*
+          </span>
+          <span class="flood-count deck-fig">
+            {{ triageCount }} <small>triages</small>
+          </span>
+        </header>
+        <ul class="flood-list">
+          <li v-for="row in streamed" :key="row.seq" class="flood-row">
+            <span class="row-num">#{{ row.num }}</span>
+            <span class="row-title">{{ row.title }}</span>
+            <DeckChip owner="factory" mono class="row-chip">
+              {{ row.action }}
+            </DeckChip>
+          </li>
+        </ul>
       </div>
 
-      <!-- Click 1-2: runaway triage feed (+ Hugo Discord overlay on click 2) -->
-      <div v-else-if="!showLimits" class="flood-wrap">
-        <div class="flood deck-panel" :data-frozen="showHugo || undefined" aria-label="Runaway agent triaging pull requests across the Nuxt organisation">
-          <header class="flood-head">
-            <span class="flood-status" data-owner="factory">
-              <span class="cell deck-tex" aria-hidden="true" />
-              harlan-github-agent · nuxt/*
-            </span>
-            <span class="flood-count deck-fig">
-              {{ triageCount }} <small>triages</small>
-            </span>
-          </header>
-          <ul class="flood-list">
-            <li v-for="row in streamed" :key="row.seq" class="flood-row">
-              <span class="row-num">#{{ row.num }}</span>
-              <span class="row-title">{{ row.title }}</span>
-              <DeckChip owner="factory" mono class="row-chip">
-                {{ row.action }}
-              </DeckChip>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Click 2: Hugo pops in over the frozen flood -->
-        <div v-if="showHugo" class="hugo-overlay">
-          <DeckShot
-            class="hugo-shot"
-            src="/sources/sydney/rogue-message-2026-08-20.png"
-            alt="Discord message from Hugo, Nuxt team, 20 August 2026 at 10:51 PM: Hey Harlan! I just wanted to know if this is normal? If everything is under control. Attached: a GitHub notifications list of nuxt/nuxt.com PRs, all updated 6 to 9 minutes ago. Other contributors' avatars are blurred."
-            :width="1256"
-            :height="830"
-          />
-        </div>
-      </div>
-
-      <!-- Click 3: instant hand-drawn joke — two thumbs up + WOW! for adding rate limits -->
-      <div v-else class="doodle-card deck-rise" role="img" aria-label="A hand-drawn sketch showing two thumbs up, a jagged WOW starburst, a green checkmark, and RATE LIMITS written across the canvas.">
-        <svg viewBox="0 0 880 540" class="paint-svg" aria-hidden="true">
-          <!-- Jagged comic WOW! starburst -->
-          <g transform="translate(748 118) rotate(-11)">
-            <polygon
-              points="0,-92 24,-42 78,-64 52,-18 106,0 52,22 80,68 24,44 0,92 -24,44 -78,68 -52,22 -106,0 -52,-18 -78,-64 -24,-42"
-              fill="#ffe600"
-              stroke="#e60000"
-              stroke-width="7"
-              stroke-linejoin="round"
-            />
-            <text x="0" y="16" text-anchor="middle" class="paint-wow">WOW!</text>
-          </g>
-
-          <!-- Hand-drawn RATE LIMITS title + wobbly green underline -->
-          <text x="330" y="138" text-anchor="middle" class="paint-h1">RATE LIMITS</text>
-          <path d="M 78 162 Q 215 148, 340 165 T 582 156" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round" />
-
-          <!-- Left chunky thumbs up -->
-          <g transform="translate(118 205) rotate(-7)">
-            <rect x="0" y="128" width="66" height="106" rx="8" fill="#1d4ed8" stroke="#111" stroke-width="8" />
-            <path
-              d="M 64 134 C 90 132, 114 96, 120 46 C 124 14, 158 14, 162 46 C 165 76, 154 106, 150 124 L 222 124 C 242 124, 246 154, 224 158 C 242 162, 244 188, 220 192 C 236 196, 234 220, 210 222 C 222 228, 216 248, 194 248 L 88 248 C 72 248, 64 238, 64 226 Z"
-              fill="#ffdc3d"
-              stroke="#111"
-              stroke-width="8"
-              stroke-linejoin="round"
-            />
-            <path d="M 164 158 L 220 158 M 164 192 L 216 192 M 164 222 L 208 222" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" />
-            <path d="M 140 -8 L 144 -34 M 182 8 L 206 -12 M 96 14 L 74 -4" fill="none" stroke="#ff6b00" stroke-width="7" stroke-linecap="round" />
-          </g>
-
-          <!-- Right chunky thumbs up (mirrored) -->
-          <g transform="translate(762 205) scale(-1, 1) rotate(-7)">
-            <rect x="0" y="128" width="66" height="106" rx="8" fill="#1d4ed8" stroke="#111" stroke-width="8" />
-            <path
-              d="M 64 134 C 90 132, 114 96, 120 46 C 124 14, 158 14, 162 46 C 165 76, 154 106, 150 124 L 222 124 C 242 124, 246 154, 224 158 C 242 162, 244 188, 220 192 C 236 196, 234 220, 210 222 C 222 228, 216 248, 194 248 L 88 248 C 72 248, 64 238, 64 226 Z"
-              fill="#ffdc3d"
-              stroke="#111"
-              stroke-width="8"
-              stroke-linejoin="round"
-            />
-            <path d="M 164 158 L 220 158 M 164 192 L 216 192 M 164 222 L 208 222" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" />
-            <path d="M 140 -8 L 144 -34 M 182 8 L 206 -12 M 96 14 L 74 -4" fill="none" stroke="#ff6b00" stroke-width="7" stroke-linecap="round" />
-          </g>
-
-          <!-- Big green checkmark in the middle -->
-          <path d="M 398 345 L 434 388 L 500 282" fill="none" stroke="#22c55e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
-
-          <!-- Scrawled caption -->
-          <text x="440" y="505" text-anchor="middle" class="paint-sub">problem solved :)</text>
-        </svg>
+      <!-- Click 2: Hugo pops in over the frozen flood -->
+      <div v-if="showHugo" class="hugo-overlay">
+        <DeckShot
+          class="hugo-shot"
+          src="/sources/sydney/rogue-message-2026-08-20.png"
+          alt="Discord message from Hugo, Nuxt team, 20 August 2026 at 10:51 PM: Hey Harlan! I just wanted to know if this is normal? If everything is under control. Attached: a GitHub notifications list of nuxt/nuxt.com PRs, all updated 6 to 9 minutes ago. Other contributors' avatars are blurred."
+          :width="1256"
+          :height="830"
+        />
       </div>
     </div>
 
-    <ol class="night" aria-label="20 August 2026">
-      <li class="deck-label date deck-fade">
-        20 Aug 2026 · v1
-      </li>
-      <li class="moment deck-rise" :data-owner="night[0]!.owner" :style="{ '--i': 1 }">
-        <DeckChip :owner="night[0]!.owner" mono>
-          {{ night[0]!.time }}
-        </DeckChip>
-        <strong :class="{ mono: night[0]!.mono }">{{ night[0]!.title }}</strong>
-        <span class="deck-label">{{ night[0]!.detail }}</span>
-      </li>
-      <li v-if="showFlood" class="burst" aria-label="The factory works across the org" data-owner="factory">
-        <span v-for="(d, index) in burst" :key="index" class="cell deck-tex deck-rise" :data-d="d < 4 ? d : undefined" :style="{ '--i': index * 0.15 }" />
-      </li>
-      <li v-if="showHugo" class="moment deck-rise" :data-owner="night[1]!.owner">
-        <DeckChip :owner="night[1]!.owner" mono>
-          {{ night[1]!.time }}
-        </DeckChip>
-        <strong>{{ night[1]!.title }}</strong>
-        <span class="deck-label">{{ night[1]!.detail }}</span>
-      </li>
-      <li v-if="showLimits" class="moment deck-rise" :data-owner="night[2]!.owner">
-        <DeckChip :owner="night[2]!.owner" mono>
-          {{ night[2]!.time }}
-        </DeckChip>
-        <strong>{{ night[2]!.title }}</strong>
-        <span class="deck-label">{{ night[2]!.detail }}</span>
-      </li>
-    </ol>
+    <!-- Click 3: instant hand-drawn joke — two thumbs up + WOW! for adding rate limits -->
+    <div v-else class="doodle-card deck-rise" role="img" aria-label="A hand-drawn sketch showing two thumbs up, a jagged WOW starburst, a green checkmark, and RATE LIMITS written across the canvas.">
+      <svg viewBox="0 0 880 540" class="paint-svg" aria-hidden="true">
+        <!-- Jagged comic WOW! starburst -->
+        <g transform="translate(748 118) rotate(-11)">
+          <polygon
+            points="0,-92 24,-42 78,-64 52,-18 106,0 52,22 80,68 24,44 0,92 -24,44 -78,68 -52,22 -106,0 -52,-18 -78,-64 -24,-42"
+            fill="#ffe600"
+            stroke="#e60000"
+            stroke-width="7"
+            stroke-linejoin="round"
+          />
+          <text x="0" y="16" text-anchor="middle" class="paint-wow">WOW!</text>
+        </g>
+
+        <!-- Hand-drawn RATE LIMITS title + wobbly green underline -->
+        <text x="330" y="138" text-anchor="middle" class="paint-h1">RATE LIMITS</text>
+        <path d="M 78 162 Q 215 148, 340 165 T 582 156" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round" />
+
+        <!-- Left chunky thumbs up -->
+        <g transform="translate(118 205) rotate(-7)">
+          <rect x="0" y="128" width="66" height="106" rx="8" fill="#1d4ed8" stroke="#111" stroke-width="8" />
+          <path
+            d="M 64 134 C 90 132, 114 96, 120 46 C 124 14, 158 14, 162 46 C 165 76, 154 106, 150 124 L 222 124 C 242 124, 246 154, 224 158 C 242 162, 244 188, 220 192 C 236 196, 234 220, 210 222 C 222 228, 216 248, 194 248 L 88 248 C 72 248, 64 238, 64 226 Z"
+            fill="#ffdc3d"
+            stroke="#111"
+            stroke-width="8"
+            stroke-linejoin="round"
+          />
+          <path d="M 164 158 L 220 158 M 164 192 L 216 192 M 164 222 L 208 222" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" />
+          <path d="M 140 -8 L 144 -34 M 182 8 L 206 -12 M 96 14 L 74 -4" fill="none" stroke="#ff6b00" stroke-width="7" stroke-linecap="round" />
+        </g>
+
+        <!-- Right chunky thumbs up (mirrored) -->
+        <g transform="translate(762 205) scale(-1, 1) rotate(-7)">
+          <rect x="0" y="128" width="66" height="106" rx="8" fill="#1d4ed8" stroke="#111" stroke-width="8" />
+          <path
+            d="M 64 134 C 90 132, 114 96, 120 46 C 124 14, 158 14, 162 46 C 165 76, 154 106, 150 124 L 222 124 C 242 124, 246 154, 224 158 C 242 162, 244 188, 220 192 C 236 196, 234 220, 210 222 C 222 228, 216 248, 194 248 L 88 248 C 72 248, 64 238, 64 226 Z"
+            fill="#ffdc3d"
+            stroke="#111"
+            stroke-width="8"
+            stroke-linejoin="round"
+          />
+          <path d="M 164 158 L 220 158 M 164 192 L 216 192 M 164 222 L 208 222" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" />
+          <path d="M 140 -8 L 144 -34 M 182 8 L 206 -12 M 96 14 L 74 -4" fill="none" stroke="#ff6b00" stroke-width="7" stroke-linecap="round" />
+        </g>
+
+        <!-- Big green checkmark in the middle -->
+        <path d="M 398 345 L 434 388 L 500 282" fill="none" stroke="#22c55e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Scrawled caption -->
+        <text x="440" y="505" text-anchor="middle" class="paint-sub">problem solved :)</text>
+      </svg>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.rogue {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 440px;
-  align-items: center;
-  gap: var(--deck-s-7);
-  height: 100%;
-}
-
-.stage-left {
+.stage {
   position: relative;
   display: grid;
   align-items: center;
+  width: 100%;
+  max-width: 1440px;
   height: 100%;
-  min-width: 0;
+  margin: 0 auto;
 }
 
 .config-card {
   display: grid;
   gap: var(--deck-s-5);
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
   padding: var(--deck-s-7);
 }
 
@@ -317,7 +271,7 @@ defineSlide({
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   gap: var(--deck-s-4);
-  height: 760px;
+  height: 780px;
   padding: var(--deck-s-5) var(--deck-s-6);
   overflow: hidden;
   transition: opacity 0.35s var(--deck-ease), filter 0.35s var(--deck-ease);
@@ -420,7 +374,7 @@ defineSlide({
   position: absolute;
   inset: 0;
   display: grid;
-  align-items: center;
+  place-items: center;
   z-index: 2;
   animation: hugo-pop 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.05) both;
 }
@@ -437,7 +391,7 @@ defineSlide({
 }
 
 .hugo-shot {
-  max-height: 100%;
+  max-height: 780px;
   border: 2px solid var(--deck-human);
   border-radius: var(--deck-radius);
 }
@@ -446,7 +400,7 @@ defineSlide({
 .doodle-card {
   display: grid;
   place-items: center;
-  height: 740px;
+  height: 760px;
   padding: var(--deck-s-5);
   overflow: hidden;
 }
@@ -476,56 +430,5 @@ defineSlide({
   font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif;
   font-size: 46px;
   font-weight: 700;
-}
-
-.night {
-  display: grid;
-  gap: var(--deck-s-4);
-}
-
-.date {
-  margin-bottom: var(--deck-s-2);
-}
-
-.moment {
-  display: grid;
-  justify-items: start;
-  gap: var(--deck-s-1);
-  padding-left: var(--deck-s-4);
-  border-left: 2px solid var(--tone);
-}
-
-.moment strong {
-  margin-top: var(--deck-s-1);
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: var(--deck-fs-lead);
-  font-weight: var(--wght-title);
-  line-height: 1.1;
-}
-
-.moment[data-owner='human'] strong {
-  color: var(--tone);
-}
-
-.moment strong.mono {
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-body);
-  font-weight: 500;
-}
-
-/* The factory between my two decisions: one column of cells, getting denser. */
-.burst {
-  display: grid;
-  grid-auto-flow: column;
-  justify-content: start;
-  gap: var(--deck-s-1);
-  padding-left: var(--deck-s-4);
-}
-
-.burst .cell {
-  display: block;
-  width: 36px;
-  height: 36px;
 }
 </style>

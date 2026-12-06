@@ -52,6 +52,10 @@ const constraints: Constraint[] = [
     title: 'Leverage GitHub infrastructure',
     supported: ['copilot', 'openhands', 'claude', 'codex'],
   },
+  {
+    title: 'Must not speak for me',
+    supported: [],
+  },
 ]
 
 defineSlide({
@@ -65,7 +69,7 @@ defineSlide({
     My constraints
   </DeckHeading>
 
-  <div class="matrix" role="table" aria-label="Four design constraints compared across nine prior-art tools; no single tool satisfies all four">
+  <div class="matrix" role="table" aria-label="Five design constraints compared across nine prior-art tools; no single tool satisfies all five">
     <div class="row head" role="row">
       <span class="deck-eyebrow" role="columnheader">Constraint</span>
       <div
@@ -154,7 +158,7 @@ defineSlide({
 }
 
 .item {
-  padding: var(--deck-s-6) 0;
+  padding: var(--deck-s-5) 0;
   border-bottom: 1px solid var(--ui-border);
 }
 

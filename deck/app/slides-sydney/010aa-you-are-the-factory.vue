@@ -2,7 +2,7 @@
 import { defineSlide } from '#imports'
 
 defineSlide({
-  title: 'You already are the software factory.',
+  title: 'You are a software factory.',
   layout: 'hero',
   chapter: 'Why',
 })
@@ -10,7 +10,7 @@ defineSlide({
 
 <template>
   <p class="line deck-rise">
-    <em data-owner="human">You</em> already are the software factory.
+    <em data-owner="human">You</em> are a software factory.
   </p>
 </template>
 

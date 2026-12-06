@@ -7,7 +7,7 @@ import factory from '../../../data/factory/factory-prs-2026-12-02.json'
 const findings = snapshot.days.map(day => day.reviewFindings)
 
 defineSlide({
-  title: 'Building a software factory',
+  title: 'Building my software factory',
   layout: 'hero',
   chapter: 'How',
 })
@@ -18,6 +18,6 @@ defineSlide({
     <template #art>
       <SectionHowArt :bays="factory.weeks" />
     </template>
-    Building a software factory
+    Building my software factory
   </DeckSection>
 </template>

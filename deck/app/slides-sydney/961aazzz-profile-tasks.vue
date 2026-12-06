@@ -29,7 +29,7 @@ const rows: PresetRow[] = [
 
 defineSlide({
   title: 'Each profile sets the gates',
-  chapter: 'What next?',
+  chapter: 'Spare',
 })
 </script>
 

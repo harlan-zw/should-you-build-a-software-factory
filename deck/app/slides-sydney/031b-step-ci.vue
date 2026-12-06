@@ -7,10 +7,9 @@ import { defineSlide } from '#imports'
  * Wording, check names, times and files are as GitHub showed them; the panel is trimmed to fit.
  */
 const checks = [
-  { name: 'CI / ci / lint', event: 'pull_request', detail: 'Failing after 30s' },
-  { name: 'CI / ci / test', event: 'pull_request', detail: 'Failing after 29s' },
-  { name: 'CI / ci / typecheck', event: 'pull_request', detail: 'Failing after 30s' },
-  { name: 'CI / ci / build', event: 'pull_request', detail: 'Failing after 30s' },
+  { name: 'CI / lint', detail: 'Failed in 30s' },
+  { name: 'CI / test', detail: 'Failed in 29s' },
+  { name: 'CI / build', detail: 'Failed in 30s' },
 ]
 
 const conflicts = ['pnpm-lock.yaml', 'pnpm-workspace.yaml']
@@ -35,15 +34,15 @@ defineSlide({
         <header class="gh-head">
           <span class="ring" aria-hidden="true" />
           <span>
-            <strong>Some checks were not successful</strong>
-            <span class="muted">11 failing, 1 neutral, 4 skipped, 4 successful checks</span>
+            <strong>Some checks failed</strong>
+            <span class="muted">3 failing checks</span>
           </span>
         </header>
         <ul class="gh-rows">
           <li v-for="check in checks" :key="check.name" class="gh-row">
             <UIcon name="i-lucide-circle-x" class="fail" aria-hidden="true" />
             <UIcon name="i-simple-icons-github" class="app" aria-hidden="true" />
-            <span class="name">{{ check.name }} <span class="muted">({{ check.event }})</span></span>
+            <span class="name">{{ check.name }}</span>
             <span class="muted time">{{ check.detail }}</span>
             <span class="required">Required</span>
           </li>
@@ -58,12 +57,9 @@ defineSlide({
             <UIcon name="i-lucide-triangle-alert" />
           </span>
           <div class="conflict-body">
-            <strong>This branch has conflicts that must be resolved</strong>
+            <strong>This branch has conflicts</strong>
             <p class="muted">
-              It's <span class="link">68 commits</span> behind (base commit: <code>5214a51</code>)
-            </p>
-            <p class="muted">
-              Use the <span class="link">web editor</span> or the command line to resolve conflicts before continuing.
+              <span class="link">68 commits</span> behind <code>main</code>
             </p>
             <ul class="files">
               <li v-for="file in conflicts" :key="file">
@@ -71,7 +67,6 @@ defineSlide({
                 <code>{{ file }}</code>
               </li>
             </ul>
-            <span class="button">Resolve conflicts</span>
           </div>
         </div>
       </figure>
