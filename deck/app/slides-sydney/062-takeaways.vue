@@ -4,8 +4,8 @@ import { defineSlide } from '#imports'
 /**
  * Show, don't tell: three visual progression cards.
  * 1. Nail the basics (AGENTS.md, Skills, MCPs)
- * 2. Use what ships (/ship, /schedule, GitHub Actions)
- * 3. Automate your current workflow (Prompt -> Skill -> Cron)
+ * 2. Use what ships (/ship, Automations, GitHub Actions)
+ * 3. Automate your current workflow (Prompt -> Skill -> Automation)
  */
 const basics = [
   { label: 'AGENTS.md', icon: 'i-lucide-file-text' },
@@ -15,14 +15,14 @@ const basics = [
 
 const primitives = [
   { label: '/ship', img: '/sources/sydney/claude.svg' },
-  { label: '/schedule', icon: 'i-lucide-clock' },
+  { label: 'Automations', icon: 'i-lucide-clock' },
   { label: 'Actions', icon: 'i-simple-icons-githubactions' },
 ]
 
 const ladder = [
   { label: 'Prompt', owner: 'human' as const },
   { label: 'Skill', owner: 'neutral' as const },
-  { label: 'Cron', owner: 'factory' as const },
+  { label: 'Automation', owner: 'factory' as const },
 ]
 
 defineSlide({
@@ -56,7 +56,7 @@ defineSlide({
         <span v-for="n in 3" :key="n" class="step" :data-on="n <= 2 || undefined" />
       </span>
       <strong class="deck-card-title">Leverage existing primitives</strong>
-      <div class="viz pills" aria-label="/ship, /schedule, GitHub Actions">
+      <div class="viz pills" aria-label="/ship, Automations, GitHub Actions">
         <span v-for="item in primitives" :key="item.label" class="pill">
           <img v-if="item.img" :src="item.img" alt="" width="26" height="26" class="pill-img">
           <UIcon v-else-if="item.icon" :name="item.icon" class="pill-ico" aria-hidden="true" />
@@ -71,7 +71,7 @@ defineSlide({
         <span v-for="n in 3" :key="n" class="step" :data-on="n <= 3 || undefined" />
       </span>
       <strong class="deck-card-title">Automate your current workflow</strong>
-      <div class="viz ladder" aria-label="Prompt to Skill to Cron">
+      <div class="viz ladder" aria-label="Prompt to Skill to Automation">
         <template v-for="(item, idx) in ladder" :key="item.label">
           <span v-if="idx" class="lad-arrow" aria-hidden="true">↓</span>
           <span class="lad-node" :data-owner="item.owner">

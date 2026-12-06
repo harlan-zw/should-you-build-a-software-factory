@@ -26,7 +26,7 @@ const factoryAlerts = [
   {
     icon: 'i-lucide-triangle-alert',
     bg: '#dc2626',
-    title: 'pulld · Worker crashed',
+    title: 'Harlan Agent · Worker crashed',
     text: 'Exit 137 (OOM) · nuxt-seo',
     time: 'now',
     severity: 'fail' as const,
@@ -34,7 +34,7 @@ const factoryAlerts = [
   {
     icon: 'i-lucide-gauge',
     bg: '#d97706',
-    title: 'pulld · Rate limit hit',
+    title: 'Harlan Agent · Rate limit hit',
     text: 'Claude limit · 6 PRs paused',
     time: '1m',
     severity: 'warn' as const,
@@ -42,15 +42,15 @@ const factoryAlerts = [
   {
     icon: 'i-lucide-repeat',
     bg: '#d97706',
-    title: 'pulld · Repair loop stuck',
-    text: 'unhead#1172 · 4× failed',
+    title: 'Harlan Agent · Repair loop stuck',
+    text: 'unhead#1172 · 3× failed',
     time: '3m',
     severity: 'warn' as const,
   },
   {
     icon: 'i-lucide-git-merge',
     bg: '#d97706',
-    title: 'pulld · Conflict loop',
+    title: 'Harlan Agent · Conflict loop',
     text: 'gscdump#1548 · lockfile 3×',
     time: '6m',
     severity: 'warn' as const,
@@ -58,8 +58,8 @@ const factoryAlerts = [
   {
     icon: 'i-lucide-server-off',
     bg: '#dc2626',
-    title: 'pulld · Webhook backlog',
-    text: '19 queued · tunnel down',
+    title: 'Harlan Agent · Relay disconnected',
+    text: '19 queued · WS offline',
     time: '9m',
     severity: 'fail' as const,
   },
@@ -83,7 +83,7 @@ defineSlide({
     What does my day look like now?
   </DeckHeading>
 
-  <div class="desktop deck-panel deck-rise" role="img" aria-label="The exact same desktop agentic chat workspace from earlier, now calm with only two focused threads while Harlan Agent quietly handles background work in the top bar. Only two native notifications sit in the top-right corner, until Click 1 slides in one Action required notification from Harlan Agent.">
+  <div class="desktop deck-panel deck-rise" role="img" aria-label="The exact same desktop agentic chat workspace from earlier, now calm with only two focused threads while Harlan Agent quietly handles background work in the top bar. Only two native notifications sit in the top-right corner, until Click 1 cascades five factory issue alerts from Harlan Agent.">
     <header class="os-bar" aria-hidden="true">
       <div class="os-left">
         <span class="ws active" />

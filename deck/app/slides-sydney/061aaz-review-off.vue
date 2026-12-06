@@ -30,6 +30,9 @@ defineSlide({
 </script>
 
 <template>
+  <DeckChip class="deck-corner deck-fade" owner="neutral" mono size="meta">
+    3-day sample · my PRs
+  </DeckChip>
   <DeckHeading size="md">
     Do we need to review PRs?
   </DeckHeading>

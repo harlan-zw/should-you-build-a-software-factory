@@ -39,7 +39,6 @@ defineSlide({
 </script>
 
 <template>
-  <WorkflowStep step="Ship" />
   <DeckHeading size="md">
     The board
   </DeckHeading>

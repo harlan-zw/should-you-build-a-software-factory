@@ -28,7 +28,7 @@ defineSlide({
   </DeckHeading>
   <div class="triage grid gap-[var(--deck-s-6)]">
     <div class="result">
-      <figure class="gh-triage deck-rise" aria-label="Harlan Agent triage comment on skilld.dev issue 764: Ready V60, W3 E4, concise summary and folded implementation plan.">
+      <figure class="gh-triage deck-rise" aria-label="Harlan Agent triage comment on skilld.dev issue 764: Ready, W3 C94 E4, concise summary and folded implementation plan.">
         <p class="gh-url">
           github.com/skilld-dev/skilld.dev/issues/764
         </p>
@@ -45,13 +45,14 @@ defineSlide({
                 <span class="v-dot" aria-hidden="true" />
                 <strong class="v-text">Ready</strong>
                 <span class="v-pill">W3</span>
+                <span class="v-pill">C94</span>
                 <span class="v-pill">E4</span>
               </div>
               <p class="gh-note">
                 Search hydration repeats resolved-Skill count per candidate.
               </p>
               <p class="gh-fold">
-                ▸ Implementation plan (3 files · drift guard active)
+                ▸ Implementation plan (3 files)
               </p>
             </div>
           </div>
@@ -68,7 +69,7 @@ defineSlide({
       class="tree deck-rise"
       :style="{ '--i': 2 }"
       role="group"
-      aria-label="Issue triage decision tree. Trusted author? If no, Decision: Wait for me. If yes, Clear from issue? If yes, Decision: Label directly. If no, Agent reads the code, then Decision: Label + plan."
+      aria-label="Two-stage issue triage decision tree. Stage 1 reads issue text with zero repo reads to route needs-info, discussion, or reject. Stage 2 reads code and scores W, C, E to route E 4 or above to ready (factory) and E 3 or below to needs-spec (human)."
     >
       <div class="node question">
         <UIcon name="i-lucide-git-branch" class="q-ico" aria-hidden="true" />
@@ -77,15 +78,15 @@ defineSlide({
 
       <div class="fork">
         <div class="branch branch-top">
-          <span class="edge-label" data-owner="human">0 reads</span>
+          <span class="edge-label">0 reads</span>
           <span class="wire" aria-hidden="true" />
-          <div class="node decision deck-panel" data-owner="human">
+          <div class="node decision deck-panel">
             <span>needs-info · discussion · reject</span>
           </div>
         </div>
 
         <div class="branch branch-bottom">
-          <span class="edge-label">Reads code</span>
+          <span class="edge-label" data-owner="factory">Reads code</span>
           <span class="wire" aria-hidden="true" />
           <div class="node question">
             <UIcon name="i-lucide-git-branch" class="q-ico" aria-hidden="true" />
@@ -94,17 +95,17 @@ defineSlide({
 
           <div class="fork">
             <div class="branch branch-top">
-              <span class="edge-label">E ≥ 4</span>
+              <span class="edge-label" data-owner="factory">E ≥ 4</span>
               <span class="wire" aria-hidden="true" />
-              <div class="node decision deck-panel">
-                <span>ready (drift guard)</span>
+              <div class="node decision deck-panel" data-owner="factory">
+                <span>ready</span>
               </div>
             </div>
 
             <div class="branch branch-bottom">
-              <span class="edge-label" data-owner="factory">E ≤ 3</span>
+              <span class="edge-label" data-owner="human">E ≤ 3</span>
               <span class="wire" aria-hidden="true" />
-              <div class="node decision deck-panel" data-owner="factory">
+              <div class="node decision deck-panel" data-owner="human">
                 <span>needs-spec</span>
               </div>
             </div>

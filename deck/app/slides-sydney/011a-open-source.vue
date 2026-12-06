@@ -9,6 +9,7 @@ import { defineSlide } from '#imports'
 const stats = [
   { value: '40M+', label: 'downloads / mo', icon: 'i-simple-icons-npm', color: '#cb3837' },
   { value: '129+', label: 'repos', icon: 'i-simple-icons-github' },
+  { value: '1', label: 'maintainer', icon: 'i-lucide-user' },
 ]
 
 interface OpenSourceProject {

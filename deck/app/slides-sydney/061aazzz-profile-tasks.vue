@@ -21,7 +21,7 @@ interface PresetRow {
 }
 
 const rows: PresetRow[] = [
-  { label: 'strict', owner: 'human', repo: 'unjs/unhead', logo: 'unhead.svg', reviewers: '3× flagship', cells: 3, human: true, autoMerge: 'E5 · C≥95', verify: 'release + smoke' },
+  { label: 'strict', owner: 'human', repo: 'unjs/unhead', logo: 'unhead.svg', reviewers: '3× flagship', cells: 3, human: true, autoMerge: 'human only', verify: 'release + smoke' },
   { label: 'balanced', owner: 'factory', repo: 'gscdump.com', logo: 'gscdump.svg', reviewers: '1× flagship', cells: 1, density: 3, autoMerge: 'E≥4 · C≥90', verify: 'deploy + smoke' },
   { label: 'frugal', owner: 'neutral', repo: 'mdream', logo: 'mdream.png', reviewers: '1× standard', cells: 1, density: 2, autoMerge: 'E≥4 · C≥90', verify: 'ci-only' },
   { label: 'rapid', owner: 'factory', repo: 'unlighthouse.dev', logo: 'unlighthouse.png', reviewers: '1× fast', cells: 1, density: 1, autoMerge: 'E≥3 · C≥80', verify: 'light-smoke' },
@@ -35,7 +35,7 @@ defineSlide({
 
 <template>
   <DeckChip class="deck-corner deck-fade" owner="human" mono size="meta">
-    E≤2 · W5 · forks → flagship
+    forks → flagship · human merge
   </DeckChip>
 
   <DeckHeading size="md">
@@ -85,6 +85,10 @@ defineSlide({
       <code class="mono-val toned" role="cell">{{ row.verify }}</code>
     </div>
   </div>
+
+  <p class="legend deck-fade">
+    W = Worth · C = Confidence · E = Ease
+  </p>
 </template>
 
 <style scoped>
@@ -196,5 +200,12 @@ defineSlide({
 .mono-val.toned {
   color: var(--ui-text-toned);
   font-weight: 500;
+}
+
+.legend {
+  margin: var(--deck-s-5) 0 0;
+  color: var(--ui-text-dimmed);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-caption);
 }
 </style>

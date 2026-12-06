@@ -6,10 +6,10 @@ import { defineSlide } from '#imports'
  * square check cells (zero rounded pills or boxed cards), and a clean failure return strip.
  */
 const checks = [
-  { name: 'Deploy', probe: 'take_ownership', time: '18s' },
-  { name: 'Smoke', probe: '200 OK · BodyText', time: '9s' },
-  { name: 'Prod', probe: 'verify-release.yml', time: '4s' },
-  { name: 'Sentry', probe: '15m watch', time: 'live' },
+  { name: 'Deploy', probe: 'deploy live', time: '18s' },
+  { name: 'Smoke', probe: '200 OK + content', time: '9s' },
+  { name: 'Health', probe: 'nuxt-checkin · D1 · queues', time: '4s' },
+  { name: 'Feedback', probe: 'Sentry + user reports', time: 'live' },
 ] as const
 
 defineSlide({
@@ -26,7 +26,7 @@ defineSlide({
   </DeckHeading>
 
   <div class="verify">
-    <ol class="rows" aria-label="Post-merge verification: Deploy via take_ownership (18s), Smoke 200 OK and BodyText (9s), Prod via verify-release.yml (4s), Sentry 15m watch (live)">
+    <ol class="rows" aria-label="Post-merge verification: Deploy live (18s), Smoke 200 OK and content (9s), Health via nuxt-checkin D1 and queues (4s), Feedback via Sentry and user reports (live)">
       <li
         v-for="(check, index) in checks"
         :key="check.name"
@@ -44,7 +44,7 @@ defineSlide({
       <span class="deck-eyebrow">On failure</span>
       <span class="hair" aria-hidden="true" />
       <DeckChip owner="factory" mono size="meta">
-        post_release → Fix PR
+        fail → Fix PR
       </DeckChip>
       <DeckChip owner="human" mono size="meta">
         rollback

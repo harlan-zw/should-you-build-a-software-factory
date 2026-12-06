@@ -5,10 +5,10 @@ import { useDeckClickCount } from '~/composables/useDeckClicks'
 const click = useDeckClickCount()
 
 const chips = [
-  'pulld/presets',
-  'definePulldPlugin()',
-  '50 kB action',
-  '17.6 kB CF relay',
+  'Laptop or homelab',
+  '0 inbound ports',
+  'Use your sub',
+  '4 risk presets',
 ]
 
 defineSlide({
@@ -21,7 +21,7 @@ defineSlide({
 
 <template>
   <p v-if="click < 1" class="line deck-rise">
-    Open-source<em data-owner="human">?</em>
+    Open-source?
   </p>
 
   <div v-else class="oss deck-rise">
@@ -31,8 +31,10 @@ defineSlide({
     </a>
 
     <ul class="chips" aria-label="pulld open-source highlights">
-      <li v-for="chip in chips" :key="chip" class="chip deck-panel">
-        {{ chip }}
+      <li v-for="chip in chips" :key="chip">
+        <DeckChip owner="factory" mono size="meta">
+          {{ chip }}
+        </DeckChip>
       </li>
     </ul>
   </div>
@@ -49,11 +51,6 @@ defineSlide({
   line-height: 1;
 }
 
-.line em {
-  color: var(--tone);
-  font-style: normal;
-}
-
 .oss {
   display: grid;
   justify-items: center;
@@ -63,10 +60,10 @@ defineSlide({
 .repo-link {
   display: inline-flex;
   align-items: center;
-  gap: 24px;
+  gap: var(--deck-s-5);
   color: var(--ui-text-highlighted);
   font-family: var(--font-mono);
-  font-size: 84px;
+  font-size: var(--deck-fs-stat);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
@@ -74,24 +71,16 @@ defineSlide({
 }
 
 .gh-ico {
-  width: 78px;
-  height: 78px;
+  width: 68px;
+  height: 68px;
   color: var(--deck-factory);
 }
 
 .chips {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--deck-s-4);
-}
-
-.chip {
-  padding: 14px 24px;
-  border-color: color-mix(in oklab, var(--deck-factory) 45%, var(--ui-border-accented));
-  color: var(--ui-text-toned);
-  font-family: var(--font-mono);
-  font-size: 22px;
-  font-weight: 600;
-  white-space: nowrap;
 }
 </style>

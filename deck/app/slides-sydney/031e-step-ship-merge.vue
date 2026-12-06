@@ -34,9 +34,9 @@ defineSlide({
   </DeckHeading>
 
   <div class="shot-block grid gap-[var(--deck-s-6)]">
-    <!-- Click 0: Fast · V80 (unmultiplied W · C · E) -->
+    <!-- Click 0: Ready (unmultiplied W · C · E) -->
     <template v-if="!showCloseRec">
-      <figure class="gh ready-gh deck-rise" aria-label="Harlan Agent review comment on unjs/unhead pull request 1104: Fast V80, W4 C96 E5, zero blocking findings, two non-blocking follow-ups, ready to merge.">
+      <figure class="gh ready-gh deck-rise" aria-label="Harlan Agent review comment on unjs/unhead pull request 1104: Ready, W4 C96 E5, zero blocking findings, two non-blocking follow-ups, ready to merge.">
         <p class="gh-url">
           github.com/unjs/unhead/pull/1104
         </p>
@@ -56,12 +56,12 @@ defineSlide({
               <div class="gh-row callout-row">
                 <div class="gh-callout">
                   <span class="status-dot pass" aria-hidden="true" />
-                  <strong class="status-text pass">Fast</strong>
+                  <strong class="status-text pass">Ready</strong>
                   <span class="gh-muted">·</span>
                   <span class="score-pill">W4</span>
                   <span class="score-pill">C96</span>
                   <span class="score-pill">E5</span>
-                  <span class="gh-muted">· Contained · d424b95</span>
+                  <span class="gh-muted">· d424b95</span>
                 </div>
                 <span class="inline-mark" aria-hidden="true">1</span>
               </div>
@@ -69,7 +69,7 @@ defineSlide({
               <div class="gh-row callout-row">
                 <div class="gh-callout reason">
                   <p class="reason-text">
-                    0 blocking findings · CI &amp; targeted tests green · 2 non-blocking follow-ups folded below.
+                    0 blocking findings · CI &amp; targeted tests green · 2 non-blocking follow-ups.
                   </p>
                 </div>
                 <span class="inline-mark" aria-hidden="true">2</span>
@@ -77,7 +77,7 @@ defineSlide({
 
               <div class="gh-row callout-row footer-row">
                 <p class="gh-foot">
-                  Automated review via <code>pulld</code>; <strong class="close-call">a person decides to merge</strong> · <code>@harlan-agent rerun</code>
+                  Automated review; <strong class="close-call">a person decides to merge</strong> · <code>@harlan-agent rerun</code>
                 </p>
                 <span class="inline-mark human" aria-hidden="true">3</span>
               </div>
@@ -88,9 +88,9 @@ defineSlide({
       <DeckSteps :steps="readySteps" direction="row" />
     </template>
 
-    <!-- Click 1: Inverse case — Dismissal recommended (Reject · V0) -->
+    <!-- Click 1: Inverse case — Dismissal recommended -->
     <template v-else>
-      <figure class="gh deck-rise" aria-label="Dismissal recommended comment from Harlan Agent: Reject V0, W0 C92 E2, misaligned with VISION.md. Adds 410 lines of custom caching already handled by Nitro; repair skipped; a person decides to close.">
+      <figure class="gh deck-rise" aria-label="Dismissal recommended comment from Harlan Agent: W0 C92 E2, misaligned with VISION.md. Adds 410 lines of custom caching already handled by Nitro; repair skipped; a person decides to close.">
         <p class="gh-url">
           github.com/harlan-zw/nuxt-seo/pull/684
         </p>
@@ -135,7 +135,7 @@ defineSlide({
 
               <div class="gh-row callout-row footer-row">
                 <p class="gh-foot">
-                  Automated review via <code>pulld</code>; <strong class="close-call">a person decides to close</strong> · <code>@harlan-agent rerun</code>
+                  Automated review; <strong class="close-call">a person decides to close</strong> · <code>@harlan-agent rerun</code>
                 </p>
                 <span class="inline-mark human" aria-hidden="true">3</span>
               </div>
@@ -167,7 +167,6 @@ defineSlide({
   background: var(--gh-bg);
   color: var(--gh-fg);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
-  box-shadow: 0 28px 56px -32px rgb(0 0 0 / 0.65);
 }
 
 .gh.ready-gh {

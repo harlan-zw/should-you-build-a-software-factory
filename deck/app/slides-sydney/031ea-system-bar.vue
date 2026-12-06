@@ -20,7 +20,7 @@ const mainMenu: MenuRow[] = [
   { kind: 'sep' },
   { kind: 'section', label: 'Hosts' },
   { kind: 'submenu', label: 'Hogwild · 2 of 4 running', active: true },
-  { kind: 'status', label: 'Hogwild memory · 24 / 42 GiB · 1 Action' },
+  { kind: 'status', label: 'Hogwild memory · 24 / 42 GiB' },
   { kind: 'submenu', label: 'Desktop · 1 of 2 running' },
   { kind: 'status', label: 'Desktop memory · 8 / 16 GiB' },
   { kind: 'sep' },
@@ -50,7 +50,6 @@ defineSlide({
 </script>
 
 <template>
-  <WorkflowStep step="Ship" />
   <DeckHeading size="md">
     In my system bar
   </DeckHeading>

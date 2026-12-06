@@ -2,52 +2,54 @@
 import { defineSlide } from '#imports'
 
 /**
- * Routines are my own Skills on a schedule. Each repository says which in `.github/routines.yml`
- * (read from the default branch only; it cannot name a command, a model or new authority).
- * `mode: propose` opens one issue and pull request per finding, which then runs the usual loop.
- * Excerpt from harlan-zw/nuxtseo.com; schedules from its and harlan-agent-kit's routines.yml.
+ * Automations follow the OpenCode automation spec: deterministic code/scripts run first
+ * and return null (0 tokens) when everything is healthy, only invoking an agent prompt
+ * when a check fails or new feedback/errors arrive.
  */
-const spec = `routines:
-  - name: daily-checkin
-    on:
-      schedule:
-        - cron: '40 8 * * *'
-    mode: propose
-  - name: seo-review
-    on:
-      schedule:
-        - cron: '0 9 * * 2'
-    mode: propose`
+const spec = `export default async function (ctx) {
+  const report = await runCheckin(ctx)
+  if (report.ok)
+    return null // 0 tokens
 
-/** Each Routine runs the Skill of the same name from my agent kit. agent-retro reviews the factory itself. */
-const skills = [
-  { name: 'daily-checkin', when: 'Every morning' },
+  return {
+    prompt: 'Triage failing checks & feedback',
+    context: report.failures,
+  }
+}`
+
+const automations = [
+  { name: 'daily-checkin', when: 'Health · feedback' },
+  { name: 'ci-watch', when: 'Failed runs' },
+  { name: 'sentry-watch', when: 'Prod errors' },
   { name: 'seo-review', when: 'Tuesdays' },
-  { name: 'vitals-review', when: 'Wednesdays' },
-  { name: 'dependency-updates', when: 'Weekly' },
-  { name: 'ci-review', when: 'Weekly' },
   { name: 'd1-query-review', when: 'Mondays' },
+  { name: 'dependency-updates', when: 'Weekly' },
   { name: 'agent-retro', when: 'Mondays', self: true },
 ]
 
 defineSlide({
-  title: 'Routines',
+  title: 'Automations',
   chapter: 'How',
   loop: 'factory',
 })
 </script>
 
 <template>
+  <DeckChip class="deck-corner deck-fade" owner="factory" mono size="meta">
+    script first · 0 tokens when green
+  </DeckChip>
+
   <DeckHeading size="md">
-    Routines
+    Automations
   </DeckHeading>
-  <div class="routines">
-    <DeckSnippet :code="spec" lang="yaml" path="nuxtseo.com/.github/routines.yml" :focus="[6, 11]" class="deck-rise" />
-    <ul class="skills deck-rise" :style="{ '--i': 1 }" aria-label="Skills that run as Routines, and when">
-      <li v-for="skill in skills" :key="skill.name" class="skill" :data-self="skill.self || undefined">
-        <code>/{{ skill.name }}</code>
-        <span class="when">{{ skill.when }}</span>
-        <span v-if="skill.self" class="self">
+
+  <div class="automations">
+    <DeckSnippet :code="spec" lang="ts" path="automations/daily-checkin.ts" :focus="[3, 4, 7]" class="deck-rise" />
+    <ul class="skills deck-rise" :style="{ '--i': 0.5 }" aria-label="Automations that run deterministic checks first and prompt only on failure or feedback">
+      <li v-for="item in automations" :key="item.name" class="skill" :data-self="item.self || undefined">
+        <code>{{ item.name }}</code>
+        <span class="when">{{ item.when }}</span>
+        <span v-if="item.self" class="self">
           <UIcon name="i-lucide-refresh-cw" aria-hidden="true" />
           Improves the others
         </span>
@@ -57,9 +59,9 @@ defineSlide({
 </template>
 
 <style scoped>
-.routines {
+.automations {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: center;
   gap: var(--deck-s-8);
   margin-top: var(--deck-s-5);
@@ -70,7 +72,6 @@ defineSlide({
   gap: var(--deck-s-4);
 }
 
-/* One of my Skills per row, and when the factory runs it. */
 .skill {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -83,15 +84,16 @@ defineSlide({
 .skill code {
   color: var(--ui-text-highlighted);
   font-family: var(--font-mono);
-  font-size: 30px;
+  font-size: var(--deck-fs-small);
 }
 
 .when {
   color: var(--ui-text-toned);
-  font-size: var(--deck-fs-body);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-meta);
+  white-space: nowrap;
 }
 
-/* The Routine that reviews the factory and its Skills. */
 .skill[data-self] code {
   color: var(--deck-factory);
 }
@@ -104,7 +106,7 @@ defineSlide({
   margin-top: var(--deck-s-1);
   color: var(--deck-factory);
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: var(--deck-fs-meta);
   font-weight: 620;
 }
 </style>

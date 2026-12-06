@@ -44,7 +44,7 @@ const perMonth = Math.round(running.reduce((total, month) => total + month.merge
 const daily = [
   { label: 'Bugs fixed on PRs', total: snapshot.stats.fixCommits, values: days.map(day => day.fixCommits) },
   { label: 'Conflicts resolved', total: snapshot.stats.conflictResolutions, values: days.map(day => day.conflictResolutions) },
-  { label: 'Bugs caught by review', total: snapshot.stats.reviewFindings, values: days.map(day => day.reviewFindings) },
+  { label: 'Blocking findings (incl. re-runs)', total: snapshot.stats.reviewFindings, values: days.map(day => day.reviewFindings) },
   { label: 'CI issues fixed', total: days.reduce((sum, day) => sum + day.ciFixed, 0), values: days.map(day => day.ciFixed) },
 ]
 /** Each small chart fills the same height: its own peak sets its own scale. */

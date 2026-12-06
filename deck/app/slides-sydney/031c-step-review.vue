@@ -4,7 +4,7 @@ import { defineSlide } from '#imports'
 /** Impact bands from the agent's GLOSSARY: > 80 blocks merge and triggers Repair. */
 const bands: Array<{ cells: number, value: number, owner: 'neutral' | 'factory', range: string, meaning: string, fix?: boolean }> = [
   { cells: 8, value: 0, owner: 'neutral', range: '0 – 40', meaning: 'Ignored' },
-  { cells: 8, value: 8, owner: 'neutral', range: '40 – 80', meaning: 'Follow-up' },
+  { cells: 8, value: 8, owner: 'neutral', range: '41 – 80', meaning: 'Follow-up' },
   { cells: 4, value: 4, owner: 'factory', range: '> 80', meaning: 'Requires a fix', fix: true },
 ]
 

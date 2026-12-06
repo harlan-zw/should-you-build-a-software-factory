@@ -55,7 +55,7 @@ const callouts = points.filter(p => p.callout)
 
 defineSlide({
   title: 'More PRs = more CI',
-  chapter: 'Takeaways',
+  chapter: 'Lessons',
   loop: 'factory',
   clicks: 1,
 })
@@ -67,14 +67,14 @@ defineSlide({
   </DeckHeading>
 
   <div v-if="click < 1" class="hero deck-rise">
-    <DeckStat size="xl" label="CI minutes" :value="format.format(hogwild.jobMinutes)" />
+    <DeckStat size="xl" label="CI minutes · 3.5 mo" :value="format.format(hogwild.jobMinutes)" />
     <span class="op" aria-hidden="true">→</span>
     <DeckStat size="xl" label="GitHub-hosted" :value="`US${usd.format(hogwild.githubHostedEquivalentUsd)}`" />
   </div>
 
   <figure v-else class="ram-chart deck-panel deck-rise" aria-label="Line chart of Australian retail price for a 64GB DDR5 RAM kit from 2022 to 2026: A$650 in 2022, A$300 in 2023, A$280 in 2024, A$420 in late 2025, spiking to A$1,099+ in 2026.">
     <figcaption class="ram-head">
-      <span class="deck-eyebrow">64GB DDR5 (2×32GB)</span>
+      <span class="deck-eyebrow">Tried self-hosting CI → 64GB DDR5 (2×32GB)</span>
       <span class="deck-source">~AUD retail · AU stores</span>
     </figcaption>
     <svg :viewBox="`0 0 ${W} ${H}`" class="deck-chart svg" aria-hidden="true">

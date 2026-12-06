@@ -13,8 +13,8 @@ const actionEvents = [
 ]
 
 const scheduled = [
-  { label: 'Sentry errors', icon: 'i-simple-icons-sentry' },
-  { label: 'Site health', icon: 'i-lucide-chart-line' },
+  { label: 'Sentry & feedback', icon: 'i-simple-icons-sentry' },
+  { label: 'Health checks', icon: 'i-lucide-heart-pulse' },
   { label: 'Dependencies', icon: 'i-simple-icons-renovate' },
 ]
 
@@ -33,7 +33,7 @@ const loopSteps = [
 const drivers: { name: string, logo?: string, icon?: string }[] = [
   { name: 'Claude', logo: 'claude.svg' },
   { name: 'Codex', logo: 'codex.svg' },
-  { name: 'AGY', icon: 'i-logos-google-gemini-icon' },
+  { name: 'Gemini', icon: 'i-logos-google-gemini-icon' },
   { name: 'OpenCode', icon: 'i-simple-icons-opencode' },
 ]
 
@@ -74,7 +74,7 @@ defineSlide({
 </script>
 
 <template>
-  <div class="arch deck-rise" aria-label="harlan-zw/pulld architecture: GitHub Actions events and scheduled cron workflows mint an OIDC JWT and stream jobs through the Cloudflare Durable Object pulld-relay over outbound WebSockets to the Home server bwrap worker pool running Claude, Codex, AGY, and OpenCode with local AI logins only. Typed safe outputs (propose_patch, post_review, create_issue) return to GitHub Actions to publish.">
+  <div class="arch deck-rise" aria-label="Architecture: GitHub Actions events and automations (Sentry and user feedback, app health checks, dependencies) mint an OIDC JWT and stream jobs through the Cloudflare Relay over outbound WebSockets to the Home server bwrap worker pool running Claude, Codex, Gemini, and OpenCode with local AI logins only. Typed safe outputs return to GitHub Actions to publish.">
     <section class="col left">
       <div class="group">
         <p class="col-label input-label">
@@ -92,7 +92,7 @@ defineSlide({
       <div class="group">
         <p class="col-label cron-label">
           <UIcon name="i-lucide-clock" class="lbl-ico" aria-hidden="true" />
-          on: schedule
+          Automations
         </p>
         <ul class="group-list">
           <li v-for="(item, index) in scheduled" :key="item.label" class="node cron-node deck-panel deck-rise" :style="{ '--i': 0.35 + index * 0.12 }">
@@ -113,16 +113,11 @@ defineSlide({
       </svg>
       <div class="proxy-pill">
         <UIcon name="i-simple-icons-cloudflare" class="cf-ico" />
-        <span>pulld-relay<br><small>OIDC · outbound WS</small></span>
+        <span>CF Relay<br><small>OIDC · outbound WS</small></span>
       </div>
     </div>
 
     <section class="hub deck-panel deck-rise" data-owner="factory" :style="{ '--i': 0.7 }">
-      <a href="https://github.com/harlan-zw/pulld" target="_blank" rel="noopener noreferrer" class="repo-badge">
-        <UIcon name="i-simple-icons-github" class="repo-ico" aria-hidden="true" />
-        <span>harlan-zw/pulld</span>
-      </a>
-
       <header class="hub-head">
         <div class="server-id">
           <img src="/sources/hogwild-hardware/minisforum-ms02-ultra-cutout.png" alt="Home server" class="hw-img">
@@ -144,7 +139,7 @@ defineSlide({
         </div>
 
         <div class="bwrap-box">
-          <span class="bwrap-pill">bwrap</span>
+          <span class="bwrap-pill">bwrap / worker</span>
           <ul class="slots">
             <li v-for="slot in poolSlots" :key="slot.id" class="slot" :data-active="slot.active || undefined">
               <template v-if="slot.active">
@@ -247,7 +242,6 @@ defineSlide({
 
 .cron-label {
   color: var(--ui-text-dimmed);
-  text-transform: none;
 }
 
 .col-label {
@@ -403,35 +397,9 @@ defineSlide({
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 18px;
   height: 550px;
-  padding: 36px 28px 20px;
+  padding: 24px 28px 20px;
   border-width: 2px;
   border-color: color-mix(in oklab, var(--deck-factory) 60%, var(--ui-border-accented));
-}
-
-.repo-badge {
-  position: absolute;
-  top: 0;
-  left: 28px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 18px;
-  border: 1.5px solid color-mix(in oklab, var(--deck-factory) 65%, var(--ui-border-accented));
-  border-radius: 999px;
-  background: var(--ui-bg);
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-mono);
-  font-size: 21px;
-  font-weight: 600;
-  line-height: 1.1;
-  text-decoration: none;
-  transform: translateY(-50%);
-}
-
-.repo-ico {
-  width: 21px;
-  height: 21px;
-  color: var(--deck-factory);
 }
 
 .hub-head {

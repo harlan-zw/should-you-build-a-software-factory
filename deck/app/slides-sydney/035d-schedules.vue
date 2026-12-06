@@ -28,14 +28,14 @@ defineSlide({
         </li>
       </ul>
       <p class="legend deck-source">
-        <span class="key"><i class="sw deck-tex" data-owner="factory" aria-hidden="true" />Routine</span>
+        <span class="key"><i class="sw deck-tex" data-owner="factory" aria-hidden="true" />Automation</span>
         <span class="key"><i class="sw neutral" aria-hidden="true" />Issues &amp; main</span>
       </p>
     </figure>
     <div class="payoff deck-rise" :style="{ '--i': 1 }">
       <b class="big deck-fig">{{ routineShare }}<small>%</small></b>
       <p class="deck-label">
-        {{ routineMerged }} of {{ totalMerged }} from routines
+        {{ routineMerged }} of {{ totalMerged }} from automations
       </p>
     </div>
   </div>

@@ -13,7 +13,7 @@ const runs = Array.from({ length: 19 }, (_, idx) => ({
 
 defineSlide({
   title: 'Bound unattended work',
-  chapter: 'Takeaways',
+  chapter: 'Lessons',
   loop: 'factory',
 })
 </script>
@@ -64,9 +64,9 @@ defineSlide({
       <li class="rule deck-rise" :style="{ '--i': 0.65 }">
         <span class="deck-eyebrow">Untrusted tier</span>
         <p class="big-mono">
-          0 Bash · 0 GH token
+          0 Bash · 0 writes
         </p>
-        <DeckChip owner="human" mono size="meta">
+        <DeckChip owner="neutral" mono size="meta">
           read-only
         </DeckChip>
       </li>

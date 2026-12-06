@@ -19,7 +19,6 @@ defineSlide({
 </script>
 
 <template>
-  <WorkflowStep step="Ship" />
   <DeckHeading size="md">
     Agents manage the factory
   </DeckHeading>
@@ -32,13 +31,13 @@ defineSlide({
       </p>
 
       <div class="turn">
-        <code class="cmd">pulld ps</code>
+        <code class="cmd">factory ps</code>
         <span class="out">rate limit · retrying</span>
       </div>
 
       <div class="turn">
-        <code class="cmd">pulld watch 1104</code>
-        <span class="out ok">Fast · W4 C96 E5</span>
+        <code class="cmd">factory watch 1104</code>
+        <span class="out ok">Ready · W4 C96 E5</span>
       </div>
     </div>
 

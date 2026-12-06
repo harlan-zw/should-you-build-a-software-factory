@@ -4,6 +4,7 @@ import { defineSlide } from '#imports'
 interface PriorLogo {
   id: string
   name: string
+  short: string
   icon?: string
   color?: string
   img?: string
@@ -11,50 +12,45 @@ interface PriorLogo {
 }
 
 const logos: PriorLogo[] = [
-  { id: 'coderabbit', name: 'CodeRabbit', icon: 'i-simple-icons-coderabbit', color: '#ff570a' },
-  { id: 'greptile', name: 'Greptile', img: '/sources/sydney/greptile.png', rounded: true },
-  { id: 'cursor', name: 'Cursor Bugbot', icon: 'i-simple-icons-cursor' },
-  { id: 'copilot', name: 'GitHub Copilot', icon: 'i-simple-icons-githubcopilot' },
-  { id: 'devin', name: 'Devin', img: '/sources/sydney/devin.svg' },
-  { id: 'warp', name: 'Warp Oz', icon: 'i-simple-icons-warp', color: '#01a4ff' },
-  { id: 'openhands', name: 'OpenHands', img: '/sources/sydney/openhands.svg', rounded: true },
-  { id: 'claude', name: 'Claude Code', img: '/sources/sydney/claude.svg' },
-  { id: 'codex', name: 'Codex', img: '/sources/sydney/codex.svg' },
+  { id: 'coderabbit', name: 'CodeRabbit', short: 'CodeRabbit', icon: 'i-simple-icons-coderabbit', color: '#ff570a' },
+  { id: 'greptile', name: 'Greptile', short: 'Greptile', img: '/sources/sydney/greptile.png', rounded: true },
+  { id: 'cursor', name: 'Cursor Bugbot', short: 'Cursor', icon: 'i-simple-icons-cursor' },
+  { id: 'copilot', name: 'GitHub Copilot', short: 'Copilot', icon: 'i-simple-icons-githubcopilot' },
+  { id: 'devin', name: 'Devin', short: 'Devin', img: '/sources/sydney/devin.svg' },
+  { id: 'warp', name: 'Warp Oz', short: 'Warp Oz', icon: 'i-simple-icons-warp', color: '#01a4ff' },
+  { id: 'openhands', name: 'OpenHands', short: 'OpenHands', img: '/sources/sydney/openhands.svg', rounded: true },
+  { id: 'claude', name: 'Claude Code', short: 'Claude', img: '/sources/sydney/claude.svg' },
+  { id: 'codex', name: 'Codex', short: 'Codex', img: '/sources/sydney/codex.svg' },
 ]
 
 interface Constraint {
   title: string
-  icon: string
   /**
    * Fact-checked Dec 2026:
-   * - Run locally: OpenHands (MIT self-hosted Docker/K8s; CodeRabbit/Greptile/Warp self-host is Enterprise-only).
-   * - Subscription models: Claude (CLAUDE_CODE_OAUTH_TOKEN + Cloud) & Codex (Codex Cloud on ChatGPT Plus/Pro); OpenHands is BYOK API.
-   * - Workflow parity: Warp (shared rules), OpenHands (SKILL.md), Claude (CLAUDE.md/skills), Codex (AGENTS.md/skills).
-   * - GitHub source of truth: Copilot (native GH), OpenHands (label-triggered GH Resolver), Claude (claude-code-action in GH).
+   * - Self-hosted orchestrator: OpenHands (MIT self-hosted Docker/K8s; CodeRabbit/Greptile/Warp self-host is Enterprise-only).
+   * - Use existing subscriptions: Claude (CLAUDE_CODE_OAUTH_TOKEN + Cloud) & Codex (Codex Cloud on ChatGPT Plus/Pro); OpenHands is BYOK API.
+   * - Same Skills everywhere: Warp (shared rules), OpenHands (SKILL.md), Claude (CLAUDE.md/skills), Codex (AGENTS.md/skills).
+   * - Leverage GitHub infrastructure: Copilot (native GH), OpenHands (label-triggered GH Resolver), Claude (claude-code-action), Codex (codex-action / GH integration).
    */
   supported: string[]
 }
 
 const constraints: Constraint[] = [
   {
-    title: 'Run locally',
-    icon: 'i-lucide-server',
+    title: 'Self-hosted orchestrator',
     supported: ['openhands'],
   },
   {
-    title: 'Subscriptions without breaking ToS',
-    icon: 'i-lucide-credit-card',
+    title: 'Use existing subscriptions',
     supported: ['claude', 'codex'],
   },
   {
-    title: 'Agents run the same',
-    icon: 'i-lucide-arrow-left-right',
+    title: 'Same Skills everywhere',
     supported: ['warp', 'openhands', 'claude', 'codex'],
   },
   {
     title: 'Leverage GitHub infrastructure',
-    icon: 'i-simple-icons-github',
-    supported: ['copilot', 'openhands', 'claude'],
+    supported: ['copilot', 'openhands', 'claude', 'codex'],
   },
 ]
 
@@ -68,68 +64,104 @@ defineSlide({
   <DeckHeading size="md">
     My constraints
   </DeckHeading>
-  <ol class="constraints" aria-label="Four design constraints for the software factory, showing which prior-art tools support each constraint">
-    <li
+
+  <div class="matrix" role="table" aria-label="Four design constraints compared across nine prior-art tools; no single tool satisfies all four">
+    <div class="row head" role="row">
+      <span class="deck-eyebrow" role="columnheader">Constraint</span>
+      <div
+        v-for="logo in logos"
+        :key="logo.id"
+        class="tool-head"
+        role="columnheader"
+        :title="logo.name"
+      >
+        <img v-if="logo.img" :src="logo.img" :alt="logo.name" width="32" height="32" class="tool-img" :class="{ rounded: logo.rounded }">
+        <UIcon v-else-if="logo.icon" :name="logo.icon" class="tool-ico" :style="logo.color ? { color: logo.color } : undefined" aria-hidden="true" />
+        <span class="tool-name">{{ logo.short }}</span>
+      </div>
+    </div>
+
+    <div
       v-for="(item, index) in constraints"
       :key="item.title"
-      class="card deck-panel deck-rise"
-      :style="{ '--i': index * 0.25 }"
+      class="row item deck-rise"
+      role="row"
+      :style="{ '--i': index * 0.16 }"
     >
-      <div class="card-head">
-        <UIcon :name="item.icon" class="card-ico" aria-hidden="true" />
-        <strong class="card-title">{{ item.title }}</strong>
-      </div>
+      <strong class="row-title" role="rowheader">{{ item.title }}</strong>
 
-      <ul class="logo-row" :aria-label="`Prior art supporting ${item.title}`">
-        <li
-          v-for="logo in logos"
-          :key="logo.id"
-          class="logo-tile"
-          :data-supported="item.supported.includes(logo.id) || undefined"
-          :title="`${logo.name}: ${item.supported.includes(logo.id) ? 'supported' : 'not supported'}`"
-        >
-          <img v-if="logo.img" :src="logo.img" :alt="logo.name" width="28" height="28" :class="{ rounded: logo.rounded }">
-          <UIcon v-else-if="logo.icon" :name="logo.icon" class="tile-ico" :style="logo.color ? { color: logo.color } : undefined" aria-hidden="true" />
-        </li>
-      </ul>
-    </li>
-  </ol>
+      <div
+        v-for="logo in logos"
+        :key="logo.id"
+        class="cell"
+        role="cell"
+        :aria-label="`${logo.name}: ${item.supported.includes(logo.id) ? 'supported' : 'not supported'}`"
+      >
+        <span class="sq" :data-on="item.supported.includes(logo.id) || undefined" aria-hidden="true" />
+      </div>
+    </div>
+  </div>
 </template>
 
 <style scoped>
-.constraints {
+.matrix {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--deck-s-6);
   width: 100%;
   margin-top: var(--deck-s-6);
 }
 
-.card {
+.row {
   display: grid;
-  grid-template-rows: 1fr auto;
-  gap: var(--deck-s-6);
-  min-height: 248px;
-  padding: var(--deck-s-7);
-}
-
-.card-head {
-  display: flex;
+  grid-template-columns: minmax(480px, 1.35fr) repeat(9, minmax(0, 1fr));
   align-items: center;
-  gap: var(--deck-s-4);
+  gap: var(--deck-s-2);
 }
 
-.card-ico {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  color: var(--deck-factory);
+.head {
+  align-items: end;
+  padding-bottom: var(--deck-s-5);
+  border-bottom: 1px solid var(--ui-border-accented);
 }
 
-.card-title {
+.tool-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--deck-s-2);
+}
+
+.tool-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.tool-img.rounded {
+  border-radius: 4px;
+}
+
+.tool-ico {
+  width: 32px;
+  height: 32px;
+  color: var(--ui-text-highlighted);
+}
+
+.tool-name {
+  color: var(--ui-text-toned);
+  font-size: var(--deck-fs-caption);
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.item {
+  padding: var(--deck-s-6) 0;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.row-title {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: 40px;
+  font-size: var(--deck-fs-body);
   font-stretch: var(--wdth-heading);
   font-weight: var(--wght-title);
   letter-spacing: var(--tracking-tight);
@@ -137,46 +169,29 @@ defineSlide({
   white-space: nowrap;
 }
 
-.logo-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-top: var(--deck-s-5);
-  border-top: 1px solid var(--ui-border);
-}
-
-.logo-tile {
+.cell {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border: 1px solid var(--ui-border);
-  border-radius: 12px;
-  background: var(--ui-bg);
-  opacity: 0.2;
-  filter: grayscale(1);
 }
 
-.logo-tile[data-supported] {
-  border-color: var(--ui-border-accented);
-  background: color-mix(in oklab, var(--ui-bg-elevated) 80%, var(--ui-bg));
-  opacity: 1;
-  filter: none;
-}
-
-.logo-tile img {
+.sq {
+  position: relative;
+  display: block;
   width: 28px;
   height: 28px;
-  object-fit: contain;
 }
 
-.logo-tile img.rounded {
-  border-radius: 7px;
+.sq[data-on] {
+  background: var(--ui-text-highlighted);
 }
 
-.tile-ico {
-  width: 28px;
-  height: 28px;
-  color: var(--ui-text-highlighted);
+.sq:not([data-on])::after {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--deck-dot);
+  height: var(--deck-dot);
+  background: var(--ui-border-accented);
+  content: '';
+  translate: -50% -50%;
 }
 </style>

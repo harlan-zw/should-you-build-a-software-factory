@@ -7,7 +7,8 @@ import series from '../../../data/github/title-terrain.json'
  * The talk opened on "You are the software factory" and "you must automate yourself"; it closes on that line.
  */
 const githubProfile = 'https://github.com/harlan-zw'
-const factoryRepo = 'https://github.com/harlan-zw/harlan-agent-kit'
+const pulldRepo = 'https://github.com/harlan-zw/pulld'
+const kitRepo = 'https://github.com/harlan-zw/harlan-agent-kit'
 
 const brands = [
   { name: 'Nuxt', logo: 'nuxt.svg' },
@@ -54,7 +55,15 @@ defineSlide({
               </a>
             </li>
             <li>
-              <a :href="factoryRepo" target="_blank" rel="noopener noreferrer" class="gh-link">
+              <a :href="pulldRepo" target="_blank" rel="noopener noreferrer" class="gh-link">
+                <DeckChip mono>
+                  <UIcon name="i-simple-icons-github" class="gh-icon" aria-hidden="true" />
+                  harlan-zw/pulld
+                </DeckChip>
+              </a>
+            </li>
+            <li>
+              <a :href="kitRepo" target="_blank" rel="noopener noreferrer" class="gh-link">
                 <DeckChip mono>
                   <UIcon name="i-simple-icons-github" class="gh-icon" aria-hidden="true" />
                   harlan-zw/harlan-agent-kit
@@ -69,7 +78,7 @@ defineSlide({
             </li>
           </ul>
         </div>
-        <a :href="factoryRepo" target="_blank" rel="noopener noreferrer" class="qr-monolith">
+        <a :href="pulldRepo" target="_blank" rel="noopener noreferrer" class="qr-monolith">
           <span class="chimney" aria-hidden="true">
             <i class="deck-tex" data-d="1" />
             <i class="deck-tex" data-d="2" />
@@ -78,10 +87,10 @@ defineSlide({
             <i class="deck-tex" data-d="2" />
             <i class="deck-tex" data-d="1" />
           </span>
-          <span class="deck-source qr-caption">scan · harlan-agent-kit</span>
+          <span class="deck-source qr-caption">scan · harlan-zw/pulld</span>
           <img
-            src="/factory-qr.svg"
-            alt="QR code for github.com/harlan-zw/harlan-agent-kit"
+            src="/pulld-qr.svg"
+            alt="QR code for github.com/harlan-zw/pulld"
             width="310"
             height="310"
             class="qr-img"

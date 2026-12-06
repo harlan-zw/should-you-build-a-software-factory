@@ -8,9 +8,9 @@ const click = useDeckClickCount()
 
 /** The night of 20 August 2026. My two decisions are amber; Hugo's message has no owner. */
 const night: { time: string, title: string, detail: string, owner: Owner, mono?: boolean }[] = [
-  { time: '20:58', title: 'allowed_owners: nuxt', detail: 'The whole org, on my own token', owner: 'human', mono: true },
+  { time: '20:58', title: 'allowed_owners: nuxt', detail: 'v1 · whole org on my personal token', owner: 'human', mono: true },
   { time: '22:51', title: 'Hugo', detail: 'Nuxt team, on Discord', owner: 'neutral' },
-  { time: 'Then', title: 'Rate limits', detail: 'Added after his message', owner: 'human' },
+  { time: 'Then', title: 'Scoped OIDC + limits', detail: 'No personal token on the host', owner: 'human' },
 ]
 
 /** The factory's work between the two times, drawn as cells rising in density. */
@@ -104,7 +104,7 @@ const showLimits = computed(() => click.value >= 3)
 
 defineSlide({
   title: 'Is this normal?',
-  chapter: 'Takeaways',
+  chapter: 'Lessons',
   clicks: 3,
 })
 </script>
@@ -115,7 +115,7 @@ defineSlide({
       <!-- Click 0: calm config diff -->
       <div v-if="!showFlood" class="config-card deck-panel deck-rise">
         <div class="config-bar">
-          <span class="deck-eyebrow">hogwild.toml</span>
+          <span class="deck-eyebrow">hogwild.yml · v1</span>
           <DeckChip owner="human" mono>
             20:58
           </DeckChip>
@@ -124,7 +124,7 @@ defineSlide({
   - harlan-zw
 <span class="added">+ - nuxt</span></code></pre>
         <p class="deck-label">
-          Watching <code class="mono-inline">nuxt/*</code> on my own GitHub token.
+          v1 watching <code class="mono-inline">nuxt/*</code> on my personal GitHub token.
         </p>
       </div>
 
@@ -221,7 +221,7 @@ defineSlide({
 
     <ol class="night" aria-label="20 August 2026">
       <li class="deck-label date deck-fade">
-        20 Aug 2026
+        20 Aug 2026 · v1
       </li>
       <li class="moment deck-rise" :data-owner="night[0]!.owner" :style="{ '--i': 1 }">
         <DeckChip :owner="night[0]!.owner" mono>

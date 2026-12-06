@@ -1,16 +1,17 @@
 <script setup lang="ts">
+import type { Owner } from '~/utils/owner'
 import { defineSlide } from '#imports'
 
 /**
  * Four starter presets on the exact (speed, mustWork, budget) simplex summing to 100
- * (higher budget = more frugal). Visual scale maps 0..70 onto 0.18..0.98 so each triangle's
- * geometry reads cleanly at a glance while preserving exact relative proportions.
+ * (higher budget = more frugal). Owner colors match Slide 43 identically:
+ * strict = human (amber merge gate), balanced/rapid = factory (violet), frugal = neutral ink.
  */
 interface RepoProfile {
   name: string
   logo: string
   label: 'strict' | 'balanced' | 'frugal' | 'rapid'
-  tone: 'strict' | 'balanced' | 'frugal' | 'rapid'
+  owner: Owner
   /** Exact spec simplex weights summing to 100. */
   speed: number
   mustWork: number
@@ -18,15 +19,15 @@ interface RepoProfile {
 }
 
 const repos: RepoProfile[] = [
-  { name: 'unjs/unhead', logo: 'unhead.svg', label: 'strict', tone: 'strict', speed: 15, mustWork: 70, budget: 15 },
-  { name: 'gscdump.com', logo: 'gscdump.svg', label: 'balanced', tone: 'balanced', speed: 40, mustWork: 45, budget: 15 },
-  { name: 'mdream', logo: 'mdream.png', label: 'frugal', tone: 'frugal', speed: 15, mustWork: 35, budget: 50 },
-  { name: 'unlighthouse.dev', logo: 'unlighthouse.png', label: 'rapid', tone: 'rapid', speed: 55, mustWork: 10, budget: 35 },
+  { name: 'unjs/unhead', logo: 'unhead.svg', label: 'strict', owner: 'human', speed: 15, mustWork: 70, budget: 15 },
+  { name: 'gscdump.com', logo: 'gscdump.svg', label: 'balanced', owner: 'factory', speed: 40, mustWork: 45, budget: 15 },
+  { name: 'mdream', logo: 'mdream.png', label: 'frugal', owner: 'neutral', speed: 15, mustWork: 35, budget: 50 },
+  { name: 'unlighthouse.dev', logo: 'unlighthouse.png', label: 'rapid', owner: 'factory', speed: 55, mustWork: 10, budget: 35 },
 ]
 
-const cx = 170
-const cy = 166
-const radius = 100
+const cx = 180
+const cy = 172
+const radius = 96
 
 const angles = {
   speed: -Math.PI / 2,
@@ -85,22 +86,22 @@ defineSlide({
     <li
       v-for="(repo, index) in cards"
       :key="repo.name"
-      class="card deck-panel deck-rise"
-      :style="{ '--i': index * 0.18 }"
+      class="col deck-rise"
+      :style="{ '--i': index * 0.16 }"
     >
-      <header class="card-head">
-        <img :src="`/sources/sydney/${repo.logo}`" alt="" width="36" height="36" class="logo">
+      <header class="col-head">
+        <img :src="`/sources/sydney/${repo.logo}`" alt="" width="32" height="32" class="logo">
         <strong class="repo-name">{{ repo.name }}</strong>
       </header>
 
-      <svg class="tri" viewBox="0 0 340 286" width="340" height="286" role="img" :aria-label="`${repo.name} (${repo.label}): Ship speed ${repo.speed}, Must work ${repo.mustWork}, Budget ${repo.budget}`">
+      <svg class="tri" viewBox="0 0 360 300" width="360" height="300" role="img" :aria-label="`${repo.name} (${repo.label}): Ship speed ${repo.speed}, Must work ${repo.mustWork}, Budget ${repo.budget}`">
         <polygon :points="outerPts" class="grid-outer" />
         <polygon :points="midPts" class="grid-mid" />
         <line :x1="cx" :y1="cy" :x2="speedTip[0]" :y2="speedTip[1]" class="axis" />
         <line :x1="cx" :y1="cy" :x2="mustWorkTip[0]" :y2="mustWorkTip[1]" class="axis" />
         <line :x1="cx" :y1="cy" :x2="budgetTip[0]" :y2="budgetTip[1]" class="axis" />
 
-        <polygon :points="repo.poly" class="shape" :data-tone="repo.tone" />
+        <polygon :points="repo.poly" class="shape" :data-owner="repo.owner" />
         <rect
           v-for="(pt, idx) in repo.pts"
           :key="idx"
@@ -109,16 +110,18 @@ defineSlide({
           width="8"
           height="8"
           class="dot"
-          :data-tone="repo.tone"
+          :data-owner="repo.owner"
         />
 
-        <text :x="cx" y="40" text-anchor="middle" class="v-label" :data-hot="repo.speed >= 40 || undefined">Ship speed</text>
-        <text x="64" y="254" text-anchor="middle" class="v-label" :data-hot="repo.mustWork >= 45 || undefined">Must work</text>
-        <text x="276" y="254" text-anchor="middle" class="v-label" :data-hot="repo.budget >= 35 || undefined">Budget</text>
+        <text :x="cx" y="42" text-anchor="middle" class="v-label" :data-hot="repo.speed >= 40 || undefined">Ship speed</text>
+        <text x="64" y="264" text-anchor="middle" class="v-label" :data-hot="repo.mustWork >= 45 || undefined">Must work</text>
+        <text x="296" y="264" text-anchor="middle" class="v-label" :data-hot="repo.budget >= 35 || undefined">Budget</text>
       </svg>
 
       <footer class="tier-row">
-        <span class="tier-badge" :data-tone="repo.tone">{{ repo.label }}</span>
+        <DeckChip :owner="repo.owner" mono size="meta">
+          {{ repo.label }}
+        </DeckChip>
       </footer>
     </li>
   </ol>
@@ -128,23 +131,33 @@ defineSlide({
 .profiles {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--deck-s-5);
   width: 100%;
   margin-top: var(--deck-s-6);
+  border-top: 1px solid var(--ui-border-accented);
 }
 
-.card {
+.col {
   display: grid;
   grid-template-rows: auto 1fr auto;
   justify-items: center;
-  gap: var(--deck-s-4);
-  padding: var(--deck-s-5);
+  gap: var(--deck-s-5);
+  padding: var(--deck-s-6) var(--deck-s-5) var(--deck-s-4);
+  border-left: 1px solid var(--ui-border);
 }
 
-.card-head {
+.col:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.col:last-child {
+  padding-right: 0;
+}
+
+.col-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--deck-s-3);
   width: 100%;
   padding-bottom: var(--deck-s-4);
   border-bottom: 1px solid var(--ui-border);
@@ -152,16 +165,16 @@ defineSlide({
 
 .logo {
   flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
   object-fit: contain;
 }
 
 .repo-name {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: var(--deck-fs-small);
   font-stretch: var(--wdth-heading);
   font-weight: var(--wght-title);
   letter-spacing: var(--tracking-tight);
@@ -174,7 +187,7 @@ defineSlide({
 .tri {
   display: block;
   width: 100%;
-  max-width: 340px;
+  max-width: 360px;
   height: auto;
   overflow: visible;
 }
@@ -198,40 +211,31 @@ defineSlide({
 }
 
 .shape {
-  fill: color-mix(in oklab, var(--deck-factory) 26%, transparent);
-  stroke: var(--deck-factory);
+  fill: color-mix(in oklab, var(--tone) 24%, transparent);
+  stroke: var(--tone);
   stroke-width: 3;
-  stroke-linejoin: round;
+  stroke-linejoin: miter;
 }
 
-.shape[data-tone='rapid'] {
-  fill: color-mix(in oklab, var(--deck-human) 22%, transparent);
-  stroke: var(--deck-human);
-}
-
-.shape[data-tone='frugal'] {
-  fill: color-mix(in oklab, var(--deck-pass) 20%, transparent);
-  stroke: var(--deck-pass);
+.shape[data-owner='neutral'] {
+  fill: color-mix(in oklab, var(--ui-text-toned) 16%, transparent);
+  stroke: var(--ui-text-toned);
 }
 
 .dot {
   fill: var(--ui-text-highlighted);
-  stroke: var(--deck-factory);
+  stroke: var(--tone);
   stroke-width: 2;
 }
 
-.dot[data-tone='rapid'] {
-  stroke: var(--deck-human);
-}
-
-.dot[data-tone='frugal'] {
-  stroke: var(--deck-pass);
+.dot[data-owner='neutral'] {
+  stroke: var(--ui-text-toned);
 }
 
 .v-label {
   fill: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: var(--deck-fs-caption);
   font-weight: 600;
 }
 
@@ -246,33 +250,5 @@ defineSlide({
   width: 100%;
   padding-top: var(--deck-s-4);
   border-top: 1px solid var(--ui-border);
-  font-family: var(--font-mono);
-}
-
-.tier-badge {
-  padding: 6px 18px;
-  border: 1.5px solid color-mix(in oklab, var(--deck-factory) 55%, var(--ui-border));
-  border-radius: var(--deck-radius-chip);
-  background: color-mix(in oklab, var(--deck-factory) 14%, var(--ui-bg));
-  color: var(--ui-text-highlighted);
-  font-size: 21px;
-  font-weight: 700;
-}
-
-.tier-badge[data-tone='balanced'] {
-  border-color: var(--ui-border-accented);
-  background: var(--ui-bg);
-}
-
-.tier-badge[data-tone='frugal'] {
-  border-color: color-mix(in oklab, var(--deck-pass) 55%, var(--ui-border));
-  background: color-mix(in oklab, var(--deck-pass) 12%, var(--ui-bg));
-  color: var(--deck-pass);
-}
-
-.tier-badge[data-tone='rapid'] {
-  border-color: color-mix(in oklab, var(--deck-human) 60%, var(--ui-border));
-  background: color-mix(in oklab, var(--deck-human) 14%, var(--ui-bg));
-  color: var(--deck-human);
 }
 </style>

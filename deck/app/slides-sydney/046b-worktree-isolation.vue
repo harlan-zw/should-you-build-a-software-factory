@@ -4,22 +4,21 @@ import { defineSlide } from '#imports'
 /**
  * Parallel agent worktrees stay cheap when packages hardlink from one shared pnpm store
  * while .env, local state, and .nuxt stay private per checkout.
- * Numbers from measured Vue + TypeScript 4-checkout sample (worktree-storage-2026-09-08.json):
- * - 4 independent copies: 155 MiB -> inode-deduplicated hardlinks: 39 MiB (-75%)
- * - First install: 0.56s -> cached median: 0.04s (14x faster)
+ * Ratios from measured Vue + TypeScript 4-checkout sample (worktree-storage-2026-09-08.json):
+ * -75% disk via inode-deduplicated hardlinks, 14x faster median cached install.
  */
 const worktrees = ['wt-1', 'wt-2', 'wt-3', 'wt-4']
 
 const tools = [
-  { name: 'worktrunk', icon: 'i-lucide-git-fork', role: 'worktrees' },
-  { name: 'portless', icon: 'i-lucide-globe', role: 'preview URLs' },
-  { name: 'dev-browser', icon: 'i-lucide-monitor', role: 'persistent pages' },
-  { name: 'pnpm', icon: 'i-simple-icons-pnpm', role: 'shared store' },
+  { name: 'worktrunk', role: 'worktrees' },
+  { name: 'portless', role: 'preview URLs' },
+  { name: 'dev-browser', role: 'persistent pages' },
+  { name: 'pnpm', role: 'shared store' },
 ]
 
 defineSlide({
   title: 'Cheap worktree isolation',
-  chapter: 'Takeaways',
+  chapter: 'Lessons',
   loop: 'factory',
 })
 </script>
@@ -31,78 +30,61 @@ defineSlide({
 
   <div class="layout">
     <!-- Left: shared pnpm store -> 4 isolated worktrees -->
-    <section class="panel deck-panel deck-rise" aria-label="Shared pnpm store hardlinks packages into 4 isolated git worktrees, each keeping its own private .env and .nuxt build">
-      <div class="store-node">
-        <UIcon name="i-simple-icons-pnpm" class="store-ico" aria-hidden="true" />
-        <strong class="store-name">Shared pnpm store</strong>
-        <span class="store-tag">hardlinks</span>
+    <section class="topo deck-rise" aria-label="Shared pnpm store hardlinks node_modules into 4 isolated git worktrees, each keeping its own private .env and .nuxt build">
+      <div class="store-row">
+        <DeckChip owner="factory" mono size="small">
+          Shared pnpm store · ro hardlinks
+        </DeckChip>
       </div>
 
       <svg class="fan" viewBox="0 0 640 72" width="640" height="72" aria-hidden="true">
-        <path d="M 320 0 C 320 36, 76 32, 76 68" class="fan-wire" />
-        <path d="M 320 0 C 320 36, 238 32, 238 68" class="fan-wire" />
-        <path d="M 320 0 C 320 36, 402 32, 402 68" class="fan-wire" />
-        <path d="M 320 0 C 320 36, 564 32, 564 68" class="fan-wire" />
+        <path d="M 320 0 V 32 M 80 32 H 560 M 80 32 V 72 M 240 32 V 72 M 400 32 V 72 M 560 32 V 72" class="fan-wire" />
+        <rect x="316" y="28" width="8" height="8" class="fan-node" />
       </svg>
 
       <ul class="wts">
         <li v-for="wt in worktrees" :key="wt" class="wt">
           <strong class="wt-id">{{ wt }}</strong>
-          <span class="wt-item link">node_modules</span>
-          <span class="wt-item priv">.env · .nuxt</span>
+          <code class="wt-link">node_modules</code>
+          <code class="wt-priv">.env · .nuxt</code>
         </li>
       </ul>
     </section>
 
-    <!-- Right: measured disk + install bars -->
-    <section class="panel metrics deck-panel deck-rise" :style="{ '--i': 0.25 }" aria-label="Measured 4-checkout Vue and TypeScript sample: 155 MiB copied vs 39 MiB hardlinked (-75%), and 0.56s first install vs 0.04s cached median (14x faster)">
+    <!-- Right: measured disk + install cell bars -->
+    <section class="metrics deck-rise" :style="{ '--i': 0.2 }" aria-label="Measured 4-checkout sample: 75 percent less disk with hardlinks vs copies, and 14x faster cached installs">
       <div class="metric">
-        <header class="m-head">
-          <span class="m-label">4 checkouts · disk</span>
-          <strong class="m-win">−75%</strong>
-        </header>
-        <div class="bar-row">
-          <span class="bar-key">copies</span>
-          <div class="track">
-            <span class="fill muted" style="width: 100%" />
+        <DeckStat value="−75%" label="4 checkouts · disk" size="md" owner="factory" />
+        <div class="bars">
+          <div class="bar-row">
+            <code class="bar-key">copies</code>
+            <DeckCellBar :value="16" :max="16" :cells="16" owner="neutral" label="Independent copies baseline" />
           </div>
-          <span class="bar-val">155 MiB</span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-key">hardlinks</span>
-          <div class="track">
-            <span class="fill hot" style="width: 25%" />
+          <div class="bar-row">
+            <code class="bar-key hot">hardlinks</code>
+            <DeckCellBar :value="4" :max="16" :cells="16" owner="factory" label="Hardlinked store uses 25% of disk" />
           </div>
-          <span class="bar-val hot">39 MiB</span>
         </div>
       </div>
 
-      <div class="metric">
-        <header class="m-head">
-          <span class="m-label">Install · median</span>
-          <strong class="m-win">14×</strong>
-        </header>
-        <div class="bar-row">
-          <span class="bar-key">first</span>
-          <div class="track">
-            <span class="fill muted" style="width: 100%" />
+      <div class="metric divided">
+        <DeckStat value="14×" label="Install · median" size="md" owner="factory" />
+        <div class="bars">
+          <div class="bar-row">
+            <code class="bar-key">first</code>
+            <DeckCellBar :value="16" :max="16" :cells="16" owner="neutral" label="First cold install baseline" />
           </div>
-          <span class="bar-val">0.56 s</span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-key">cached</span>
-          <div class="track">
-            <span class="fill hot" style="width: 8%" />
+          <div class="bar-row">
+            <code class="bar-key hot">cached</code>
+            <DeckCellBar :value="1" :max="16" :cells="16" owner="factory" label="Cached hardlink install is 14x faster" />
           </div>
-          <span class="bar-val hot">0.04 s</span>
         </div>
       </div>
     </section>
   </div>
 
-  <ul class="tool-strip deck-rise" :style="{ '--i': 0.45 }" aria-label="Parallel worktree tool stack">
-    <li v-for="tool in tools" :key="tool.name" class="tool-chip deck-panel">
-      <UIcon :name="tool.icon" class="tool-ico" aria-hidden="true" />
+  <ul class="tool-strip deck-rise" :style="{ '--i': 0.36 }" aria-label="Parallel worktree tool stack">
+    <li v-for="tool in tools" :key="tool.name" class="tool-item">
       <strong class="tool-name">{{ tool.name }}</strong>
       <span class="tool-role">{{ tool.role }}</span>
     </li>
@@ -112,52 +94,24 @@ defineSlide({
 <style scoped>
 .layout {
   display: grid;
-  grid-template-columns: 1.08fr 1fr;
-  gap: var(--deck-s-6);
+  grid-template-columns: 1.12fr 1fr;
   width: 100%;
   margin-top: var(--deck-s-6);
+  padding: var(--deck-s-6) 0;
+  border-top: 1px solid var(--ui-border-accented);
+  border-bottom: 1px solid var(--ui-border);
 }
 
-.panel {
+.topo {
   display: grid;
   align-content: center;
-  padding: var(--deck-s-6);
-  min-height: 410px;
+  padding-right: var(--deck-s-7);
+  border-right: 1px solid var(--ui-border);
 }
 
-.store-node {
+.store-row {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: 16px 24px;
-  border: 1.5px solid color-mix(in oklab, var(--deck-factory) 60%, var(--ui-border));
-  border-radius: 14px;
-  background: color-mix(in oklab, var(--deck-factory) 12%, var(--ui-bg));
-}
-
-.store-ico {
-  width: 28px;
-  height: 28px;
-  color: var(--deck-factory);
-}
-
-.store-name {
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-stretch: var(--wdth-heading);
-  font-weight: var(--wght-title);
-}
-
-.store-tag {
-  padding: 4px 10px;
-  border-radius: var(--deck-radius-chip);
-  background: var(--ui-bg);
-  color: var(--deck-factory);
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 600;
 }
 
 .fan {
@@ -168,165 +122,130 @@ defineSlide({
 
 .fan-wire {
   fill: none;
-  stroke: color-mix(in oklab, var(--deck-factory) 60%, var(--ui-border-accented));
-  stroke-width: 2;
+  stroke: var(--ui-border-accented);
+  stroke-width: 1.5;
+}
+
+.fan-node {
+  fill: var(--deck-factory);
 }
 
 .wts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--deck-s-4);
 }
 
 .wt {
   display: grid;
-  gap: 8px;
-  padding: 16px 12px;
-  border: 1.5px solid var(--ui-border-accented);
-  border-radius: 12px;
-  background: var(--ui-bg);
+  gap: var(--deck-s-2);
+  padding-top: var(--deck-s-4);
+  border-top: 2px solid var(--deck-factory);
   text-align: center;
-  font-family: var(--font-mono);
 }
 
 .wt-id {
   color: var(--ui-text-highlighted);
-  font-size: 19px;
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-meta);
   font-weight: 700;
 }
 
-.wt-item {
-  padding: 4px 6px;
-  border-radius: 6px;
-  font-size: 13px;
+.wt-link {
+  color: var(--deck-factory);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-caption);
   white-space: nowrap;
 }
 
-.wt-item.link {
-  background: color-mix(in oklab, var(--deck-factory) 14%, transparent);
-  color: var(--deck-factory);
-}
-
-.wt-item.priv {
-  border: 1px dashed var(--ui-border-accented);
+.wt-priv {
   color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-caption);
+  white-space: nowrap;
 }
 
 /* Right metrics */
 .metrics {
-  gap: var(--deck-s-7);
+  display: grid;
+  gap: var(--deck-s-6);
+  padding-left: var(--deck-s-7);
 }
 
 .metric {
   display: grid;
-  gap: 14px;
+  gap: var(--deck-s-4);
 }
 
-.m-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+.metric.divided {
+  padding-top: var(--deck-s-6);
+  border-top: 1px solid var(--ui-border);
 }
 
-.m-label {
-  color: var(--ui-text-toned);
-  font-family: var(--font-mono);
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.m-win {
-  color: var(--deck-pass);
-  font-family: var(--font-display);
-  font-size: 38px;
-  font-stretch: var(--wdth-heading);
-  font-weight: var(--wght-title);
-  line-height: 1;
+.bars {
+  display: grid;
+  gap: var(--deck-s-3);
 }
 
 .bar-row {
   display: grid;
-  grid-template-columns: 100px minmax(0, 1fr) 96px;
+  grid-template-columns: 120px minmax(0, 1fr);
   align-items: center;
-  gap: 14px;
-  font-family: var(--font-mono);
-  font-size: 17px;
+  gap: var(--deck-s-4);
+  --cell-h: 22px;
+  --cell-gap: 5px;
 }
 
 .bar-key {
   color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-caption);
+  white-space: nowrap;
 }
 
-.track {
-  height: 22px;
-  border-radius: 6px;
-  background: var(--ui-bg);
-  overflow: hidden;
-}
-
-.fill {
-  display: block;
-  height: 100%;
-  border-radius: 6px;
-}
-
-.fill.muted {
-  background: var(--ui-border-accented);
-}
-
-.fill.hot {
-  background: var(--deck-factory);
-}
-
-.bar-val {
-  color: var(--ui-text-toned);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.bar-val.hot {
+.bar-key.hot {
   color: var(--ui-text-highlighted);
-  font-weight: 700;
+  font-weight: 600;
 }
 
-/* Bottom tool strip */
+/* Bottom hairline tool strip */
 .tool-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--deck-s-4);
   width: 100%;
   margin-top: var(--deck-s-5);
 }
 
-.tool-chip {
+.tool-item {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 18px 22px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--deck-s-3);
+  padding: 0 var(--deck-s-5);
+  border-left: 1px solid var(--ui-border);
 }
 
-.tool-ico {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  color: var(--deck-factory);
+.tool-item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.tool-item:last-child {
+  padding-right: 0;
 }
 
 .tool-name {
   color: var(--ui-text-highlighted);
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: var(--deck-fs-meta);
   font-weight: 700;
   white-space: nowrap;
 }
 
 .tool-role {
-  margin-left: auto;
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: var(--deck-fs-caption);
   white-space: nowrap;
 }
 </style>
