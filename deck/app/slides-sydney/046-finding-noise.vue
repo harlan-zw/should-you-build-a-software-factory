@@ -51,7 +51,7 @@ const lineLeft = edge(line)
 defineSlide({
   title: 'Findings by impact score',
   layout: 'center',
-  chapter: 'What went wrong',
+  chapter: 'Takeaways',
   loop: 'review',
   clicks: 1,
 })

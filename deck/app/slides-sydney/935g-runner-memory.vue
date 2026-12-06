@@ -52,7 +52,7 @@ const callouts = points.filter(p => p.callout)
 
 defineSlide({
   title: 'Did you know we\'re in a memory crisis?',
-  chapter: 'What went wrong',
+  chapter: 'Spare',
   loop: 'factory',
 })
 </script>

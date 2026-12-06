@@ -22,6 +22,49 @@ const factoryHandled = [
   { title: 'Flaky Node 22 timeout', repo: 'nuxt-seo' },
 ]
 
+const factoryAlerts = [
+  {
+    icon: 'i-lucide-triangle-alert',
+    bg: '#dc2626',
+    title: 'pulld · Worker crashed',
+    text: 'Exit 137 (OOM) · nuxt-seo',
+    time: 'now',
+    severity: 'fail' as const,
+  },
+  {
+    icon: 'i-lucide-gauge',
+    bg: '#d97706',
+    title: 'pulld · Rate limit hit',
+    text: 'Claude limit · 6 PRs paused',
+    time: '1m',
+    severity: 'warn' as const,
+  },
+  {
+    icon: 'i-lucide-repeat',
+    bg: '#d97706',
+    title: 'pulld · Repair loop stuck',
+    text: 'unhead#1172 · 4× failed',
+    time: '3m',
+    severity: 'warn' as const,
+  },
+  {
+    icon: 'i-lucide-git-merge',
+    bg: '#d97706',
+    title: 'pulld · Conflict loop',
+    text: 'gscdump#1548 · lockfile 3×',
+    time: '6m',
+    severity: 'warn' as const,
+  },
+  {
+    icon: 'i-lucide-server-off',
+    bg: '#dc2626',
+    title: 'pulld · Webhook backlog',
+    text: '19 queued · tunnel down',
+    time: '9m',
+    severity: 'fail' as const,
+  },
+]
+
 const diffPreview = highlightLines([
   'export function renderSSRHead(head: Unhead) {',
   '  return renderToStream(head.resolveTags())',
@@ -49,15 +92,15 @@ defineSlide({
       </div>
       <span class="os-clock">Thu 14:20</span>
       <div class="os-right">
-        <span class="tray-pill">
+        <span class="tray-pill" :data-alert="click >= 1 || undefined">
           <img src="/sources/sydney/harlan-github-agent.png" alt="" width="18" height="18" class="tray-avatar">
-          <span class="green-dot" />
-          <span>3 · 9 handled</span>
+          <span :class="click >= 1 ? 'amber-dot' : 'green-dot'" />
+          <span>{{ click >= 1 ? '5 factory issues' : '3 · 9 handled' }}</span>
         </span>
         <UIcon name="i-lucide-wifi" class="os-ico" />
         <span class="bell">
           <UIcon name="i-lucide-bell" class="os-ico" />
-          <span class="badge" :data-alert="click >= 1 || undefined">{{ click >= 1 ? 3 : 2 }}</span>
+          <span class="badge" :data-alert="click >= 1 || undefined">{{ click >= 1 ? 7 : 2 }}</span>
         </span>
       </div>
     </header>
@@ -207,17 +250,25 @@ defineSlide({
           </div>
         </article>
 
-        <article class="notif factory-alert" :data-on="click >= 1 || undefined" :aria-hidden="click < 1 || undefined">
-          <span class="app-icon" style="background: #d97706">
-            <UIcon name="i-lucide-triangle-alert" class="app-svg" />
+        <article
+          v-for="(alert, idx) in factoryAlerts"
+          :key="alert.title"
+          class="notif factory-alert"
+          :data-severity="alert.severity"
+          :data-on="click >= 1 || undefined"
+          :aria-hidden="click < 1 || undefined"
+          :style="{ transitionDelay: click >= 1 ? `${idx * 65}ms` : '0ms' }"
+        >
+          <span class="app-icon" :style="{ background: alert.bg }">
+            <UIcon :name="alert.icon" class="app-svg" />
           </span>
           <div class="notif-body">
             <div class="notif-head">
-              <strong class="notif-title alert-title">Harlan Agent · Action required</strong>
-              <span class="notif-time">now</span>
+              <strong class="notif-title" :class="alert.severity === 'fail' ? 'fail-title' : 'alert-title'">{{ alert.title }}</strong>
+              <span class="notif-time">{{ alert.time }}</span>
             </div>
             <p class="notif-text">
-              Worker exited with code 1 · fixing the factory
+              {{ alert.text }}
             </p>
           </div>
         </article>
@@ -299,6 +350,13 @@ defineSlide({
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.tray-pill[data-alert] {
+  border-color: color-mix(in oklab, var(--deck-human) 65%, transparent);
+  background: color-mix(in oklab, var(--deck-human) 20%, #141720);
+  color: var(--deck-human);
 }
 
 .tray-avatar {
@@ -313,6 +371,13 @@ defineSlide({
   height: 7px;
   border-radius: 50%;
   background: #34d399;
+}
+
+.amber-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--deck-human);
 }
 
 .bell {
@@ -779,19 +844,19 @@ defineSlide({
 
 .notif-stack {
   position: absolute;
-  top: 20px;
+  top: 18px;
   right: 22px;
   display: grid;
-  gap: 12px;
-  width: 420px;
+  gap: 10px;
+  width: 450px;
 }
 
 .notif {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-columns: 40px minmax(0, 1fr);
   align-items: center;
-  gap: 13px;
-  padding: 13px 16px;
+  gap: 12px;
+  padding: 11px 15px;
   border: 1px solid rgb(255 255 255 / 0.14);
   border-top-color: rgb(255 255 255 / 0.24);
   border-radius: 14px;
@@ -803,8 +868,8 @@ defineSlide({
 .app-icon {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
   color: #fff;
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
@@ -855,6 +920,10 @@ defineSlide({
   color: var(--deck-human);
 }
 
+.fail-title {
+  color: #f87171;
+}
+
 .notif-time {
   flex: none;
   color: #8b93a5;
@@ -875,6 +944,10 @@ defineSlide({
   opacity: 0;
   transform: translate3d(52px, 0, 0) scale(0.97);
   transition: opacity 0.24s cubic-bezier(0.2, 0.9, 0.2, 1), transform 0.26s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.factory-alert[data-severity='fail'] {
+  border-color: color-mix(in oklab, #f87171 60%, rgb(255 255 255 / 0.14));
 }
 
 .factory-alert[data-on] {

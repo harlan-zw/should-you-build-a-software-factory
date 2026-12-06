@@ -2,7 +2,7 @@
 import { defineSlide } from '#imports'
 
 defineSlide({
-  title: 'make sure PRs are always merge ready',
+  title: 'do software factory',
   layout: 'hero',
   chapter: 'How',
 })
@@ -13,10 +13,7 @@ defineSlide({
     <span class="chevron" aria-hidden="true">❯</span>
     <div class="lines">
       <p class="ask">
-        make sure PRs are always merge ready
-      </p>
-      <p class="detail">
-        (fix ci, resolve comments, etc)
+        do software factory
       </p>
       <p class="punch">
         <em data-owner="human">make no mistakes</em><span class="cursor" aria-hidden="true" />
@@ -39,32 +36,24 @@ defineSlide({
 .chevron {
   flex: none;
   color: var(--deck-human);
-  font-size: 64px;
+  font-size: 76px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .lines {
   display: grid;
-  gap: var(--deck-s-3);
+  gap: var(--deck-s-4);
 }
 
 .ask {
-  font-size: 64px;
+  font-size: 76px;
   font-weight: 500;
-  line-height: 1.2;
-}
-
-.detail {
-  color: var(--ui-text-toned);
-  font-size: 48px;
-  font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.15;
 }
 
 .punch {
-  margin-top: var(--deck-s-5);
-  font-size: 72px;
+  font-size: 76px;
   font-weight: 600;
   line-height: 1.15;
 }

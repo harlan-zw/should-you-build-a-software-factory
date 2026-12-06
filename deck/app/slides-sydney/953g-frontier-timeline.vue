@@ -39,7 +39,7 @@ const blocks: JobBlock[] = [
 
 defineSlide({
   title: 'My moat lasted 3 weeks.',
-  chapter: 'What went wrong',
+  chapter: 'Spare',
   clicks: 1,
 })
 </script>

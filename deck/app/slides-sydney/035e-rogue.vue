@@ -104,7 +104,7 @@ const showLimits = computed(() => click.value >= 3)
 
 defineSlide({
   title: 'Is this normal?',
-  chapter: 'What went wrong',
+  chapter: 'Takeaways',
   clicks: 3,
 })
 </script>
@@ -448,9 +448,9 @@ defineSlide({
   place-items: center;
   height: 740px;
   padding: var(--deck-s-5);
+  border: 1px solid var(--ui-border-accented);
   border-radius: var(--deck-radius);
-  background: #ffffff;
-  box-shadow: 0 28px 56px -24px rgb(0 0 0 / 0.75);
+  background: #cfc9be;
   overflow: hidden;
 }
 

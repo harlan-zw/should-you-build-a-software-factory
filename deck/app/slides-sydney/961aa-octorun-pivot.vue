@@ -19,12 +19,10 @@ const cronFiles = [
   { label: 'deps.yml', icon: 'i-simple-icons-renovate' },
 ]
 
-const steps = [
-  { label: 'Triage', icon: 'i-lucide-list-filter' },
+const loopSteps = [
   { label: 'CI', icon: 'i-lucide-circle-x' },
   { label: 'Review', icon: 'i-lucide-scan-search' },
   { label: 'Fix', icon: 'i-lucide-wrench' },
-  { label: 'Ship', icon: 'i-lucide-rocket' },
 ]
 
 const runners: { label: string, img?: string, icon?: string }[] = [
@@ -63,7 +61,7 @@ const outPaths = [
 defineSlide({
   title: 'v2 architecture',
   layout: 'center',
-  chapter: 'What next?',
+  chapter: 'Spare',
   loop: 'factory',
 })
 </script>
@@ -116,17 +114,33 @@ defineSlide({
         </div>
       </div>
 
-      <ol class="steps" aria-label="Triage, CI, review, fix, ship">
-        <template v-for="(step, index) in steps" :key="step.label">
-          <li v-if="index" class="step-sep" aria-hidden="true">
-            →
-          </li>
-          <li class="step">
-            <UIcon :name="step.icon" class="step-ico" aria-hidden="true" />
-            <span>{{ step.label }}</span>
-          </li>
-        </template>
-      </ol>
+      <div class="steps" aria-label="Triage into the CI, Review, Fix PR loop, then Ship">
+        <span class="step">
+          <UIcon name="i-lucide-list-filter" class="step-ico" aria-hidden="true" />
+          <span>Triage</span>
+        </span>
+        <span class="step-sep" aria-hidden="true">→</span>
+        <div class="pr-loop">
+          <div class="loop-row">
+            <template v-for="(step, index) in loopSteps" :key="step.label">
+              <span v-if="index" class="step-sep" aria-hidden="true">→</span>
+              <span class="step">
+                <UIcon :name="step.icon" class="step-ico" aria-hidden="true" />
+                <span>{{ step.label }}</span>
+              </span>
+            </template>
+          </div>
+          <svg class="loop-back" viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 294 2 L 294 11 Q 294 15 286 15 L 26 15 Q 18 15 18 11 L 18 4" class="loop-path" />
+            <polygon points="13,7 18,1 23,7" class="loop-tip" />
+          </svg>
+        </div>
+        <span class="step-sep" aria-hidden="true">→</span>
+        <span class="step">
+          <UIcon name="i-lucide-rocket" class="step-ico" aria-hidden="true" />
+          <span>Ship</span>
+        </span>
+      </div>
     </section>
 
     <div class="relay-wrap" aria-hidden="true">
@@ -411,9 +425,43 @@ defineSlide({
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--deck-s-2);
-  padding-top: 24px;
+  gap: 10px;
+  padding-top: 18px;
   border-top: 1px solid var(--ui-border);
+}
+
+.pr-loop {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 9px 16px 5px;
+  border: 1.5px dashed color-mix(in oklab, var(--deck-factory) 55%, var(--ui-border-accented));
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--deck-factory) 7%, transparent);
+}
+
+.loop-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.loop-back {
+  width: 100%;
+  height: 15px;
+  margin-top: 3px;
+  overflow: visible;
+}
+
+.loop-path {
+  fill: none;
+  stroke: var(--deck-factory);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.loop-tip {
+  fill: var(--deck-factory);
 }
 
 .step {

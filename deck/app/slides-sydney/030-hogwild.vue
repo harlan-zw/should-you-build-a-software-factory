@@ -1,63 +1,68 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
 
-/** Live GitHub triggers: signed webhooks via Cloudflare Tunnel + Caddy, backed by polling. */
-const webhooks = [
+/**
+ * Core `pulld` architecture: separates GitHub writes & verification (GitHub Actions — events + scheduled cron)
+ * from local AI compute (Home server daemon) over a Cloudflare Durable Object relay (`pulld-relay`).
+ * Zero inbound ports; zero GITHUB_TOKEN on the home server.
+ */
+const actionEvents = [
   { label: 'Issues & PRs', icon: 'i-simple-icons-github' },
   { label: 'Comments', icon: 'i-lucide-message-square' },
   { label: 'CI checks', icon: 'i-simple-icons-githubactions' },
 ]
 
-/** Scheduled routines triggered by Hogwild's internal cron scheduler (8 total). */
 const scheduled = [
   { label: 'Sentry errors', icon: 'i-simple-icons-sentry' },
   { label: 'Site health', icon: 'i-lucide-chart-line' },
   { label: 'Dependencies', icon: 'i-simple-icons-renovate' },
 ]
 
-/** What comes back out onto GitHub from the v1 factory. */
 const outputs = [
   { label: 'Merge-ready PRs', icon: 'i-lucide-git-pull-request' },
   { label: 'Review findings', icon: 'i-lucide-scan-search' },
   { label: 'Triaged issues', icon: 'i-lucide-circle-dot' },
 ]
 
-const steps = [
-  { label: 'Triage', icon: 'i-lucide-list-filter' },
+const loopSteps = [
   { label: 'CI', icon: 'i-lucide-circle-x' },
   { label: 'Review', icon: 'i-lucide-scan-search' },
   { label: 'Fix', icon: 'i-lucide-wrench' },
-  { label: 'Ship', icon: 'i-lucide-rocket' },
 ]
 
-const agentTools: { name: string, logo?: string, icon?: string, invert?: boolean }[] = [
+const drivers: { name: string, logo?: string, icon?: string }[] = [
+  { name: 'Claude', logo: 'claude.svg' },
   { name: 'Codex', logo: 'codex.svg' },
-  { name: 'Claude Code', logo: 'claude.svg' },
+  { name: 'AGY', icon: 'i-logos-google-gemini-icon' },
   { name: 'OpenCode', icon: 'i-simple-icons-opencode' },
-  { name: 'Gemini', icon: 'i-logos-google-gemini-icon' },
-  { name: 'GLM', logo: 'zai.svg', invert: true },
-  { name: 'Jev', logo: 'typesafe.png' },
 ]
 
-/** Webhook paths (top 3 cards -> CF Tunnel midpoint -> Hogwild). */
-const webhookPaths = [
-  'M 0 58 C 40 58, 36 128, 78 128 L 166 128 C 194 128, 198 198, 230 198',
-  'M 0 128 L 166 128 C 194 128, 198 198, 230 198',
-  'M 0 198 C 40 198, 36 128, 78 128 L 166 128 C 194 128, 198 198, 230 198',
+const poolSlots = [
+  { id: 'worker-1', task: 'unhead#1172', step: 'Review', tool: 'claude.svg', active: true },
+  { id: 'worker-2', task: 'nuxt-seo#726', step: 'Fix CI', tool: 'codex.svg', active: true },
+  { id: 'worker-3', task: 'gscdump#1548', step: 'Triage', tool: 'claude.svg', active: true },
+  { id: 'worker-4', task: 'idle', step: '', active: false },
 ]
 
-/** Scheduled cron paths (bottom 3 cards -> dashed line into Hogwild). */
+/** GitHub Actions event wires (top 3 cards) converging through pulld-relay into Home server. */
+const eventPaths = [
+  'M 0 53 C 42 53, 42 264, 82 264 L 179 264',
+  'M 0 119 C 42 119, 42 264, 82 264 L 179 264',
+  'M 0 185 C 42 185, 42 264, 82 264 L 179 264',
+]
+
+/** Scheduled cron workflow wires (bottom 3 cards) converging through pulld-relay into Home server. */
 const cronPaths = [
-  'M 0 326 C 95 326, 135 370, 230 370',
-  'M 0 396 C 95 396, 135 370, 230 370',
-  'M 0 466 C 95 466, 135 370, 230 370',
+  'M 0 381 C 42 381, 42 286, 82 286 L 179 286',
+  'M 0 447 C 42 447, 42 286, 82 286 L 179 286',
+  'M 0 513 C 42 513, 42 286, 82 286 L 179 286',
 ]
 
-/** Diverging output paths from Hogwild to GitHub. */
+/** Typed safe output proposals returning from Home server to GitHub. */
 const outPaths = [
-  'M 0 265 C 52 265, 48 118, 100 118',
-  'M 0 265 L 100 265',
-  'M 0 265 C 52 265, 48 442, 100 442',
+  'M 0 291 C 42 291, 40 118, 82 118',
+  'M 0 291 L 82 291',
+  'M 0 291 C 42 291, 40 464, 82 464',
 ]
 
 defineSlide({
@@ -69,15 +74,15 @@ defineSlide({
 </script>
 
 <template>
-  <div class="arch deck-rise" aria-label="v1 architecture: GitHub issues, PRs, and CI arrive via Cloudflare Tunnel and Caddy webhooks; Sentry, site health, and dependencies run on a cron schedule. Hogwild runs Codex, Claude Code, OpenCode, Gemini, GLM, and Jev through Triage, CI, Review, Fix, and Ship, writing merge-ready PRs, triaged issues, and state labels back to GitHub.">
+  <div class="arch deck-rise" aria-label="harlan-zw/pulld architecture: GitHub Actions events and scheduled cron workflows mint an OIDC JWT and stream jobs through the Cloudflare Durable Object pulld-relay over outbound WebSockets to the Home server bwrap worker pool running Claude, Codex, AGY, and OpenCode with local AI logins only. Typed safe outputs (propose_patch, post_review, create_issue) return to GitHub Actions to publish.">
     <section class="col left">
       <div class="group">
-        <p class="col-label">
-          <UIcon name="i-lucide-webhook" class="lbl-ico" aria-hidden="true" />
-          Webhooks + poll
+        <p class="col-label input-label">
+          <UIcon name="i-simple-icons-githubactions" class="lbl-ico" aria-hidden="true" />
+          GitHub Actions
         </p>
         <ul class="group-list">
-          <li v-for="(item, index) in webhooks" :key="item.label" class="node deck-panel deck-rise" :style="{ '--i': index * 0.2 }">
+          <li v-for="(item, index) in actionEvents" :key="item.label" class="node deck-panel deck-rise" :style="{ '--i': index * 0.12 }">
             <UIcon :name="item.icon" class="node-ico" aria-hidden="true" />
             <span>{{ item.label }}</span>
           </li>
@@ -87,10 +92,10 @@ defineSlide({
       <div class="group">
         <p class="col-label cron-label">
           <UIcon name="i-lucide-clock" class="lbl-ico" aria-hidden="true" />
-          Scheduled
+          on: schedule
         </p>
         <ul class="group-list">
-          <li v-for="(item, index) in scheduled" :key="item.label" class="node cron-node deck-panel deck-rise" :style="{ '--i': 0.5 + index * 0.2 }">
+          <li v-for="(item, index) in scheduled" :key="item.label" class="node cron-node deck-panel deck-rise" :style="{ '--i': 0.35 + index * 0.12 }">
             <UIcon :name="item.icon" class="node-ico" aria-hidden="true" />
             <span>{{ item.label }}</span>
           </li>
@@ -99,59 +104,104 @@ defineSlide({
     </section>
 
     <div class="in-bus-wrap" aria-hidden="true">
-      <svg class="bus in-bus" viewBox="0 0 230 530" preserveAspectRatio="none">
-        <path v-for="(d, i) in webhookPaths" :key="`wh-base-${i}`" :d="d" class="wire" />
-        <path v-for="(d, i) in webhookPaths" :key="`wh-pulse-${i}`" :d="d" class="pulse" :style="{ animationDelay: `${i * 0.6}s` }" />
+      <svg class="bus in-bus" viewBox="0 0 185 550" width="185" height="550">
+        <path v-for="(d, i) in eventPaths" :key="`ev-base-${i}`" :d="d" class="wire" />
+        <path v-for="(d, i) in eventPaths" :key="`ev-pulse-${i}`" :d="d" class="pulse" :style="{ animationDelay: `${i * 0.6}s` }" />
         <path v-for="(d, i) in cronPaths" :key="`cr-base-${i}`" :d="d" class="wire cron-wire" />
+        <polygon points="173,257 185,264 173,271" class="arrow-head" />
+        <polygon points="173,279 185,286 173,293" class="arrow-head cron-arrow" />
       </svg>
       <div class="proxy-pill">
         <UIcon name="i-simple-icons-cloudflare" class="cf-ico" />
-        <span>CF Tunnel<br><small>Caddy /webhook</small></span>
+        <span>pulld-relay<br><small>OIDC · outbound WS</small></span>
       </div>
     </div>
 
-    <section class="hub deck-panel deck-rise" data-owner="factory" :style="{ '--i': 1 }">
-      <div class="hub-top">
-        <img src="/sources/hogwild-hardware/minisforum-ms02-ultra-cutout.png" alt="Minisforum MS-02 Ultra" class="hw-img">
-        <div class="hub-meta">
-          <strong class="hub-name">Hogwild</strong>
-          <span class="hub-sub">Minisforum MS-02 Ultra</span>
-          <a href="https://hogwild.harlanzw.com" target="_blank" rel="noopener noreferrer" class="hub-url">hogwild.harlanzw.com</a>
-          <ul class="tools" aria-label="Agent tools and models">
-            <li v-for="tool in agentTools" :key="tool.name" class="tool">
-              <img v-if="tool.logo" :src="`/sources/sydney/${tool.logo}`" alt="" width="22" height="22" :class="{ invert: tool.invert }">
-              <UIcon v-else-if="tool.icon" :name="tool.icon" class="tool-ico" aria-hidden="true" />
-              <span>{{ tool.name }}</span>
+    <section class="hub deck-panel deck-rise" data-owner="factory" :style="{ '--i': 0.7 }">
+      <a href="https://github.com/harlan-zw/pulld" target="_blank" rel="noopener noreferrer" class="repo-badge">
+        <UIcon name="i-simple-icons-github" class="repo-ico" aria-hidden="true" />
+        <span>harlan-zw/pulld</span>
+      </a>
+
+      <header class="hub-head">
+        <div class="server-id">
+          <img src="/sources/hogwild-hardware/minisforum-ms02-ultra-cutout.png" alt="Home server" class="hw-img">
+          <strong class="hub-name">Home server</strong>
+        </div>
+
+        <ul class="tools" aria-label="Agent drivers">
+          <li v-for="driver in drivers" :key="driver.name" class="tool" :title="driver.name">
+            <img v-if="driver.logo" :src="`/sources/sydney/${driver.logo}`" :alt="driver.name" width="24" height="24">
+            <UIcon v-else-if="driver.icon" :name="driver.icon" class="tool-ico" aria-hidden="true" />
+          </li>
+        </ul>
+      </header>
+
+      <div class="pool" aria-label="Worker pool running isolated git worktrees inside a bwrap container">
+        <div class="pool-head">
+          <span class="pool-title">Worker pool</span>
+          <span class="pool-sub"><code>git worktree</code></span>
+        </div>
+
+        <div class="bwrap-box">
+          <span class="bwrap-pill">bwrap</span>
+          <ul class="slots">
+            <li v-for="slot in poolSlots" :key="slot.id" class="slot" :data-active="slot.active || undefined">
+              <template v-if="slot.active">
+                <img v-if="slot.tool" :src="`/sources/sydney/${slot.tool}`" alt="" width="22" height="22" class="slot-tool">
+                <span class="slot-task">{{ slot.task }}</span>
+                <span class="slot-step">{{ slot.step }}</span>
+              </template>
+              <span v-else class="slot-idle">idle</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <ol class="steps" aria-label="Triage, CI, review, fix, ship">
-        <template v-for="(step, index) in steps" :key="step.label">
-          <li v-if="index" class="step-sep" aria-hidden="true">
-            →
-          </li>
-          <li class="step">
-            <UIcon :name="step.icon" class="step-ico" aria-hidden="true" />
-            <span>{{ step.label }}</span>
-          </li>
-        </template>
-      </ol>
+      <div class="pipeline" aria-label="Triage into the CI, Review, Fix PR loop, then Ship and verify">
+        <span class="step">
+          <UIcon name="i-lucide-list-filter" class="step-ico" aria-hidden="true" />
+          <span>Triage</span>
+        </span>
+        <span class="step-sep" aria-hidden="true">→</span>
+        <div class="pr-loop">
+          <div class="loop-row">
+            <template v-for="(step, index) in loopSteps" :key="step.label">
+              <span v-if="index" class="step-sep" aria-hidden="true">→</span>
+              <span class="step">
+                <UIcon :name="step.icon" class="step-ico" aria-hidden="true" />
+                <span>{{ step.label }}</span>
+              </span>
+            </template>
+          </div>
+          <svg class="loop-back" viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 294 2 L 294 11 Q 294 15 286 15 L 26 15 Q 18 15 18 11 L 18 4" class="loop-path" />
+            <polygon points="13,7 18,1 23,7" class="loop-tip" />
+          </svg>
+        </div>
+        <span class="step-sep" aria-hidden="true">→</span>
+        <span class="step">
+          <UIcon name="i-lucide-rocket" class="step-ico" aria-hidden="true" />
+          <span>Ship &amp; verify</span>
+        </span>
+      </div>
     </section>
 
-    <svg class="bus out-bus" viewBox="0 0 100 530" preserveAspectRatio="none" aria-hidden="true">
+    <svg class="bus out-bus" viewBox="0 0 88 550" width="88" height="550" aria-hidden="true">
       <path v-for="(d, i) in outPaths" :key="`out-base-${i}`" :d="d" class="wire out" />
       <path v-for="(d, i) in outPaths" :key="`out-pulse-${i}`" :d="d" class="pulse out" :style="{ animationDelay: `${0.5 + i * 0.45}s` }" />
+      <polygon points="76,111 88,118 76,125" class="arrow-head out-arrow" />
+      <polygon points="76,284 88,291 76,298" class="arrow-head out-arrow" />
+      <polygon points="76,457 88,464 76,471" class="arrow-head out-arrow" />
     </svg>
 
     <section class="col right">
       <p class="col-label truth-label">
         <UIcon name="i-simple-icons-github" class="lbl-ico" aria-hidden="true" />
-        GitHub · source of truth
+        GitHub
       </p>
-      <ul class="group-list outputs">
-        <li v-for="(output, index) in outputs" :key="output.label" class="node deck-panel deck-rise" data-owner="factory" :style="{ '--i': 1.4 + index * 0.25 }">
+      <ul class="group-list spread">
+        <li v-for="(output, index) in outputs" :key="output.label" class="node right-node deck-panel deck-rise" data-owner="factory" :style="{ '--i': 1.1 + index * 0.2 }">
           <UIcon :name="output.icon" class="node-ico factory-ico" aria-hidden="true" />
           <span>{{ output.label }}</span>
         </li>
@@ -163,7 +213,7 @@ defineSlide({
 <style scoped>
 .arch {
   display: grid;
-  grid-template-columns: 290px 210px minmax(0, 1fr) 88px 315px;
+  grid-template-columns: 270px 185px minmax(0, 1fr) 88px 280px;
   align-items: center;
   width: 100%;
   height: 580px;
@@ -172,30 +222,32 @@ defineSlide({
 
 .col {
   display: grid;
-  height: 530px;
+  height: 550px;
 }
 
 .col.left {
   align-content: space-between;
-  gap: var(--deck-s-3);
+  gap: 10px;
 }
 
 .col.right {
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
   gap: var(--deck-s-3);
-}
-
-.truth-label {
-  color: var(--ui-text-highlighted);
-}
-
-.truth-note {
-  color: var(--ui-text-toned);
 }
 
 .group {
   display: grid;
-  gap: 8px;
+  gap: 6px;
+}
+
+.input-label,
+.truth-label {
+  color: var(--ui-text-highlighted);
+}
+
+.cron-label {
+  color: var(--ui-text-dimmed);
+  text-transform: none;
 }
 
 .col-label {
@@ -204,19 +256,16 @@ defineSlide({
   gap: 8px;
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .lbl-ico {
-  width: 17px;
-  height: 17px;
-}
-
-.cron-label {
-  color: var(--ui-text-dimmed);
+  width: 16px;
+  height: 16px;
 }
 
 .group-list {
@@ -224,7 +273,7 @@ defineSlide({
   gap: 8px;
 }
 
-.group-list.outputs {
+.group-list.spread {
   align-content: space-around;
   height: 100%;
 }
@@ -232,26 +281,19 @@ defineSlide({
 .node {
   display: flex;
   align-items: center;
-  gap: 14px;
-  height: 62px;
-  padding: 0 18px;
+  gap: 12px;
+  height: 58px;
+  padding: 0 16px;
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: 23px;
+  font-size: 21px;
   font-weight: 620;
   white-space: nowrap;
 }
 
-.col.right .node {
+.right-node {
   height: 74px;
-  font-size: 24px;
-}
-
-.more-cron {
-  padding-left: 6px;
-  color: var(--ui-text-dimmed);
-  font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 23px;
 }
 
 .cron-node {
@@ -261,8 +303,8 @@ defineSlide({
 
 .node-ico {
   flex: none;
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   color: var(--ui-text-toned);
 }
 
@@ -272,18 +314,13 @@ defineSlide({
 
 .in-bus-wrap {
   position: relative;
-  width: 210px;
-  height: 530px;
+  width: 185px;
+  height: 550px;
 }
 
 .bus {
-  width: 100%;
-  height: 530px;
+  display: block;
   overflow: visible;
-}
-
-.out-bus {
-  width: 88px;
 }
 
 .wire {
@@ -298,7 +335,19 @@ defineSlide({
 }
 
 .wire.out {
-  stroke: color-mix(in oklab, var(--deck-factory) 38%, var(--ui-border-accented));
+  stroke: color-mix(in oklab, var(--deck-factory) 42%, var(--ui-border-accented));
+}
+
+.arrow-head {
+  fill: var(--ui-border-accented);
+}
+
+.arrow-head.cron-arrow {
+  fill: color-mix(in oklab, var(--ui-text-dimmed) 85%, transparent);
+}
+
+.arrow-head.out-arrow {
+  fill: var(--deck-factory);
 }
 
 .pulse {
@@ -317,12 +366,12 @@ defineSlide({
 
 .proxy-pill {
   position: absolute;
-  top: 98px;
+  top: 275px;
   left: 50%;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 14px;
+  gap: 9px;
+  padding: 9px 13px;
   border: 1px solid color-mix(in oklab, #f38020 55%, var(--ui-border));
   border-radius: 10px;
   background: var(--ui-bg);
@@ -332,139 +381,285 @@ defineSlide({
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
-  transform: translateX(-52%);
+  transform: translate(-50%, -50%);
 }
 
 .proxy-pill small {
   color: var(--ui-text-toned);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 400;
 }
 
 .cf-ico {
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   color: #f38020;
 }
 
-.cron-tag {
-  position: absolute;
-  top: 374px;
-  left: 50%;
-  padding: 3px 10px;
-  border: 1px dashed var(--ui-border-accented);
-  border-radius: 6px;
-  background: var(--ui-bg);
-  color: var(--ui-text-dimmed);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  transform: translateX(-50%);
-}
-
 .hub {
+  position: relative;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  height: 530px;
-  padding: var(--deck-s-6);
-  border-color: color-mix(in oklab, var(--deck-factory) 45%, var(--ui-border));
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  height: 550px;
+  padding: 36px 28px 20px;
+  border-width: 2px;
+  border-color: color-mix(in oklab, var(--deck-factory) 60%, var(--ui-border-accented));
 }
 
-.hub-top {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+.repo-badge {
+  position: absolute;
+  top: 0;
+  left: 28px;
+  display: inline-flex;
   align-items: center;
-  gap: var(--deck-s-5);
+  gap: 10px;
+  padding: 7px 18px;
+  border: 1.5px solid color-mix(in oklab, var(--deck-factory) 65%, var(--ui-border-accented));
+  border-radius: 999px;
+  background: var(--ui-bg);
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  transform: translateY(-50%);
+}
+
+.repo-ico {
+  width: 21px;
+  height: 21px;
+  color: var(--deck-factory);
+}
+
+.hub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.server-id {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .hw-img {
-  width: 200px;
-  height: 250px;
+  flex: none;
+  width: 64px;
+  height: 78px;
   object-fit: contain;
-}
-
-.hub-meta {
-  display: grid;
-  align-content: center;
-  gap: var(--deck-s-2);
 }
 
 .hub-name {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: var(--deck-fs-card);
+  font-size: 40px;
   font-stretch: var(--wdth-heading);
   font-weight: var(--wght-title);
   letter-spacing: var(--tracking-tight);
   line-height: 1;
-}
-
-.hub-sub {
-  color: var(--ui-text-toned);
-  font-size: 24px;
-}
-
-.hub-url {
-  color: var(--deck-factory);
-  font-family: var(--font-mono);
-  font-size: 20px;
-  text-decoration: none;
+  white-space: nowrap;
 }
 
 .tools {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--deck-s-2) var(--deck-s-4);
-  margin-top: var(--deck-s-3);
-  padding-top: var(--deck-s-3);
-  border-top: 1px solid var(--ui-border);
+  align-items: center;
+  gap: 10px;
 }
 
 .tool {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: var(--ui-bg);
+}
+
+.tool img,
+.tool-ico {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  color: var(--deck-factory);
+}
+
+.pool {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+}
+
+.pool-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pool-title {
   color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.pool-sub {
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+
+.pool-sub code {
+  color: var(--deck-factory);
+}
+
+.bwrap-box {
+  position: relative;
+  padding: 20px 14px 14px;
+  border: 1.5px dashed color-mix(in oklab, var(--deck-factory) 55%, var(--ui-border-accented));
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--deck-factory) 5%, transparent);
+}
+
+.bwrap-pill {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  padding: 2px 10px;
+  border: 1px solid color-mix(in oklab, var(--deck-factory) 55%, var(--ui-border-accented));
+  border-radius: 999px;
+  background: var(--ui-bg-elevated);
+  color: var(--deck-factory);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 650;
+  transform: translateY(-50%);
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  padding: 0 16px;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: var(--ui-bg);
   font-family: var(--font-mono);
   font-size: 17px;
 }
 
-.tool-ico {
-  width: 22px;
-  height: 22px;
+.slot[data-active] {
+  border-color: color-mix(in oklab, var(--deck-factory) 45%, var(--ui-border-accented));
+  background: color-mix(in oklab, var(--deck-factory) 7%, var(--ui-bg));
 }
 
-/* Clean hairline row using the deck's square cell atom — no nested tinted card. */
-.steps {
+.slot-tool {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.slot-task {
+  overflow: hidden;
+  color: var(--ui-text-highlighted);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slot-step {
+  margin-left: auto;
+  color: var(--ui-text-toned);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.slot-idle {
+  color: var(--ui-text-dimmed);
+}
+
+.pipeline {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--deck-s-2);
-  padding-top: var(--deck-s-4);
+  gap: 8px;
+  padding-top: 14px;
   border-top: 1px solid var(--ui-border);
+}
+
+.pr-loop {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 8px 14px 4px;
+  border: 1.5px dashed color-mix(in oklab, var(--deck-factory) 55%, var(--ui-border-accented));
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--deck-factory) 7%, transparent);
+}
+
+.loop-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loop-back {
+  width: 100%;
+  height: 15px;
+  margin-top: 3px;
+  overflow: visible;
+}
+
+.loop-path {
+  fill: none;
+  stroke: var(--deck-factory);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.loop-tip {
+  fill: var(--deck-factory);
 }
 
 .step {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: var(--wght-title);
   white-space: nowrap;
 }
 
 .step-ico {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   color: var(--deck-factory);
 }
 
 .step-sep {
   color: var(--ui-text-dimmed);
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: 17px;
 }
 
 @media (prefers-reduced-motion: reduce) {

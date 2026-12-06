@@ -2,15 +2,16 @@
 import { defineSlide } from '#imports'
 
 /**
- * Issue triage as a binary decision tree (issue-classification.ts in harlan-agent-kit).
- * 1. Untrusted author -> Decision: Wait for me.
- * 2. Trusted & clear from issue text (>= 90% sure) -> Decision: Label directly.
- * 3. Trusted & needs repo context -> Agent reads the code -> Decision: Label + plan.
+ * Two-stage issue triage:
+ * - Stage 1 (zero repo reads): questions -> discussion, W0/misaligned -> reject, missing repro -> needs-info.
+ * - Stage 2 (reads code): labels ready or needs-spec (+ pre-PR drift guard if an easy issue turns risky).
  */
 const labels = [
-  { name: 'harlan-agent-ready-to-implement', color: '#0e8a16' },
-  { name: 'harlan-agent-wait-to-implement', color: '#6e7781' },
-  { name: 'harlan-agent-ready-to-spec', color: '#8250df' },
+  { name: 'ready', color: '#0e8a16' },
+  { name: 'needs-spec', color: '#8250df' },
+  { name: 'needs-info', color: '#d97706' },
+  { name: 'discussion', color: '#1d76db' },
+  { name: 'reject', color: '#6e7781' },
 ]
 
 defineSlide({
@@ -27,15 +28,36 @@ defineSlide({
   </DeckHeading>
   <div class="triage grid gap-[var(--deck-s-6)]">
     <div class="result">
-      <DeckShot
-        src="/sources/sydney/issue-triage-comment.png"
-        alt="Harlan Agent Kit triage comment on skilld.dev issue 764: Ready to implement, difficulty 2 out of 5, impact 3 out of 5. Search hydration repeats the resolved-Skill count for every candidate from the same Repository. A folded plan for the implementing agent follows."
-        :width="1464"
-        :height="476"
-        url="github.com/skilld-dev/skilld.dev/issues/764"
-        class="shot deck-rise"
-      />
-      <ul class="labels deck-rise" :style="{ '--i': 1 }" aria-label="Possible triage labels">
+      <figure class="gh-triage deck-rise" aria-label="Harlan Agent triage comment on skilld.dev issue 764: Ready V60, W3 E4, concise summary and folded implementation plan.">
+        <p class="gh-url">
+          github.com/skilld-dev/skilld.dev/issues/764
+        </p>
+        <div class="gh-wrap">
+          <img src="/sources/sydney/harlan-github-agent.png" alt="" width="44" height="44" class="gh-avatar">
+          <div class="gh-card">
+            <header class="gh-head">
+              <strong>harlan-github-agent</strong>
+              <span class="gh-pill">Bot</span>
+              <span class="gh-muted">triaged 2m ago</span>
+            </header>
+            <div class="gh-body">
+              <div class="gh-verdict">
+                <span class="v-dot" aria-hidden="true" />
+                <strong class="v-text">Ready</strong>
+                <span class="v-pill">W3</span>
+                <span class="v-pill">E4</span>
+              </div>
+              <p class="gh-note">
+                Search hydration repeats resolved-Skill count per candidate.
+              </p>
+              <p class="gh-fold">
+                ▸ Implementation plan (3 files · drift guard active)
+              </p>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <ul class="labels deck-rise" :style="{ '--i': 1 }" aria-label="Five canonical triage labels">
         <li v-for="item in labels" :key="item.name">
           <GitHubLabel :name="item.name" :color="item.color" />
         </li>
@@ -50,50 +72,40 @@ defineSlide({
     >
       <div class="node question">
         <UIcon name="i-lucide-git-branch" class="q-ico" aria-hidden="true" />
-        Trusted author?
+        Stage 1 · issue text
       </div>
 
       <div class="fork">
         <div class="branch branch-top">
-          <span class="edge-label" data-owner="human">No</span>
+          <span class="edge-label" data-owner="human">0 reads</span>
           <span class="wire" aria-hidden="true" />
           <div class="node decision deck-panel" data-owner="human">
-            <span class="dec-k">Decision:</span>
-            <span>Wait for me</span>
+            <span>needs-info · discussion · reject</span>
           </div>
         </div>
 
         <div class="branch branch-bottom">
-          <span class="edge-label">Yes</span>
+          <span class="edge-label">Reads code</span>
           <span class="wire" aria-hidden="true" />
           <div class="node question">
             <UIcon name="i-lucide-git-branch" class="q-ico" aria-hidden="true" />
-            Clear from issue?
+            Stage 2 · W · C · E
           </div>
 
           <div class="fork">
             <div class="branch branch-top">
-              <span class="edge-label">Yes</span>
+              <span class="edge-label">E ≥ 4</span>
               <span class="wire" aria-hidden="true" />
               <div class="node decision deck-panel">
-                <span class="dec-k">Decision:</span>
-                <span>Label directly</span>
+                <span>ready (drift guard)</span>
               </div>
             </div>
 
             <div class="branch branch-bottom">
-              <span class="edge-label" data-owner="factory">No</span>
+              <span class="edge-label" data-owner="factory">E ≤ 3</span>
               <span class="wire" aria-hidden="true" />
-              <div class="node action deck-panel" data-owner="factory">
-                <img src="/sources/sydney/harlan-github-agent.png" alt="" width="34" height="34" class="step-mark">
-                <span>Agent reads code</span>
-              </div>
-              <span class="flex" aria-hidden="true">
-                <DeckFlowLink class="short-link" />
-              </span>
               <div class="node decision deck-panel" data-owner="factory">
-                <span class="dec-k">Decision:</span>
-                <span>Label + plan</span>
+                <span>needs-spec</span>
               </div>
             </div>
           </div>
@@ -118,9 +130,113 @@ defineSlide({
   gap: var(--deck-s-3);
 }
 
-.shot {
+.gh-triage {
   width: 840px;
-  justify-self: center;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #30363d;
+  border-radius: 14px;
+  background: #0d1117;
+  color: #f0f6fc;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+}
+
+.gh-url {
+  padding: 10px 18px;
+  border-bottom: 1px solid #30363d;
+  background: #090c11;
+  color: #8b949e;
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+
+.gh-wrap {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.gh-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #30363d;
+}
+
+.gh-card {
+  overflow: hidden;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  background: #0d1117;
+}
+
+.gh-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #30363d;
+  background: #161b22;
+  font-size: 17px;
+}
+
+.gh-pill {
+  padding: 1px 8px;
+  border: 1px solid #30363d;
+  border-radius: 999px;
+  color: #8b949e;
+  font-size: 13px;
+}
+
+.gh-muted {
+  color: #8b949e;
+}
+
+.gh-body {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.gh-verdict {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.v-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--deck-pass);
+}
+
+.v-text {
+  color: var(--deck-pass);
+  font-size: 22px;
+}
+
+.v-pill {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #21262d;
+  color: #f0f6fc;
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+
+.gh-note {
+  color: #e6edf3;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.gh-fold {
+  color: #8b949e;
+  font-family: var(--font-mono);
+  font-size: 15px;
 }
 
 /* Left-to-right orthogonal decision tree. */

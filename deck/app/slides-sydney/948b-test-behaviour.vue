@@ -62,7 +62,7 @@ const num = new Intl.NumberFormat('en-AU')
 
 defineSlide({
   title: 'Tests getting in the way? Delete them.',
-  chapter: 'What went wrong',
+  chapter: 'Spare',
   loop: 'code',
 })
 </script>

@@ -1,16 +1,9 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
 import { useDeckClickCount } from '~/composables/useDeckClicks'
-import snapshot from '../../../data/factory/agent-2026-11-30.json'
 import prs from '../../../data/github/harlan-prs-2026-11.json'
 
 const click = useDeckClickCount()
-
-const { payback } = snapshot
-const byRole = new Map(payback.roles.map(role => [role.role, role]))
-const reviewUsd = byRole.get('adversarial_review')!.estimatedUsd
-const repairUsd = byRole.get('review_fix')!.estimatedUsd
-const gateShare = Math.round((reviewUsd + repairUsd) / payback.estimatedUsd * 100)
 
 const date = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const day = (iso: string) => date.format(new Date(iso))
@@ -32,7 +25,7 @@ const sides = [
 defineSlide({
   title: 'Do we need to review PRs?',
   chapter: 'What next?',
-  clicks: 2,
+  clicks: 1,
 })
 </script>
 
@@ -41,30 +34,22 @@ defineSlide({
     Do we need to review PRs?
   </DeckHeading>
   <div v-if="click >= 1" class="off">
-    <div class="medians">
-      <div class="stat-pair">
-        <DeckStat
-          v-for="(side, index) in sides"
-          :key="side.label"
-          class="median deck-rise"
-          :data-owner="side.owner"
-          size="xl"
-          :label="side.label"
-          :value="side.window.p50Minutes!"
-          unit="min"
-          :owner="side.owner"
-          :style="{ '--i': index }"
-        >
-          median to merge · {{ Math.round(side.window.perDay) }}/day
-        </DeckStat>
-      </div>
-      <p v-if="click >= 2" class="yet deck-rise">
-        <span class="deck-label">Anything broken?</span>
-        <strong>Not yet.</strong>
-      </p>
+    <div class="stat-pair">
+      <DeckStat
+        v-for="(side, index) in sides"
+        :key="side.label"
+        class="median deck-rise"
+        :data-owner="side.owner"
+        size="xl"
+        :label="side.label"
+        :value="side.window.p50Minutes!"
+        unit="min"
+        :owner="side.owner"
+        :style="{ '--i': index }"
+      />
     </div>
 
-    <figure class="m-0 grid gap-[var(--deck-s-4)] deck-rise" :style="{ '--i': 2 }">
+    <figure class="m-0 deck-rise" :style="{ '--i': 2 }">
       <DeckCellHistogram
         class="daily"
         owner="neutral"
@@ -75,9 +60,6 @@ defineSlide({
         :marker="{ index: offAt, label: 'Review off' }"
         :label="`Merged PRs per day. Review off from ${day(off.from)}.`"
       />
-      <figcaption class="quota deck-label">
-        <b>{{ gateShare }}% of token quota</b> went to Review + Repair
-      </figcaption>
     </figure>
   </div>
 </template>
@@ -88,11 +70,6 @@ defineSlide({
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: var(--deck-s-8);
-}
-
-.medians {
-  display: grid;
-  gap: var(--deck-s-7);
 }
 
 .stat-pair {
@@ -109,32 +86,9 @@ defineSlide({
   color: var(--ui-text-toned);
 }
 
-.yet {
-  display: grid;
-  gap: var(--deck-s-1);
-  padding-top: var(--deck-s-4);
-  border-top: 1px solid var(--ui-border);
-}
-
-.yet strong {
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: var(--deck-fs-card);
-  font-weight: var(--wght-title);
-  line-height: 1.1;
-}
-
 .daily {
   --cell: 40px;
   --gap-x: var(--deck-s-2);
   --gap-y: 4px;
-}
-
-.quota {
-  color: var(--ui-text-toned);
-}
-
-.quota b {
-  color: var(--ui-text-highlighted);
 }
 </style>

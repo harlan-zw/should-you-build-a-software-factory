@@ -7,22 +7,15 @@ import { useDeckClickCount } from '~/composables/useDeckClicks'
 const click = useDeckClickCount()
 const showCloseRec = computed(() => click.value >= 1)
 
-/** Regions of the 1766x447 capture, in percent, with what each one tells me. */
-const readyMarks = [
-  { n: 1, box: { left: 7.8, top: 26.5, width: 17.4, height: 13 }, title: 'Ready, with a score' },
-  { n: 2, box: { left: 7.8, top: 61, width: 29, height: 13 }, title: 'What can wait' },
-  { n: 3, box: { left: 7.8, top: 79, width: 79, height: 13 }, title: 'I merge' },
+const readySteps: DeckStep[] = [
+  { n: 1, title: 'Verdict + W · C · E', owner: 'neutral' },
+  { n: 2, title: 'What can wait', owner: 'neutral' },
+  { n: 3, title: 'I merge', owner: 'human' },
 ]
 
-const readySteps: DeckStep[] = readyMarks.map(mark => ({
-  n: mark.n,
-  title: mark.title,
-  owner: mark.n === 3 ? 'human' : 'neutral',
-}))
-
 const closeSteps: DeckStep[] = [
-  { n: 1, title: 'Recommend closing', owner: 'neutral' },
-  { n: 2, title: 'Explains why', owner: 'factory' },
+  { n: 1, title: 'Dismissal recommended', owner: 'neutral' },
+  { n: 2, title: 'Repair skipped', owner: 'factory' },
   { n: 3, title: 'I close', owner: 'human' },
 ]
 
@@ -41,32 +34,63 @@ defineSlide({
   </DeckHeading>
 
   <div class="shot-block grid gap-[var(--deck-s-6)]">
-    <!-- Click 0: Ready to merge -->
+    <!-- Click 0: Fast · V80 (unmultiplied W · C · E) -->
     <template v-if="!showCloseRec">
-      <DeckShot
-        src="/sources/sydney/unhead-1104-review.png"
-        alt="Harlan Agent Kit Review comment on Unhead pull request 1104. It reads: Ready, 94 out of 100. No issues found in d424b95. 2 follow-ups, none block merge. Automated review, not Harlan's; a person merges."
-        :width="1766"
-        :height="447"
-        url="github.com/unjs/unhead/pull/1104"
-        class="deck-rise"
-      >
-        <span
-          v-for="mark in readyMarks"
-          :key="mark.n"
-          class="mark deck-fade"
-          :style="{ 'left': `${mark.box.left}%`, 'top': `${mark.box.top}%`, 'width': `${mark.box.width}%`, 'height': `${mark.box.height}%`, '--i': mark.n }"
-          aria-hidden="true"
-        >
-          <b>{{ mark.n }}</b>
-        </span>
-      </DeckShot>
+      <figure class="gh ready-gh deck-rise" aria-label="Harlan Agent review comment on unjs/unhead pull request 1104: Fast V80, W4 C96 E5, zero blocking findings, two non-blocking follow-ups, ready to merge.">
+        <p class="gh-url">
+          github.com/unjs/unhead/pull/1104
+        </p>
+        <div class="gh-wrap">
+          <img src="/sources/sydney/harlan-github-agent.png" alt="" width="56" height="56" class="gh-avatar">
+          <div class="gh-card">
+            <header class="gh-head">
+              <div class="gh-author">
+                <strong>harlan-github-agent</strong>
+                <span class="gh-pill">Bot</span>
+                <span class="gh-muted">commented 3 minutes ago</span>
+              </div>
+              <span class="gh-pill">Contributor</span>
+            </header>
+
+            <div class="gh-body">
+              <div class="gh-row callout-row">
+                <div class="gh-callout">
+                  <span class="status-dot pass" aria-hidden="true" />
+                  <strong class="status-text pass">Fast</strong>
+                  <span class="gh-muted">·</span>
+                  <span class="score-pill">W4</span>
+                  <span class="score-pill">C96</span>
+                  <span class="score-pill">E5</span>
+                  <span class="gh-muted">· Contained · d424b95</span>
+                </div>
+                <span class="inline-mark" aria-hidden="true">1</span>
+              </div>
+
+              <div class="gh-row callout-row">
+                <div class="gh-callout reason">
+                  <p class="reason-text">
+                    0 blocking findings · CI &amp; targeted tests green · 2 non-blocking follow-ups folded below.
+                  </p>
+                </div>
+                <span class="inline-mark" aria-hidden="true">2</span>
+              </div>
+
+              <div class="gh-row callout-row footer-row">
+                <p class="gh-foot">
+                  Automated review via <code>pulld</code>; <strong class="close-call">a person decides to merge</strong> · <code>@harlan-agent rerun</code>
+                </p>
+                <span class="inline-mark human" aria-hidden="true">3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
       <DeckSteps :steps="readySteps" direction="row" />
     </template>
 
-    <!-- Click 1: Inverse case — Recommend closing even if issues are fixed -->
+    <!-- Click 1: Inverse case — Dismissal recommended (Reject · V0) -->
     <template v-else>
-      <figure class="gh deck-rise" aria-label="Close recommendation comment from Harlan Agent: Recommend closing, 24 out of 100, not worth merging. Adds 410 lines of custom caching for an edge case already handled by Nitro; even with CI green, maintenance cost outweighs the fix. Repair stopped; a person decides to close.">
+      <figure class="gh deck-rise" aria-label="Dismissal recommended comment from Harlan Agent: Reject V0, W0 C92 E2, misaligned with VISION.md. Adds 410 lines of custom caching already handled by Nitro; repair skipped; a person decides to close.">
         <p class="gh-url">
           github.com/harlan-zw/nuxt-seo/pull/684
         </p>
@@ -86,10 +110,11 @@ defineSlide({
               <div class="gh-row callout-row">
                 <div class="gh-callout">
                   <span class="status-dot close" aria-hidden="true" />
-                  <strong class="status-text">Recommend closing</strong>
+                  <strong class="status-text">Dismissal recommended</strong>
                   <span class="gh-muted">·</span>
-                  <span class="score-pill">24/100</span>
-                  <span class="gh-muted">· not worth merging</span>
+                  <span class="score-pill">W0</span>
+                  <span class="score-pill">C92</span>
+                  <span class="score-pill">E2</span>
                 </div>
                 <span class="inline-mark" aria-hidden="true">1</span>
               </div>
@@ -97,11 +122,11 @@ defineSlide({
               <div class="gh-row callout-row">
                 <div class="gh-callout reason">
                   <p class="reason-text">
-                    Adds 410 lines of custom caching for an edge case already handled by Nitro — even with tests passing, maintenance cost outweighs the fix.
+                    Misaligned (<code>VISION.md</code>): adds 410 lines of custom caching already handled by Nitro.
                   </p>
                   <p class="stop-line">
                     <span class="stop-dot" aria-hidden="true" />
-                    <strong>Repair skipped</strong>
+                    <strong>skipRepair: true</strong>
                     <span class="gh-muted">· fixing nits won't make this worth shipping</span>
                   </p>
                 </div>
@@ -110,7 +135,7 @@ defineSlide({
 
               <div class="gh-row callout-row footer-row">
                 <p class="gh-foot">
-                  Harlan Agent Kit automated review, not Harlan's; <strong class="close-call">a person decides to close</strong> · <code>@harlan-agent rerun</code>
+                  Automated review via <code>pulld</code>; <strong class="close-call">a person decides to close</strong> · <code>@harlan-agent rerun</code>
                 </p>
                 <span class="inline-mark human" aria-hidden="true">3</span>
               </div>
@@ -128,30 +153,6 @@ defineSlide({
   margin-top: var(--deck-s-7);
 }
 
-/* Marks on the capture match the numbered cells below: square, ink, no glow. */
-.mark {
-  position: absolute;
-  border: 3px solid var(--ui-text-highlighted);
-}
-
-.mark b {
-  position: absolute;
-  top: 50%;
-  right: -20px;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  background: var(--ui-text-highlighted);
-  color: var(--ui-bg);
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-meta);
-  font-weight: 500;
-  line-height: 1;
-  transform: translateY(-50%);
-}
-
-/* GitHub dark-mode close recommendation comment matching unhead-1104-review.png. */
 .gh {
   --gh-bg: #0d1117;
   --gh-head: #161b22;
@@ -167,6 +168,10 @@ defineSlide({
   color: var(--gh-fg);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
   box-shadow: 0 28px 56px -32px rgb(0 0 0 / 0.65);
+}
+
+.gh.ready-gh {
+  border-color: color-mix(in oklab, var(--deck-pass) 45%, var(--gh-border));
 }
 
 .gh-url {
@@ -263,6 +268,10 @@ defineSlide({
   border-radius: 50%;
 }
 
+.status-dot.pass {
+  background: var(--deck-pass);
+}
+
 .status-dot.close {
   background: var(--deck-fail);
 }
@@ -270,6 +279,10 @@ defineSlide({
 .status-text {
   color: var(--deck-fail);
   font-size: 28px;
+}
+
+.status-text.pass {
+  color: var(--deck-pass);
 }
 
 .score-pill {
@@ -285,6 +298,14 @@ defineSlide({
   color: var(--gh-fg);
   font-size: 23px;
   line-height: 1.38;
+}
+
+.reason-text code {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: #21262d;
+  font-family: var(--font-mono);
+  font-size: 20px;
 }
 
 .stop-line {
