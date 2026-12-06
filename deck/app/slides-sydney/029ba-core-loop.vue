@@ -4,7 +4,7 @@ import { defineSlide } from '#imports'
 /**
  * The factory's closed GitHub PR core loop:
  * Triage → CI → Review → Merge (amber human gate) → Verify.
- * Any CI failure, Review finding, or post-merge Verify failure routes to Fix,
+ * Any CI failure, Review finding, or post-merge Verify failure routes to Repair,
  * which patches and loops back through CI and Review (up to 3 rounds).
  */
 const happyPaths = [
@@ -31,8 +31,8 @@ defineSlide({
     GitHub PR core loop
   </DeckHeading>
 
-  <div class="stage deck-rise" role="img" aria-label="GitHub PR core loop: Triage flows into CI, Review, Merge, and Verify. CI failures, Review issues, and post-merge Verify failures all route into Fix, which loops back into CI and Review for up to 3 rounds.">
-    <!-- Dashed inner PR loop boundary around CI, Review, and Fix -->
+  <div class="stage deck-rise" role="img" aria-label="GitHub PR core loop: Triage flows into CI, Review, Merge, and Verify. CI failures, Review issues, and post-merge Verify failures all route into Repair, which loops back into CI and Review for up to 3 rounds.">
+    <!-- Dashed inner PR loop boundary around CI, Review, and Repair -->
     <div class="loop-frame" aria-hidden="true" />
 
     <!-- All connecting wires & directional arrowheads -->
@@ -90,7 +90,7 @@ defineSlide({
 
     <div class="node deck-panel fix-node" data-owner="factory" style="left: 674px; top: 336px; width: 256px;">
       <UIcon name="i-lucide-wrench" class="node-ico" aria-hidden="true" />
-      <strong class="node-title">Fix</strong>
+      <strong class="node-title">Repair</strong>
     </div>
   </div>
 </template>

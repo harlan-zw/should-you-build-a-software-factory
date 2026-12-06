@@ -31,7 +31,7 @@ defineSlide({
 
 <template>
   <DeckChip class="deck-corner deck-fade" owner="neutral" mono size="meta">
-    3-day sample · my PRs
+    12d window · 3d review off
   </DeckChip>
   <DeckHeading size="md">
     Do we need to review every PR?

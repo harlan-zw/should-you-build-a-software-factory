@@ -2,20 +2,20 @@
 import { computed } from 'vue'
 
 /**
- * Where a slide sits in the factory's pipeline: Triage → (CI → Review → Fix ↺) → Ship & verify.
+ * Where a slide sits in the factory's pipeline: Triage → (CI → Review → Repair ↺) → Ship & verify.
  * Matches the PR loop band on the architecture slide, with this slide's step lit.
  */
-export type WorkflowStepName = 'Triage' | 'CI' | 'Review' | 'Fix' | 'Ship'
+export type WorkflowStepName = 'Triage' | 'CI' | 'Review' | 'Repair' | 'Ship'
 
 const { step } = defineProps<{ step: WorkflowStepName }>()
 
 const loopSteps: { label: WorkflowStepName, icon: string }[] = [
   { label: 'CI', icon: 'i-lucide-circle-x' },
   { label: 'Review', icon: 'i-lucide-scan-search' },
-  { label: 'Fix', icon: 'i-lucide-wrench' },
+  { label: 'Repair', icon: 'i-lucide-wrench' },
 ]
 
-const inLoop = computed(() => step === 'CI' || step === 'Review' || step === 'Fix')
+const inLoop = computed(() => step === 'CI' || step === 'Review' || step === 'Repair')
 </script>
 
 <template>
@@ -29,7 +29,7 @@ const inLoop = computed(() => step === 'CI' || step === 'Review' || step === 'Fi
       <UIcon name="i-lucide-chevron-right" />
     </span>
 
-    <span class="pr-loop" :data-active="inLoop || undefined" aria-label="PR loop: CI, Review, Fix">
+    <span class="pr-loop" :data-active="inLoop || undefined" aria-label="PR loop: CI, Review, Repair">
       <span class="loop-row">
         <template v-for="(item, index) in loopSteps" :key="item.label">
           <span v-if="index" class="arrow" aria-hidden="true">

@@ -24,6 +24,10 @@ defineSlide({
 </script>
 
 <template>
+  <DeckChip class="deck-corner deck-fade" owner="neutral" mono size="meta">
+    local parallel sessions
+  </DeckChip>
+
   <DeckHeading size="md">
     Cheap worktree isolation
   </DeckHeading>
@@ -54,7 +58,7 @@ defineSlide({
     <!-- Right: measured disk + install cell bars -->
     <section class="metrics deck-rise" :style="{ '--i': 0.2 }" aria-label="Measured 4-checkout sample: 75 percent less disk with hardlinks vs copies, and 14x faster cached installs">
       <div class="metric">
-        <DeckStat value="−75%" label="4 checkouts · disk" size="md" owner="factory" />
+        <DeckStat value="−75%" label="4 worktrees · disk" size="md" owner="factory" />
         <div class="bars">
           <div class="bar-row">
             <code class="bar-key">copies</code>

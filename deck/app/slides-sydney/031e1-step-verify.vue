@@ -40,11 +40,11 @@ defineSlide({
       </li>
     </ol>
 
-    <div class="fail-strip deck-fade" :style="{ '--i': 0.8 }" aria-label="On failure: factory opens Fix PR or human rolls back">
+    <div class="fail-strip deck-fade" :style="{ '--i': 0.8 }" aria-label="On failure: factory opens Repair PR or human rolls back">
       <span class="deck-eyebrow">On failure</span>
       <span class="hair" aria-hidden="true" />
       <DeckChip owner="factory" mono size="meta">
-        fail → Fix PR
+        fail → Repair PR
       </DeckChip>
       <DeckChip owner="human" mono size="meta">
         rollback
