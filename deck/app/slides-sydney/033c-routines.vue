@@ -7,10 +7,14 @@ import { defineSlide } from '#imports'
  * when a check fails or new feedback/errors arrive.
  */
 const spec = `export default async function (ctx) {
-  const runs = await ctx.gh.json(['run', 'list', '--status', 'failure', '--limit', '5'])
+  const runs = await ctx.gh.json([
+    'run', 'list', '--status', 'failure',
+  ])
   if (runs.length === 0)
-    return ctx.stateIssue ? { closeStateIssue: true } : null // 0 tokens
-  return { prompt: 'Diagnose failing CI runs', context: { runs } }
+    return ctx.stateIssue
+      ? { closeStateIssue: true }
+      : null // 0 tokens
+  return { prompt: 'Diagnose failing CI', context: { runs } }
 }`
 
 const automations = [
@@ -41,7 +45,7 @@ defineSlide({
   </DeckHeading>
 
   <div class="automations">
-    <DeckSnippet :code="spec" lang="ts" path="examples/automations/ci-watch.ts" :focus="[3, 4, 5]" class="deck-rise code-pane" />
+    <DeckSnippet :code="spec" lang="ts" path="examples/automations/ci-watch.ts" :focus="[5, 6, 7, 8]" class="deck-rise code-pane" />
     <ul class="skills deck-rise" :style="{ '--i': 0.5 }" aria-label="Automations that run deterministic checks first and prompt only on failure or feedback">
       <li v-for="item in automations" :key="item.name" class="skill" :data-self="item.self || undefined">
         <code>{{ item.name }}</code>

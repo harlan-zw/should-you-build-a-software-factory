@@ -41,7 +41,7 @@ const groups = [
 const max = Math.max(...groups.flatMap(group => group.rows.map(row => row.count)))
 
 defineSlide({
-  title: 'Babysitting',
+  title: 'Babysitting boring work',
   chapter: 'Why',
   clicks: 1,
 })
@@ -49,7 +49,7 @@ defineSlide({
 
 <template>
   <DeckHeading size="md">
-    Babysitting
+    Babysitting boring work
   </DeckHeading>
   <ul class="groups" :data-spotlight="click >= 1 || undefined">
     <li v-for="(group, index) in groups" :key="group.title" class="group deck-rise" :style="{ '--i': index }">

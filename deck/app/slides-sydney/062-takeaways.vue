@@ -3,14 +3,14 @@ import { defineSlide } from '#imports'
 
 /**
  * Show, don't tell: three visual progression cards.
- * 1. Nail the basics (AGENTS.md, Skills, MCPs)
+ * 1. Nail the basics (AGENTS.md, Skills, Lint, typecheck)
  * 2. Use what ships (/pr · @pulld, Automations, GitHub Actions)
- * 3. Automate your current workflow (Prompt -> Skill -> Automation)
+ * 3. Offload the boring work (Prompt -> Skill -> Automation)
  */
 const basics = [
   { label: 'AGENTS.md', icon: 'i-lucide-file-text' },
   { label: 'Skills', icon: 'i-lucide-book-open' },
-  { label: 'MCPs', icon: 'i-lucide-plug' },
+  { label: 'Lint, typecheck', icon: 'i-lucide-shield-check' },
 ]
 
 const primitives = [
@@ -42,7 +42,7 @@ defineSlide({
         <span v-for="n in 3" :key="n" class="step" :data-on="n <= 1 || undefined" />
       </span>
       <strong class="deck-card-title">Nail the basics</strong>
-      <div class="viz pills" aria-label="AGENTS.md, Skills, MCPs">
+      <div class="viz pills" aria-label="AGENTS.md, Skills, Lint and typecheck">
         <span v-for="item in basics" :key="item.label" class="pill">
           <UIcon :name="item.icon" class="pill-ico human-ico" aria-hidden="true" />
           <span>{{ item.label }}</span>
@@ -65,12 +65,12 @@ defineSlide({
       </div>
     </li>
 
-    <!-- 3. Automate your current workflow -->
+    <!-- 3. Offload the boring work -->
     <li class="verdict deck-panel deck-rise" :style="{ '--i': 2 }">
       <span class="steps" aria-hidden="true">
         <span v-for="n in 3" :key="n" class="step" :data-on="n <= 3 || undefined" />
       </span>
-      <strong class="deck-card-title">Automate your current workflow</strong>
+      <strong class="deck-card-title">Offload the boring work</strong>
       <div class="viz ladder" aria-label="Prompt to Skill to Automation">
         <template v-for="(item, idx) in ladder" :key="item.label">
           <span v-if="idx" class="lad-arrow" aria-hidden="true">↓</span>

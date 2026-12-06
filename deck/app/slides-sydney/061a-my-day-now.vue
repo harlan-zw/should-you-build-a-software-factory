@@ -214,7 +214,7 @@ defineSlide({
               <span class="notif-time">08:45</span>
             </div>
             <p class="notif-text">
-              mdream auto-merged · brundlefly Ready V80 · 0-token checks
+              mdream merged · brundlefly V80 · 0-token checks
             </p>
           </div>
         </article>

@@ -10,7 +10,7 @@ The factory's own vocabulary lives in two places: harlan-agent-kit `packages/har
 | --- | --- | --- | --- |
 | Software factory | The whole system: Hogwild, the agents, and the GitHub loop | The talk | "software factory", "factory" |
 | Scheduled job | Work the factory starts on a clock, such as the daily check or CI review | Factory (v1 Routine) | "scheduled job" |
-| Automation | Code-first check in `automations.yml@v0` returning `null`, `{ closeStateIssue: true }`, or `{ prompt, context }` | Factory (`pulld`) | "automation" |
+| Automation | Code-first check in `automations.yml@v0` returning `null`, `{ closeStateIssue: true }`, or `{ prompt, context }` | Factory (`pulld`) | "automation", "automations" |
 | Review | The factory's adversarial check of one PR head | Factory | "Review" |
 | Repair | The separate agent that fixes blocking findings | Factory | "Repair" |
 | Finding | One problem Review reports. v1 scored impact 0–100; live `pulld@0.11.0` blocks on `critical >= 75%` or `high >= 80%` | Factory | "finding" |
@@ -41,7 +41,7 @@ On-screen copy only. Speaker notes are exempt.
 
 | Never | Use instead | Why |
 | --- | --- | --- |
-| Routine, scheduled routine, scheduled task | scheduled job | One name for clock-started work |
+| Routine, scheduled routine, scheduled task, scheduled job | automation | One name for clock-started work |
 | check-in, daily check-in | daily check | Internal Skill name |
 | propose mode | (drop it) | Internal mode name |
 | list-price spend | API-price spend | Matches "I refuse to pay API prices" |

@@ -182,7 +182,7 @@ defineSlide({
 
           <!-- Hand-drawn RATE LIMITS title + wobbly green underline -->
           <text x="330" y="138" text-anchor="middle" class="paint-h1">RATE LIMITS</text>
-          <path d="M 78 162 Q 215 148, 340 165 T 582 156" fill="none" stroke="#00a800" stroke-width="10" stroke-linecap="round" />
+          <path d="M 78 162 Q 215 148, 340 165 T 582 156" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round" />
 
           <!-- Left chunky thumbs up -->
           <g transform="translate(118 205) rotate(-7)">
@@ -213,7 +213,7 @@ defineSlide({
           </g>
 
           <!-- Big green checkmark in the middle -->
-          <path d="M 398 345 L 434 388 L 500 282" fill="none" stroke="#00a800" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 398 345 L 434 388 L 500 282" fill="none" stroke="#22c55e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
 
           <!-- Scrawled caption -->
           <text x="440" y="505" text-anchor="middle" class="paint-sub">problem solved :)</text>
@@ -451,15 +451,12 @@ defineSlide({
   border-radius: var(--deck-radius);
 }
 
-/* Click 3: clean hand-drawn MS Paint-style doodle card (no window chrome) */
+/* Click 3: hand-drawn MS Paint-style doodle floating directly on the slide canvas */
 .doodle-card {
   display: grid;
   place-items: center;
   height: 740px;
   padding: var(--deck-s-5);
-  border: 1px solid var(--ui-border-accented);
-  border-radius: var(--deck-radius);
-  background: #cfc9be;
   overflow: hidden;
 }
 
@@ -469,7 +466,7 @@ defineSlide({
 }
 
 .paint-h1 {
-  fill: #111111;
+  fill: var(--ui-text-highlighted);
   font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif;
   font-size: 74px;
   font-weight: 800;
@@ -484,7 +481,7 @@ defineSlide({
 }
 
 .paint-sub {
-  fill: #1d4ed8;
+  fill: #60a5fa;
   font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif;
   font-size: 46px;
   font-weight: 700;
