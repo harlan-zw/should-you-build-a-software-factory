@@ -2,29 +2,26 @@
 import { defineSlide } from '#imports'
 
 /**
- * Automations follow the OpenCode automation spec: deterministic code/scripts run first
+ * pulld Codemode Automations (automations.yml@v0): deterministic scripts run first
  * and return null (0 tokens) when everything is healthy, only invoking an agent prompt
  * when a check fails or new feedback/errors arrive.
  */
 const spec = `export default async function (ctx) {
-  const report = await runCheckin(ctx)
-  if (report.ok)
-    return null // 0 tokens
-
-  return {
-    prompt: 'Triage failing checks & feedback',
-    context: report.failures,
-  }
+  const runs = await ctx.gh.json(['run', 'list', '--status', 'failure', '--limit', '5'])
+  if (runs.length === 0)
+    return ctx.stateIssue ? { closeStateIssue: true } : null // 0 tokens
+  return { prompt: 'Diagnose failing CI runs', context: { runs } }
 }`
 
 const automations = [
-  { name: 'daily-checkin', when: 'Health · feedback' },
-  { name: 'ci-watch', when: 'Failed runs' },
-  { name: 'sentry-watch', when: 'Prod errors' },
-  { name: 'seo-review', when: 'Tuesdays' },
-  { name: 'd1-query-review', when: 'Mondays' },
-  { name: 'dependency-updates', when: 'Weekly' },
-  { name: 'agent-retro', when: 'Mondays', self: true },
+  { name: 'ci-watch.ts', when: 'pulld · failed runs' },
+  { name: 'dependency-updates', when: 'pulld · weekly' },
+  { name: 'stale-prs', when: 'pulld · weekly' },
+  { name: 'daily-checkin', when: 'fleet · health' },
+  { name: 'sentry-checkin', when: 'fleet · prod errors' },
+  { name: 'seo-review', when: 'fleet · Tuesdays' },
+  { name: 'd1-query-review', when: 'fleet · Mondays' },
+  { name: 'agent-retro', when: 'fleet · Mondays', self: true },
 ]
 
 defineSlide({
@@ -36,7 +33,7 @@ defineSlide({
 
 <template>
   <DeckChip class="deck-corner deck-fade" owner="factory" mono size="meta">
-    script first · 0 tokens when green
+    automations.yml@v0 · 0 tokens when green
   </DeckChip>
 
   <DeckHeading size="md">
@@ -44,7 +41,7 @@ defineSlide({
   </DeckHeading>
 
   <div class="automations">
-    <DeckSnippet :code="spec" lang="ts" path="automations/daily-checkin.ts" :focus="[3, 4, 7]" class="deck-rise" />
+    <DeckSnippet :code="spec" lang="ts" path="examples/automations/ci-watch.ts" :focus="[3, 4, 5]" class="deck-rise code-pane" />
     <ul class="skills deck-rise" :style="{ '--i': 0.5 }" aria-label="Automations that run deterministic checks first and prompt only on failure or feedback">
       <li v-for="item in automations" :key="item.name" class="skill" :data-self="item.self || undefined">
         <code>{{ item.name }}</code>
@@ -61,36 +58,40 @@ defineSlide({
 <style scoped>
 .automations {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
-  gap: var(--deck-s-8);
+  gap: var(--deck-s-7);
   margin-top: var(--deck-s-5);
+}
+
+.code-pane {
+  --snippet-fs: var(--deck-fs-meta);
 }
 
 .skills {
   display: grid;
-  gap: var(--deck-s-4);
+  gap: var(--deck-s-3);
 }
 
 .skill {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  column-gap: var(--deck-s-5);
-  padding-bottom: var(--deck-s-3);
+  column-gap: var(--deck-s-4);
+  padding-bottom: var(--deck-s-2);
   border-bottom: 1px solid var(--ui-border);
 }
 
 .skill code {
   color: var(--ui-text-highlighted);
   font-family: var(--font-mono);
-  font-size: var(--deck-fs-small);
+  font-size: var(--deck-fs-meta);
 }
 
 .when {
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: var(--deck-fs-meta);
+  font-size: var(--deck-fs-caption);
   white-space: nowrap;
 }
 
@@ -106,7 +107,7 @@ defineSlide({
   margin-top: var(--deck-s-1);
   color: var(--deck-factory);
   font-family: var(--font-display);
-  font-size: var(--deck-fs-meta);
+  font-size: var(--deck-fs-caption);
   font-weight: 620;
 }
 </style>

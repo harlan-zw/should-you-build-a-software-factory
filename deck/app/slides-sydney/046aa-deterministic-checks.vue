@@ -3,8 +3,8 @@ import { defineSlide } from '#imports'
 
 /**
  * Deterministic application-layer health checks (@harlan-zw/nuxt-checkin) paired with
- * OpenCode-style automations: code verifies state first (0 LLM tokens when healthy),
- * and only failing checks, Sentry errors, or user feedback wake the factory into a Fix PR.
+ * pulld codemode automations (automations.yml@v0): code verifies state first (0 LLM tokens when healthy),
+ * and only failing checks, Sentry errors, or user feedback wake the factory into a Repair PR.
  */
 interface CheckRow {
   name: string
@@ -37,10 +37,10 @@ defineSlide({
 
   <div class="split">
     <!-- Left: deterministic app-layer checks -->
-    <section class="checks deck-rise" aria-label="Deterministic application-layer checks in server/checks: D1 and queues, Catalog freshness, Sentry errors, and custom user feedback; coverage-aware so missing evidence never reads as pass">
+    <section class="checks deck-rise" aria-label="Deterministic application-layer checks in checks/external: D1 and queues, Catalog freshness, Sentry errors, and custom user feedback; coverage-aware so missing evidence never reads as pass">
       <header class="sec-head">
         <span class="deck-eyebrow">App layer</span>
-        <code class="path">server/checks/*.ts</code>
+        <code class="path">checks/external/*.ts</code>
       </header>
 
       <ol class="rows">
@@ -62,12 +62,12 @@ defineSlide({
     </section>
 
     <!-- Right: two-branch automation gate -->
-    <section class="branches deck-rise" :style="{ '--i': 0.25 }" aria-label="Automation branches: all checks green returns null using 0 tokens; any failing check, Sentry error, or user feedback returns prompt and context to open a Fix PR">
+    <section class="branches deck-rise" :style="{ '--i': 0.25 }" aria-label="Automation branches: all checks green returns null or closeStateIssue using 0 tokens; any failing or incomplete check returns prompt and context to open a Repair PR">
       <div class="branch">
         <div class="b-head">
-          <span class="deck-eyebrow">exit 0 · all green</span>
+          <span class="deck-eyebrow">all green (exit 0)</span>
           <DeckChip owner="neutral" mono size="meta">
-            return null
+            return null / closeStateIssue
           </DeckChip>
         </div>
         <DeckStat value="0" unit=" tokens" size="md" owner="neutral" />
@@ -76,13 +76,13 @@ defineSlide({
 
       <div class="branch divided">
         <div class="b-head">
-          <span class="deck-eyebrow hot">exit 1 · fail or feedback</span>
+          <span class="deck-eyebrow hot">fail or incomplete (1/2)</span>
           <DeckChip owner="factory" mono size="meta">
             return { prompt, context }
           </DeckChip>
         </div>
-        <DeckStat value="→ Fix PR" size="md" owner="factory" />
-        <DeckCellBar :value="12" :max="12" :cells="12" owner="factory" label="Agent wakes and opens a Fix PR" />
+        <DeckStat value="→ Repair PR" size="md" owner="factory" />
+        <DeckCellBar :value="12" :max="12" :cells="12" owner="factory" label="Agent wakes and opens a Repair PR" />
       </div>
     </section>
   </div>
@@ -91,7 +91,7 @@ defineSlide({
 <style scoped>
 .split {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 0.95fr 1.05fr;
   width: 100%;
   margin-top: var(--deck-s-6);
   border-top: 1px solid var(--ui-border-accented);

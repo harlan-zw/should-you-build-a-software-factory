@@ -39,61 +39,95 @@ defineSlide({
 </script>
 
 <template>
+  <DeckChip class="deck-corner deck-fade" owner="factory" mono size="meta">
+    Layer 2 · fleet board + Pulld Bridge
+  </DeckChip>
   <DeckHeading size="md">
     The board
   </DeckHeading>
-  <figure class="board deck-panel deck-rise">
-    <div class="chrome">
-      <a :href="boardUrl" target="_blank" rel="noopener noreferrer" class="url">
-        agent.harlanzw.com
-      </a>
-      <div class="chrome-right">
-        <span class="status" :data-live="(canEmbed && loaded) || undefined">
-          <span class="dot" aria-hidden="true" />
-          {{ canEmbed && loaded ? 'Live' : 'Snapshot' }}
-        </span>
-        <button
-          v-if="canEmbed && loaded"
-          type="button"
-          class="interact"
-          :data-on="interactive || undefined"
-          @click="interactive = !interactive"
-        >
-          {{ interactive ? 'Lock nav' : 'Interact' }}
-        </button>
+  <div class="board-wrap">
+    <figure class="board deck-panel deck-rise">
+      <div class="chrome">
+        <a :href="boardUrl" target="_blank" rel="noopener noreferrer" class="url">
+          agent.harlanzw.com
+        </a>
+        <div class="chrome-right">
+          <span class="status" :data-live="(canEmbed && loaded) || undefined">
+            <span class="dot" aria-hidden="true" />
+            {{ canEmbed && loaded ? 'Live' : 'Snapshot' }}
+          </span>
+          <button
+            v-if="canEmbed && loaded"
+            type="button"
+            class="interact"
+            :data-on="interactive || undefined"
+            @click="interactive = !interactive"
+          >
+            {{ interactive ? 'Lock nav' : 'Interact' }}
+          </button>
+        </div>
       </div>
-    </div>
-    <div class="viewport">
-      <img
-        src="/sources/sydney/agent-board-2026-12-02.png"
-        alt="The Harlan Agent board: filters for Review, Repair, Conflict resolution, Baseline, Triage and Issue work, plus Up next, Running and Done pull requests."
-        width="1696"
-        height="800"
-        class="fallback"
-      >
-      <iframe
-        v-if="canEmbed"
-        :src="boardUrl"
-        title="Live Harlan Agent board"
-        allow="publickey-credentials-get 'src'"
-        class="live-frame"
-        :data-loaded="loaded || undefined"
-        :data-interactive="interactive || undefined"
-        @load="loaded = true"
-      />
-    </div>
-  </figure>
+      <div class="viewport">
+        <img
+          src="/sources/sydney/agent-board-2026-12-02.png"
+          alt="The Harlan GitHub Agent board: filters for Review, Repair, Conflict resolution, Baseline, Triage and Issue work, plus Up next, Running and Done pull requests."
+          width="1696"
+          height="800"
+          class="fallback"
+        >
+        <iframe
+          v-if="canEmbed"
+          :src="boardUrl"
+          title="Live Harlan GitHub Agent board"
+          allow="publickey-credentials-get 'src'"
+          class="live-frame"
+          :data-loaded="loaded || undefined"
+          :data-interactive="interactive || undefined"
+          @load="loaded = true"
+        />
+      </div>
+    </figure>
+    <p class="layer-strip deck-fade" :style="{ '--i': 0.6 }">
+      <span><strong>Layer 2</strong> · <code>agent.harlanzw.com</code> fleet board + Pulld Bridge status</span>
+      <span><strong>Layer 1</strong> · <code>pulld digest</code> ("Needs you" Issue) + Actions <code>[logs]</code></span>
+    </p>
+  </div>
 </template>
 
 <style scoped>
+.board-wrap {
+  display: grid;
+  gap: var(--deck-s-3);
+  width: 100%;
+  margin-top: var(--deck-s-3);
+}
+
 .board {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   width: 100%;
-  height: 740px;
-  margin-top: var(--deck-s-4);
+  height: 690px;
   overflow: hidden;
   border-color: var(--ui-border-accented);
+}
+
+.layer-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--deck-s-4);
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-caption);
+}
+
+.layer-strip strong {
+  color: var(--deck-factory);
+  font-weight: 600;
+}
+
+.layer-strip code {
+  color: var(--ui-text-highlighted);
 }
 
 .chrome {

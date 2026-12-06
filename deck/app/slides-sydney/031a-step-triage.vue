@@ -2,16 +2,14 @@
 import { defineSlide } from '#imports'
 
 /**
- * Two-stage issue triage:
- * - Stage 1 (zero repo reads): questions -> discussion, W0/misaligned -> reject, missing repro -> needs-info.
- * - Stage 2 (reads code): labels ready or needs-spec (+ pre-PR drift guard if an easy issue turns risky).
+ * Two-stage issue triage (pulld@0.11.0):
+ * - Stage 1 (zero repo reads): missing repro -> needs-info, duplicate -> duplicate, W0/misaligned -> reject.
+ * - Stage 2 (reads code): balanced threshold E >= 3 -> ready (with drift guard -> draft PR), E <= 2 -> needs-spec.
  */
 const labels = [
   { name: 'ready', color: '#0e8a16' },
   { name: 'needs-spec', color: '#8250df' },
   { name: 'needs-info', color: '#d97706' },
-  { name: 'discussion', color: '#1d76db' },
-  { name: 'reject', color: '#6e7781' },
 ]
 
 defineSlide({
@@ -28,7 +26,7 @@ defineSlide({
   </DeckHeading>
   <div class="triage grid gap-[var(--deck-s-6)]">
     <div class="result">
-      <figure class="gh-triage deck-rise" aria-label="Harlan Agent triage comment on skilld.dev issue 764: Ready, W3 C94 E4, concise summary and folded implementation plan.">
+      <figure class="gh-triage deck-rise" aria-label="harlan-github-agent[bot] triage comment on skilld.dev issue 764: Ready, worth 3/5, ease 4/5, concise summary, folded implementation plan, and Implement this plan checkbox.">
         <p class="gh-url">
           github.com/skilld-dev/skilld.dev/issues/764
         </p>
@@ -36,29 +34,30 @@ defineSlide({
           <img src="/sources/sydney/harlan-github-agent.png" alt="" width="44" height="44" class="gh-avatar">
           <div class="gh-card">
             <header class="gh-head">
-              <strong>harlan-github-agent</strong>
-              <span class="gh-pill">Bot</span>
+              <strong>harlan-github-agent[bot]</strong>
               <span class="gh-muted">triaged 2m ago</span>
             </header>
             <div class="gh-body">
               <div class="gh-verdict">
                 <span class="v-dot" aria-hidden="true" />
                 <strong class="v-text">Ready</strong>
-                <span class="v-pill">W3</span>
-                <span class="v-pill">C94</span>
-                <span class="v-pill">E4</span>
+                <span class="v-meta">· worth 3/5 · ease 4/5</span>
               </div>
               <p class="gh-note">
                 Search hydration repeats resolved-Skill count per candidate.
               </p>
               <p class="gh-fold">
-                ▸ Implementation plan (3 files)
+                ▸ Implementation plan
+              </p>
+              <p class="gh-check">
+                <span class="gh-box" aria-hidden="true" />
+                <span>Implement this plan</span>
               </p>
             </div>
           </div>
         </div>
       </figure>
-      <ul class="labels deck-rise" :style="{ '--i': 1 }" aria-label="Five canonical triage labels">
+      <ul class="labels deck-rise" :style="{ '--i': 1 }" aria-label="Three active pulld triage labels">
         <li v-for="item in labels" :key="item.name">
           <GitHubLabel :name="item.name" :color="item.color" />
         </li>
@@ -69,7 +68,7 @@ defineSlide({
       class="tree deck-rise"
       :style="{ '--i': 2 }"
       role="group"
-      aria-label="Two-stage issue triage decision tree. Stage 1 reads issue text with zero repo reads to route needs-info, discussion, or reject. Stage 2 reads code and scores W, C, E to route E 4 or above to ready (factory) and E 3 or below to needs-spec (human)."
+      aria-label="Two-stage issue triage decision tree. Stage 1 reads issue text with zero repo reads to route needs-info, duplicate, or reject. Stage 2 reads code and scores W, C, E to route E 3 or above to ready (with drift guard to draft PR) and E 2 or below to needs-spec (human)."
     >
       <div class="node question">
         <UIcon name="i-lucide-git-branch" class="q-ico" aria-hidden="true" />
@@ -81,7 +80,7 @@ defineSlide({
           <span class="edge-label">0 reads</span>
           <span class="wire" aria-hidden="true" />
           <div class="node decision deck-panel">
-            <span>needs-info · discussion · reject</span>
+            <span>needs-info · duplicate · reject</span>
           </div>
         </div>
 
@@ -95,15 +94,16 @@ defineSlide({
 
           <div class="fork">
             <div class="branch branch-top">
-              <span class="edge-label" data-owner="factory">E ≥ 4</span>
+              <span class="edge-label" data-owner="factory">E ≥ 3</span>
               <span class="wire" aria-hidden="true" />
               <div class="node decision deck-panel" data-owner="factory">
                 <span>ready</span>
+                <span class="dec-k">· drift guard → draft PR</span>
               </div>
             </div>
 
             <div class="branch branch-bottom">
-              <span class="edge-label" data-owner="human">E ≤ 3</span>
+              <span class="edge-label" data-owner="human">E ≤ 2</span>
               <span class="wire" aria-hidden="true" />
               <div class="node decision deck-panel" data-owner="human">
                 <span>needs-spec</span>
@@ -219,13 +219,11 @@ defineSlide({
   font-size: 22px;
 }
 
-.v-pill {
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: #21262d;
-  color: #f0f6fc;
+.v-meta {
+  color: #8b949e;
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 17px;
+  font-weight: 500;
 }
 
 .gh-note {
@@ -238,6 +236,21 @@ defineSlide({
   color: #8b949e;
   font-family: var(--font-mono);
   font-size: 15px;
+}
+
+.gh-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #e6edf3;
+  font-size: 17px;
+}
+
+.gh-box {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #8b949e;
+  border-radius: 3px;
 }
 
 /* Left-to-right orthogonal decision tree. */

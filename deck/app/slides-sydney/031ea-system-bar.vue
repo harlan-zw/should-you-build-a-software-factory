@@ -14,7 +14,7 @@ interface MenuRow {
 }
 
 const mainMenu: MenuRow[] = [
-  { kind: 'section', label: 'Harlan Agent' },
+  { kind: 'section', label: 'Harlan GitHub Agent' },
   { kind: 'status', dot: 'green', label: '3 agents running · 12 in Queue' },
   { kind: 'action', icon: 'i-lucide-external-link', label: 'Open dashboard' },
   { kind: 'sep' },
@@ -25,11 +25,11 @@ const mainMenu: MenuRow[] = [
   { kind: 'status', label: 'Desktop memory · 8 / 16 GiB' },
   { kind: 'sep' },
   { kind: 'section', label: 'Work and limits' },
-  { kind: 'status', label: 'Weekly Codex limit · 64% left · resets in 2d 6h' },
+  { kind: 'status', label: 'Weekly Codex limit · 64% left · 15% Reserve · resets in 2d 6h' },
   { kind: 'submenu', label: 'Queue · 12' },
   { kind: 'sep' },
   { kind: 'section', label: 'Controls' },
-  { kind: 'submenu', label: 'Agent provider · opencode · glm-5.3-flash · high' },
+  { kind: 'submenu', label: 'Agent provider · opencode · opencode-go/glm-5.3-flash · high' },
   { kind: 'submenu', icon: 'i-lucide-pause', label: 'Pause agents' },
   { kind: 'action', icon: 'i-lucide-rotate-cw', label: 'Restart after current work' },
 ]
@@ -50,10 +50,13 @@ defineSlide({
 </script>
 
 <template>
+  <DeckChip class="deck-corner deck-fade" owner="factory" mono size="meta">
+    Layer 2 · Hogwild fleet tray · pulld logs in Actions [logs]
+  </DeckChip>
   <DeckHeading size="md">
     In my system bar
   </DeckHeading>
-  <div class="desktop deck-panel deck-rise" role="img" aria-label="Cinnamon desktop system bar showing the Harlan Agent indicator (3 running) with its dropdown menu open: Hogwild 2 of 4 running with submenu listing Adversarial review on unjs/unhead #1104 and Repair on harlan-zw/nuxt-seo #726, Desktop 1 of 2 running, memory usage, weekly Codex limit, queue count, model provider, pause, and restart controls.">
+  <div class="desktop deck-panel deck-rise" role="img" aria-label="Cinnamon desktop system bar showing the Harlan GitHub Agent indicator (3 running) with its dropdown menu open: Hogwild 2 of 4 running with submenu listing Adversarial review on unjs/unhead #1104 and Repair on harlan-zw/nuxt-seo #726, Desktop 1 of 2 running, memory usage, weekly Codex limit with 15% reserve, queue count, model provider, pause, and restart controls.">
     <header class="panel" aria-hidden="true">
       <div class="panel-left">
         <span class="win active-win"><UIcon name="i-lucide-terminal" class="panel-ico" />Ghostty</span>
@@ -308,7 +311,7 @@ defineSlide({
   align-items: flex-start;
   justify-content: flex-end;
   gap: 10px;
-  padding: 8px 124px 0 32px;
+  padding: 8px 64px 0 32px;
 }
 
 .gtk-menu {
@@ -323,7 +326,7 @@ defineSlide({
 }
 
 .gtk-menu.main {
-  width: 620px;
+  width: 700px;
 }
 
 /* Flush with the highlighted "Hogwild · 2 of 4 running" row on the right menu. */

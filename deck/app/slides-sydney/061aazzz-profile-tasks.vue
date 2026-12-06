@@ -3,51 +3,86 @@ import type { Owner } from '~/utils/owner'
 import { defineSlide } from '#imports'
 
 /**
- * Four starter presets as a clean open-canvas hairline ledger in DESIGN.md grammar:
- * square cell count & dither density visually encode reviewer pool size and model tier
- * without boxes, rounded pills, or arrows.
+ * Four pulld@0.11.0 presets as a clean open-canvas hairline ledger in DESIGN.md grammar:
+ * one review cell per preset encodes model tier via owner and dither density
+ * (strict = flat amber human gate, balanced/frugal/rapid = factory/neutral dither).
  */
 interface PresetRow {
   label: 'strict' | 'balanced' | 'frugal' | 'rapid'
   owner: Owner
   repo: string
   logo: string
-  reviewers: string
-  cells: number
+  model: string
   density?: 1 | 2 | 3
   human?: boolean
   autoMerge: string
-  verify: string
+  caps: string
 }
 
 const rows: PresetRow[] = [
-  { label: 'strict', owner: 'human', repo: 'unjs/unhead', logo: 'unhead.svg', reviewers: '3× flagship', cells: 3, human: true, autoMerge: 'human only', verify: 'release + smoke' },
-  { label: 'balanced', owner: 'factory', repo: 'gscdump.com', logo: 'gscdump.svg', reviewers: '1× flagship', cells: 1, density: 3, autoMerge: 'E≥4 · C≥90', verify: 'deploy + smoke' },
-  { label: 'frugal', owner: 'neutral', repo: 'mdream', logo: 'mdream.png', reviewers: '1× standard', cells: 1, density: 2, autoMerge: 'E≥4 · C≥90', verify: 'ci-only' },
-  { label: 'rapid', owner: 'factory', repo: 'unlighthouse.dev', logo: 'unlighthouse.png', reviewers: '1× fast', cells: 1, density: 1, autoMerge: 'E≥3 · C≥80', verify: 'light-smoke' },
+  {
+    label: 'strict',
+    owner: 'human',
+    repo: 'unhead / core OSS',
+    logo: 'unhead.svg',
+    model: 'flagship · 3 lenses',
+    human: true,
+    autoMerge: 'E≥5 · C≥95 · docs/deps + tests',
+    caps: '≤6 files · ≤150 lines · 3 rounds',
+  },
+  {
+    label: 'balanced',
+    owner: 'factory',
+    repo: 'nuxtseo.com / pulld',
+    logo: 'nuxt-seo.png',
+    model: 'standard → flagship',
+    density: 3,
+    autoMerge: 'E≥4 · C≥90 · tests req',
+    caps: '≤12 files · ≤300 lines · 3 rounds',
+  },
+  {
+    label: 'frugal',
+    owner: 'neutral',
+    repo: 'mdream',
+    logo: 'mdream.png',
+    model: 'fast → standard',
+    density: 2,
+    autoMerge: 'E≥4 · C≥90 · tests opt',
+    caps: '≤12 files · ≤300 lines · 2 rounds',
+  },
+  {
+    label: 'rapid',
+    owner: 'factory',
+    repo: 'brundlefly',
+    logo: 'brundlefly.png',
+    model: 'fast → flagship*',
+    density: 1,
+    autoMerge: 'E≥3 · C≥80 · tests opt',
+    caps: '≤20 files · ≤600 lines · 1 round',
+  },
 ]
 
 defineSlide({
-  title: 'Each profile sets the gates',
+  title: 'Each preset sets the gates',
   chapter: 'What next?',
 })
 </script>
 
 <template>
-  <DeckChip class="deck-corner deck-fade" owner="human" mono size="meta">
-    forks → flagship · human merge
+  <DeckChip class="deck-corner deck-fade" owner="factory" mono size="meta">
+    fork · protected path · E≤2 · W≥5 → flagship
   </DeckChip>
 
   <DeckHeading size="md">
-    Each profile sets the gates
+    Each preset sets the gates
   </DeckHeading>
 
-  <div class="ledger" role="table" aria-label="Preset gates across strict, balanced, frugal, and rapid: reviewers, auto-merge bar, and post-merge verify">
+  <div class="ledger" role="table" aria-label="Preset gates across strict, balanced, frugal, and rapid: stage 1 to full model tier, opt-in auto-merge bar, and diff caps plus repair rounds">
     <div class="row head" role="row">
-      <span class="deck-eyebrow" role="columnheader">Profile</span>
-      <span class="deck-eyebrow" role="columnheader">Reviewers</span>
-      <span class="deck-eyebrow" role="columnheader">Auto-merge</span>
-      <span class="deck-eyebrow" role="columnheader">Verify</span>
+      <span class="deck-eyebrow" role="columnheader">Preset</span>
+      <span class="deck-eyebrow" role="columnheader">Model (stage 1 → full)</span>
+      <span class="deck-eyebrow" role="columnheader">Auto-merge (opt-in)</span>
+      <span class="deck-eyebrow" role="columnheader">Caps &amp; repair</span>
     </div>
 
     <div
@@ -57,37 +92,34 @@ defineSlide({
       role="row"
       :style="{ '--i': index * 0.14 }"
     >
-      <div class="col-profile" role="rowheader">
+      <div class="col-preset" role="rowheader">
         <DeckChip :owner="row.owner" mono size="meta">
           {{ row.label }}
         </DeckChip>
         <span class="repo">
-          <img :src="`/sources/sydney/${row.logo}`" alt="" width="24" height="24" class="logo">
+          <img :src="`/sources/sydney/${row.logo}`" alt="" width="22" height="22" class="logo">
           <span>{{ row.repo }}</span>
         </span>
       </div>
 
-      <div class="col-rev" role="cell">
-        <span class="cells" aria-hidden="true">
-          <span
-            v-for="n in 3"
-            :key="n"
-            class="sq"
-            :class="n <= row.cells ? (row.human ? 'human' : 'deck-tex') : 'empty'"
-            :data-d="n <= row.cells && !row.human ? row.density : undefined"
-          />
-        </span>
-        <strong class="val" :data-human="row.human || undefined">{{ row.reviewers }}</strong>
+      <div class="col-model" role="cell">
+        <span
+          class="sq"
+          :class="row.human ? 'human' : 'deck-tex'"
+          :data-d="!row.human ? row.density : undefined"
+          aria-hidden="true"
+        />
+        <strong class="val" :data-human="row.human || undefined">{{ row.model }}</strong>
       </div>
 
       <code class="mono-val" :data-human="row.human || undefined" role="cell">{{ row.autoMerge }}</code>
 
-      <code class="mono-val toned" role="cell">{{ row.verify }}</code>
+      <code class="mono-val toned" role="cell">{{ row.caps }}</code>
     </div>
   </div>
 
   <p class="legend deck-fade">
-    W = Worth · C = Confidence · E = Ease
+    E = Ease · C = Confidence · comment shows V0–100 (Value) · verify runs pre-merge in bwrap
   </p>
 </template>
 
@@ -99,9 +131,9 @@ defineSlide({
 
 .row {
   display: grid;
-  grid-template-columns: 420px 1.15fr 0.85fr 0.9fr;
+  grid-template-columns: 265px 0.92fr 1.12fr 1.16fr;
   align-items: center;
-  gap: var(--deck-s-6);
+  gap: var(--deck-s-5);
 }
 
 .head {
@@ -110,14 +142,14 @@ defineSlide({
 }
 
 .item {
-  padding: var(--deck-s-5) 0;
+  padding: var(--deck-s-4) 0;
   border-bottom: 1px solid var(--ui-border);
 }
 
-.col-profile {
-  display: flex;
-  align-items: center;
-  gap: var(--deck-s-4);
+.col-preset {
+  display: grid;
+  justify-items: start;
+  gap: var(--deck-s-2);
 }
 
 .repo {
@@ -132,25 +164,20 @@ defineSlide({
 
 .logo {
   flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
   object-fit: contain;
 }
 
-.col-rev {
+.col-model {
   display: flex;
   align-items: center;
-  gap: var(--deck-s-4);
-}
-
-.cells {
-  display: inline-flex;
-  gap: 6px;
+  gap: var(--deck-s-3);
 }
 
 .sq {
-  position: relative;
+  flex: none;
   display: block;
   width: 24px;
   height: 24px;
@@ -160,21 +187,10 @@ defineSlide({
   background: var(--deck-human);
 }
 
-.sq.empty::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: var(--deck-dot);
-  height: var(--deck-dot);
-  background: var(--ui-border-accented);
-  transform: translate(-50%, -50%);
-}
-
 .val {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: var(--deck-fs-body);
+  font-size: var(--deck-fs-small);
   font-stretch: var(--wdth-heading);
   font-weight: var(--wght-title);
   letter-spacing: var(--tracking-tight);
@@ -188,7 +204,7 @@ defineSlide({
 .mono-val {
   color: var(--ui-text-highlighted);
   font-family: var(--font-mono);
-  font-size: var(--deck-fs-small);
+  font-size: var(--deck-fs-meta);
   font-weight: 600;
   white-space: nowrap;
 }

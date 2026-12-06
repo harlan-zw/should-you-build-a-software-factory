@@ -39,7 +39,7 @@ defineSlide({
             <span>Harlan Agent</span>
             <span class="sub">
               <UIcon name="i-simple-icons-github" class="sub-icon" aria-hidden="true" />
-              Background · Triage, CI &amp; automations
+              Background · Triage, review &amp; automations
             </span>
           </figcaption>
         </figure>

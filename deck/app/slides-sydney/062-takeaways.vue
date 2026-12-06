@@ -4,7 +4,7 @@ import { defineSlide } from '#imports'
 /**
  * Show, don't tell: three visual progression cards.
  * 1. Nail the basics (AGENTS.md, Skills, MCPs)
- * 2. Use what ships (/ship, Automations, GitHub Actions)
+ * 2. Use what ships (/pr · @pulld, Automations, GitHub Actions)
  * 3. Automate your current workflow (Prompt -> Skill -> Automation)
  */
 const basics = [
@@ -14,7 +14,7 @@ const basics = [
 ]
 
 const primitives = [
-  { label: '/ship', img: '/sources/sydney/claude.svg' },
+  { label: '/pr · @pulld', img: '/sources/sydney/claude.svg' },
   { label: 'Automations', icon: 'i-lucide-clock' },
   { label: 'Actions', icon: 'i-simple-icons-githubactions' },
 ]
@@ -56,7 +56,7 @@ defineSlide({
         <span v-for="n in 3" :key="n" class="step" :data-on="n <= 2 || undefined" />
       </span>
       <strong class="deck-card-title">Leverage existing primitives</strong>
-      <div class="viz pills" aria-label="/ship, Automations, GitHub Actions">
+      <div class="viz pills" aria-label="/pr and @pulld, Automations, GitHub Actions">
         <span v-for="item in primitives" :key="item.label" class="pill">
           <img v-if="item.img" :src="item.img" alt="" width="26" height="26" class="pill-img">
           <UIcon v-else-if="item.icon" :name="item.icon" class="pill-ico" aria-hidden="true" />

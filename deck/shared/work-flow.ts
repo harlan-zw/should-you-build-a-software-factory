@@ -14,7 +14,7 @@ export const eras = {
 
 export type Era = keyof typeof eras
 
-/** Issues other people opened. My own and the factory's issues do not count: routines file many. */
+/** Issues other people opened. My own and factory-opened issues (scheduled jobs and pulld state issues) do not count. */
 export const issues = (month: FlowMonth) => month.issuesOpened
 /** Every PR opened, by me, the factory or other people. Automation bots do not count. */
 export const prsCreated = (month: FlowMonth) => month.prsOpened

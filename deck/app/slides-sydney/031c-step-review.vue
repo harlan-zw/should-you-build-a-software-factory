@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
 
-/** Impact bands from the agent's GLOSSARY: > 80 blocks merge and triggers Repair. */
+/** Severity and confidence gates from pulld@0.11.0: critical >= 75% or high >= 80% blocks merge and triggers Repair. */
 const bands: Array<{ cells: number, value: number, owner: 'neutral' | 'factory', range: string, meaning: string, fix?: boolean }> = [
-  { cells: 8, value: 0, owner: 'neutral', range: '0 – 40', meaning: 'Ignored' },
-  { cells: 8, value: 8, owner: 'neutral', range: '41 – 80', meaning: 'Follow-up' },
-  { cells: 4, value: 4, owner: 'factory', range: '> 80', meaning: 'Requires a fix', fix: true },
+  { cells: 5, value: 0, owner: 'neutral', range: '< 60% or low', meaning: 'Counted only' },
+  { cells: 7, value: 7, owner: 'neutral', range: '≥ 60% non-blocking', meaning: 'Folded follow-up · 1-click checkboxes' },
+  { cells: 8, value: 8, owner: 'factory', range: 'critical ≥ 75% / high ≥ 80%', meaning: 'Blocks merge · Repair · auto-resolves on fix', fix: true },
 ]
 
 defineSlide({
@@ -41,7 +41,11 @@ defineSlide({
         url="github.com/harlan-zw/harlan-nuxt/pull/238"
         class="deck-rise"
         :style="{ '--i': 1 }"
-      />
+      >
+        <template #caption>
+          <span class="shot-cap">v1 capture · now 1 folded <code>&lt;details&gt;</code> block in <code>pulld</code></span>
+        </template>
+      </DeckShot>
       <DeckShot
         src="/sources/sydney/review-finding-blocks.png"
         alt="Review finding on gscdump pull request 368: Fleet reports present partial weeks as verified, 84 out of 100, blocks merge. Repair is fixing this."
@@ -50,7 +54,11 @@ defineSlide({
         url="github.com/harlan-zw/gscdump/pull/368"
         class="deck-rise"
         :style="{ '--i': 2 }"
-      />
+      >
+        <template #caption>
+          <span class="shot-cap">v1 capture · now blocking-only threads in <code>pulld</code></span>
+        </template>
+      </DeckShot>
     </div>
   </div>
 </template>
@@ -63,7 +71,7 @@ defineSlide({
 
 .bands {
   display: grid;
-  grid-template-columns: 8fr 8fr 4fr;
+  grid-template-columns: 5fr 7fr 8fr;
   gap: var(--deck-s-4);
 }
 
@@ -74,20 +82,19 @@ defineSlide({
 }
 
 .band-meta {
-  display: flex;
-  align-items: baseline;
-  gap: var(--deck-s-3);
+  display: grid;
+  gap: 4px;
 }
 
 .band-range {
   color: var(--ui-text-highlighted);
-  font-size: var(--deck-fs-body);
+  font-size: var(--deck-fs-small);
 }
 
 .band-meaning {
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: var(--deck-fs-meta);
+  font-size: var(--deck-fs-caption);
 }
 
 .band[data-fix] .band-range,
@@ -97,9 +104,19 @@ defineSlide({
 
 .shots {
   display: grid;
-  grid-template-columns: repeat(2, 720px);
+  grid-template-columns: repeat(2, 680px);
   justify-content: center;
   align-items: start;
-  gap: var(--deck-s-6);
+  gap: var(--deck-s-5);
+}
+
+.shot-cap {
+  color: var(--ui-text-dimmed);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-caption);
+}
+
+.shot-cap code {
+  color: var(--ui-text-toned);
 }
 </style>

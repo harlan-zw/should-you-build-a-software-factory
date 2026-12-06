@@ -46,7 +46,7 @@ const rungs: Rung[] = [
     level: 4,
     title: 'Health + feedback',
     tag: 'Backstop',
-    sample: 'Sentry / users → Fix PR',
+    sample: 'Sentry / users → Repair PR',
     owner: 'factory',
   },
 ]
@@ -65,7 +65,7 @@ defineSlide({
     Enforce rules mechanically
   </DeckHeading>
 
-  <ol class="ladder" aria-label="Four escalating mechanical guardrail levels: 1 AGENTS.md advice, 2 ESLint rule and PostToolUse hook catching silent catches, 3 compile-time Result error types, and 4 deterministic health checks, Sentry, and user feedback opening Fix PRs">
+  <ol class="ladder" aria-label="Four escalating mechanical guardrail levels: 1 AGENTS.md advice, 2 ESLint rule and PostToolUse hook catching silent catches, 3 compile-time Result error types, and 4 deterministic health checks, Sentry, and user feedback opening Repair PRs">
     <li
       v-for="(rung, index) in rungs"
       :key="rung.title"

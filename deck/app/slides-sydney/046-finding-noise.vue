@@ -64,7 +64,7 @@ defineSlide({
       <span>distinct review findings</span>
     </p>
     <figure class="chart deck-rise" :style="{ '--plot-h': `${plotHeight}px` }">
-      <div class="plot" role="img" :aria-label="`${number.format(findingScores.distinct)} distinct Review findings by impact score. ${number.format(ignored)} scored ${ignoreLine} or below and were ignored. ${number.format(followUps)} scored between ${ignoreLine + 1} and ${line} as follow-ups. ${number.format(findingScores.blocking)} scored above ${line} and required a fix.`">
+      <div class="plot" role="img" :aria-label="`${number.format(findingScores.distinct)} distinct Review findings by impact score. ${number.format(ignored)} scored ${ignoreLine} or below and were ignored. ${number.format(followUps)} scored between ${ignoreLine + 1} and ${line} as follow-ups. ${number.format(findingScores.blocking)} scored above ${line} and required Repair.`">
         <span v-for="bar in bars" :key="bar.index" class="col">
           <span
             class="bar deck-tex deck-grow-y"
@@ -86,7 +86,7 @@ defineSlide({
           </span>
           <span class="zone-label" data-band="blocks">
             <em>{{ blockShare }}%</em>
-            <span><b>{{ number.format(findingScores.blocking) }}</b> require a fix</span>
+            <span><b>{{ number.format(findingScores.blocking) }}</b> require Repair</span>
           </span>
         </div>
       </div>
@@ -99,8 +99,11 @@ defineSlide({
           :style="{ left: tick.left }"
         >{{ tick.score }}</span>
       </div>
-      <figcaption class="deck-axis text-right">
-        impact score
+      <figcaption class="caption-row">
+        <DeckChip owner="factory" mono size="meta">
+          v1 impact score → pulld blocks only critical ≥75% / high ≥80%
+        </DeckChip>
+        <span class="deck-axis">impact score</span>
       </figcaption>
     </figure>
   </div>
@@ -270,5 +273,13 @@ defineSlide({
 .ticks span[data-line] {
   color: var(--deck-human);
   font-weight: 600;
+}
+
+.caption-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--deck-s-4);
+  margin-top: var(--deck-s-2);
 }
 </style>

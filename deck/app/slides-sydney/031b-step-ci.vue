@@ -76,13 +76,30 @@ defineSlide({
         </div>
       </figure>
     </div>
-    <span class="down deck-fade flex" :style="{ '--i': 2 }" aria-hidden="true">
-      <DeckFlowLink />
-    </span>
-    <p class="pickup deck-panel deck-rise" :style="{ '--i': 2 }">
-      <UIcon name="i-lucide-scan-eye" class="pickup-icon" aria-hidden="true" />
-      The factory picks it up
-    </p>
+    <div class="links deck-fade" :style="{ '--i': 2 }" aria-hidden="true">
+      <span class="down flex">
+        <DeckFlowLink />
+      </span>
+      <span class="down flex">
+        <DeckFlowLink />
+      </span>
+    </div>
+    <div class="pickups">
+      <div class="pickup deck-panel deck-rise" data-owner="factory" :style="{ '--i': 2 }">
+        <UIcon name="i-lucide-wrench" class="pickup-icon" aria-hidden="true" />
+        <div class="pickup-body">
+          <strong>pulld</strong>
+          <span class="pickup-sub"><code>ci-review</code> · <code>@pulld repair</code> · in-runner <code>bwrap verify</code></span>
+        </div>
+      </div>
+      <div class="pickup deck-panel deck-rise" data-owner="factory" :style="{ '--i': 2.5 }">
+        <UIcon name="i-lucide-git-merge" class="pickup-icon" aria-hidden="true" />
+        <div class="pickup-body">
+          <strong>harlan-github-agent</strong>
+          <span class="pickup-sub">Layer 2 · fleet-wide PR merge conflicts</span>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -264,26 +281,61 @@ defineSlide({
   text-align: center;
 }
 
+.links {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  justify-items: center;
+  gap: var(--deck-s-5);
+  width: 100%;
+}
+
 .down {
-  margin-block: var(--deck-s-3);
+  margin-block: var(--deck-s-2);
   rotate: 90deg;
 }
 
+.pickups {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--deck-s-5);
+  width: 100%;
+}
+
 .pickup {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: var(--deck-s-4);
-  padding: var(--deck-s-5) var(--deck-s-6);
+  padding: var(--deck-s-4) var(--deck-s-5);
   color: var(--ui-text-highlighted);
+}
+
+.pickup-body {
+  display: grid;
+  gap: 6px;
+}
+
+.pickup-body strong {
   font-family: var(--font-display);
   font-size: var(--deck-fs-body);
   font-weight: var(--wght-title);
-  white-space: nowrap;
+  line-height: 1.1;
+}
+
+.pickup-sub {
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.pickup-sub code {
+  color: var(--deck-factory);
 }
 
 .pickup-icon {
-  width: 40px;
-  height: 40px;
+  flex: none;
+  width: 36px;
+  height: 36px;
   color: var(--deck-factory);
 }
 </style>

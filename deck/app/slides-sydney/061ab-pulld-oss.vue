@@ -7,8 +7,8 @@ const click = useDeckClickCount()
 const chips = [
   'Laptop or homelab',
   '0 inbound ports',
-  'Use your sub',
-  '4 risk presets',
+  'OIDC + bwrap',
+  '4 presets',
 ]
 
 defineSlide({

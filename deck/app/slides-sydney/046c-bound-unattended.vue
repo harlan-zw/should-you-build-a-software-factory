@@ -43,28 +43,27 @@ defineSlide({
     </div>
 
     <!-- Bottom three hairline boundaries (zero boxes) -->
-    <ol class="rules" aria-label="Three boundaries: hard caps (4 workers, 8 PRs, 3 rounds), bounded queue pauses at amber gate, untrusted input runs with zero Bash and zero GitHub token">
+    <ol class="rules" aria-label="Three boundaries: cap work and rounds (2 workers, 1 to 3 repair rounds by preset), cap blast radius (12 files and 300 lines balanced floor, sensitive paths go to a human), untrusted tier runs read-only with 0 Bash, 0 writes, and 0 MCP">
       <li class="rule deck-rise" :style="{ '--i': 0.25 }">
-        <span class="deck-eyebrow">Hard caps</span>
-        <p class="big deck-fig">
-          4<span class="slash">/</span>8<span class="slash">/</span>3
+        <span class="deck-eyebrow">Cap work &amp; rounds</span>
+        <p class="big-val">
+          2 · 1–3 rounds
         </p>
-        <span class="sub">workers · PRs · rounds</span>
+        <span class="sub">workers · repair caps by preset</span>
       </li>
 
       <li class="rule deck-rise" :style="{ '--i': 0.45 }">
-        <span class="deck-eyebrow">Bound the queue</span>
-        <div class="q-bar" aria-hidden="true">
-          <span v-for="n in 4" :key="n" class="q-cell deck-tex" data-d="2" />
-          <span class="q-gate" />
-        </div>
-        <span class="sub">full → pause</span>
+        <span class="deck-eyebrow">Cap blast radius</span>
+        <p class="big-val">
+          ≤12 files · ≤300 lines
+        </p>
+        <span class="sub">balanced floor · sensitive → <strong class="human">human</strong></span>
       </li>
 
       <li class="rule deck-rise" :style="{ '--i': 0.65 }">
         <span class="deck-eyebrow">Untrusted tier</span>
-        <p class="big-mono">
-          0 Bash · 0 writes
+        <p class="big-val">
+          0 Bash · 0 writes · 0 MCP
         </p>
         <DeckChip owner="neutral" mono size="meta">
           read-only
@@ -132,8 +131,8 @@ defineSlide({
 
 .rules {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--deck-s-7);
+  grid-template-columns: 0.9fr 1.05fr 1.1fr;
+  gap: var(--deck-s-6);
   padding-top: var(--deck-s-6);
   border-top: 1px solid var(--ui-border);
 }
@@ -145,21 +144,11 @@ defineSlide({
   gap: var(--deck-s-4);
 }
 
-.big {
-  color: var(--ui-text-highlighted);
-  font-size: var(--deck-fs-stat);
-  line-height: 1;
-}
-
-.slash {
-  margin: 0 var(--deck-s-2);
-  color: var(--ui-text-dimmed);
-}
-
-.big-mono {
+.big-val {
+  margin: 0;
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: var(--deck-fs-lead);
+  font-size: var(--deck-fs-body);
   font-stretch: var(--wdth-heading);
   font-weight: var(--wght-title);
   letter-spacing: var(--tracking-tight);
@@ -173,24 +162,8 @@ defineSlide({
   font-size: var(--deck-fs-meta);
 }
 
-.q-bar {
-  display: flex;
-  align-items: center;
-  gap: var(--deck-s-1);
-  height: 72px;
-}
-
-.q-cell {
-  display: block;
-  width: 44px;
-  height: 44px;
-}
-
-.q-gate {
-  display: block;
-  width: 10px;
-  height: 60px;
-  margin-left: var(--deck-s-2);
-  background: var(--deck-human);
+.human {
+  color: var(--deck-human);
+  font-weight: 600;
 }
 </style>

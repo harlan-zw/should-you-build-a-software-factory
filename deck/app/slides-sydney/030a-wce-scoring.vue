@@ -4,8 +4,8 @@ import { defineSlide } from '#imports'
 /**
  * Scoring issues & PRs on three unmultiplied axes (W · C · E, adapted from RICE).
  * Drawn strictly in DESIGN.md's native square-cell atom:
- * - Left: W5 · E2 = a tall 2×5 tower of 10 flat-amber cells (human decision).
- * - Right: W2 · E5 = a wide 5×2 slab of 10 violet-dither cells (factory work).
+ * - Left: W5 · E2 = a tall 2×5 tower of 10 flat-amber cells (human decision, Delicate · V100).
+ * - Right: W2 · E5 = a wide 5×2 slab of 10 violet-dither cells (factory work, Fast · V40).
  * - Center: both collapse into the exact same multiplied scalar (10).
  */
 const axes = [
@@ -27,7 +27,7 @@ function buildGrid(worth: number, ease: number) {
 }
 
 const delicateCells = buildGrid(5, 2)
-const routineCells = buildGrid(2, 5)
+const fastCells = buildGrid(2, 5)
 
 defineSlide({
   title: 'Scoring issues / PRs',
@@ -56,12 +56,12 @@ defineSlide({
     </ol>
 
     <!-- Band 2: Symmetric 5×5 cell-area proof -->
-    <div class="proof" role="img" aria-label="Two opposite 10-cell rectangles: W5 E2 (tall 2 by 5 flat amber tower, high worth and hard, Delicate) and W2 E5 (wide 5 by 2 violet dither slab, low worth and easy, Routine) both collapse to W times E equals 10.">
-      <!-- Left: W5 · E2 (Human / Delicate) -->
+    <div class="proof" role="img" aria-label="Two opposite 10-cell rectangles: W5 E2 (tall 2 by 5 flat amber tower, high worth and hard, Delicate V100) and W2 E5 (wide 5 by 2 violet dither slab, low worth and easy, Fast V40) both collapse to W times E equals 10.">
+      <!-- Left: W5 · E2 (Human / Delicate · V100) -->
       <div class="case left-case deck-rise" :style="{ '--i': 1 }">
         <div class="readout align-right">
           <DeckChip owner="human" size="meta">
-            Delicate
+            Delicate · V100
           </DeckChip>
           <p class="tuple deck-fig">
             W5<span class="dot">·</span>E2
@@ -103,7 +103,7 @@ defineSlide({
         <span class="same deck-eyebrow">same product</span>
       </div>
 
-      <!-- Right: W2 · E5 (Factory / Routine) -->
+      <!-- Right: W2 · E5 (Factory / Fast · V40) -->
       <div class="case right-case deck-rise" :style="{ '--i': 1 }">
         <div class="matrix-wrap" data-owner="factory">
           <div class="y-ticks" aria-hidden="true">
@@ -112,7 +112,7 @@ defineSlide({
           <div class="matrix-frame">
             <div class="grid">
               <span
-                v-for="cell in routineCells"
+                v-for="cell in fastCells"
                 :key="cell.key"
                 class="cell"
                 :class="cell.filled ? 'filled factory deck-tex' : 'empty'"
@@ -128,7 +128,7 @@ defineSlide({
 
         <div class="readout align-left">
           <DeckChip owner="factory" size="meta">
-            Routine
+            Fast · V40
           </DeckChip>
           <p class="tuple deck-fig">
             W2<span class="dot">·</span>E5
@@ -139,14 +139,28 @@ defineSlide({
         </div>
       </div>
     </div>
+
+    <p class="axis-note deck-fade" :style="{ '--i': 2 }">
+      Worth → V0–100 badge · Ease → deterministic risk floor · Confidence → block &amp; auto-merge gate
+    </p>
   </div>
 </template>
 
 <style scoped>
 .wce {
   display: grid;
-  gap: var(--deck-s-7);
+  gap: var(--deck-s-6);
   width: 100%;
+}
+
+.axis-note {
+  padding-top: var(--deck-s-4);
+  border-top: 1px solid var(--ui-border);
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-meta);
+  line-height: 1.3;
+  text-align: center;
 }
 
 /* Band 1: Open W · C · E axis ledger */

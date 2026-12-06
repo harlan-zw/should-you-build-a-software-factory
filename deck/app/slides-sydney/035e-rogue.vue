@@ -6,11 +6,12 @@ import { useDeckClickCount } from '~/composables/useDeckClicks'
 
 const click = useDeckClickCount()
 
-/** The night of 20 August 2026. My two decisions are amber; Hugo's message has no owner. */
+/** The night of 20 August 2026 and the later pulld fix. */
 const night: { time: string, title: string, detail: string, owner: Owner, mono?: boolean }[] = [
   { time: '20:58', title: 'allowed_owners: nuxt', detail: 'v1 · whole org on my personal token', owner: 'human', mono: true },
   { time: '22:51', title: 'Hugo', detail: 'Nuxt team, on Discord', owner: 'neutral' },
-  { time: 'Then', title: 'Scoped OIDC + limits', detail: 'No personal token on the host', owner: 'human' },
+  { time: '20 Aug · v1', title: 'Rate limits + App quarantine', detail: 'Default writes off per repo', owner: 'human' },
+  { time: 'Later · pulld', title: 'Scoped OIDC + workflow allowlist', detail: 'No personal token on the host', owner: 'factory' },
 ]
 
 /** The factory's work between the two times, drawn as cells rising in density. */
@@ -115,14 +116,15 @@ defineSlide({
       <!-- Click 0: calm config diff -->
       <div v-if="!showFlood" class="config-card deck-panel deck-rise">
         <div class="config-bar">
-          <span class="deck-eyebrow">hogwild.yml · v1</span>
+          <span class="deck-eyebrow">harlan-github-agent.yml · v1</span>
           <DeckChip owner="human" mono>
             20:58
           </DeckChip>
         </div>
-        <pre class="config-code"><code>allowed_owners:
-  - harlan-zw
-<span class="added">+ - nuxt</span></code></pre>
+        <pre class="config-code"><code>github:
+  allowed_owners:
+    - harlan-zw
+<span class="added">  + - nuxt</span></code></pre>
         <p class="deck-label">
           v1 watching <code class="mono-inline">nuxt/*</code> on my personal GitHub token.
         </p>
@@ -163,7 +165,7 @@ defineSlide({
         </div>
       </div>
 
-      <!-- Click 3: instant hand-drawn joke — two thumbs up + WOW! for adding rate limits -->
+      <!-- Click 3: instant hand-drawn joke: two thumbs up + WOW! for adding rate limits -->
       <div v-else class="doodle-card deck-rise" role="img" aria-label="A hand-drawn sketch showing two thumbs up, a jagged WOW starburst, a green checkmark, and RATE LIMITS written across the canvas.">
         <svg viewBox="0 0 880 540" class="paint-svg" aria-hidden="true">
           <!-- Jagged comic WOW! starburst -->
@@ -247,6 +249,13 @@ defineSlide({
         <strong>{{ night[2]!.title }}</strong>
         <span class="deck-label">{{ night[2]!.detail }}</span>
       </li>
+      <li v-if="showLimits" class="moment deck-rise" :data-owner="night[3]!.owner" :style="{ '--i': 0.5 }">
+        <DeckChip :owner="night[3]!.owner" mono>
+          {{ night[3]!.time }}
+        </DeckChip>
+        <strong>{{ night[3]!.title }}</strong>
+        <span class="deck-label">{{ night[3]!.detail }}</span>
+      </li>
     </ol>
   </div>
 </template>
@@ -254,7 +263,7 @@ defineSlide({
 <style scoped>
 .rogue {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 440px;
+  grid-template-columns: minmax(0, 1fr) 480px;
   align-items: center;
   gap: var(--deck-s-7);
   height: 100%;
@@ -483,11 +492,11 @@ defineSlide({
 
 .night {
   display: grid;
-  gap: var(--deck-s-4);
+  gap: var(--deck-s-3);
 }
 
 .date {
-  margin-bottom: var(--deck-s-2);
+  margin-bottom: var(--deck-s-1);
 }
 
 .moment {
@@ -502,18 +511,19 @@ defineSlide({
   margin-top: var(--deck-s-1);
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: var(--deck-fs-lead);
+  font-size: var(--deck-fs-body);
   font-weight: var(--wght-title);
-  line-height: 1.1;
+  line-height: 1.12;
 }
 
-.moment[data-owner='human'] strong {
+.moment[data-owner='human'] strong,
+.moment[data-owner='factory'] strong {
   color: var(--tone);
 }
 
 .moment strong.mono {
   font-family: var(--font-mono);
-  font-size: var(--deck-fs-body);
+  font-size: var(--deck-fs-small);
   font-weight: 500;
 }
 

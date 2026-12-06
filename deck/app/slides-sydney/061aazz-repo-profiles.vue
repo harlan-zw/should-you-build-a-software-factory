@@ -1,254 +1,243 @@
 <script setup lang="ts">
 import type { Owner } from '~/utils/owner'
 import { defineSlide } from '#imports'
+import { highlightLines } from '~/utils/highlightLines'
 
 /**
- * Four starter presets on the exact (speed, mustWork, budget) simplex summing to 100
- * (higher budget = more frugal). Owner colors match Slide 43 identically:
- * strict = human (amber merge gate), balanced/rapid = factory (violet), frugal = neutral ink.
+ * Trusted `.pulld.yaml` config (read strictly from baseRef) paired with the four
+ * discrete pulld@0.11.0 presets. Companion slide is Slide 42 (`061aazzz-profile-tasks.vue`),
+ * sharing exact owner colors: strict = human (amber), balanced/rapid = factory (violet),
+ * frugal = neutral ink.
  */
-interface RepoProfile {
-  name: string
-  logo: string
+interface PresetCard {
   label: 'strict' | 'balanced' | 'frugal' | 'rapid'
   owner: Owner
-  /** Exact spec simplex weights summing to 100. */
-  speed: number
-  mustWork: number
-  budget: number
+  repo: string
+  logo: string
+  model: string
+  rules: string
 }
 
-const repos: RepoProfile[] = [
-  { name: 'unjs/unhead', logo: 'unhead.svg', label: 'strict', owner: 'human', speed: 15, mustWork: 70, budget: 15 },
-  { name: 'gscdump.com', logo: 'gscdump.svg', label: 'balanced', owner: 'factory', speed: 40, mustWork: 45, budget: 15 },
-  { name: 'mdream', logo: 'mdream.png', label: 'frugal', owner: 'neutral', speed: 15, mustWork: 35, budget: 50 },
-  { name: 'unlighthouse.dev', logo: 'unlighthouse.png', label: 'rapid', owner: 'factory', speed: 55, mustWork: 10, budget: 35 },
+const configLines = highlightLines([
+  'preset: balanced',
+  'verify: pnpm check',
+  'autoMerge: true',
+  'prConformance: true',
+  'mergeRisk:',
+  '  sensitivePaths:',
+  '    - \'relay/**\'',
+  '    - \'src/*auth*\'',
+].join('\n'), 'yaml')
+
+const presets: PresetCard[] = [
+  {
+    label: 'strict',
+    owner: 'human',
+    repo: 'core OSS · unhead',
+    logo: 'unhead.svg',
+    model: 'flagship all stages',
+    rules: '3 lenses · ≤6 files / ≤150 lines',
+  },
+  {
+    label: 'balanced',
+    owner: 'factory',
+    repo: 'nuxtseo.com · pulld',
+    logo: 'nuxt-seo.png',
+    model: 'standard → flagship',
+    rules: '≤12 files / ≤300 lines · tests required',
+  },
+  {
+    label: 'frugal',
+    owner: 'neutral',
+    repo: 'mdream',
+    logo: 'mdream.png',
+    model: 'fast → standard',
+    rules: '≤12 files / ≤300 lines · 2 repair rounds',
+  },
+  {
+    label: 'rapid',
+    owner: 'factory',
+    repo: 'brundlefly',
+    logo: 'brundlefly.png',
+    model: 'fast (elevates on risk)',
+    rules: '≤20 files / ≤600 lines · 1 repair round',
+  },
 ]
 
-const cx = 180
-const cy = 172
-const radius = 96
-
-const angles = {
-  speed: -Math.PI / 2,
-  mustWork: (150 * Math.PI) / 180,
-  budget: (30 * Math.PI) / 180,
-}
-
-const norm = (weight: number) => Math.min(0.98, 0.14 + (weight / 70) * 0.84)
-
-function polar(angle: number, scale: number) {
-  const x = cx + Math.cos(angle) * radius * scale
-  const y = cy + Math.sin(angle) * radius * scale
-  return [Number(x.toFixed(1)), Number(y.toFixed(1))] as const
-}
-
-function trianglePoints(speed: number, mustWork: number, budget: number) {
-  const a = polar(angles.speed, speed)
-  const b = polar(angles.mustWork, mustWork)
-  const c = polar(angles.budget, budget)
-  return `${a[0]},${a[1]} ${b[0]},${b[1]} ${c[0]},${c[1]}`
-}
-
-const outerPts = trianglePoints(1, 1, 1)
-const midPts = trianglePoints(0.55, 0.55, 0.55)
-const speedTip = polar(angles.speed, 1)
-const mustWorkTip = polar(angles.mustWork, 1)
-const budgetTip = polar(angles.budget, 1)
-
-const cards = repos.map((repo) => {
-  const s = norm(repo.speed)
-  const m = norm(repo.mustWork)
-  const b = norm(repo.budget)
-  return {
-    ...repo,
-    poly: trianglePoints(s, m, b),
-    pts: [
-      polar(angles.speed, s),
-      polar(angles.mustWork, m),
-      polar(angles.budget, b),
-    ],
-  }
-})
-
 defineSlide({
-  title: 'Per-repo risk profiles',
+  title: 'Per-repo presets',
   chapter: 'What next?',
 })
 </script>
 
 <template>
   <DeckHeading size="md">
-    Per-repo risk profiles
+    Per-repo presets
   </DeckHeading>
 
-  <ol class="profiles" aria-label="Four canonical repo risk profiles on the Ship speed, Must work, Budget triangle: strict (15, 70, 15), balanced (40, 45, 15), frugal (15, 35, 50), and rapid (55, 10, 35)">
-    <li
-      v-for="(repo, index) in cards"
-      :key="repo.name"
-      class="col deck-rise"
-      :style="{ '--i': index * 0.16 }"
-    >
-      <header class="col-head">
-        <img :src="`/sources/sydney/${repo.logo}`" alt="" width="32" height="32" class="logo">
-        <strong class="repo-name">{{ repo.name }}</strong>
+  <div class="layout">
+    <!-- Left: trusted .pulld.yaml read strictly from baseRef -->
+    <section class="config deck-panel deck-rise" aria-label="Minimal .pulld.yaml configuration read strictly from baseRef: preset balanced, verify pnpm check, autoMerge true, prConformance true, and mergeRisk sensitivePaths for relay and auth files">
+      <header class="cfg-head">
+        <code class="cfg-file">.pulld.yaml</code>
+        <DeckChip owner="neutral" mono size="meta">
+          read strictly from baseRef
+        </DeckChip>
       </header>
 
-      <svg class="tri" viewBox="0 0 360 300" width="360" height="300" role="img" :aria-label="`${repo.name} (${repo.label}): Ship speed ${repo.speed}, Must work ${repo.mustWork}, Budget ${repo.budget}`">
-        <polygon :points="outerPts" class="grid-outer" />
-        <polygon :points="midPts" class="grid-mid" />
-        <line :x1="cx" :y1="cy" :x2="speedTip[0]" :y2="speedTip[1]" class="axis" />
-        <line :x1="cx" :y1="cy" :x2="mustWorkTip[0]" :y2="mustWorkTip[1]" class="axis" />
-        <line :x1="cx" :y1="cy" :x2="budgetTip[0]" :y2="budgetTip[1]" class="axis" />
+      <pre class="yaml"><code v-for="(line, idx) in configLines" :key="idx" class="yaml-line" v-html="line" /></pre>
 
-        <polygon :points="repo.poly" class="shape" :data-owner="repo.owner" />
-        <rect
-          v-for="(pt, idx) in repo.pts"
-          :key="idx"
-          :x="pt[0] - 4"
-          :y="pt[1] - 4"
-          width="8"
-          height="8"
-          class="dot"
-          :data-owner="repo.owner"
-        />
+      <p class="cfg-foot">
+        fork PRs never override baseRef policy
+      </p>
+    </section>
 
-        <text :x="cx" y="42" text-anchor="middle" class="v-label" :data-hot="repo.speed >= 40 || undefined">Ship speed</text>
-        <text x="64" y="264" text-anchor="middle" class="v-label" :data-hot="repo.mustWork >= 45 || undefined">Must work</text>
-        <text x="296" y="264" text-anchor="middle" class="v-label" :data-hot="repo.budget >= 35 || undefined">Budget</text>
-      </svg>
+    <!-- Right: 4 discrete presets with owner colors and archetype repos -->
+    <ol class="presets" aria-label="Four discrete pulld presets: strict for core OSS and unhead, balanced for nuxtseo.com and pulld, frugal for mdream, and rapid for brundlefly">
+      <li
+        v-for="(preset, index) in presets"
+        :key="preset.label"
+        class="preset deck-rise"
+        :style="{ '--i': index * 0.14 }"
+      >
+        <div class="preset-top">
+          <DeckChip :owner="preset.owner" mono size="meta">
+            {{ preset.label }}
+          </DeckChip>
+          <span class="repo">
+            <img :src="`/sources/sydney/${preset.logo}`" alt="" width="26" height="26" class="logo">
+            <span>{{ preset.repo }}</span>
+          </span>
+        </div>
 
-      <footer class="tier-row">
-        <DeckChip :owner="repo.owner" mono size="meta">
-          {{ repo.label }}
-        </DeckChip>
-      </footer>
-    </li>
-  </ol>
+        <p class="preset-spec">
+          <strong class="model" :data-human="preset.owner === 'human' || undefined">{{ preset.model }}</strong>
+          <span class="sep" aria-hidden="true">·</span>
+          <span class="rules">{{ preset.rules }}</span>
+        </p>
+      </li>
+    </ol>
+  </div>
 </template>
 
 <style scoped>
-.profiles {
+.layout {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: 0.92fr 1.15fr;
+  align-items: center;
+  gap: var(--deck-s-7);
   width: 100%;
-  margin-top: var(--deck-s-6);
-  border-top: 1px solid var(--ui-border-accented);
+  margin-top: var(--deck-s-5);
 }
 
-.col {
+.config {
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  justify-items: center;
   gap: var(--deck-s-5);
-  padding: var(--deck-s-6) var(--deck-s-5) var(--deck-s-4);
-  border-left: 1px solid var(--ui-border);
+  padding: var(--deck-s-5) var(--deck-s-6);
 }
 
-.col:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.col:last-child {
-  padding-right: 0;
-}
-
-.col-head {
+.cfg-head {
   display: flex;
   align-items: center;
-  gap: var(--deck-s-3);
-  width: 100%;
+  justify-content: space-between;
+  gap: var(--deck-s-4);
   padding-bottom: var(--deck-s-4);
   border-bottom: 1px solid var(--ui-border);
 }
 
+.cfg-file {
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-small);
+  font-weight: 700;
+}
+
+.yaml {
+  display: grid;
+  gap: var(--deck-s-1);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-small);
+  line-height: 1.5;
+}
+
+.yaml-line {
+  display: block;
+  white-space: pre;
+}
+
+.cfg-foot {
+  margin: 0;
+  padding-top: var(--deck-s-4);
+  border-top: 1px solid var(--ui-border);
+  color: var(--ui-text-dimmed);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-caption);
+}
+
+.presets {
+  display: grid;
+  border-top: 1px solid var(--ui-border-accented);
+}
+
+.preset {
+  display: grid;
+  gap: var(--deck-s-3);
+  padding: var(--deck-s-4) 0;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.preset-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--deck-s-4);
+}
+
+.repo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--deck-s-2);
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-meta);
+  white-space: nowrap;
+}
+
 .logo {
   flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
   object-fit: contain;
 }
 
-.repo-name {
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: var(--deck-fs-small);
-  font-stretch: var(--wdth-heading);
-  font-weight: var(--wght-title);
-  letter-spacing: var(--tracking-tight);
-  line-height: 1.05;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.tri {
-  display: block;
-  width: 100%;
-  max-width: 360px;
-  height: auto;
-  overflow: visible;
-}
-
-.grid-outer {
-  fill: none;
-  stroke: var(--ui-border-accented);
-  stroke-width: 1.5;
-}
-
-.grid-mid {
-  fill: none;
-  stroke: var(--ui-border);
-  stroke-width: 1;
-  stroke-dasharray: 4 4;
-}
-
-.axis {
-  stroke: var(--ui-border);
-  stroke-width: 1;
-}
-
-.shape {
-  fill: color-mix(in oklab, var(--tone) 24%, transparent);
-  stroke: var(--tone);
-  stroke-width: 3;
-  stroke-linejoin: miter;
-}
-
-.shape[data-owner='neutral'] {
-  fill: color-mix(in oklab, var(--ui-text-toned) 16%, transparent);
-  stroke: var(--ui-text-toned);
-}
-
-.dot {
-  fill: var(--ui-text-highlighted);
-  stroke: var(--tone);
-  stroke-width: 2;
-}
-
-.dot[data-owner='neutral'] {
-  stroke: var(--ui-text-toned);
-}
-
-.v-label {
-  fill: var(--ui-text-toned);
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-caption);
-  font-weight: 600;
-}
-
-.v-label[data-hot] {
-  fill: var(--ui-text-highlighted);
-}
-
-.tier-row {
+.preset-spec {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding-top: var(--deck-s-4);
-  border-top: 1px solid var(--ui-border);
+  align-items: baseline;
+  gap: var(--deck-s-2);
+  margin: 0;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.model {
+  color: var(--ui-text-highlighted);
+  font-size: var(--deck-fs-meta);
+  font-weight: 700;
+}
+
+.model[data-human] {
+  color: var(--deck-human);
+}
+
+.sep {
+  color: var(--ui-text-dimmed);
+  font-size: var(--deck-fs-caption);
+}
+
+.rules {
+  color: var(--ui-text-toned);
+  font-size: var(--deck-fs-caption);
 }
 </style>

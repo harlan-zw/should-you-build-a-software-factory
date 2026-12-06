@@ -3,8 +3,8 @@ import { defineSlide } from '#imports'
 
 /**
  * Parallel agent worktrees stay cheap when packages hardlink from one shared pnpm store
- * while .env, local state, and .nuxt stay private per checkout.
- * Ratios from measured Vue + TypeScript 4-checkout sample (worktree-storage-2026-09-08.json):
+ * while .env, local state, and .nuxt stay private per copy.
+ * Ratios from measured Vue + TypeScript 4-copy sample (worktree-storage-2026-09-08.json):
  * -75% disk via inode-deduplicated hardlinks, 14x faster median cached install.
  */
 const worktrees = ['wt-1', 'wt-2', 'wt-3', 'wt-4']
@@ -24,6 +24,10 @@ defineSlide({
 </script>
 
 <template>
+  <DeckChip class="deck-corner deck-fade" owner="neutral" mono size="meta">
+    local parallel sessions
+  </DeckChip>
+
   <DeckHeading size="md">
     Cheap worktree isolation
   </DeckHeading>
@@ -52,9 +56,9 @@ defineSlide({
     </section>
 
     <!-- Right: measured disk + install cell bars -->
-    <section class="metrics deck-rise" :style="{ '--i': 0.2 }" aria-label="Measured 4-checkout sample: 75 percent less disk with hardlinks vs copies, and 14x faster cached installs">
+    <section class="metrics deck-rise" :style="{ '--i': 0.2 }" aria-label="Measured 4-copy sample: 75 percent less disk with hardlinks vs copies, and 14x faster cached installs">
       <div class="metric">
-        <DeckStat value="−75%" label="4 checkouts · disk" size="md" owner="factory" />
+        <DeckStat value="−75%" label="4 worktrees · disk" size="md" owner="factory" />
         <div class="bars">
           <div class="bar-row">
             <code class="bar-key">copies</code>

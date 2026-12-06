@@ -41,6 +41,9 @@ defineSlide({
         <span>Merged PRs</span>
       </p>
     </div>
+    <DeckChip class="deck-rise" :style="{ '--i': 3 }" owner="factory" mono size="meta">
+      harlan-github-agent · v1 (now extracted to pulld)
+    </DeckChip>
   </div>
 </template>
 

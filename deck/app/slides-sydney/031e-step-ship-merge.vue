@@ -8,8 +8,8 @@ const click = useDeckClickCount()
 const showCloseRec = computed(() => click.value >= 1)
 
 const readySteps: DeckStep[] = [
-  { n: 1, title: 'Verdict + W · C · E', owner: 'neutral' },
-  { n: 2, title: 'What can wait', owner: 'neutral' },
+  { n: 1, title: 'Verdict + V-score', owner: 'neutral' },
+  { n: 2, title: 'Folded follow-ups', owner: 'neutral' },
   { n: 3, title: 'I merge', owner: 'human' },
 ]
 
@@ -34,9 +34,9 @@ defineSlide({
   </DeckHeading>
 
   <div class="shot-block grid gap-[var(--deck-s-6)]">
-    <!-- Click 0: Ready (unmultiplied W · C · E) -->
+    <!-- Click 0: Ready (pulld@0.11.0 canonical overview comment) -->
     <template v-if="!showCloseRec">
-      <figure class="gh ready-gh deck-rise" aria-label="Harlan Agent review comment on unjs/unhead pull request 1104: Ready, W4 C96 E5, zero blocking findings, two non-blocking follow-ups, ready to merge.">
+      <figure class="gh ready-gh deck-rise" aria-label="harlan-github-agent review comment on unjs/unhead pull request 1104: Ready, 2 follow-ups, V80, no blocking issues found in d424b95, folded follow-ups with checkboxes, a person merges.">
         <p class="gh-url">
           github.com/unjs/unhead/pull/1104
         </p>
@@ -49,19 +49,17 @@ defineSlide({
                 <span class="gh-pill">Bot</span>
                 <span class="gh-muted">commented 3 minutes ago</span>
               </div>
-              <span class="gh-pill">Contributor</span>
+              <span class="gh-pill">PR conformance · opt-in auto-merge</span>
             </header>
 
             <div class="gh-body">
               <div class="gh-row callout-row">
                 <div class="gh-callout">
-                  <span class="status-dot pass" aria-hidden="true" />
-                  <strong class="status-text pass">Ready</strong>
+                  <strong class="status-text pass">🟢 Ready</strong>
                   <span class="gh-muted">·</span>
-                  <span class="score-pill">W4</span>
-                  <span class="score-pill">C96</span>
-                  <span class="score-pill">E5</span>
-                  <span class="gh-muted">· d424b95</span>
+                  <span>2 follow-ups</span>
+                  <span class="gh-muted">·</span>
+                  <span class="score-pill">V80</span>
                 </div>
                 <span class="inline-mark" aria-hidden="true">1</span>
               </div>
@@ -69,7 +67,11 @@ defineSlide({
               <div class="gh-row callout-row">
                 <div class="gh-callout reason">
                   <p class="reason-text">
-                    0 blocking findings · CI &amp; targeted tests green · 2 non-blocking follow-ups.
+                    No blocking issues found in <code>d424b95</code>.
+                  </p>
+                  <p class="details-line">
+                    <span class="details-toggle">▸ 2 follow-ups · none block merge</span>
+                    <code class="checkbox-bar">[ ] Fix · [ ] File issue · [ ] Dismiss</code>
                   </p>
                 </div>
                 <span class="inline-mark" aria-hidden="true">2</span>
@@ -77,7 +79,7 @@ defineSlide({
 
               <div class="gh-row callout-row footer-row">
                 <p class="gh-foot">
-                  Automated review; <strong class="close-call">a person decides to merge</strong> · <code>@harlan-agent rerun</code>
+                  pulld automated review · <code>claude</code> · <code>claude-opus-5-5</code> · logs · <code>@pulld review</code> · <code>@pulld repair</code> · <strong class="close-call">a person merges</strong>
                 </p>
                 <span class="inline-mark human" aria-hidden="true">3</span>
               </div>
@@ -88,9 +90,9 @@ defineSlide({
       <DeckSteps :steps="readySteps" direction="row" />
     </template>
 
-    <!-- Click 1: Inverse case — Dismissal recommended -->
+    <!-- Click 1: Inverse case: Dismissal recommended -->
     <template v-else>
-      <figure class="gh deck-rise" aria-label="Dismissal recommended comment from Harlan Agent: W0 C92 E2, misaligned with VISION.md. Adds 410 lines of custom caching already handled by Nitro; repair skipped; a person decides to close.">
+      <figure class="gh deck-rise" aria-label="Dismissal recommended comment from harlan-github-agent: V0, misaligned with VISION.md, repair skipped, a person closes.">
         <p class="gh-url">
           github.com/harlan-zw/nuxt-seo/pull/684
         </p>
@@ -109,12 +111,9 @@ defineSlide({
             <div class="gh-body">
               <div class="gh-row callout-row">
                 <div class="gh-callout">
-                  <span class="status-dot close" aria-hidden="true" />
-                  <strong class="status-text">Dismissal recommended</strong>
+                  <strong class="status-text dismiss">🟠 Dismissal recommended</strong>
                   <span class="gh-muted">·</span>
-                  <span class="score-pill">W0</span>
-                  <span class="score-pill">C92</span>
-                  <span class="score-pill">E2</span>
+                  <span class="score-pill">V0</span>
                 </div>
                 <span class="inline-mark" aria-hidden="true">1</span>
               </div>
@@ -122,11 +121,11 @@ defineSlide({
               <div class="gh-row callout-row">
                 <div class="gh-callout reason">
                   <p class="reason-text">
-                    Misaligned (<code>VISION.md</code>): adds 410 lines of custom caching already handled by Nitro.
+                    Misaligned with <code>VISION.md</code> · adds 410 lines of custom caching already handled by Nitro.
                   </p>
                   <p class="stop-line">
                     <span class="stop-dot" aria-hidden="true" />
-                    <strong>skipRepair: true</strong>
+                    <strong>Repair skipped</strong>
                     <span class="gh-muted">· fixing nits won't make this worth shipping</span>
                   </p>
                 </div>
@@ -135,7 +134,7 @@ defineSlide({
 
               <div class="gh-row callout-row footer-row">
                 <p class="gh-foot">
-                  Automated review; <strong class="close-call">a person decides to close</strong> · <code>@harlan-agent rerun</code>
+                  pulld automated review · logs · <code>@pulld review</code> · <code>@pulld repair</code> · <strong class="close-call">a person closes</strong>
                 </p>
                 <span class="inline-mark human" aria-hidden="true">3</span>
               </div>
@@ -261,20 +260,6 @@ defineSlide({
   gap: 10px;
 }
 
-.status-dot {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-}
-
-.status-dot.pass {
-  background: var(--deck-pass);
-}
-
-.status-dot.close {
-  background: var(--deck-fail);
-}
-
 .status-text {
   color: var(--deck-fail);
   font-size: 28px;
@@ -282,6 +267,10 @@ defineSlide({
 
 .status-text.pass {
   color: var(--deck-pass);
+}
+
+.status-text.dismiss {
+  color: color-mix(in oklab, var(--deck-fail) 55%, var(--deck-human));
 }
 
 .score-pill {
@@ -305,6 +294,29 @@ defineSlide({
   background: #21262d;
   font-family: var(--font-mono);
   font-size: 20px;
+}
+
+.details-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+}
+
+.details-toggle {
+  color: var(--gh-muted);
+  font-weight: 500;
+}
+
+.checkbox-bar {
+  padding: 2px 10px;
+  border: 1px solid var(--gh-border);
+  border-radius: 6px;
+  background: #161b22;
+  color: var(--gh-fg);
+  font-family: var(--font-mono);
+  font-size: 18px;
 }
 
 .stop-line {

@@ -6,62 +6,46 @@ import { highlightLines } from '~/utils/highlightLines'
 const click = useDeckClickCount()
 
 /**
- * Exact desktop mirror of 011aa-my-day.vue: the same modern agentic chat workspace,
- * now down to 2 calm threads instead of 20 spinning fires, while Harlan Agent quietly
- * handles background work in the top bar — until Click 1 slides in one Action required alert.
+ * Exact desktop mirror of 011aa-my-day.vue: two calm local wt sessions on the left,
+ * while pulld quietly handles background reviews, automations, and auto-merges.
+ * Click 1 slides in real pulld digest ("Needs you") and pulld ps / [logs] exceptions.
  */
 const activeThreads = [
-  { title: 'Stream SSR head entries', repo: 'unhead', active: true },
-  { title: 'Svelte 5 adapter tests', repo: 'unhead', active: false },
+  { title: 'Stream SSR head entries', repo: 'wt · unhead', active: true },
+  { title: 'Svelte 5 adapter tests', repo: 'wt · unhead', active: false },
 ]
 
-const factoryHandled = [
-  { title: 'Fix i18n sitemap 404s', repo: 'nuxt-seo' },
-  { title: 'Rebase #1104 lockfile', repo: 'unhead' },
-  { title: 'Vite 8.1 Renovate batch', repo: 'nuxt-seo' },
-  { title: 'Flaky Node 22 timeout', repo: 'nuxt-seo' },
+const pulldHandled = [
+  { title: '🟢 Ready · V60 · auto-merged', repo: 'mdream' },
+  { title: '🟢 Ready · V80 · im-brundlefly', repo: 'brundlefly' },
+  { title: '0-token automations', repo: 'nuxtseo.com' },
+  { title: 'PR conformance fixed', repo: 'nuxtseo.com' },
 ]
 
-const factoryAlerts = [
+const pulldExceptions = [
   {
-    icon: 'i-lucide-triangle-alert',
-    bg: '#dc2626',
-    title: 'Harlan Agent · Worker crashed',
-    text: 'Exit 137 (OOM) · nuxt-seo',
+    icon: 'i-lucide-shield-alert',
+    bg: '#b45309',
+    title: 'pulld digest · Needs you',
+    text: '⚪ Delicate · protected path · V80 · pulld#58',
     time: 'now',
-    severity: 'fail' as const,
-  },
-  {
-    icon: 'i-lucide-gauge',
-    bg: '#d97706',
-    title: 'Harlan Agent · Rate limit hit',
-    text: 'Claude limit · 6 PRs paused',
-    time: '1m',
     severity: 'warn' as const,
   },
   {
     icon: 'i-lucide-repeat',
     bg: '#d97706',
-    title: 'Harlan Agent · Repair loop stuck',
-    text: 'unhead#1172 · 3× failed',
-    time: '3m',
+    title: 'pulld digest · Needs you',
+    text: '🟠 Blocked · round 3/3 (needs spec)',
+    time: '2m',
     severity: 'warn' as const,
   },
   {
-    icon: 'i-lucide-git-merge',
-    bg: '#d97706',
-    title: 'Harlan Agent · Conflict loop',
-    text: 'gscdump#1548 · lockfile 3×',
-    time: '6m',
-    severity: 'warn' as const,
-  },
-  {
-    icon: 'i-lucide-server-off',
-    bg: '#dc2626',
-    title: 'Harlan Agent · Relay disconnected',
-    text: '19 queued · WS offline',
-    time: '9m',
-    severity: 'fail' as const,
+    icon: 'i-lucide-terminal',
+    bg: '#4c1d95',
+    title: 'pulld ps · [logs]',
+    text: 'Rate limit · claude → codex fallback',
+    time: '5m',
+    severity: 'info' as const,
   },
 ]
 
@@ -83,7 +67,7 @@ defineSlide({
     What does my day look like now?
   </DeckHeading>
 
-  <div class="desktop deck-panel deck-rise" role="img" aria-label="The exact same desktop agentic chat workspace from earlier, now calm with only two focused threads while Harlan Agent quietly handles background work in the top bar. Only two native notifications sit in the top-right corner, until Click 1 cascades five factory issue alerts from Harlan Agent.">
+  <div class="desktop deck-panel deck-rise" role="img" aria-label="Two calm local wt agent sessions on the left handing off PRs via /pr while pulld handles background reviews, conformance, and auto-merges. Click 1 reveals real pulld digest Needs you exceptions and pulld ps live log fallback.">
     <header class="os-bar" aria-hidden="true">
       <div class="os-left">
         <span class="ws active" />
@@ -93,14 +77,14 @@ defineSlide({
       <span class="os-clock">Thu 14:20</span>
       <div class="os-right">
         <span class="tray-pill" :data-alert="click >= 1 || undefined">
-          <img src="/sources/sydney/harlan-github-agent.png" alt="" width="18" height="18" class="tray-avatar">
+          <span class="pulld-mark deck-tex" data-d="2" />
           <span :class="click >= 1 ? 'amber-dot' : 'green-dot'" />
-          <span>{{ click >= 1 ? '5 factory issues' : '3 · 9 handled' }}</span>
+          <span>{{ click >= 1 ? 'pulld digest · 3 need you' : 'pulld ps · 2 active · 6 handled' }}</span>
         </span>
         <UIcon name="i-lucide-wifi" class="os-ico" />
         <span class="bell">
           <UIcon name="i-lucide-bell" class="os-ico" />
-          <span class="badge" :data-alert="click >= 1 || undefined">{{ click >= 1 ? 7 : 2 }}</span>
+          <span class="badge" :data-alert="click >= 1 || undefined">{{ click >= 1 ? 5 : 2 }}</span>
         </span>
       </div>
     </header>
@@ -113,7 +97,7 @@ defineSlide({
           </span>
           <span class="app-title">
             <UIcon name="i-lucide-panel-left" class="chrome-ico" />
-            <span>Agents</span>
+            <span>Agents · local wt</span>
           </span>
           <div class="app-status">
             <span class="status-pill calm">
@@ -143,11 +127,11 @@ defineSlide({
             </ul>
 
             <div class="side-head handled-head">
-              <span class="side-label">Factory handled</span>
-              <span class="side-count">9 today</span>
+              <span class="side-label">pulld handled</span>
+              <span class="side-count">today</span>
             </div>
             <ul class="thread-list handled-list">
-              <li v-for="item in factoryHandled" :key="item.title" class="thread handled">
+              <li v-for="item in pulldHandled" :key="item.title" class="thread handled">
                 <UIcon name="i-lucide-check" class="check-ico" />
                 <span class="thread-title">{{ item.title }}</span>
                 <span class="thread-repo">{{ item.repo }}</span>
@@ -161,7 +145,7 @@ defineSlide({
                 <span class="chat-name">Stream SSR head entries</span>
                 <span class="branch-pill">
                   <UIcon name="i-lucide-git-branch" class="branch-ico" />
-                  unjs/unhead · feat/ssr-stream
+                  wt · unjs/unhead · feat/ssr-stream
                 </span>
               </div>
               <span class="ready-tag">
@@ -191,14 +175,14 @@ defineSlide({
                   <p class="tool-row">
                     <UIcon name="i-lucide-terminal" class="step-ico" />
                     <span class="tool-verb">Ran</span>
-                    <span class="cmd">pnpm test &amp;&amp; gh pr create</span>
+                    <span class="cmd">pnpm test &amp;&amp; /pr</span>
                     <span class="pass-pill">✓ 42 passed</span>
                   </p>
                 </div>
 
                 <p class="handed">
-                  <img src="/sources/sydney/harlan-github-agent.png" alt="" width="18" height="18" class="handed-avatar">
-                  <span>Opened <b>unjs/unhead#1172</b> · CI &amp; conflicts handed to factory</span>
+                  <span class="pulld-mark deck-tex" data-d="2" />
+                  <span>Opened <b>unjs/unhead#1172</b> · review &amp; conformance handed to pulld</span>
                 </p>
               </div>
             </div>
@@ -221,16 +205,16 @@ defineSlide({
 
       <div class="notif-stack">
         <article class="notif deck-rise" :style="{ '--i': 1 }">
-          <span class="app-icon avatar-icon">
-            <img src="/sources/sydney/harlan-github-agent.png" alt="" width="42" height="42">
+          <span class="app-icon pulld-icon">
+            <span class="pulld-cell deck-tex" data-d="3" />
           </span>
           <div class="notif-body">
             <div class="notif-head">
-              <strong class="notif-title">Harlan Agent · 4 PRs ready</strong>
+              <strong class="notif-title">pulld digest · 6 handled</strong>
               <span class="notif-time">08:45</span>
             </div>
             <p class="notif-text">
-              CI green · conflicts cleared · sites checked
+              mdream auto-merged · brundlefly Ready V80 · 0-token checks
             </p>
           </div>
         </article>
@@ -251,8 +235,8 @@ defineSlide({
         </article>
 
         <article
-          v-for="(alert, idx) in factoryAlerts"
-          :key="alert.title"
+          v-for="(alert, idx) in pulldExceptions"
+          :key="`${alert.title}-${idx}`"
           class="notif factory-alert"
           :data-severity="alert.severity"
           :data-on="click >= 1 || undefined"
@@ -264,7 +248,7 @@ defineSlide({
           </span>
           <div class="notif-body">
             <div class="notif-head">
-              <strong class="notif-title" :class="alert.severity === 'fail' ? 'fail-title' : 'alert-title'">{{ alert.title }}</strong>
+              <strong class="notif-title" :class="alert.severity === 'info' ? 'factory-title' : 'alert-title'">{{ alert.title }}</strong>
               <span class="notif-time">{{ alert.time }}</span>
             </div>
             <p class="notif-text">
@@ -342,7 +326,7 @@ defineSlide({
   align-items: center;
   gap: 7px;
   height: 24px;
-  padding: 0 9px 0 4px;
+  padding: 0 10px 0 6px;
   border: 1px solid color-mix(in oklab, var(--deck-factory) 55%, transparent);
   border-radius: 6px;
   background: color-mix(in oklab, var(--deck-factory) 18%, #141720);
@@ -359,11 +343,11 @@ defineSlide({
   color: var(--deck-human);
 }
 
-.tray-avatar {
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  object-fit: cover;
+.pulld-mark {
+  flex: none;
+  display: block;
+  width: 13px;
+  height: 13px;
 }
 
 .green-dot {
@@ -414,7 +398,7 @@ defineSlide({
 .wallpaper {
   position: relative;
   min-height: 0;
-  padding: 24px 30px;
+  padding: 24px 28px;
   background:
     radial-gradient(ellipse at 20% 80%, rgb(88 64 168 / 0.14), transparent 55%),
     radial-gradient(ellipse at 85% 20%, rgb(30 41 59 / 0.35), transparent 50%),
@@ -424,7 +408,7 @@ defineSlide({
 .agent-app {
   display: grid;
   grid-template-rows: 40px minmax(0, 1fr);
-  width: 1140px;
+  width: 1120px;
   height: 100%;
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 0.11);
@@ -496,7 +480,7 @@ defineSlide({
 
 .app-body {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: 356px minmax(0, 1fr);
   min-height: 0;
 }
 
@@ -561,8 +545,8 @@ defineSlide({
 }
 
 .thread.handled {
-  color: #64748b;
-  font-size: 12.5px;
+  color: #8b95a8;
+  font-size: 12px;
 }
 
 .thread-title {
@@ -575,6 +559,7 @@ defineSlide({
   color: #5b6478;
   font-family: var(--font-mono);
   font-size: 11px;
+  white-space: nowrap;
 }
 
 .thread.active .thread-repo {
@@ -775,13 +760,6 @@ defineSlide({
   font-family: var(--font-mono);
 }
 
-.handed-avatar {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
 .composer {
   display: grid;
   gap: 10px;
@@ -848,7 +826,7 @@ defineSlide({
   right: 22px;
   display: grid;
   gap: 10px;
-  width: 450px;
+  width: 476px;
 }
 
 .notif {
@@ -875,16 +853,15 @@ defineSlide({
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
 }
 
-.avatar-icon {
-  overflow: hidden;
-  padding: 0;
-  background: transparent;
+.pulld-icon {
+  border: 1px solid color-mix(in oklab, var(--deck-factory) 55%, transparent);
+  background: color-mix(in oklab, var(--deck-factory) 18%, #141720);
 }
 
-.avatar-icon img {
-  width: 42px;
-  height: 42px;
-  object-fit: cover;
+.pulld-cell {
+  display: block;
+  width: 20px;
+  height: 20px;
 }
 
 .app-svg {
@@ -920,8 +897,8 @@ defineSlide({
   color: var(--deck-human);
 }
 
-.fail-title {
-  color: #f87171;
+.factory-title {
+  color: var(--deck-factory);
 }
 
 .notif-time {
@@ -946,8 +923,8 @@ defineSlide({
   transition: opacity 0.24s cubic-bezier(0.2, 0.9, 0.2, 1), transform 0.26s cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 
-.factory-alert[data-severity='fail'] {
-  border-color: color-mix(in oklab, #f87171 60%, rgb(255 255 255 / 0.14));
+.factory-alert[data-severity='info'] {
+  border-color: color-mix(in oklab, var(--deck-factory) 55%, rgb(255 255 255 / 0.14));
 }
 
 .factory-alert[data-on] {
