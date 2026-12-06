@@ -5,7 +5,7 @@ import { defineSlide } from '#imports'
  * Show, don't tell: three visual progression cards.
  * 1. Nail the basics (AGENTS.md, Skills, Lint, typecheck)
  * 2. Use what ships (/ship, Automations, GitHub Actions)
- * 3. Automate your current workflow (Prompt -> Skill -> Automation)
+ * 3. Offload the boring work (Prompt -> Skill -> Automation)
  */
 const basics = [
   { label: 'AGENTS.md', icon: 'i-lucide-file-text' },
@@ -65,12 +65,12 @@ defineSlide({
       </div>
     </li>
 
-    <!-- 3. Automate your current workflow -->
+    <!-- 3. Offload the boring work -->
     <li class="verdict deck-panel deck-rise" :style="{ '--i': 2 }">
       <span class="steps" aria-hidden="true">
         <span v-for="n in 3" :key="n" class="step" :data-on="n <= 3 || undefined" />
       </span>
-      <strong class="deck-card-title">Automate your current workflow</strong>
+      <strong class="deck-card-title">Offload the boring work</strong>
       <div class="viz ladder" aria-label="Prompt to Skill to Automation">
         <template v-for="(item, idx) in ladder" :key="item.label">
           <span v-if="idx" class="lad-arrow" aria-hidden="true">↓</span>

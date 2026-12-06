@@ -4,6 +4,9 @@ import { useDeckClickCount } from '~/composables/useDeckClicks'
 
 const click = useDeckClickCount()
 
+const humanWork = ['Features', 'Architecture', 'Decisions']
+const factoryWork = ['Triage', 'CI & conflicts', 'Automations']
+
 defineSlide({
   title: 'So I went multi-threaded.',
   layout: 'hero',
@@ -19,14 +22,19 @@ defineSlide({
     </p>
     <div class="faces">
       <figure class="face deck-rise" data-owner="human" :style="{ '--i': 1 }">
-        <img src="/harlan.png" alt="" width="240" height="240">
+        <img src="/harlan.png" alt="" width="200" height="200">
         <figcaption class="caption">
           <span>Harlan Wilton</span>
-          <span class="sub">
-            <span class="sub-emoji" aria-hidden="true">🧑</span>
-            Main thread · Building
-          </span>
+          <DeckChip owner="human" mono size="meta">
+            Main thread
+          </DeckChip>
         </figcaption>
+        <ul class="lane" aria-label="Main thread work">
+          <li v-for="item in humanWork" :key="item">
+            <DeckOwnerMark owner="human" :size="20" />
+            <span>{{ item }}</span>
+          </li>
+        </ul>
       </figure>
       <div class="become" :data-on="click >= 1 || undefined" :aria-hidden="click < 1">
         <span class="parallel" aria-label="running in parallel with">
@@ -34,14 +42,19 @@ defineSlide({
           <i aria-hidden="true" />
         </span>
         <figure class="face" data-owner="factory">
-          <img src="/sources/sydney/harlan-github-agent.png" alt="" width="240" height="240">
+          <img src="/sources/sydney/harlan-github-agent.png" alt="" width="200" height="200">
           <figcaption class="caption">
             <span>Harlan Agent</span>
-            <span class="sub">
-              <UIcon name="i-simple-icons-github" class="sub-icon" aria-hidden="true" />
-              Background · Triage, CI &amp; automations
-            </span>
+            <DeckChip owner="factory" mono size="meta">
+              Background
+            </DeckChip>
           </figcaption>
+          <ul class="lane" aria-label="Background thread work">
+            <li v-for="item in factoryWork" :key="item">
+              <DeckOwnerMark owner="factory" :size="20" />
+              <span>{{ item }}</span>
+            </li>
+          </ul>
         </figure>
       </div>
     </div>
@@ -52,7 +65,7 @@ defineSlide({
 .intro {
   display: grid;
   justify-items: center;
-  gap: var(--deck-s-8);
+  gap: var(--deck-s-7);
   text-align: center;
 }
 
@@ -86,13 +99,13 @@ defineSlide({
 .face {
   display: grid;
   justify-items: center;
-  gap: var(--deck-s-5);
+  gap: var(--deck-s-4);
   margin: 0;
 }
 
 .face img {
-  width: 220px;
-  height: 220px;
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
   object-fit: cover;
   box-shadow: 0 0 0 6px var(--tone);
@@ -111,29 +124,28 @@ defineSlide({
 .caption {
   display: grid;
   justify-items: center;
-  gap: var(--deck-s-2);
+  gap: var(--deck-s-3);
 }
 
-.sub {
-  display: inline-flex;
+.lane {
+  display: grid;
+  gap: var(--deck-s-2);
+  margin-top: var(--deck-s-1);
+  padding-top: var(--deck-s-4);
+  border-top: 1px solid var(--ui-border);
+  text-align: left;
+}
+
+.lane li {
+  display: flex;
   align-items: center;
-  gap: var(--deck-s-2);
-  color: var(--ui-text-toned);
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-meta);
-  font-weight: 500;
-  letter-spacing: 0;
-}
-
-.sub-emoji {
-  font-size: 24px;
-  line-height: 1;
-}
-
-.sub-icon {
-  width: 24px;
-  height: 24px;
+  gap: var(--deck-s-3);
   color: var(--ui-text-highlighted);
+  font-family: var(--font-display);
+  font-size: var(--deck-fs-small);
+  font-weight: 560;
+  line-height: 1.25;
+  white-space: nowrap;
 }
 
 /* Parallel bars (||) sitting level with the faces: running alongside, not replacing. */
@@ -142,7 +154,7 @@ defineSlide({
   align-items: center;
   justify-content: center;
   gap: 18px;
-  height: 220px;
+  height: 200px;
   padding-inline: var(--deck-s-2);
 }
 

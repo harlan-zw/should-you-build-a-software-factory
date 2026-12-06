@@ -125,34 +125,50 @@ defineSlide({
 
         <div class="app-body">
           <aside class="sidebar">
-            <div class="side-head">
-              <span class="side-label">Threads</span>
-              <span class="side-count">2 active</span>
+            <div class="lane-group human-lane">
+              <div class="side-head">
+                <span class="side-owner">
+                  <img src="/harlan.png" alt="" width="24" height="24" class="lane-avatar human-ring">
+                  <span class="side-label human-label">Main thread</span>
+                </span>
+                <span class="side-count">2 active</span>
+              </div>
+              <ul class="thread-list">
+                <li
+                  v-for="thread in activeThreads"
+                  :key="thread.title"
+                  class="thread"
+                  :class="{ active: thread.active }"
+                >
+                  <span class="calm-dot" :class="{ active: thread.active }" />
+                  <span class="thread-title">{{ thread.title }}</span>
+                  <span class="thread-repo">{{ thread.repo }}</span>
+                </li>
+              </ul>
             </div>
-            <ul class="thread-list">
-              <li
-                v-for="thread in activeThreads"
-                :key="thread.title"
-                class="thread"
-                :class="{ active: thread.active }"
-              >
-                <span class="calm-dot" :class="{ active: thread.active }" />
-                <span class="thread-title">{{ thread.title }}</span>
-                <span class="thread-repo">{{ thread.repo }}</span>
-              </li>
-            </ul>
 
-            <div class="side-head handled-head">
-              <span class="side-label">Factory handled</span>
-              <span class="side-count">9 today</span>
+            <div class="parallel-divider" aria-hidden="true">
+              <span class="p-bar human" />
+              <span class="p-bar factory" />
+              <span class="p-label">in parallel</span>
             </div>
-            <ul class="thread-list handled-list">
-              <li v-for="item in factoryHandled" :key="item.title" class="thread handled">
-                <UIcon name="i-lucide-check" class="check-ico" />
-                <span class="thread-title">{{ item.title }}</span>
-                <span class="thread-repo">{{ item.repo }}</span>
-              </li>
-            </ul>
+
+            <div class="lane-group factory-lane">
+              <div class="side-head handled-head">
+                <span class="side-owner">
+                  <img src="/sources/sydney/harlan-github-agent.png" alt="" width="24" height="24" class="lane-avatar factory-ring">
+                  <span class="side-label factory-label">Boring work</span>
+                </span>
+                <span class="side-count factory-count">9 handled</span>
+              </div>
+              <ul class="thread-list handled-list">
+                <li v-for="item in factoryHandled" :key="item.title" class="thread handled">
+                  <UIcon name="i-lucide-check" class="check-ico" />
+                  <span class="thread-title">{{ item.title }}</span>
+                  <span class="thread-repo">{{ item.repo }}</span>
+                </li>
+              </ul>
+            </div>
           </aside>
 
           <section class="chat">
@@ -508,17 +524,87 @@ defineSlide({
   background: #11141c;
 }
 
+.lane-group {
+  display: flex;
+  flex-direction: column;
+  margin: 8px;
+  border-radius: 10px;
+  border: 1px solid #1d212d;
+  background: #141822;
+}
+
+.human-lane {
+  border-left: 3px solid var(--deck-human);
+}
+
+.factory-lane {
+  border-left: 3px solid var(--deck-factory);
+  background: color-mix(in oklab, var(--deck-factory) 6%, #11141c);
+}
+
+.parallel-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 2px 14px;
+}
+
+.p-bar {
+  display: block;
+  width: 3px;
+  height: 14px;
+  border-radius: 1px;
+}
+
+.p-bar.human {
+  background: var(--deck-human);
+}
+
+.p-bar.factory {
+  background: var(--deck-factory);
+}
+
+.p-label {
+  margin-left: 4px;
+  color: #6b7280;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .side-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px 8px;
-  border-bottom: 1px solid #1a1e29;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid #1d212d;
+}
+
+.side-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lane-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.human-ring {
+  box-shadow: 0 0 0 2px var(--deck-human);
+}
+
+.factory-ring {
+  box-shadow: 0 0 0 2px var(--deck-factory);
 }
 
 .handled-head {
-  margin-top: 18px;
-  border-top: 1px solid #1a1e29;
+  border-bottom-color: color-mix(in oklab, var(--deck-factory) 22%, #1d212d);
 }
 
 .side-label {
@@ -529,10 +615,22 @@ defineSlide({
   text-transform: uppercase;
 }
 
+.human-label {
+  color: var(--deck-human);
+}
+
+.factory-label {
+  color: var(--deck-factory);
+}
+
 .side-count {
   color: #6b7280;
   font-family: var(--font-mono);
   font-size: 11px;
+}
+
+.factory-count {
+  color: color-mix(in oklab, var(--deck-factory) 80%, #cbd5e1);
 }
 
 .thread-list {
