@@ -7,11 +7,11 @@ import { defineSlide } from '#imports'
  * - Stage 2 (reads code): labels ready or needs-spec (+ pre-PR drift guard if an easy issue turns risky).
  */
 const labels = [
-  { name: 'ready', color: '#0e8a16' },
-  { name: 'needs-spec', color: '#8250df' },
-  { name: 'needs-info', color: '#d97706' },
-  { name: 'discussion', color: '#1d76db' },
-  { name: 'reject', color: '#6e7781' },
+  { name: 'harlan-agent-ready-to-implement', color: '#0e8a16' },
+  { name: 'harlan-agent-ready-to-spec', color: '#8250df' },
+  { name: 'harlan-agent-needs-info', color: '#fbca04' },
+  { name: 'harlan-agent-discussion', color: '#c5def5' },
+  { name: 'harlan-agent-wait-to-implement', color: '#6e7781' },
 ]
 
 defineSlide({
@@ -58,9 +58,9 @@ defineSlide({
           </div>
         </div>
       </figure>
-      <ul class="labels deck-rise" :style="{ '--i': 1 }" aria-label="Five canonical triage labels">
+      <ul class="labels deck-rise" :style="{ '--i': 1 }" aria-label="Five canonical issue triage labels">
         <li v-for="item in labels" :key="item.name">
-          <GitHubLabel :name="item.name" :color="item.color" />
+          <GitHubLabel :name="item.name" :color="item.color" :size="20" />
         </li>
       </ul>
     </div>
@@ -81,7 +81,7 @@ defineSlide({
           <span class="edge-label">0 reads</span>
           <span class="wire" aria-hidden="true" />
           <div class="node decision deck-panel">
-            <span>needs-info · discussion · reject</span>
+            <span>needs-info · discussion · wait</span>
           </div>
         </div>
 
@@ -98,7 +98,7 @@ defineSlide({
               <span class="edge-label" data-owner="factory">E ≥ 4</span>
               <span class="wire" aria-hidden="true" />
               <div class="node decision deck-panel" data-owner="factory">
-                <span>ready</span>
+                <span>ready-to-implement</span>
               </div>
             </div>
 
@@ -106,7 +106,7 @@ defineSlide({
               <span class="edge-label" data-owner="human">E ≤ 3</span>
               <span class="wire" aria-hidden="true" />
               <div class="node decision deck-panel" data-owner="human">
-                <span>needs-spec</span>
+                <span>ready-to-spec</span>
               </div>
             </div>
           </div>
