@@ -23,7 +23,7 @@ const sides = [
 ] as const
 
 defineSlide({
-  title: 'Do we need to review PRs?',
+  title: 'Do we need to review every PR?',
   chapter: 'What next?',
   clicks: 1,
 })
@@ -34,7 +34,7 @@ defineSlide({
     3-day sample · my PRs
   </DeckChip>
   <DeckHeading size="md">
-    Do we need to review PRs?
+    Do we need to review every PR?
   </DeckHeading>
   <div v-if="click >= 1" class="off">
     <div class="stat-pair">

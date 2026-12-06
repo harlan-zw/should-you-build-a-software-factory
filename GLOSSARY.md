@@ -9,7 +9,7 @@ The factory's own vocabulary lives in harlan-agent-kit `packages/harlan-github-a
 | Term | What it is | Owner | Shown as |
 | --- | --- | --- | --- |
 | Software factory | The whole system: Hogwild, the agents, and the GitHub loop | The talk | "software factory", "factory" |
-| Scheduled job | Work the factory starts on a clock, such as the daily check or CI review | Factory (Routine) | "scheduled job" |
+| Automation | Work the factory starts on a clock, such as the daily check or CI review | Factory (Routine) | "automation", "automations" |
 | Review | The factory's adversarial check of one PR head | Factory | "Review" |
 | Repair | The separate agent that fixes blocking findings | Factory | "Repair" |
 | Finding | One problem Review reports, with an impact score out of 100 | Factory | "finding" |
@@ -24,7 +24,7 @@ The factory's own vocabulary lives in harlan-agent-kit `packages/harlan-github-a
 
 **Confidence** is a factory unit. Use it only for a Review's score. A slide about being sure of the code says "code quality".
 
-**Scheduled job** is the slide word for a Routine. The file path `.github/routines.yml` stays as it is, because it is a real path.
+**Automation** is the slide word for a Routine. The file path `.github/routines.yml` stays as it is, because it is a real path.
 
 **Review** and **Repair** keep their capitals on slides. The GitHub captures on screen use them as names.
 
@@ -34,7 +34,7 @@ On-screen copy only. Speaker notes are exempt.
 
 | Never | Use instead | Why |
 | --- | --- | --- |
-| Routine, scheduled routine, scheduled task | scheduled job | One name for clock-started work |
+| Routine, scheduled routine, scheduled task, scheduled job | automation | One name for clock-started work |
 | check-in, daily check-in | daily check | Internal Skill name |
 | propose mode | (drop it) | Internal mode name |
 | list-price spend | API-price spend | Matches "I refuse to pay API prices" |

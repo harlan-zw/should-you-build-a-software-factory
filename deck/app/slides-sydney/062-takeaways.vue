@@ -3,14 +3,14 @@ import { defineSlide } from '#imports'
 
 /**
  * Show, don't tell: three visual progression cards.
- * 1. Nail the basics (AGENTS.md, Skills, MCPs)
+ * 1. Nail the basics (AGENTS.md, Skills, Lint, typecheck)
  * 2. Use what ships (/ship, Automations, GitHub Actions)
  * 3. Automate your current workflow (Prompt -> Skill -> Automation)
  */
 const basics = [
   { label: 'AGENTS.md', icon: 'i-lucide-file-text' },
   { label: 'Skills', icon: 'i-lucide-book-open' },
-  { label: 'MCPs', icon: 'i-lucide-plug' },
+  { label: 'Lint, typecheck', icon: 'i-lucide-shield-check' },
 ]
 
 const primitives = [
@@ -42,7 +42,7 @@ defineSlide({
         <span v-for="n in 3" :key="n" class="step" :data-on="n <= 1 || undefined" />
       </span>
       <strong class="deck-card-title">Nail the basics</strong>
-      <div class="viz pills" aria-label="AGENTS.md, Skills, MCPs">
+      <div class="viz pills" aria-label="AGENTS.md, Skills, Lint and typecheck">
         <span v-for="item in basics" :key="item.label" class="pill">
           <UIcon :name="item.icon" class="pill-ico human-ico" aria-hidden="true" />
           <span>{{ item.label }}</span>
