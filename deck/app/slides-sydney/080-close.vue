@@ -26,6 +26,7 @@ defineSlide({
 </script>
 
 <template>
+  <DeckAtmosphere palette="dawn" edge="top" intensity="ambient" />
   <DeckSkyline class="skyline absolute inset-0" :series="series" />
   <div class="close">
     <div class="lead">
@@ -139,6 +140,7 @@ defineSlide({
   height: 112px;
   border-radius: 50%;
   object-fit: cover;
+  box-shadow: var(--elevation-flat);
 }
 
 .speaker .deck-card-title {

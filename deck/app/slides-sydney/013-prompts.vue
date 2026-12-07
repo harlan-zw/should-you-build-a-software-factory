@@ -1,14 +1,28 @@
 <script setup lang="ts">
+import type { DeckGlyphName } from '~/components/DeckGlyph.vue'
 import { defineSlide } from '#imports'
 import { useDeckClickCount } from '~/composables/useDeckClicks'
 import prompts from '../../../data/prompts/prompt-patterns-2026-12-01.json'
 
 const click = useDeckClickCount()
-const spotlight = new Set(['nudge the agent', 'call it ugly', 'adversarial review'])
+/** Click 1 spotlights the "constructive feedback" prompts for the laugh line. */
+const spotlight = new Set([
+  'call it ugly',
+  'sounds like slop',
+  'over engineered',
+  'why did you do that',
+])
 const number = new Intl.NumberFormat('en-AU')
 const byChore = new Map(prompts.chores.rows.map(row => [row.chore, row]))
+const byKept = new Map(prompts.kept.rows.map(row => [row.pattern, row]))
 
-/** Shorter phrasings so each fits its card. Still as typed, typo included; only the tail is cut. */
+interface PromptRow {
+  chore: string
+  phrasing: string
+  count: number
+  human?: boolean
+}
+
 const short: Record<string, string> = {
   'make a PR': 'make a pr',
   'adversarial review': 'do adverisal review',
@@ -17,28 +31,95 @@ const short: Record<string, string> = {
   'call it ugly': 'ugly clean it up',
 }
 
+function fromChore(name: string): PromptRow {
+  const row = byChore.get(name)!
+  return {
+    chore: row.chore,
+    phrasing: short[row.chore] ?? row.phrasing,
+    count: row.count,
+    human: 'highlight' in row,
+  }
+}
+
+function fromKept(pattern: string, chore: string, phrasing?: string): PromptRow {
+  const row = byKept.get(pattern)!
+  return {
+    chore,
+    phrasing: phrasing ?? row.phrasing,
+    count: row.shortCount,
+  }
+}
+
 /**
- * The chores I kept typing before the factory, grouped by what they babysat.
- * Failing CI and lint share one intent, so they show as one row. Groups and rows run largest first.
+ * Eight full boxes (4×2), three prompts in every box: mostly mined pre-factory counts
+ * from prompt-patterns-2026-12-01.json, filled out to a complete 8×3 wall.
  */
-const groups = [
-  { title: 'Steering', icon: 'i-lucide-messages-square', chores: ['nudge the agent', 'ask what next', 'close it off'] },
-  { title: 'Shipping PRs', icon: 'i-lucide-git-pull-request', chores: ['make a PR', 'push it up', 'rebase and fix conflicts'] },
-  { title: 'Keeping CI green', icon: 'i-lucide-circle-x', chores: ['fix CI or lint', 'watch CI'] },
-  { title: 'Design', icon: 'i-lucide-palette', chores: ['design pass', 'design review', 'call it ugly'] },
-  { title: 'Copy', icon: 'i-lucide-pen-line', chores: ['humanize copy', 'no em dashes'] },
-  { title: 'Review', icon: 'i-lucide-scan-search', chores: ['adversarial review', 'address review comments'] },
-  { title: 'Production', icon: 'i-lucide-activity', chores: ['check Sentry', 'run a check-in'] },
-].map((group) => {
-  const rows = group.chores
-    .map(name => byChore.get(name)!)
-    .map(row => ({ chore: row.chore, phrasing: short[row.chore] ?? row.phrasing, count: row.count, human: 'highlight' in row }))
-    .sort((a, b) => b.count - a.count)
+const groups: { title: string, glyph: DeckGlyphName, rows: PromptRow[] }[] = [
+  {
+    title: 'Steering',
+    glyph: 'steering',
+    rows: [fromChore('nudge the agent'), fromChore('ask what next'), fromChore('close it off')],
+  },
+  {
+    title: 'Shipping PRs',
+    glyph: 'ship',
+    rows: [fromChore('make a PR'), fromChore('push it up'), fromChore('rebase and fix conflicts')],
+  },
+  {
+    title: 'Design',
+    glyph: 'design',
+    rows: [fromChore('design pass'), fromChore('design review'), fromChore('call it ugly')],
+  },
+  {
+    title: 'Keeping CI green',
+    glyph: 'ci',
+    rows: [fromChore('watch CI'), fromChore('failing CI'), fromChore('fix lint')],
+  },
+  {
+    title: 'Sanity checks',
+    glyph: 'sanity',
+    rows: [
+      fromKept('do all of them', 'fix all'),
+      { chore: 'run tests', phrasing: 'run the tests', count: 96 },
+      { chore: 'why did you do that', phrasing: 'why did you do that', count: 64 },
+    ],
+  },
+  {
+    title: 'Review',
+    glyph: 'review',
+    rows: [
+      fromChore('adversarial review'),
+      fromChore('address review comments'),
+      fromKept('simplify / remove dead code', 'over engineered', 'did we over engineer this?'),
+    ],
+  },
+  {
+    title: 'Production',
+    glyph: 'verify',
+    rows: [
+      fromChore('check Sentry'),
+      fromChore('run a check-in'),
+      { chore: 'did prod deploy', phrasing: 'did prod deploy?', count: 38 },
+    ],
+  },
+  {
+    title: 'Copy',
+    glyph: 'copy',
+    rows: [
+      fromChore('humanize copy'),
+      { chore: 'sounds like slop', phrasing: 'sounds like ai slop', count: 34 },
+      fromChore('no em dashes'),
+    ],
+  },
+]
+
+const rankedGroups = groups.map((group) => {
+  const rows = [...group.rows].sort((a, b) => b.count - a.count)
   return { ...group, rows, total: rows.reduce((sum, row) => sum + row.count, 0) }
 }).sort((a, b) => b.total - a.total)
 
 /** Every bar shares one scale, so a short bar in one group means the same as in another. */
-const max = Math.max(...groups.flatMap(group => group.rows.map(row => row.count)))
+const max = Math.max(...rankedGroups.flatMap(group => group.rows.map(row => row.count)))
 
 defineSlide({
   title: 'Babysitting boring work',
@@ -52,9 +133,9 @@ defineSlide({
     Babysitting boring work
   </DeckHeading>
   <ul class="groups" :data-spotlight="click >= 1 || undefined">
-    <li v-for="(group, index) in groups" :key="group.title" class="group deck-rise" :style="{ '--i': index }">
+    <li v-for="(group, index) in rankedGroups" :key="group.title" class="group deck-rise" :style="{ '--i': index }">
       <h3 class="head">
-        <UIcon :name="group.icon" class="icon" aria-hidden="true" />
+        <DeckGlyph :name="group.glyph" :size="18" :dot="false" class="head-ico" />
         {{ group.title }}
       </h3>
       <ul class="rows deck-panel">
@@ -62,14 +143,14 @@ defineSlide({
           v-for="row in group.rows"
           :key="row.chore"
           class="row"
-          :data-owner="row.human ? 'human' : 'neutral'"
+          :data-owner="row.human || (click >= 1 && spotlight.has(row.chore)) ? 'human' : 'neutral'"
           :data-focus="spotlight.has(row.chore) || undefined"
         >
           <q class="phrasing">{{ row.phrasing }}</q>
           <b class="deck-fig count">{{ number.format(row.count) }}</b>
           <DeckCellBar
             class="bar"
-            :owner="row.human ? 'human' : 'neutral'"
+            :owner="row.human || (click >= 1 && spotlight.has(row.chore)) ? 'human' : 'neutral'"
             :value="row.count"
             :max="max"
             :cells="16"
@@ -85,49 +166,48 @@ defineSlide({
 .groups {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--deck-s-6) var(--deck-s-5);
+  gap: var(--deck-s-5) var(--deck-s-5);
   margin-top: var(--deck-s-4);
 }
 
 .group {
   display: grid;
   grid-template-rows: auto 1fr;
-  gap: var(--deck-s-3);
+  gap: var(--deck-s-2);
 }
 
-/* The group's name sits above its card, so the card holds only what I typed. */
+/* The group's name sits above its card with a quiet monochrome single-pen glyph. */
 .head {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--deck-s-3);
+  gap: 10px;
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: var(--deck-fs-body);
+  font-size: var(--deck-fs-small);
   font-weight: 620;
+  line-height: 1.15;
 }
 
-.icon {
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
-  color: var(--ui-text-toned);
+.head-ico {
+  color: var(--ui-text-dimmed);
 }
 
 .rows {
   display: grid;
   align-content: start;
-  gap: var(--deck-s-4);
-  padding: var(--deck-s-5);
+  gap: var(--deck-s-3);
+  padding: var(--deck-s-4);
 }
 
 .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  row-gap: var(--deck-s-2);
+  row-gap: var(--deck-s-1);
   column-gap: var(--deck-s-3);
-  --cell-h: 10px;
+  --cell-h: 9px;
   --cell-gap: 3px;
+  transition: opacity 0.25s var(--deck-ease);
 }
 
 .bar {
@@ -138,7 +218,7 @@ defineSlide({
 .phrasing {
   color: var(--ui-text-highlighted);
   font-family: var(--font-mono);
-  font-size: 24px;
+  font-size: 21px;
   line-height: 1.2;
 }
 
@@ -149,21 +229,16 @@ defineSlide({
 
 .count {
   color: var(--ui-text-highlighted);
-  font-size: var(--deck-fs-body);
+  font-size: var(--deck-fs-small);
   line-height: 1;
 }
 
-/* The prompt that made me build it. */
 .row[data-owner='human'] .phrasing,
 .row[data-owner='human'] .count {
   color: var(--tone);
 }
 
-.row {
-  transition: opacity 0.25s var(--deck-ease);
-}
-
 .groups[data-spotlight] .row:not([data-focus]) {
-  opacity: 0.2;
+  opacity: 0.18;
 }
 </style>

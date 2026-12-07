@@ -10,20 +10,14 @@ const hogwild = { jobMinutes: 131_124, githubHostedEquivalentUsd: 949 }
 const usd = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 })
 
 /**
- * Verified Hogwild memory figures (EVIDENCE.md E14 + hogwild-gh-runner):
+ * Verified Hogwild memory figures (EVIDENCE.md E14):
  * - 60 GiB installed RAM vs 164 GiB summed container limits (+104 GiB overcommit)
- * - 10.7 GiB recorded Nuxt SEO deploy peak
- * - 8 GiB systemd memory limit per agent (no swap)
  */
 const mem = {
   installedGiB: 60,
   limitsGiB: 164,
   installedCells: 6,
   overCells: 10,
-  rows: [
-    { label: 'Nuxt SEO deploy peak', value: '10.7 GiB' },
-    { label: 'Per coding agent', value: '8 GiB' },
-  ],
 }
 
 /**
@@ -93,10 +87,8 @@ defineSlide({
     <!-- Left: verified Hogwild memory pressure -->
     <section
       class="hogwild-mem deck-rise"
-      aria-label="Hogwild runner memory: 60 GiB installed RAM versus 164 GiB of configured container limits, 10.7 GiB Nuxt SEO deploy peak, and 8 GiB cap per coding agent."
+      aria-label="Hogwild runner memory: 60 GiB installed RAM versus 164 GiB of configured container limits."
     >
-      <span class="deck-eyebrow">Hogwild · self-hosted CI</span>
-
       <div class="mem-ratio">
         <b class="deck-fig">{{ mem.installedGiB }}<span class="slash">/</span><span class="over-num">{{ mem.limitsGiB }}</span></b>
         <span class="mem-unit">GiB · RAM vs limits</span>
@@ -113,19 +105,12 @@ defineSlide({
         <span>{{ mem.installedGiB }} GiB installed</span>
         <span class="over-leg">+{{ mem.limitsGiB - mem.installedGiB }} GiB overcommit</span>
       </div>
-
-      <ul class="mem-rows">
-        <li v-for="row in mem.rows" :key="row.label" class="mem-row">
-          <span class="mem-label">{{ row.label }}</span>
-          <strong class="mem-val">{{ row.value }}</strong>
-        </li>
-      </ul>
     </section>
 
     <!-- Right: 64GB DDR5 retail price spike -->
     <figure class="ram-chart deck-panel deck-rise" :style="{ '--i': 0.2 }" aria-label="Line chart of Australian retail price for a 64GB DDR5 RAM kit from 2022 to 2026: A$650 in 2022, A$300 in 2023, A$280 in 2024, A$420 in late 2025, spiking to A$1,099+ in 2026.">
       <figcaption class="ram-head">
-        <span class="deck-eyebrow">64GB DDR5 (2×32GB)</span>
+        <span class="ram-title">64GB DDR5 (2×32GB)</span>
         <span class="deck-source">~AUD retail · AU stores</span>
       </figcaption>
       <svg :viewBox="`0 0 ${W} ${H}`" class="deck-chart svg" aria-hidden="true">
@@ -191,7 +176,7 @@ defineSlide({
 .ram-split {
   display: grid;
   grid-template-columns: 560px minmax(0, 1fr);
-  align-items: stretch;
+  align-items: center;
   gap: var(--deck-s-7);
   width: 100%;
   margin-top: var(--deck-s-4);
@@ -200,10 +185,8 @@ defineSlide({
 /* Left: Hogwild memory usage */
 .hogwild-mem {
   display: grid;
-  align-content: start;
-  gap: var(--deck-s-5);
-  padding-top: var(--deck-s-5);
-  border-top: 1px solid var(--ui-border-accented);
+  align-content: center;
+  gap: var(--deck-s-6);
 }
 
 .mem-ratio {
@@ -213,8 +196,8 @@ defineSlide({
 
 .mem-ratio b {
   color: var(--ui-text-highlighted);
-  font-size: 96px;
-  line-height: 0.92;
+  font-size: 112px;
+  line-height: 0.9;
 }
 
 .slash {
@@ -229,7 +212,7 @@ defineSlide({
 .mem-unit {
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: var(--deck-fs-meta);
+  font-size: var(--deck-fs-small);
 }
 
 .mem-bar {
@@ -241,7 +224,7 @@ defineSlide({
 
 .mcell {
   display: block;
-  height: 44px;
+  height: 52px;
 }
 
 .mcell.in {
@@ -256,7 +239,7 @@ defineSlide({
 .mwall {
   display: block;
   width: 4px;
-  height: 60px;
+  height: 68px;
   background: var(--deck-fail);
 }
 
@@ -273,34 +256,6 @@ defineSlide({
   font-weight: 600;
 }
 
-.mem-rows {
-  display: grid;
-  margin-top: var(--deck-s-2);
-  border-top: 1px solid var(--ui-border);
-}
-
-.mem-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--deck-s-4);
-  padding: var(--deck-s-4) 0;
-  border-bottom: 1px solid var(--ui-border);
-}
-
-.mem-label {
-  color: var(--ui-text-toned);
-  font-size: var(--deck-fs-small);
-}
-
-.mem-val {
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-body);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 /* Right: 64GB DDR5 price chart */
 .ram-chart {
   display: grid;
@@ -313,6 +268,13 @@ defineSlide({
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+}
+
+.ram-title {
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-display);
+  font-size: var(--deck-fs-small);
+  font-weight: 650;
 }
 
 .svg {

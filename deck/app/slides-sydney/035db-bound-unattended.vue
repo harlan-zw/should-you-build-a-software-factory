@@ -1,17 +1,12 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { defineSlide } from '#imports'
-import { useDeckClickCount } from '~/composables/useDeckClicks'
 
 /**
  * WIP limit lesson opening the Lessons chapter:
- * - Click 0: 50 open PRs hit a hard flat-amber MAX 50 wall -> factory pauses all new PRs.
- * - Click 1: forces a human decision (merge or close) before the next PR unlocks,
- *   pushing existing work all the way through instead of hoarding stale branches.
+ * 50 open PRs hit a hard flat-amber MAX 50 wall -> factory pauses all new PRs,
+ * forcing a human decision (merge or close) before the next PR unlocks.
  * Uses pure DESIGN.md square .deck-tex cells (no text overlaid on dither texture).
  */
-const click = useDeckClickCount()
-const showPayoff = computed(() => click.value >= 1)
 
 /** 10 cells representing 50 open PRs (5 PRs per cell), plus 5 paused cells beyond the wall. */
 const openCells = 10
@@ -21,7 +16,6 @@ defineSlide({
   title: 'Cap open PRs',
   chapter: 'Lessons',
   loop: 'factory',
-  clicks: 1,
 })
 </script>
 
@@ -70,21 +64,6 @@ defineSlide({
           <span v-for="n in pausedCells" :key="`wait-${n}`" class="cell paused" aria-hidden="true" />
         </div>
         <span class="paused-label">paused</span>
-      </div>
-    </div>
-
-    <!-- Click 1: Why the cap works — forces decisions & pushes work through -->
-    <div v-if="showPayoff" class="payoff deck-rise" aria-label="Merge or close one open PR to unlock the next: forces decisions and pushes existing work through">
-      <div class="step" data-owner="human">
-        <span class="deck-eyebrow human-eye">Forces decisions</span>
-        <strong class="step-title human-title">Merge or close one</strong>
-      </div>
-
-      <span class="arrow" aria-hidden="true">→</span>
-
-      <div class="step" data-owner="factory">
-        <span class="deck-eyebrow factory-eye">Pushes work through</span>
-        <strong class="step-title">Next PR unlocks</strong>
       </div>
     </div>
   </div>
@@ -210,50 +189,5 @@ defineSlide({
   font-size: var(--deck-fs-caption);
   font-weight: 700;
   white-space: nowrap;
-}
-
-/* Click 1 payoff */
-.payoff {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--deck-s-7);
-  padding-top: var(--deck-s-6);
-  border-top: 1px solid var(--ui-border-accented);
-}
-
-.step {
-  display: grid;
-  gap: var(--deck-s-2);
-}
-
-.human-eye {
-  color: var(--deck-human);
-}
-
-.factory-eye {
-  color: var(--deck-factory);
-}
-
-.step-title {
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: var(--deck-fs-card);
-  font-stretch: var(--wdth-heading);
-  font-weight: var(--wght-title);
-  letter-spacing: var(--tracking-tight);
-  line-height: 1.05;
-  white-space: nowrap;
-}
-
-.human-title {
-  color: var(--deck-human);
-}
-
-.arrow {
-  color: var(--ui-text-dimmed);
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-card);
-  line-height: 1;
 }
 </style>

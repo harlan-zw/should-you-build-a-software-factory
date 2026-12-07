@@ -29,6 +29,7 @@ defineSlide({
     <div class="boxes">
       <figure class="gh deck-rise" aria-label="GitHub Merge status on nuxt-seo pull request 726: some checks were not successful, with lint, test, typecheck and build failing">
         <p class="url">
+          <span class="url-dot" aria-hidden="true" />
           github.com/harlan-zw/nuxt-seo/pull/726
         </p>
         <header class="gh-head">
@@ -50,6 +51,7 @@ defineSlide({
       </figure>
       <figure class="gh deck-rise" :style="{ '--i': 1 }" aria-label="GitHub Merge status on harlan-agent-kit pull request 746: this branch has conflicts that must be resolved, in pnpm-lock.yaml and pnpm-workspace.yaml">
         <p class="url">
+          <span class="url-dot" aria-hidden="true" />
           github.com/harlan-zw/harlan-agent-kit/pull/746
         </p>
         <div class="conflict">
@@ -74,8 +76,8 @@ defineSlide({
     <span class="down deck-fade flex" :style="{ '--i': 2 }" aria-hidden="true">
       <DeckFlowLink />
     </span>
-    <p class="pickup deck-panel deck-rise" :style="{ '--i': 2 }">
-      <UIcon name="i-lucide-scan-eye" class="pickup-icon" aria-hidden="true" />
+    <p class="pickup deck-panel deck-surface-emphasis deck-rise" :style="{ '--i': 2 }">
+      <DeckGlyph name="verify" owner="factory" :size="26" class="pickup-icon" />
       The factory picks it up
     </p>
   </div>
@@ -116,15 +118,27 @@ defineSlide({
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
   font-size: 22px;
   line-height: 1.4;
-  box-shadow: 0 28px 56px -32px rgb(0 0 0 / 0.65);
+  box-shadow: var(--elevation-overlay);
 }
 
 .url {
-  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: var(--deck-s-2);
+  padding: var(--deck-s-2) var(--deck-s-4);
   border-bottom: 1px solid var(--gh-border);
-  color: var(--gh-muted);
+  background: var(--ui-bg-muted);
+  color: var(--ui-text-dimmed);
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: var(--deck-fs-caption);
+  line-height: 1;
+}
+
+.url-dot {
+  flex: none;
+  width: var(--deck-s-2);
+  height: var(--deck-s-2);
+  background: var(--ui-border-accented);
 }
 
 .muted {
@@ -277,8 +291,6 @@ defineSlide({
 }
 
 .pickup-icon {
-  width: 40px;
-  height: 40px;
-  color: var(--deck-factory);
+  color: var(--ui-text-toned);
 }
 </style>

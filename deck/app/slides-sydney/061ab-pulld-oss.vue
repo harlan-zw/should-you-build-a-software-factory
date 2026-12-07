@@ -1,14 +1,15 @@
 <script setup lang="ts">
+import type { DeckGlyphName } from '~/components/DeckGlyph.vue'
 import { defineSlide } from '#imports'
 import { useDeckClickCount } from '~/composables/useDeckClicks'
 
 const click = useDeckClickCount()
 
-const chips = [
-  'Laptop or homelab',
-  '0 inbound ports',
-  'Use your sub',
-  '4 risk presets',
+const chips: { label: string, glyph: DeckGlyphName }[] = [
+  { label: 'Laptop or homelab', glyph: 'local-server' },
+  { label: '0 inbound ports', glyph: 'zero-ports' },
+  { label: 'Use your sub', glyph: 'flat-sub' },
+  { label: '4 risk presets', glyph: 'primitives' },
 ]
 
 defineSlide({
@@ -20,20 +21,22 @@ defineSlide({
 </script>
 
 <template>
+  <DeckAtmosphere palette="dusk" edge="perimeter" :intensity="click >= 1 ? 'present' : 'subtle'" />
   <p v-if="click < 1" class="line deck-rise">
     Open-source?
   </p>
 
   <div v-else class="oss deck-rise">
-    <a href="https://github.com/harlan-zw/pulld" target="_blank" rel="noopener noreferrer" class="repo-link">
+    <a href="https://github.com/harlan-zw/pulld" target="_blank" rel="noopener noreferrer" class="repo-link deck-panel deck-surface-emphasis">
       <UIcon name="i-simple-icons-github" class="gh-ico" aria-hidden="true" />
       <span>harlan-zw/pulld</span>
     </a>
 
     <ul class="chips" aria-label="pulld open-source highlights">
-      <li v-for="chip in chips" :key="chip">
-        <DeckChip owner="factory" mono size="meta">
-          {{ chip }}
+      <li v-for="chip in chips" :key="chip.label">
+        <DeckChip owner="factory" mono size="meta" class="cap-chip">
+          <DeckGlyph :name="chip.glyph" owner="factory" :size="18" class="cap-ico" />
+          <span>{{ chip.label }}</span>
         </DeckChip>
       </li>
     </ul>
@@ -61,6 +64,7 @@ defineSlide({
   display: inline-flex;
   align-items: center;
   gap: var(--deck-s-5);
+  padding: var(--deck-s-5) var(--deck-s-7);
   color: var(--ui-text-highlighted);
   font-family: var(--font-mono);
   font-size: var(--deck-fs-stat);
@@ -71,8 +75,8 @@ defineSlide({
 }
 
 .gh-ico {
-  width: 68px;
-  height: 68px;
+  width: 64px;
+  height: 64px;
   color: var(--deck-factory);
 }
 
@@ -82,5 +86,13 @@ defineSlide({
   align-items: center;
   justify-content: center;
   gap: var(--deck-s-4);
+}
+
+.cap-chip :deep(.swatch) {
+  display: none;
+}
+
+.cap-ico {
+  color: var(--ui-text-toned);
 }
 </style>

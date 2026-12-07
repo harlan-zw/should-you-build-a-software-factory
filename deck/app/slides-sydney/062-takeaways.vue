@@ -1,28 +1,28 @@
 <script setup lang="ts">
+import type { DeckGlyphName } from '~/components/DeckGlyph.vue'
 import { defineSlide } from '#imports'
 
 /**
- * Show, don't tell: three visual progression cards.
- * 1. Nail the basics (AGENTS.md, Skills, Lint, typecheck)
- * 2. Use what ships (/ship, Automations, GitHub Actions)
- * 3. Offload your boring work (Prompt -> Skill -> Automation)
+ * Show, don't tell: three progression cards with bespoke single-pen glyphs
+ * ("one pen, one landing cell") and tiered elevation (Cards 1-2 flat, Card 3 emphasis).
  */
-const basics = [
-  { label: 'AGENTS.md', icon: 'i-lucide-file-text' },
-  { label: 'Skills', icon: 'i-lucide-book-open' },
-  { label: 'Lint, typecheck', icon: 'i-lucide-shield-check' },
+const basics: { label: string, glyph: DeckGlyphName }[] = [
+  { label: 'AGENTS.md', glyph: 'agents' },
+  { label: 'Skills', glyph: 'skill' },
+  { label: 'Lint, typecheck', glyph: 'ci' },
 ]
 
-const primitives = [
-  { label: '/ship', img: '/sources/sydney/claude.svg' },
-  { label: 'Automations', icon: 'i-lucide-clock' },
-  { label: 'Actions', icon: 'i-simple-icons-githubactions' },
+const primitives: { label: string, glyph: DeckGlyphName }[] = [
+  { label: '/ship', glyph: 'ship' },
+  { label: 'Automations', glyph: 'automations' },
+  { label: 'GitHub Actions', glyph: 'actions' },
 ]
 
-const ladder = [
-  { label: 'Prompt', owner: 'human' as const },
-  { label: 'Skill', owner: 'neutral' as const },
-  { label: 'Automation', owner: 'factory' as const },
+const ladder: { label: string, glyph: DeckGlyphName, owner: 'human' | 'neutral' | 'factory' }[] = [
+  { label: 'Prompt', glyph: 'prompt', owner: 'human' },
+  { label: 'Skill', glyph: 'skill', owner: 'neutral' },
+  { label: 'Codify (CLI)', glyph: 'codify', owner: 'neutral' },
+  { label: 'Automation', glyph: 'automations', owner: 'factory' },
 ]
 
 defineSlide({
@@ -32,6 +32,7 @@ defineSlide({
 </script>
 
 <template>
+  <DeckAtmosphere palette="mist" edge="top" intensity="subtle" />
   <DeckHeading size="md">
     How I'd start
   </DeckHeading>
@@ -42,12 +43,12 @@ defineSlide({
         <span v-for="n in 3" :key="n" class="step" :data-on="n <= 1 || undefined" />
       </span>
       <strong class="deck-card-title">Nail the basics</strong>
-      <div class="viz pills" aria-label="AGENTS.md, Skills, Lint and typecheck">
-        <span v-for="item in basics" :key="item.label" class="pill">
-          <UIcon :name="item.icon" class="pill-ico human-ico" aria-hidden="true" />
+      <ul class="viz list" aria-label="AGENTS.md, Skills, Lint and typecheck">
+        <li v-for="item in basics" :key="item.label" class="row deck-surface-inset">
+          <DeckGlyph :name="item.glyph" owner="human" :size="24" class="row-ico" />
           <span>{{ item.label }}</span>
-        </span>
-      </div>
+        </li>
+      </ul>
     </li>
 
     <!-- 2. Leverage existing primitives -->
@@ -56,26 +57,25 @@ defineSlide({
         <span v-for="n in 3" :key="n" class="step" :data-on="n <= 2 || undefined" />
       </span>
       <strong class="deck-card-title">Leverage existing primitives</strong>
-      <div class="viz pills" aria-label="/ship, Automations, GitHub Actions">
-        <span v-for="item in primitives" :key="item.label" class="pill">
-          <img v-if="item.img" :src="item.img" alt="" width="26" height="26" class="pill-img">
-          <UIcon v-else-if="item.icon" :name="item.icon" class="pill-ico" aria-hidden="true" />
+      <ul class="viz list" aria-label="/ship, Automations, GitHub Actions">
+        <li v-for="item in primitives" :key="item.label" class="row deck-surface-inset">
+          <DeckGlyph :name="item.glyph" owner="factory" :size="24" class="row-ico" />
           <span>{{ item.label }}</span>
-        </span>
-      </div>
+        </li>
+      </ul>
     </li>
 
     <!-- 3. Offload your boring work -->
-    <li class="verdict deck-panel deck-rise" :style="{ '--i': 2 }">
+    <li class="verdict deck-panel deck-surface-emphasis deck-rise" :style="{ '--i': 2 }">
       <span class="steps" aria-hidden="true">
         <span v-for="n in 3" :key="n" class="step" :data-on="n <= 3 || undefined" />
       </span>
       <strong class="deck-card-title">Offload your boring work</strong>
-      <div class="viz ladder" aria-label="Prompt to Skill to Automation">
+      <div class="viz ladder" aria-label="Prompt to Skill to Codify CLI to Automation">
         <template v-for="(item, idx) in ladder" :key="item.label">
           <span v-if="idx" class="lad-arrow" aria-hidden="true">↓</span>
-          <span class="lad-node" :data-owner="item.owner">
-            <DeckOwnerMark :owner="item.owner" :size="20" />
+          <span class="lad-node deck-surface-inset" :data-owner="item.owner">
+            <DeckGlyph :name="item.glyph" :owner="item.owner" :size="24" class="row-ico" />
             <span>{{ item.label }}</span>
           </span>
         </template>
@@ -129,12 +129,12 @@ defineSlide({
   border-top: 1px solid var(--ui-border);
 }
 
-.pills {
+.list {
   gap: var(--deck-s-3);
 }
 
-.pill {
-  display: inline-flex;
+.row {
+  display: flex;
   align-items: center;
   gap: 14px;
   padding: 14px 18px;
@@ -143,39 +143,31 @@ defineSlide({
   background: var(--ui-bg);
   color: var(--ui-text-highlighted);
   font-family: var(--font-mono);
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 600;
 }
 
-.pill-img,
-.pill-ico {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  color: var(--deck-factory);
+.row-ico {
+  color: var(--ui-text-toned);
 }
 
-.human-ico {
-  color: var(--deck-human);
-}
-
-/* Card 3: Prompt -> Skill -> Cron ladder */
+/* Card 3: Prompt -> Skill -> Codify -> Automation ladder */
 .ladder {
   justify-items: stretch;
-  gap: 8px;
+  gap: 5px;
 }
 
 .lad-node {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 18px;
+  padding: 9px 16px;
   border: 1px solid var(--ui-border-accented);
   border-radius: var(--deck-radius-chip);
   background: var(--ui-bg);
   color: var(--ui-text-highlighted);
   font-family: var(--font-mono);
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 600;
 }
 

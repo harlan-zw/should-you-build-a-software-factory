@@ -2,18 +2,19 @@
 import { defineSlide } from '#imports'
 
 /**
- * Snapshot verified 5 Dec 2026:
- * - GitHub stars via GraphQL (excluding nuxt/nuxt 61.2k so solo totals stay honest).
- * - Monthly npm downloads (Dec 2025 – Nov 2026) from api.npmjs.org/downloads/range (excluding nuxt/nuxt).
+ * Snapshot verified 5–7 Dec 2026:
+ * - GitHub stars via GraphQL / GitHub API (nuxt/nuxt 61.2k, ripide 115).
+ * - Monthly npm downloads (Dec 2025 – Nov 2026) from api.npmjs.org/downloads/range.
  */
-const stats = [
+const stats: { value: string, label: string, icon?: string, color?: string }[] = [
   { value: '40M+', label: 'downloads / mo', icon: 'i-simple-icons-npm', color: '#cb3837' },
   { value: '129+', label: 'repos', icon: 'i-simple-icons-github' },
-  { value: '1', label: 'maintainer', icon: 'i-lucide-user' },
+  { value: '1', label: 'maintainer · just me' },
 ]
 
 interface OpenSourceProject {
   name: string
+  role?: string
   logo: string
   href: string
   stars: string
@@ -25,13 +26,23 @@ interface OpenSourceProject {
 
 const openSource: OpenSourceProject[] = [
   {
+    name: 'Nuxt',
+    role: 'core team',
+    logo: 'nuxt.svg',
+    href: 'https://github.com/nuxt/nuxt',
+    stars: '61.2k',
+    npm: '14.6M/mo',
+    heroNpm: true,
+    series: [4713522, 4490566, 4924276, 6323467, 5925867, 6177385, 7212501, 7861959, 8517734, 10063839, 11894405, 14558553],
+  },
+  {
     name: 'Unhead',
     logo: 'unhead.svg',
     href: 'https://github.com/unjs/unhead',
     stars: '1.3k',
-    npm: '30.7M/mo',
+    npm: '34.9M/mo',
     heroNpm: true,
-    series: [5466699, 6032727, 6675829, 8802075, 8703693, 9514881, 11727317, 13527100, 15782326, 20061098, 24120021, 30725853],
+    series: [5466699, 6032727, 6675829, 8802075, 8703693, 9514881, 11727317, 13527100, 15782326, 20061098, 24120021, 34900000],
   },
   {
     name: 'Nuxt SEO',
@@ -58,10 +69,18 @@ const openSource: OpenSourceProject[] = [
     npm: '426k/mo',
     series: [6778, 6393, 9863, 24838, 22582, 30313, 36301, 63310, 105540, 103222, 180411, 425516],
   },
+  {
+    name: 'ripide',
+    logo: 'ripide.svg',
+    href: 'https://github.com/harlan-zw/ripide',
+    stars: '115',
+    npm: '2.0k/mo',
+    series: [0, 0, 0, 0, 0, 116, 13, 23, 6, 21, 2016, 2026],
+  },
 ]
 
-const sparkW = 132
-const sparkH = 44
+const sparkW = 124
+const sparkH = 40
 const padX = 4
 const padY = 5
 
@@ -126,39 +145,14 @@ defineSlide({
         Harlan Wilton
       </p>
       <p class="role">
-        Open-source developer
+        Self-funded open-source dev
       </p>
-
-      <ul class="teams" aria-label="Core teams">
-        <li>
-          <a href="https://github.com/nuxt/nuxt" target="_blank" rel="noopener noreferrer" class="team">
-            <span class="team-mark">
-              <img src="/sources/sydney/nuxt.svg" alt="" width="40" height="40">
-            </span>
-            <span class="team-info">
-              <span class="team-name">Nuxt</span>
-              <span class="team-role">Core team</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/unjs" target="_blank" rel="noopener noreferrer" class="team">
-            <span class="team-mark">
-              <UIcon name="i-simple-icons-unjs" class="unjs-ico" aria-hidden="true" />
-            </span>
-            <span class="team-info">
-              <span class="team-name">UnJS</span>
-              <span class="team-role">Team</span>
-            </span>
-          </a>
-        </li>
-      </ul>
     </div>
 
     <div class="proof">
       <dl class="stats deck-rise" :style="{ '--i': 1 }">
         <div v-for="stat in stats" :key="stat.label" class="stat">
-          <UIcon :name="stat.icon" class="stat-ico" :style="stat.color ? { color: stat.color } : undefined" aria-hidden="true" />
+          <UIcon v-if="stat.icon" :name="stat.icon" class="stat-ico" :style="stat.color ? { color: stat.color } : undefined" aria-hidden="true" />
           <div class="stat-body">
             <dt class="stat-label">
               {{ stat.label }}
@@ -174,12 +168,15 @@ defineSlide({
         <header class="section-head">
           <span class="section-title">Open-source</span>
         </header>
-        <ul class="projects" aria-label="Flagship open-source projects I lead">
+        <ul class="projects" aria-label="Flagship open-source projects">
           <li v-for="project in projects" :key="project.name">
             <a :href="project.href" target="_blank" rel="noopener noreferrer" class="project deck-panel">
-              <img :src="`/sources/sydney/${project.logo}`" width="44" height="44" alt="">
+              <img :src="`/sources/sydney/${project.logo}`" width="42" height="42" alt="">
               <div class="proj-info">
-                <span class="proj-name">{{ project.name }}</span>
+                <span class="proj-head">
+                  <span class="proj-name">{{ project.name }}</span>
+                  <span v-if="project.role" class="proj-role">({{ project.role }})</span>
+                </span>
                 <span class="stars">
                   <UIcon name="i-lucide-star" class="star-ico" aria-hidden="true" />
                   {{ project.stars }}
@@ -211,7 +208,7 @@ defineSlide({
         <ul class="sites" aria-label="Solo SaaS products I run">
           <li v-for="site in sites" :key="site.name">
             <a :href="site.href" target="_blank" rel="noopener noreferrer" class="site deck-panel">
-              <img :src="`/sources/sydney/${site.logo}`" width="44" height="44" alt="">
+              <img :src="`/sources/sydney/${site.logo}`" width="42" height="42" alt="">
               <div class="site-info">
                 <span class="site-name">{{ site.name }}</span>
                 <span class="site-users">{{ site.users }}</span>
@@ -239,9 +236,9 @@ defineSlide({
 <style scoped>
 .who {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-columns: 320px minmax(0, 1fr);
   align-items: center;
-  gap: var(--deck-s-8);
+  gap: var(--deck-s-7);
   width: 100%;
   text-align: left;
 }
@@ -267,78 +264,21 @@ defineSlide({
 .role {
   margin-top: 6px;
   color: var(--ui-text-toned);
-  font-size: 23px;
+  font-size: 22px;
   line-height: 1.25;
   white-space: nowrap;
 }
 
-.teams {
-  display: grid;
-  gap: var(--deck-s-4);
-  width: 100%;
-  margin-top: var(--deck-s-6);
-  padding-top: var(--deck-s-5);
-  border-top: 1px solid var(--ui-border);
-}
-
-.team {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--deck-s-4);
-  text-decoration: none;
-}
-
-.team-mark {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-}
-
-.team-mark img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-}
-
-.unjs-ico {
-  width: 36px;
-  height: 36px;
-  color: #fcdc00;
-}
-
-.team-info {
-  display: grid;
-  gap: 2px;
-}
-
-.team-name {
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-stretch: var(--wdth-heading);
-  font-weight: var(--wght-title);
-  letter-spacing: var(--tracking-tight);
-  line-height: 1.05;
-}
-
-.team-role {
-  color: var(--ui-text-toned);
-  font-family: var(--font-mono);
-  font-size: 18px;
-  line-height: 1.2;
-}
-
 .proof {
   display: grid;
-  gap: var(--deck-s-6);
+  gap: var(--deck-s-5);
 }
 
 .stats {
   display: flex;
-  gap: var(--deck-s-8);
+  gap: var(--deck-s-7);
   margin: 0;
-  padding-bottom: var(--deck-s-5);
+  padding-bottom: var(--deck-s-4);
   border-bottom: 1px solid var(--ui-border);
 }
 
@@ -350,8 +290,8 @@ defineSlide({
 
 .stat-ico {
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   color: var(--ui-text-highlighted);
 }
 
@@ -373,6 +313,7 @@ defineSlide({
   font-family: var(--font-mono);
   font-size: 20px;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .section-head {
@@ -385,7 +326,7 @@ defineSlide({
 .section-title {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: 32px;
+  font-size: 30px;
   font-stretch: var(--wdth-heading);
   font-weight: var(--wght-title);
   letter-spacing: var(--tracking-tight);
@@ -395,38 +336,54 @@ defineSlide({
 .projects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--deck-s-4);
+  gap: var(--deck-s-3);
 }
 
 .project {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+  grid-template-columns: 42px minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: var(--deck-s-4);
-  min-height: 112px;
-  padding: var(--deck-s-4) var(--deck-s-5);
+  gap: var(--deck-s-3);
+  min-height: 94px;
+  padding: var(--deck-s-3) var(--deck-s-5);
   text-decoration: none;
 }
 
 .project img {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 10px;
   object-fit: contain;
 }
 
 .proj-info {
   display: grid;
-  gap: 6px;
+  gap: 5px;
+  min-width: 0;
+}
+
+.proj-head {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
   min-width: 0;
 }
 
 .proj-name {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: 29px;
+  font-size: 28px;
   font-weight: 650;
   line-height: 1.1;
+  white-space: nowrap;
+}
+
+.proj-role {
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
   white-space: nowrap;
 }
 
@@ -436,15 +393,15 @@ defineSlide({
   gap: 6px;
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 
 .star-ico {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   color: var(--ui-text-dimmed);
 }
 
@@ -470,10 +427,10 @@ defineSlide({
 }
 
 .npm {
-  min-width: 112px;
+  min-width: 108px;
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -488,22 +445,22 @@ defineSlide({
 .sites {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--deck-s-4);
+  gap: var(--deck-s-3);
 }
 
 .site {
   display: flex;
   align-items: center;
   gap: var(--deck-s-4);
-  min-height: 96px;
-  padding: var(--deck-s-4) var(--deck-s-5);
+  min-height: 88px;
+  padding: var(--deck-s-3) var(--deck-s-5);
   text-decoration: none;
 }
 
 .site img {
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
   border-radius: 10px;
   object-fit: contain;
 }
@@ -517,7 +474,7 @@ defineSlide({
 .site-name {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: 29px;
+  font-size: 28px;
   font-weight: 650;
   line-height: 1.1;
   white-space: nowrap;
@@ -526,7 +483,7 @@ defineSlide({
 .site-users {
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: 19px;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

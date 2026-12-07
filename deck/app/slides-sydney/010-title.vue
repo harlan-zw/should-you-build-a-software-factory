@@ -9,6 +9,7 @@ defineSlide({
 </script>
 
 <template>
+  <DeckAtmosphere palette="dusk" edge="top" intensity="ambient" />
   <DeckSkyline class="absolute inset-0" :series="series" />
   <div class="lockup">
     <DeckHeading size="xl">
@@ -57,5 +58,6 @@ defineSlide({
   height: 64px;
   border-radius: 50%;
   object-fit: cover;
+  box-shadow: var(--elevation-flat);
 }
 </style>

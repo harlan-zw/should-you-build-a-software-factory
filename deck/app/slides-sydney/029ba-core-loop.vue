@@ -62,34 +62,34 @@ defineSlide({
       <polygon points="393,218 400,204 407,218" class="tip retry-tip" />
     </svg>
 
-    <!-- Station nodes -->
+    <!-- Station nodes: bespoke single-pen glyphs with square owner landing cell -->
     <div class="node deck-panel" data-owner="factory" style="left: 0; top: 92px; width: 236px;">
-      <UIcon name="i-lucide-list-filter" class="node-ico" aria-hidden="true" />
+      <DeckGlyph name="triage" owner="factory" :size="30" class="node-glyph" />
       <strong class="node-title">Triage</strong>
     </div>
 
     <div class="node deck-panel" data-owner="factory" style="left: 326px; top: 92px; width: 236px;">
-      <UIcon name="i-lucide-flask-conical" class="node-ico" aria-hidden="true" />
+      <DeckGlyph name="ci" owner="factory" :size="30" class="node-glyph" />
       <strong class="node-title">CI</strong>
     </div>
 
     <div class="node deck-panel" data-owner="factory" style="left: 674px; top: 92px; width: 256px;">
-      <UIcon name="i-lucide-scan-search" class="node-ico" aria-hidden="true" />
+      <DeckGlyph name="review" owner="factory" :size="30" class="node-glyph" />
       <strong class="node-title">Review</strong>
     </div>
 
     <div class="node deck-panel merge-node" data-owner="human" style="left: 1054px; top: 92px; width: 232px;">
-      <UIcon name="i-lucide-git-merge" class="node-ico human-ico" aria-hidden="true" />
+      <DeckGlyph name="merge" owner="human" :size="30" class="node-glyph" />
       <strong class="node-title human-title">Merge</strong>
     </div>
 
     <div class="node deck-panel" data-owner="factory" style="left: 1408px; top: 92px; width: 272px;">
-      <UIcon name="i-lucide-heart-pulse" class="node-ico" aria-hidden="true" />
+      <DeckGlyph name="verify" owner="factory" :size="30" class="node-glyph" />
       <strong class="node-title">Verify</strong>
     </div>
 
     <div class="node deck-panel fix-node" data-owner="factory" style="left: 674px; top: 336px; width: 256px;">
-      <UIcon name="i-lucide-wrench" class="node-ico" aria-hidden="true" />
+      <DeckGlyph name="repair" owner="factory" :size="30" class="node-glyph" />
       <strong class="node-title">Repair</strong>
     </div>
   </div>
@@ -214,18 +214,15 @@ defineSlide({
 
 .merge-node {
   border-color: color-mix(in oklab, var(--deck-human) 75%, var(--ui-border));
-  background: color-mix(in oklab, var(--deck-human) 12%, var(--ui-bg-elevated));
+  background: color-mix(in oklab, var(--deck-human) 10%, var(--ui-bg-elevated));
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--deck-human) 38%, var(--ui-border)),
+    0 2px 18px -2px color-mix(in oklab, var(--deck-human) 18%, transparent),
+    inset 0 1.5px 0 0 color-mix(in oklab, var(--deck-human) 30%, transparent);
 }
 
-.node-ico {
-  flex: none;
-  width: 34px;
-  height: 34px;
-  color: var(--deck-factory);
-}
-
-.human-ico {
-  color: var(--deck-human);
+.node-glyph {
+  color: var(--ui-text-toned);
 }
 
 .node-title {

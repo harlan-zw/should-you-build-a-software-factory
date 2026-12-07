@@ -9,6 +9,7 @@ defineSlide({
 </script>
 
 <template>
+  <DeckAtmosphere palette="twilight" edge="perimeter" intensity="subtle" />
   <div class="prompt deck-rise">
     <span class="chevron" aria-hidden="true">❯</span>
     <div class="lines">

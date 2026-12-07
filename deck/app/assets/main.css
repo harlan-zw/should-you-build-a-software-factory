@@ -57,6 +57,7 @@ body {
    in the space left above the footer. */
 .deck-slide {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   width: var(--deck-w);
@@ -205,9 +206,23 @@ body {
     border: 1px solid var(--ui-border);
     border-radius: var(--deck-radius);
     background: color-mix(in oklab, var(--ui-bg-elevated) 72%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, var(--ui-text) 7%, transparent),
-      0 28px 56px -32px rgb(0 0 0 / 0.65);
+    box-shadow: var(--elevation-flat), var(--elevation-inset);
+  }
+
+  /* Elevation tiers matching layers/design-system/css/global.css:
+     flat (default .deck-panel) · inset (nested slots) · overlay (OS/GitHub mocks)
+     · emphasis (max 1 focal artifact per slide). */
+  .deck-surface-inset {
+    box-shadow: var(--elevation-inset);
+  }
+
+  .deck-surface-overlay {
+    background-image: var(--surface-raised);
+    box-shadow: var(--elevation-overlay);
+  }
+
+  .deck-surface-emphasis {
+    box-shadow: var(--elevation-emphasis);
   }
 
   .deck-source {

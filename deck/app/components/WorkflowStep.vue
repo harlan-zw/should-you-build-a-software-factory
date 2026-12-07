@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DeckGlyphName } from './DeckGlyph.vue'
 import { computed } from 'vue'
 
 /**
@@ -9,10 +10,10 @@ export type WorkflowStepName = 'Triage' | 'CI' | 'Review' | 'Repair' | 'Ship'
 
 const { step } = defineProps<{ step: WorkflowStepName }>()
 
-const loopSteps: { label: WorkflowStepName, icon: string }[] = [
-  { label: 'CI', icon: 'i-lucide-circle-x' },
-  { label: 'Review', icon: 'i-lucide-scan-search' },
-  { label: 'Repair', icon: 'i-lucide-wrench' },
+const loopSteps: { label: WorkflowStepName, glyph: DeckGlyphName }[] = [
+  { label: 'CI', glyph: 'ci' },
+  { label: 'Review', glyph: 'review' },
+  { label: 'Repair', glyph: 'repair' },
 ]
 
 const inLoop = computed(() => step === 'CI' || step === 'Review' || step === 'Repair')
@@ -21,7 +22,7 @@ const inLoop = computed(() => step === 'CI' || step === 'Review' || step === 'Re
 <template>
   <nav class="workflow deck-corner deck-fade" :aria-label="`Step: ${step}`">
     <span class="item" :data-on="step === 'Triage' || undefined" :aria-current="step === 'Triage' ? 'step' : undefined">
-      <UIcon name="i-lucide-list-filter" class="icon" aria-hidden="true" />
+      <DeckGlyph name="triage" :size="20" :owner="step === 'Triage' ? 'factory' : 'neutral'" :dot="step === 'Triage'" class="icon" />
       Triage
     </span>
 
@@ -36,7 +37,7 @@ const inLoop = computed(() => step === 'CI' || step === 'Review' || step === 'Re
             <UIcon name="i-lucide-chevron-right" />
           </span>
           <span class="item" :data-on="item.label === step || undefined" :aria-current="item.label === step ? 'step' : undefined">
-            <UIcon :name="item.icon" class="icon" aria-hidden="true" />
+            <DeckGlyph :name="item.glyph" :size="20" :owner="item.label === step ? 'factory' : 'neutral'" :dot="item.label === step" class="icon" />
             {{ item.label }}
           </span>
         </template>
@@ -52,7 +53,7 @@ const inLoop = computed(() => step === 'CI' || step === 'Review' || step === 'Re
     </span>
 
     <span class="item" :data-on="step === 'Ship' || undefined" :aria-current="step === 'Ship' ? 'step' : undefined">
-      <UIcon name="i-lucide-rocket" class="icon" aria-hidden="true" />
+      <DeckGlyph name="ship" :size="20" :owner="step === 'Ship' ? 'factory' : 'neutral'" :dot="step === 'Ship'" class="icon" />
       Ship &amp; verify
     </span>
   </nav>
@@ -78,8 +79,7 @@ const inLoop = computed(() => step === 'CI' || step === 'Review' || step === 'Re
 }
 
 .icon {
-  width: 21px;
-  height: 21px;
+  color: var(--ui-text-dimmed);
 }
 
 .item[data-on] {
@@ -87,7 +87,7 @@ const inLoop = computed(() => step === 'CI' || step === 'Review' || step === 'Re
 }
 
 .item[data-on] .icon {
-  color: var(--deck-factory);
+  color: var(--ui-text-highlighted);
 }
 
 .arrow {

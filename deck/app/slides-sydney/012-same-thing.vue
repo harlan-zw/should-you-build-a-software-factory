@@ -9,6 +9,7 @@ defineSlide({
 </script>
 
 <template>
+  <DeckAtmosphere palette="dawn" edge="bottom-right" intensity="subtle" />
   <div class="same">
     <p class="line deck-rise">
       I kept telling agents

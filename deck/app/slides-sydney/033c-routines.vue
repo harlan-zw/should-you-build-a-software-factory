@@ -2,10 +2,23 @@
 import { defineSlide } from '#imports'
 
 /**
- * Pure visual explanation of an automation: a deterministic binary check runs first
- * (0 tokens when healthy) and only wakes an agent to investigate when something is wrong.
+ * Automations = deterministic TypeScript runs first (returning null = 0 LLM tokens when healthy)
+ * and only returns { prompt, context, outputs } to wake an agent when something is wrong.
  */
 const checks = ['CI', 'Sentry', 'User feedback', 'Health checks', 'Deps']
+
+const code = `export default async function ciWatch(ctx) {
+  const failed = await ctx.gh.failedRuns()
+
+  if (!failed.length)
+    return null // 0 tokens · done
+
+  return {
+    prompt: 'Investigate CI failure and open a fix PR',
+    context: { logs: await ctx.gh.logs(failed[0]) },
+    outputs: ['open_pr', 'upsert_issue'],
+  }
+}`
 
 defineSlide({
   title: 'Automations',
@@ -15,35 +28,25 @@ defineSlide({
 </script>
 
 <template>
-  <DeckChip class="deck-corner deck-fade" owner="factory" mono size="meta">
-    deterministic check first
-  </DeckChip>
-
   <DeckHeading size="md">
     Automations
   </DeckHeading>
 
-  <div class="auto" role="img" aria-label="An automation runs a deterministic code check on CI, Sentry, user feedback, health checks, and dependencies. If healthy, it stops using 0 tokens. If something is wrong, an agent steps in to investigate.">
-    <!-- Left: deterministic check -->
-    <section class="check deck-rise">
-      <span class="deck-eyebrow">1 · Code runs first</span>
-      <strong class="check-title">Binary check</strong>
-      <ul class="signals">
-        <li v-for="item in checks" :key="item" class="signal">
-          <span class="dot" aria-hidden="true" />
-          <span>{{ item }}</span>
-        </li>
-      </ul>
-    </section>
-
-    <!-- Connector -->
-    <svg class="wires deck-fade" viewBox="0 0 120 320" width="120" height="320" aria-hidden="true">
-      <path d="M 0 160 H 54 V 72 H 112" class="wire pass-wire" />
-      <polygon points="106,66 118,72 106,78" class="tip pass-tip" />
-      <path d="M 54 160 V 248 H 112" class="wire fail-wire" />
-      <polygon points="106,242 118,248 106,254" class="tip fail-tip" />
-      <rect x="49" y="155" width="10" height="10" class="node-sq" />
-    </svg>
+  <div class="auto">
+    <!-- Left: crisp pseudo-TypeScript showing the return null vs return { prompt, context, outputs } contract -->
+    <div class="code-col deck-rise">
+      <DeckSnippet
+        class="auto-snippet"
+        path="automations/ci-watch.ts"
+        lang="ts"
+        :code="code"
+        :focus="[4, 5]"
+        tone="pass"
+      />
+      <p class="signals">
+        <span v-for="item in checks" :key="item" class="signal">{{ item }}</span>
+      </p>
+    </div>
 
     <!-- Right: binary outcome -->
     <div class="outcomes deck-rise" :style="{ '--i': 0.35 }">
@@ -75,94 +78,50 @@ defineSlide({
 <style scoped>
 .auto {
   display: grid;
-  grid-template-columns: 440px 120px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.78fr);
   align-items: center;
+  gap: var(--deck-s-7);
   width: 100%;
-  margin-top: var(--deck-s-6);
-  padding: var(--deck-s-6) 0;
-  border-top: 1px solid var(--ui-border-accented);
-  border-bottom: 1px solid var(--ui-border);
+  margin-top: var(--deck-s-5);
 }
 
-.check {
+.code-col {
   display: grid;
-  align-content: center;
   gap: var(--deck-s-4);
-  padding-right: var(--deck-s-6);
+  min-width: 0;
 }
 
-.check-title {
-  color: var(--ui-text-highlighted);
-  font-family: var(--font-display);
-  font-size: var(--deck-fs-card);
-  font-stretch: var(--wdth-heading);
-  font-weight: var(--wght-title);
-  letter-spacing: var(--tracking-tight);
-  line-height: 1;
+.auto-snippet {
+  --snippet-fs: 24px;
 }
 
 .signals {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--deck-s-3);
-  margin-top: var(--deck-s-2);
-  padding-top: var(--deck-s-4);
-  border-top: 1px solid var(--ui-border);
+  margin: 0;
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-caption);
 }
 
 .signal {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: var(--deck-s-3);
-  color: var(--ui-text-toned);
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-meta);
 }
 
-.dot {
-  flex: none;
-  width: 10px;
-  height: 10px;
-  background: var(--ui-border-accented);
-}
-
-/* Orthogonal hairline fork */
-.wires {
-  display: block;
-  width: 120px;
-  height: 320px;
-  overflow: visible;
-}
-
-.wire {
-  fill: none;
-  stroke-width: 2;
-}
-
-.pass-wire {
-  stroke: var(--ui-border-accented);
-}
-
-.fail-wire {
-  stroke: var(--deck-factory);
-}
-
-.pass-tip {
-  fill: var(--ui-border-accented);
-}
-
-.fail-tip {
-  fill: var(--deck-factory);
-}
-
-.node-sq {
-  fill: var(--ui-text-highlighted);
+.signal + .signal::before {
+  content: '·';
+  color: var(--ui-text-dimmed);
 }
 
 /* Right outcomes */
 .outcomes {
   display: grid;
   gap: var(--deck-s-6);
-  padding-left: var(--deck-s-6);
+  padding-left: var(--deck-s-7);
+  border-left: 1px solid var(--ui-border);
 }
 
 .branch {

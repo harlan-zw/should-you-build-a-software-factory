@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DeckGlyphName } from '~/components/DeckGlyph.vue'
 import { defineSlide } from '#imports'
 
 /**
@@ -6,34 +7,21 @@ import { defineSlide } from '#imports'
  * from local AI compute (Home server daemon) over a Cloudflare Durable Object relay (`pulld-relay`).
  * Zero inbound ports; zero GITHUB_TOKEN on the home server.
  */
-const actionEvents = [
-  { label: 'Issues & PRs', icon: 'i-simple-icons-github' },
-  { label: 'Comments', icon: 'i-lucide-message-square' },
-  { label: 'CI checks', icon: 'i-simple-icons-githubactions' },
-]
+const actionEvents = ['Issues & PRs', 'Comments', 'CI checks']
 
-const scheduled = [
-  { label: 'Sentry & feedback', icon: 'i-simple-icons-sentry' },
-  { label: 'Health checks', icon: 'i-lucide-heart-pulse' },
-  { label: 'Dependencies', icon: 'i-simple-icons-renovate' },
-]
+const scheduled = ['Sentry & feedback', 'Health checks', 'Dependencies']
 
-const outputs = [
-  { label: 'Action-ready PRs', icon: 'i-lucide-git-pull-request' },
-  { label: 'Review findings', icon: 'i-lucide-scan-search' },
-  { label: 'Triaged issues', icon: 'i-lucide-circle-dot' },
-]
+const outputs = ['Action-ready PRs', 'Review findings', 'Triaged issues']
 
-const loopSteps = [
-  { label: 'CI', icon: 'i-lucide-circle-x' },
-  { label: 'Review', icon: 'i-lucide-scan-search' },
-  { label: 'Repair', icon: 'i-lucide-wrench' },
+const loopSteps: { label: string, glyph: DeckGlyphName }[] = [
+  { label: 'CI', glyph: 'ci' },
+  { label: 'Review', glyph: 'review' },
+  { label: 'Repair', glyph: 'repair' },
 ]
 
 const drivers: { name: string, logo?: string, icon?: string }[] = [
   { name: 'Claude', logo: 'claude.svg' },
   { name: 'Codex', logo: 'codex.svg' },
-  { name: 'Antigravity', icon: 'i-lucide-sparkles' },
   { name: 'OpenCode', icon: 'i-simple-icons-opencode' },
 ]
 
@@ -82,22 +70,20 @@ defineSlide({
           GitHub Actions
         </p>
         <ul class="group-list">
-          <li v-for="(item, index) in actionEvents" :key="item.label" class="node deck-panel deck-rise" :style="{ '--i': index * 0.12 }">
-            <UIcon :name="item.icon" class="node-ico" aria-hidden="true" />
-            <span>{{ item.label }}</span>
+          <li v-for="(label, index) in actionEvents" :key="label" class="node deck-panel deck-rise" :style="{ '--i': index * 0.12 }">
+            <span>{{ label }}</span>
           </li>
         </ul>
       </div>
 
       <div class="group">
         <p class="col-label cron-label">
-          <UIcon name="i-lucide-clock" class="lbl-ico" aria-hidden="true" />
+          <DeckGlyph name="automations" owner="neutral" :size="18" :dot="false" />
           Automations
         </p>
         <ul class="group-list">
-          <li v-for="(item, index) in scheduled" :key="item.label" class="node cron-node deck-panel deck-rise" :style="{ '--i': 0.35 + index * 0.12 }">
-            <UIcon :name="item.icon" class="node-ico" aria-hidden="true" />
-            <span>{{ item.label }}</span>
+          <li v-for="(label, index) in scheduled" :key="label" class="node cron-node deck-panel deck-rise" :style="{ '--i': 0.35 + index * 0.12 }">
+            <span>{{ label }}</span>
           </li>
         </ul>
       </div>
@@ -117,7 +103,7 @@ defineSlide({
       </div>
     </div>
 
-    <section class="hub deck-panel deck-rise" data-owner="factory" :style="{ '--i': 0.7 }">
+    <section class="hub deck-panel deck-surface-emphasis deck-rise" data-owner="factory" :style="{ '--i': 0.7 }">
       <header class="hub-head">
         <div class="server-id">
           <img src="/sources/hogwild-hardware/minisforum-ms02-ultra-cutout.png" alt="Home server" class="hw-img">
@@ -138,7 +124,7 @@ defineSlide({
           <span class="pool-sub"><code>stripped snapshot</code></span>
         </div>
 
-        <div class="bwrap-box">
+        <div class="bwrap-box deck-surface-inset">
           <span class="bwrap-pill">bwrap / no .git · no tokens</span>
           <ul class="slots">
             <li v-for="slot in poolSlots" :key="slot.id" class="slot" :data-active="slot.active || undefined">
@@ -155,8 +141,8 @@ defineSlide({
 
       <div class="pipeline" aria-label="Triage into the CI, Review, Repair PR loop, then Ship and verify">
         <span class="step">
-          <UIcon name="i-lucide-list-filter" class="step-ico" aria-hidden="true" />
-          <span>Triage</span>
+          <DeckGlyph name="triage" owner="factory" :size="18" class="step-ico" />
+          Triage
         </span>
         <span class="step-sep" aria-hidden="true">→</span>
         <div class="pr-loop">
@@ -164,8 +150,8 @@ defineSlide({
             <template v-for="(step, index) in loopSteps" :key="step.label">
               <span v-if="index" class="step-sep" aria-hidden="true">→</span>
               <span class="step">
-                <UIcon :name="step.icon" class="step-ico" aria-hidden="true" />
-                <span>{{ step.label }}</span>
+                <DeckGlyph :name="step.glyph" owner="factory" :size="18" class="step-ico" />
+                {{ step.label }}
               </span>
             </template>
           </div>
@@ -176,8 +162,8 @@ defineSlide({
         </div>
         <span class="step-sep" aria-hidden="true">→</span>
         <span class="step">
-          <UIcon name="i-lucide-rocket" class="step-ico" aria-hidden="true" />
-          <span>Ship &amp; verify</span>
+          <DeckGlyph name="ship" owner="factory" :size="18" class="step-ico" />
+          Ship &amp; verify
         </span>
       </div>
     </section>
@@ -196,9 +182,8 @@ defineSlide({
         GitHub
       </p>
       <ul class="group-list spread">
-        <li v-for="(output, index) in outputs" :key="output.label" class="node right-node deck-panel deck-rise" data-owner="factory" :style="{ '--i': 1.1 + index * 0.2 }">
-          <UIcon :name="output.icon" class="node-ico factory-ico" aria-hidden="true" />
-          <span>{{ output.label }}</span>
+        <li v-for="(output, index) in outputs" :key="output" class="node right-node deck-panel deck-rise" data-owner="factory" :style="{ '--i': 1.1 + index * 0.2 }">
+          <span>{{ output }}</span>
         </li>
       </ul>
     </section>
@@ -293,17 +278,6 @@ defineSlide({
 .cron-node {
   border-style: dashed;
   border-color: var(--ui-border-accented);
-}
-
-.node-ico {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  color: var(--ui-text-toned);
-}
-
-.factory-ico {
-  color: var(--deck-factory);
 }
 
 .in-bus-wrap {
@@ -610,7 +584,7 @@ defineSlide({
 .step {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
   font-size: 22px;
@@ -619,9 +593,7 @@ defineSlide({
 }
 
 .step-ico {
-  width: 22px;
-  height: 22px;
-  color: var(--deck-factory);
+  color: var(--ui-text-toned);
 }
 
 .step-sep {

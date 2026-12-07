@@ -9,6 +9,7 @@ defineSlide({
 </script>
 
 <template>
+  <DeckAtmosphere palette="dawn" edge="bottom-right" intensity="subtle" />
   <p class="line deck-rise">
     <em data-owner="human">You</em> are a software factory.
   </p>

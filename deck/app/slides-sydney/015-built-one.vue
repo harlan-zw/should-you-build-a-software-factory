@@ -1,11 +1,20 @@
 <script setup lang="ts">
+import type { DeckGlyphName } from '~/components/DeckGlyph.vue'
 import { defineSlide } from '#imports'
 import { useDeckClickCount } from '~/composables/useDeckClicks'
 
 const click = useDeckClickCount()
 
-const humanWork = ['Features', 'Architecture', 'Decisions']
-const factoryWork = ['Triage', 'CI & conflicts', 'Automations']
+const humanWork: { label: string, glyph: DeckGlyphName }[] = [
+  { label: 'Features', glyph: 'features' },
+  { label: 'Architecture', glyph: 'architecture' },
+  { label: 'Decisions', glyph: 'decisions' },
+]
+const factoryWork: { label: string, glyph: DeckGlyphName }[] = [
+  { label: 'Triage', glyph: 'triage' },
+  { label: 'CI & conflicts', glyph: 'ci' },
+  { label: 'Automations', glyph: 'automations' },
+]
 
 defineSlide({
   title: 'So I went multi-threaded.',
@@ -16,6 +25,8 @@ defineSlide({
 </script>
 
 <template>
+  <DeckAtmosphere palette="dawn" edge="left" intensity="subtle" />
+  <DeckAtmosphere palette="dusk" edge="right" intensity="ambient" :active="click >= 1" />
   <div class="intro">
     <p class="line deck-rise">
       So I went <em data-owner="human">multi-threaded</em>.
@@ -30,9 +41,9 @@ defineSlide({
           </DeckChip>
         </figcaption>
         <ul class="lane" aria-label="Main thread work">
-          <li v-for="item in humanWork" :key="item">
-            <DeckOwnerMark owner="human" :size="20" />
-            <span>{{ item }}</span>
+          <li v-for="item in humanWork" :key="item.label">
+            <DeckGlyph :name="item.glyph" owner="human" :size="26" class="lane-glyph" />
+            <span>{{ item.label }}</span>
           </li>
         </ul>
       </figure>
@@ -50,9 +61,9 @@ defineSlide({
             </DeckChip>
           </figcaption>
           <ul class="lane" aria-label="Background thread work">
-            <li v-for="item in factoryWork" :key="item">
-              <DeckOwnerMark owner="factory" :size="20" />
-              <span>{{ item }}</span>
+            <li v-for="item in factoryWork" :key="item.label">
+              <DeckGlyph :name="item.glyph" owner="factory" :size="26" class="lane-glyph" />
+              <span>{{ item.label }}</span>
             </li>
           </ul>
         </figure>
@@ -146,6 +157,10 @@ defineSlide({
   font-weight: 560;
   line-height: 1.25;
   white-space: nowrap;
+}
+
+.lane-glyph {
+  color: var(--ui-text-toned);
 }
 
 /* Parallel bars (||) sitting level with the faces: running alongside, not replacing. */

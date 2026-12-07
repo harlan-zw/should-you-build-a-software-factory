@@ -29,14 +29,14 @@ const mainMenu: MenuRow[] = [
   { kind: 'submenu', label: 'Queue · 12' },
   { kind: 'sep' },
   { kind: 'section', label: 'Controls' },
-  { kind: 'submenu', label: 'Agent provider · opencode · glm-5.3-flash · high' },
+  { kind: 'submenu', label: 'Agent provider · claude · claude-opus-5-5' },
   { kind: 'submenu', icon: 'i-lucide-pause', label: 'Pause agents' },
   { kind: 'action', icon: 'i-lucide-rotate-cw', label: 'Restart after current work' },
 ]
 
 const activeAgents = [
-  { role: 'Adversarial review', pct: '65%', target: 'unjs/unhead #1104' },
-  { role: 'Repair', pct: '40%', target: 'harlan-zw/nuxt-seo #726' },
+  { role: 'Adversarial review', pct: '65%', target: 'harlan-zw/nuxtseo.com #2925' },
+  { role: 'Repair', pct: '40%', target: 'harlan-zw/pulld #66' },
 ]
 
 const slots = [0, 1, 2, 3, 4]
@@ -53,7 +53,7 @@ defineSlide({
   <DeckHeading size="md">
     In my system bar
   </DeckHeading>
-  <div class="desktop deck-panel deck-rise" role="img" aria-label="Cinnamon desktop system bar showing the Harlan Agent indicator (3 running) with its dropdown menu open: Hogwild 2 of 4 running with submenu listing Adversarial review on unjs/unhead #1104 and Repair on harlan-zw/nuxt-seo #726, Desktop 1 of 2 running, memory usage, weekly Codex limit, queue count, model provider, pause, and restart controls.">
+  <div class="desktop deck-panel deck-rise" role="img" aria-label="Cinnamon desktop system bar showing the Harlan Agent indicator (3 running) with its dropdown menu open: Hogwild 2 of 4 running with submenu listing Adversarial review on harlan-zw/nuxtseo.com #2925 and Repair on harlan-zw/pulld #66, Desktop 1 of 2 running, memory usage, weekly Codex limit, queue count, model provider, pause, and restart controls.">
     <header class="panel" aria-hidden="true">
       <div class="panel-left">
         <span class="win active-win"><UIcon name="i-lucide-terminal" class="panel-ico" />Ghostty</span>
@@ -77,7 +77,7 @@ defineSlide({
       <div class="bg-term">
         <div class="bg-term-bar">
           <span class="bg-dot" /><span class="bg-dot" /><span class="bg-dot" />
-          <span class="bg-title">~/pkg/harlan-agent-kit</span>
+          <span class="bg-title">harlan-zw/pulld</span>
         </div>
         <div class="bg-term-body">
           <p><span class="p">❯</span> git status -sb</p>

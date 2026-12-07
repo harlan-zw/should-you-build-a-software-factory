@@ -17,6 +17,7 @@ defineSlide({
 </script>
 
 <template>
+  <DeckAtmosphere palette="dawn" edge="bottom-right" intensity="ambient" :active="click >= 1" />
   <div class="callback">
     <p class="ask deck-rise" :data-struck="click >= 1 || undefined">
       <span>Should you build a software factory?</span>
