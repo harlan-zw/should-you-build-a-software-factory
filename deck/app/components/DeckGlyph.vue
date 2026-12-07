@@ -37,6 +37,7 @@ export type DeckGlyphName
     | 'architecture'
     | 'decisions'
     | 'zero-ports'
+    | 'events'
 
 export type DeckGlyphOwner = 'factory' | 'human' | 'pass' | 'fail' | 'room' | 'neutral'
 
@@ -286,6 +287,15 @@ const GLYPHS: Readonly<Record<DeckGlyphName, GlyphSpec>> = {
       { d: 'M 12 9 H 15 V 12', weight: 0.9 },
     ],
     dot: { x: 8.2, y: 12.8 },
+  },
+  'events': {
+    strokes: [
+      { d: 'M 4 7 H 13.5' },
+      { d: 'M 6.5 12 H 15' },
+      { d: 'M 4 17 H 12.5' },
+      { d: 'M 13.5 9.8 L 15.8 12 L 13.5 14.2', weight: 0.9 },
+    ],
+    dot: { x: 17.5, y: 10.5 },
   },
 }
 

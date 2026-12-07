@@ -204,6 +204,22 @@ export async function recordLiveReaction(
   return { accepted: true, burst, state: current }
 }
 
+export async function resetLiveReactions(event?: H3Event): Promise<LiveState> {
+  const durable = getDurable(event)
+  await ensureHydrated(durable)
+  const now = Date.now()
+  state = {
+    ...state,
+    reactions: createEmptyReactionCounts(),
+    slideReactions: {},
+    recent: [],
+  }
+  const current = snapshot(durable, now)
+  await persist(durable)
+  broadcast(durable, { _tag: 'state', state: current })
+  return current
+}
+
 export async function notifyViewerChange(durable?: DurableLike | null) {
   const target = durable ?? activeDurable
   await ensureHydrated(target)

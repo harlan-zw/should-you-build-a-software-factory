@@ -41,6 +41,7 @@ function progress(a: Act) {
 const liveQrSrc = '/live-qr.svg?v=2'
 const live = inject<ReturnType<typeof useLiveDeck> | null>('deck:live', null)
 const isSkylineSlide = computed(() => props.meta.id === '010-title' || props.meta.id === '080-close')
+const isSectionSlide = computed(() => props.meta.id.endsWith('-section'))
 
 provideDeckClicks(toRef(props, 'click'))
 </script>
@@ -70,7 +71,7 @@ provideDeckClicks(toRef(props, 'click'))
         <img :src="liveQrSrc" alt="QR code for live slides and reactions" width="88" height="88">
       </NuxtLink>
     </template>
-    <DeckLiveCorner v-else-if="footer && !isSkylineSlide" floating />
+    <DeckLiveCorner v-else-if="footer && !isSkylineSlide && !isSectionSlide" floating />
     <DeckLiveStage v-if="footer" :variant="isSkylineSlide ? 'skyline' : 'edge'" />
   </section>
 </template>

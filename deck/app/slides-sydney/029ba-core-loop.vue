@@ -2,11 +2,13 @@
 import { defineSlide } from '#imports'
 
 /**
- * The factory's closed GitHub PR core loop:
- * Triage → CI → Review → Merge (amber human gate) → Verify.
+ * The factory's closed core loop:
+ * Event Stream (PRs, issues, alerts, anything) → Triage → CI → Review → Merge (amber human gate) → Verify.
  * Any CI failure, Review finding, or post-merge Verify failure routes to Repair,
  * which patches and loops back through CI and Review (up to 3 rounds).
  */
+const eventPath = 'M 118 336 L 118 214'
+
 const happyPaths = [
   'M 236 148 L 316 148',
   'M 562 148 L 664 148',
@@ -20,7 +22,7 @@ const verifyFailPath = 'M 1544 204 L 1544 364 Q 1544 392, 1516 392 L 940 392'
 const retryPath = 'M 674 392 L 428 392 Q 400 392, 400 364 L 400 214'
 
 defineSlide({
-  title: 'GitHub PR core loop',
+  title: 'Core Loop',
   chapter: 'How',
   loop: 'factory',
 })
@@ -28,15 +30,20 @@ defineSlide({
 
 <template>
   <DeckHeading size="md">
-    GitHub PR core loop
+    Core Loop
   </DeckHeading>
 
-  <div class="stage deck-rise" role="img" aria-label="GitHub PR core loop: Triage flows into CI, Review, Merge, and Verify. CI failures, Review issues, and post-merge Verify failures all route into Repair, which loops back into CI and Review for up to 3 rounds.">
+  <div class="stage deck-rise" role="img" aria-label="Core Loop: an Event Stream of PRs, issues, or alerts feeds into Triage, which flows into CI, Review, Merge, and Verify. CI failures, Review issues, and post-merge Verify failures all route into Repair, which loops back into CI and Review for up to 3 rounds.">
     <!-- Dashed inner PR loop boundary around CI, Review, and Repair -->
     <div class="loop-frame" aria-hidden="true" />
 
     <!-- All connecting wires & directional arrowheads -->
     <svg class="wires" viewBox="0 0 1680 510" width="1680" height="510" aria-hidden="true">
+      <!-- Event Stream → Triage -->
+      <path :d="eventPath" class="wire event-wire" />
+      <path :d="eventPath" class="pulse event-pulse" />
+      <polygon points="111,218 118,204 125,218" class="tip" />
+
       <!-- Happy path: Triage → CI → Review → Merge → Verify -->
       <path v-for="(d, i) in happyPaths" :key="`h-b-${i}`" :d="d" class="wire" :class="{ merge: i === 2 }" />
       <path v-for="(d, i) in happyPaths" :key="`h-p-${i}`" :d="d" class="pulse" :class="{ merge: i === 2 }" :style="{ animationDelay: `${i * 0.55}s` }" />
@@ -63,6 +70,16 @@ defineSlide({
     </svg>
 
     <!-- Station nodes: bespoke single-pen glyphs with square owner landing cell -->
+    <div class="node deck-panel event-node" data-owner="neutral" style="left: 0; top: 336px; width: 236px;">
+      <div class="event-body">
+        <span class="event-head">
+          <DeckGlyph name="events" owner="neutral" :size="24" class="node-glyph" />
+          <strong class="event-title">Event Stream</strong>
+        </span>
+        <span class="event-sub">PRs · Issues · Alerts</span>
+      </div>
+    </div>
+
     <div class="node deck-panel" data-owner="factory" style="left: 0; top: 92px; width: 236px;">
       <DeckGlyph name="triage" owner="factory" :size="30" class="node-glyph" />
       <strong class="node-title">Triage</strong>
@@ -144,6 +161,10 @@ defineSlide({
   stroke-width: 2.75;
 }
 
+.wire.event-wire {
+  stroke-dasharray: 6 5;
+}
+
 .tip {
   fill: var(--ui-border-accented);
 }
@@ -183,6 +204,13 @@ defineSlide({
   animation: verify-flow 3.4s linear infinite;
 }
 
+.pulse.event-pulse {
+  stroke: var(--ui-text-toned);
+  stroke-dasharray: 22 180;
+  stroke-dashoffset: 202;
+  animation: flow 2.4s linear infinite;
+}
+
 @keyframes flow {
   to { stroke-dashoffset: 0; }
 }
@@ -210,6 +238,43 @@ defineSlide({
 
 .fix-node {
   background: color-mix(in oklab, var(--deck-factory) 10%, var(--ui-bg-elevated));
+}
+
+.event-node {
+  border-style: dashed;
+  border-color: var(--ui-border-accented);
+  background: color-mix(in oklab, var(--ui-bg-elevated) 55%, var(--ui-bg));
+}
+
+.event-body {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+
+.event-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.event-title {
+  color: var(--ui-text-highlighted);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-stretch: var(--wdth-heading);
+  font-weight: var(--wght-title);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.event-sub {
+  color: var(--ui-text-muted);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .merge-node {

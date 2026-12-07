@@ -2,23 +2,25 @@
 import { defineSlide } from '#imports'
 
 /**
- * Automations = deterministic TypeScript runs first (returning null = 0 LLM tokens when healthy)
- * and only returns { prompt, context, outputs } to wake an agent when something is wrong.
+ * Automations: deterministic pre-flight on Actions (0 LLM tokens when healthy),
+ * brokered read-only `pulld tool` CLI inside the zero-secret sandbox, and verified safe outputs.
  */
-const checks = ['CI', 'Sentry', 'User feedback', 'Health checks', 'Deps']
+const signals = ['Sentry', 'User feedback', 'Health checks', 'Deps']
 
-const code = `export default async function ciWatch(ctx) {
-  const failed = await ctx.gh.failedRuns()
+const code = `export default defineAutomation({
+  // 1. Pre-flight on GH Actions (has secrets)
+  async collect(ctx) {
+    const issues = await ctx.sentry.unresolved({ minEvents: 5 })
+    return issues.length ? { issues } : null // 0 tokens
+  },
 
-  if (!failed.length)
-    return null // 0 tokens · done
+  // 2. Brokered read-only CLI tools (agent has 0 secrets)
+  allowedTools: ['sentry-trace', 'sentry-events'],
+  prompt: 'Run \`pulld tool sentry-trace\` and fix the spike.',
 
-  return {
-    prompt: 'Investigate CI failure and open a fix PR',
-    context: { logs: await ctx.gh.logs(failed[0]) },
-    outputs: ['open_pr', 'upsert_issue'],
-  }
-}`
+  // 3. Verified writes only
+  outputs: ['propose_patch', 'upsert_issue'],
+})`
 
 defineSlide({
   title: 'Automations',
@@ -33,82 +35,114 @@ defineSlide({
   </DeckHeading>
 
   <div class="auto">
-    <!-- Left: crisp pseudo-TypeScript showing the return null vs return { prompt, context, outputs } contract -->
+    <!-- Left: single self-contained Sentry automation showing collect -> brokered CLI tool -> safe outputs -->
     <div class="code-col deck-rise">
       <DeckSnippet
         class="auto-snippet"
-        path="automations/ci-watch.ts"
+        path="automations/sentry.ts"
         lang="ts"
         :code="code"
         :focus="[4, 5]"
         tone="pass"
       />
-      <p class="signals">
-        <span v-for="item in checks" :key="item" class="signal">{{ item }}</span>
-      </p>
+      <div class="meta-bar">
+        <p class="signals">
+          <span v-for="item in signals" :key="item" class="signal">{{ item }}</span>
+        </p>
+        <span class="cli-tag">CLI &gt; MCP · 0 schema bloat</span>
+      </div>
     </div>
 
-    <!-- Right: binary outcome -->
-    <div class="outcomes deck-rise" :style="{ '--i': 0.35 }">
-      <section class="branch">
-        <div class="b-head">
-          <span class="sq pass" aria-hidden="true" />
-          <strong class="b-title">Healthy</strong>
+    <!-- Right: 3-stage flow showing the security boundary (who holds secrets vs who runs the LLM) -->
+    <ol class="flow deck-rise" :style="{ '--i': 0.3 }" aria-label="Three-step automation run: Pre-flight on GitHub Actions with secrets, Brokered read-only CLI in zero-secret sandbox, and Verified safe outputs back on GitHub Actions">
+      <li class="step deck-panel">
+        <div class="step-head">
+          <span class="step-num pass">1</span>
+          <strong class="step-title">Pre-flight</strong>
+          <span class="env-chip secret">GH Actions · secrets</span>
         </div>
-        <p class="b-stat">
-          <b class="deck-fig">0</b> tokens · done
+        <p class="step-detail">
+          <b class="ok">0 tokens</b> when healthy · runs <code>collect()</code>
         </p>
-        <DeckCellBar :value="0" :max="12" :cells="12" owner="neutral" label="0 LLM tokens spent" />
-      </section>
+      </li>
 
-      <section class="branch divided">
-        <div class="b-head">
-          <span class="sq fail" aria-hidden="true" />
-          <strong class="b-title">Something's wrong</strong>
+      <li class="arrow" aria-hidden="true">
+        ↓
+      </li>
+
+      <li class="step deck-panel" data-owner="factory">
+        <div class="step-head">
+          <span class="step-num factory">2</span>
+          <strong class="step-title">Brokered CLI</strong>
+          <span class="env-chip">Sandbox · 0 secrets</span>
         </div>
-        <p class="b-stat hot">
-          <b class="deck-fig">Agent investigates</b>
+        <p class="step-detail">
+          <code>pulld tool sentry-trace --json</code>
         </p>
-        <DeckCellBar :value="12" :max="12" :cells="12" owner="factory" label="Agent steps in to investigate" />
-      </section>
-    </div>
+        <p class="step-sub">
+          Read-only via Relay WS · secrets scrubbed
+        </p>
+      </li>
+
+      <li class="arrow" aria-hidden="true">
+        ↓
+      </li>
+
+      <li class="step deck-panel">
+        <div class="step-head">
+          <span class="step-num factory">3</span>
+          <strong class="step-title">Safe outputs</strong>
+          <span class="env-chip secret">GH Actions · verified</span>
+        </div>
+        <p class="step-detail">
+          <code>propose_patch</code> · <code>upsert_issue</code>
+        </p>
+      </li>
+    </ol>
   </div>
 </template>
 
 <style scoped>
 .auto {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.78fr);
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 0.84fr);
   align-items: center;
-  gap: var(--deck-s-7);
+  gap: var(--deck-s-6);
   width: 100%;
-  margin-top: var(--deck-s-5);
+  margin-top: var(--deck-s-4);
 }
 
 .code-col {
   display: grid;
-  gap: var(--deck-s-4);
+  gap: var(--deck-s-3);
   min-width: 0;
 }
 
 .auto-snippet {
-  --snippet-fs: 24px;
+  --snippet-fs: 21px;
+}
+
+.meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--deck-s-4);
+  font-family: var(--font-mono);
+  font-size: 18px;
 }
 
 .signals {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--deck-s-3);
+  gap: 12px;
   margin: 0;
   color: var(--ui-text-toned);
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-caption);
 }
 
 .signal {
   display: inline-flex;
   align-items: center;
-  gap: var(--deck-s-3);
+  gap: 12px;
 }
 
 .signal + .signal::before {
@@ -116,71 +150,117 @@ defineSlide({
   color: var(--ui-text-dimmed);
 }
 
-/* Right outcomes */
-.outcomes {
+.cli-tag {
+  color: var(--deck-factory);
+  white-space: nowrap;
+}
+
+/* Right 3-step boundary flow */
+.flow {
   display: grid;
-  gap: var(--deck-s-6);
-  padding-left: var(--deck-s-7);
-  border-left: 1px solid var(--ui-border);
+  gap: 12px;
+  min-width: 0;
 }
 
-.branch {
+.step {
   display: grid;
-  gap: var(--deck-s-4);
-  --cell-h: 24px;
-  --cell-gap: 6px;
+  gap: 10px;
+  padding: 20px 24px;
 }
 
-.branch.divided {
-  padding-top: var(--deck-s-6);
-  border-top: 1px solid var(--ui-border);
+.step[data-owner='factory'] {
+  border-color: color-mix(in oklab, var(--deck-factory) 55%, var(--ui-border));
+  background: color-mix(in oklab, var(--deck-factory) 8%, var(--ui-bg-elevated));
 }
 
-.b-head {
+.step-head {
   display: flex;
   align-items: center;
-  gap: var(--deck-s-3);
+  gap: 12px;
 }
 
-.sq {
+.step-num {
+  display: grid;
+  place-items: center;
   flex: none;
-  display: block;
-  width: 20px;
-  height: 20px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
 }
 
-.sq.pass {
-  background: var(--deck-pass);
+.step-num.pass {
+  background: color-mix(in oklab, var(--deck-pass) 18%, transparent);
+  color: var(--deck-pass);
 }
 
-.sq.fail {
-  background: var(--deck-fail);
+.step-num.factory {
+  background: color-mix(in oklab, var(--deck-factory) 20%, transparent);
+  color: var(--deck-factory);
 }
 
-.b-title {
+.step-title {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: var(--deck-fs-lead);
+  font-size: 28px;
   font-stretch: var(--wdth-heading);
   font-weight: var(--wght-title);
   letter-spacing: var(--tracking-tight);
   line-height: 1;
+  white-space: nowrap;
 }
 
-.b-stat {
+.env-chip {
+  margin-left: auto;
+  padding: 5px 11px;
+  border: 1px solid var(--ui-border-accented);
+  border-radius: 8px;
+  background: var(--ui-bg);
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.env-chip.secret {
+  border-color: color-mix(in oklab, var(--deck-human) 42%, var(--ui-border));
+  color: var(--deck-human);
+}
+
+.step-detail {
   margin: 0;
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: var(--deck-fs-small);
-  line-height: 1;
+  font-size: 19px;
+  line-height: 1.3;
 }
 
-.b-stat b {
+.step-detail code {
   color: var(--ui-text-highlighted);
-  font-size: var(--deck-fs-card);
 }
 
-.b-stat.hot b {
-  color: var(--deck-factory);
+.step-detail .ok {
+  color: var(--deck-pass);
+  font-weight: 700;
+}
+
+.step-sub {
+  margin: 0;
+  color: var(--ui-text-muted);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.arrow {
+  color: var(--ui-text-dimmed);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  line-height: 0.9;
+  text-align: center;
 }
 </style>

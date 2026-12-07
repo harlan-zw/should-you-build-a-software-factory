@@ -46,9 +46,9 @@ useDeckKeys({
 })
 deck.normalize()
 
-// Host broadcasts every slide/click change to the Cloudflare Durable Object.
-watch(deck.position, (pos) => {
-  if (live.isHost.value)
+// Host broadcasts every slide/click change (and initial slide once host mode activates).
+watch([deck.position, live.isHost], ([pos, host]) => {
+  if (host)
     void live.broadcastSlide(pos.index, pos.click)
 }, { immediate: true })
 

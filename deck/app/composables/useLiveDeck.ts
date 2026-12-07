@@ -50,8 +50,15 @@ export function useLiveDeck(options: { mode?: 'stage' | 'presenter' | 'viewer' }
       return true
     if (mode === 'viewer')
       return false
-    if (hostFlag.value === '1' || Boolean(roomKey.value))
+    if (
+      hostFlag.value === '1'
+      || Boolean(roomKey.value)
+      || route.query.host === '1'
+      || route.query.host === 'true'
+      || (typeof route.query.roomKey === 'string' && route.query.roomKey.length > 0)
+    ) {
       return true
+    }
     if (import.meta.client) {
       const host = window.location.hostname
       return host === 'localhost' || host === '127.0.0.1'
@@ -185,6 +192,23 @@ export function useLiveDeck(options: { mode?: 'stage' | 'presenter' | 'viewer' }
     }
   }
 
+  async function resetReactions() {
+    if (!import.meta.client || !isHost.value)
+      return
+    try {
+      const next = await $fetch<LiveState>('/api/live/reset', {
+        method: 'POST',
+        headers: roomKey.value ? { 'x-room-key': roomKey.value } : {},
+      })
+      bursts.value = []
+      surgeBursts.value = []
+      applyState(next, false)
+    }
+    catch {
+      // Unauthorized or offline; ignore.
+    }
+  }
+
   async function sendReaction(emoji: ReactionId, slide: number) {
     if (!import.meta.client)
       return
@@ -248,6 +272,7 @@ export function useLiveDeck(options: { mode?: 'stage' | 'presenter' | 'viewer' }
     isHost,
     sendReaction,
     broadcastSlide,
+    resetReactions,
     fetchState,
   }
 }

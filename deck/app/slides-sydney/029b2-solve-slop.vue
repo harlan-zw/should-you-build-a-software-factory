@@ -75,11 +75,10 @@ const pillars: Pillar[] = [
   {
     level: 4,
     title: 'Codify',
-    logos: ['ripide.svg', 'nuxt.svg'],
+    brandIcon: 'i-lucide-terminal',
     owner: 'factory',
     items: [
       { label: 'Deterministic CLIs' },
-      { label: 'AST refactoring', meta: 'ripide' },
       { label: 'Fast local checks' },
     ],
   },
@@ -116,7 +115,7 @@ defineSlide({
   </DeckHeading>
 
   <div class="stage">
-    <ol class="ladder" aria-label="Four escalating anti-slop layers: Skills and Evals (PR skill, code and UI rules, regression evals), Lint and Hooks (enforce skills, custom lint rules, git and branch guards), Types (typed errors, impossible states, strict contracts), and Codify (deterministic CLIs, AST refactoring, fast local checks).">
+    <ol class="ladder" aria-label="Four escalating anti-slop layers: Skills and Evals (PR skill, code and UI rules, regression evals), Lint and Hooks (enforce skills, custom lint rules, git and branch guards), Types (typed errors, impossible states, strict contracts), and Codify (deterministic CLIs, fast local checks).">
       <li
         v-for="(pillar, index) in pillars"
         :key="pillar.title"
@@ -304,6 +303,7 @@ defineSlide({
 .brand-ico {
   width: 30px;
   height: 30px;
+  color: var(--deck-factory);
 }
 
 .pillar-title {

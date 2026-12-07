@@ -66,6 +66,14 @@ function toggleTimer() {
         <span :class="live.connected.value ? 'text-highlighted' : 'text-dimmed'">
           {{ live.connected.value ? '● Live' : '○ Offline' }} · {{ live.state.value.viewers }} phones · {{ totalReactions }} reactions
         </span>
+        <button
+          v-if="totalReactions > 0"
+          class="px-2 py-0.5 rounded-md border border-default hover:border-accented text-toned hover:text-highlighted cursor-pointer"
+          type="button"
+          @click="live.resetReactions()"
+        >
+          reset reacts
+        </button>
         <button class="text-highlighted tabular-nums" type="button" @click="toggleTimer">
           {{ elapsed }} · {{ startedAt ? 'stop' : 'start' }}
         </button>
