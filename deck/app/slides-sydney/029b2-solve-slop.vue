@@ -88,7 +88,7 @@ const pillars: Pillar[] = [
 const colsPerTower = 6
 
 defineSlide({
-  title: 'Have you solved AI slop?',
+  title: 'Are we ready for a software factory?',
   chapter: 'How',
   loop: 'factory',
 })
@@ -96,7 +96,7 @@ defineSlide({
 
 <template>
   <!-- Top-right decision fork aligned with the standard heading -->
-  <div class="fork deck-corner deck-fade" aria-label="Decision: Yes, continue. No, solve code slop first.">
+  <div class="fork deck-corner deck-fade" aria-label="Decision: Yes, continue. No, nail the prerequisites first.">
     <div class="branch yes-branch">
       <span class="tag yes">YES</span>
       <span class="arrow pass" aria-hidden="true">→</span>
@@ -112,7 +112,7 @@ defineSlide({
   </div>
 
   <DeckHeading size="md">
-    Have you solved AI slop?
+    Are we ready for a software factory?
   </DeckHeading>
 
   <div class="stage">

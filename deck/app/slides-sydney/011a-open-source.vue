@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
+import { SOCIAL_LINKS } from '#shared/live'
 
 /**
  * Snapshot verified 5–7 Dec 2026:
@@ -145,8 +146,16 @@ defineSlide({
         Harlan Wilton
       </p>
       <p class="role">
-        Self-funded open-source dev
+        Self-funded open-source dev<br>Nuxt core team
       </p>
+      <ul class="socials" aria-label="Social links">
+        <li v-for="social in SOCIAL_LINKS" :key="social.label">
+          <a :href="social.href" target="_blank" rel="noopener noreferrer" class="social-link">
+            <UIcon v-if="social.icon" :name="social.icon" class="social-ico" aria-hidden="true" />
+            <span>{{ social.detail }}</span>
+          </a>
+        </li>
+      </ul>
     </div>
 
     <div class="proof">
@@ -262,11 +271,39 @@ defineSlide({
 }
 
 .role {
-  margin-top: 6px;
+  margin-top: 8px;
   color: var(--ui-text-toned);
   font-size: 22px;
-  line-height: 1.25;
+  line-height: 1.38;
+}
+
+.socials {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  width: 100%;
+  margin-top: var(--deck-s-5);
+  padding-top: var(--deck-s-4);
+  border-top: 1px solid var(--ui-border);
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 1.2;
+  text-decoration: none;
   white-space: nowrap;
+}
+
+.social-ico {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--ui-text-highlighted);
 }
 
 .proof {

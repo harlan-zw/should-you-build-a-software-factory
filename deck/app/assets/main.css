@@ -153,19 +153,55 @@ body {
   font-size: var(--deck-fs-small);
 }
 
-/* Footer: the current act, where it sits in the talk, and the slide number. */
+/* Footer: the current act, where it sits in the talk, live corner reactions, and slide number. */
 .deck-footer {
   position: absolute;
-  right: var(--deck-pad-x);
-  bottom: 40px;
+  right: 136px;
+  bottom: 34px;
   left: var(--deck-pad-x);
   display: grid;
-  grid-template-columns: 360px minmax(0, 1fr) auto;
+  grid-template-columns: 310px minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 32px;
+  gap: 28px;
   color: var(--ui-text-dimmed);
   font-family: var(--font-mono);
   font-size: 20px;
+}
+
+.deck-footer-num {
+  white-space: nowrap;
+}
+
+/* Scannable bottom-right live QR inset safely inside the margin so edges & pulse glow never clip. */
+.deck-corner-qr {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  z-index: 5;
+  display: block;
+  width: 88px;
+  height: 88px;
+  padding: 4px;
+  overflow: hidden;
+  border: 1px solid var(--ui-border-accented);
+  border-radius: 10px;
+  background: #f4f4f5;
+  box-shadow: var(--elevation-flat);
+  transition: box-shadow 0.25s var(--deck-ease), transform 0.2s var(--deck-ease), border-color 0.25s var(--deck-ease);
+}
+
+.deck-corner-qr[data-pulse] {
+  border-color: var(--deck-factory);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--deck-factory) 45%, transparent),
+    0 0 24px color-mix(in oklab, var(--deck-factory) 48%, transparent);
+  transform: scale(1.04);
+}
+
+.deck-corner-qr img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .deck-footer-act {

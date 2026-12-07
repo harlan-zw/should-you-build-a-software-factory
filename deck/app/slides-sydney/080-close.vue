@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { defineSlide } from '#imports'
+import { SOCIAL_LINKS } from '#shared/live'
 import series from '../../../data/github/title-terrain.json'
 
 /**
  * The close bookends the title: the same skyline from the same data, with the amber cell on its summit.
  * The talk opened on "You are the software factory" and "you must automate yourself"; it closes on that line.
  */
-const githubProfile = 'https://github.com/harlan-zw'
 const pulldRepo = 'https://github.com/harlan-zw/pulld'
 const kitRepo = 'https://github.com/harlan-zw/harlan-agent-kit'
 
@@ -40,21 +40,13 @@ defineSlide({
             Harlan Wilton
           </p>
           <p class="deck-label">
-            Open-source developer · Nuxt core team
+            Self-funded open-source dev · Nuxt core team
           </p>
         </div>
       </div>
       <div class="reach deck-rise" :style="{ '--i': 3 }">
         <div class="identity">
-          <ul class="links">
-            <li>
-              <a :href="githubProfile" target="_blank" rel="noopener noreferrer" class="gh-link">
-                <DeckChip mono>
-                  <UIcon name="i-simple-icons-github" class="gh-icon" aria-hidden="true" />
-                  @harlan-zw
-                </DeckChip>
-              </a>
-            </li>
+          <ul class="links" aria-label="Talk repositories">
             <li>
               <a :href="pulldRepo" target="_blank" rel="noopener noreferrer" class="gh-link">
                 <DeckChip mono>
@@ -69,6 +61,14 @@ defineSlide({
                   <UIcon name="i-simple-icons-github" class="gh-icon" aria-hidden="true" />
                   harlan-zw/harlan-agent-kit
                 </DeckChip>
+              </a>
+            </li>
+          </ul>
+          <ul class="socials" aria-label="Social links">
+            <li v-for="social in SOCIAL_LINKS" :key="social.label">
+              <a :href="social.href" target="_blank" rel="noopener noreferrer" class="social-link">
+                <UIcon v-if="social.icon" :name="social.icon" class="social-ico" aria-hidden="true" />
+                <span>{{ social.detail }}</span>
               </a>
             </li>
           </ul>
@@ -92,8 +92,8 @@ defineSlide({
           <img
             src="/pulld-qr.svg"
             alt="QR code for github.com/harlan-zw/pulld"
-            width="310"
-            height="310"
+            width="350"
+            height="350"
             class="qr-img"
           >
         </a>
@@ -188,6 +188,31 @@ defineSlide({
   color: var(--ui-text-highlighted);
 }
 
+.socials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 12px var(--deck-s-6);
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: 21px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.social-ico {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  color: var(--ui-text-highlighted);
+}
+
 .brands {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -237,8 +262,8 @@ defineSlide({
 
 .qr-img {
   display: block;
-  width: 310px;
-  height: 310px;
+  width: 350px;
+  height: 350px;
 }
 
 .qr-caption {

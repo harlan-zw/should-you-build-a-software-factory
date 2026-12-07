@@ -1,17 +1,23 @@
 <script setup lang="ts">
 import type { DeckGlyphName } from '~/components/DeckGlyph.vue'
+import type { Owner } from '~/utils/owner'
 import { defineSlide } from '#imports'
-import { useDeckClickCount } from '~/composables/useDeckClicks'
 import prompts from '../../../data/prompts/prompt-patterns-2026-12-01.json'
 
-const click = useDeckClickCount()
-/** Click 1 spotlights the "constructive feedback" prompts for the laugh line. */
-const spotlight = new Set([
+/**
+ * Semantic colour buckets (most rows stay quiet white/grey):
+ * - `factory` (violet): pure mechanical PR & CI plumbing.
+ * - `human` (amber): the 4 "constructive feedback" taste/frustration prompts.
+ * - `neutral` (white/grey): everyday steering, skills, checks, and ops prompts.
+ */
+const feedbackPrompts = new Set([
   'call it ugly',
   'sounds like slop',
   'over engineered',
   'why did you do that',
 ])
+const plumbingGroups = new Set(['Shipping PRs', 'Keeping CI green'])
+
 const number = new Intl.NumberFormat('en-AU')
 const byChore = new Map(prompts.chores.rows.map(row => [row.chore, row]))
 const byKept = new Map(prompts.kept.rows.map(row => [row.pattern, row]))
@@ -20,7 +26,6 @@ interface PromptRow {
   chore: string
   phrasing: string
   count: number
-  human?: boolean
 }
 
 const short: Record<string, string> = {
@@ -37,7 +42,6 @@ function fromChore(name: string): PromptRow {
     chore: row.chore,
     phrasing: short[row.chore] ?? row.phrasing,
     count: row.count,
-    human: 'highlight' in row,
   }
 }
 
@@ -48,6 +52,14 @@ function fromKept(pattern: string, chore: string, phrasing?: string): PromptRow 
     phrasing: phrasing ?? row.phrasing,
     count: row.shortCount,
   }
+}
+
+function rowTone(groupTitle: string, chore: string): Owner {
+  if (feedbackPrompts.has(chore))
+    return 'human'
+  if (plumbingGroups.has(groupTitle))
+    return 'factory'
+  return 'neutral'
 }
 
 /**
@@ -114,7 +126,9 @@ const groups: { title: string, glyph: DeckGlyphName, rows: PromptRow[] }[] = [
 ]
 
 const rankedGroups = groups.map((group) => {
-  const rows = [...group.rows].sort((a, b) => b.count - a.count)
+  const rows = [...group.rows]
+    .sort((a, b) => b.count - a.count)
+    .map(row => ({ ...row, owner: rowTone(group.title, row.chore) }))
   return { ...group, rows, total: rows.reduce((sum, row) => sum + row.count, 0) }
 }).sort((a, b) => b.total - a.total)
 
@@ -124,15 +138,26 @@ const max = Math.max(...rankedGroups.flatMap(group => group.rows.map(row => row.
 defineSlide({
   title: 'Babysitting boring work',
   chapter: 'Why',
-  clicks: 1,
 })
 </script>
 
 <template>
-  <DeckHeading size="md">
-    Babysitting boring work
-  </DeckHeading>
-  <ul class="groups" :data-spotlight="click >= 1 || undefined">
+  <div class="title-row">
+    <DeckHeading size="md">
+      Babysitting boring work
+    </DeckHeading>
+    <ul class="legend" aria-label="Prompt categories">
+      <li data-owner="factory">
+        <i class="swatch" aria-hidden="true" />
+        <span>PR &amp; CI plumbing</span>
+      </li>
+      <li data-owner="human">
+        <i class="swatch" aria-hidden="true" />
+        <span>&ldquo;Constructive feedback&rdquo;</span>
+      </li>
+    </ul>
+  </div>
+  <ul class="groups">
     <li v-for="(group, index) in rankedGroups" :key="group.title" class="group deck-rise" :style="{ '--i': index }">
       <h3 class="head">
         <DeckGlyph :name="group.glyph" :size="18" :dot="false" class="head-ico" />
@@ -143,14 +168,13 @@ defineSlide({
           v-for="row in group.rows"
           :key="row.chore"
           class="row"
-          :data-owner="row.human || (click >= 1 && spotlight.has(row.chore)) ? 'human' : 'neutral'"
-          :data-focus="spotlight.has(row.chore) || undefined"
+          :data-owner="row.owner"
         >
           <q class="phrasing">{{ row.phrasing }}</q>
           <b class="deck-fig count">{{ number.format(row.count) }}</b>
           <DeckCellBar
             class="bar"
-            :owner="row.human || (click >= 1 && spotlight.has(row.chore)) ? 'human' : 'neutral'"
+            :owner="row.owner"
             :value="row.count"
             :max="max"
             :cells="16"
@@ -163,11 +187,46 @@ defineSlide({
 </template>
 
 <style scoped>
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--deck-s-5);
+}
+
+.title-row :deep(.deck-head) {
+  margin-bottom: 0;
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--deck-s-5);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ui-text-toned);
+}
+
+.swatch {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--tone);
+}
+
 .groups {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--deck-s-5) var(--deck-s-5);
-  margin-top: var(--deck-s-4);
+  margin-top: var(--deck-s-5);
 }
 
 .group {
@@ -207,7 +266,6 @@ defineSlide({
   column-gap: var(--deck-s-3);
   --cell-h: 9px;
   --cell-gap: 3px;
-  transition: opacity 0.25s var(--deck-ease);
 }
 
 .bar {
@@ -228,17 +286,21 @@ defineSlide({
 }
 
 .count {
-  color: var(--ui-text-highlighted);
+  color: var(--ui-text-toned);
   font-size: var(--deck-fs-small);
   line-height: 1;
+}
+
+.row[data-owner='factory'] .phrasing {
+  color: var(--deck-factory-ink);
+}
+
+.row[data-owner='factory'] .count {
+  color: var(--deck-factory);
 }
 
 .row[data-owner='human'] .phrasing,
 .row[data-owner='human'] .count {
   color: var(--tone);
-}
-
-.groups[data-spotlight] .row:not([data-focus]) {
-  opacity: 0.18;
 }
 </style>

@@ -1,12 +1,25 @@
 <script setup lang="ts">
 import { useIntervalFn } from '@vueuse/core'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { REACTION_MAP } from '#shared/live'
 import { useDeck } from '~/composables/useDeck'
 import { useDeckKeys } from '~/composables/useDeckKeys'
+import { useLiveDeck } from '~/composables/useLiveDeck'
 
 const deck = useDeck('presenter')
+const live = useLiveDeck({ mode: 'presenter' })
 useDeckKeys(deck)
 deck.normalize()
+
+watch(deck.position, (pos) => {
+  void live.broadcastSlide(pos.index, pos.click)
+}, { immediate: true })
+
+const totalReactions = computed(() =>
+  Object.values(live.state.value.reactions).reduce((sum, n) => sum + n, 0),
+)
+const surge = computed(() => live.surge.value)
+const surgeEmoji = computed(() => (surge.value.dominant ? REACTION_MAP[surge.value.dominant]?.emoji : ''))
 
 const startedAt = ref<number | null>(null)
 const now = ref(Date.now())
@@ -43,9 +56,20 @@ function toggleTimer() {
     </div>
     <div class="col-span-2 flex items-center justify-between font-mono text-sm text-muted">
       <span>{{ deck.position.value.index }} / {{ deck.total }} · click {{ deck.position.value.click }} / {{ deck.current.value.clicks }} · {{ deck.current.value.chapter ?? '' }}</span>
-      <button class="text-highlighted tabular-nums" type="button" @click="toggleTimer">
-        {{ elapsed }} · {{ startedAt ? 'stop' : 'start' }}
-      </button>
+      <span class="flex items-center gap-4">
+        <span
+          v-if="surge.level === 'surge' || surge.level === 'overload'"
+          class="px-2 py-0.5 rounded-md border border-accented text-highlighted"
+        >
+          {{ surgeEmoji }} {{ surge.level === 'overload' ? 'OVERLOAD' : 'SURGE' }} ×{{ surge.count }}
+        </span>
+        <span :class="live.connected.value ? 'text-highlighted' : 'text-dimmed'">
+          {{ live.connected.value ? '● Live' : '○ Offline' }} · {{ live.state.value.viewers }} phones · {{ totalReactions }} reactions
+        </span>
+        <button class="text-highlighted tabular-nums" type="button" @click="toggleTimer">
+          {{ elapsed }} · {{ startedAt ? 'stop' : 'start' }}
+        </button>
+      </span>
     </div>
   </div>
 </template>

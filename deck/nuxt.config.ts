@@ -11,7 +11,10 @@ export default defineNuxtConfig({
   imports: { autoImport: false },
   nitro: {
     imports: { autoImport: false },
-    preset: 'cloudflare-module',
+    preset: 'cloudflare-durable',
+    experimental: {
+      websocket: true,
+    },
     compatibilityDate: {
       cloudflare: '2026-12-01',
     },
@@ -30,6 +33,7 @@ export default defineNuxtConfig({
     roomStageKey: '',
     public: {
       feedbackUrl: 'https://ai-engineer.harlanzw.com/',
+      liveUrl: 'https://software-factory.harlanzw.com/live',
       roomUrl: 'https://software-factory.harlanzw.com/room',
     },
   },
