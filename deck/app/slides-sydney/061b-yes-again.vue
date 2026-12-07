@@ -12,7 +12,7 @@ defineSlide({
   title: 'Automate the factory you already are.',
   layout: 'hero',
   chapter: 'What next?',
-  clicks: 1,
+  clicks: 2,
 })
 </script>
 
@@ -24,6 +24,9 @@ defineSlide({
     </p>
     <p class="line" :data-on="click >= 1 || undefined">
       Automate the factory <em data-owner="human">you already are</em>.
+    </p>
+    <p class="coda" :data-on="click >= 2 || undefined">
+      Have an agent do <em data-owner="factory">the boring work</em> you don't want to do.
     </p>
   </div>
 </template>
@@ -79,19 +82,37 @@ defineSlide({
   width: 100%;
 }
 
-.line {
+.line,
+.coda {
   opacity: 0;
   translate: 0 var(--deck-s-3);
   transition: opacity 0.4s ease, translate 0.4s ease;
 }
 
-.line[data-on] {
+.line[data-on],
+.coda[data-on] {
   opacity: 1;
   translate: 0 0;
 }
 
+.coda {
+  margin-top: var(--deck-s-2);
+  color: var(--ui-text-toned);
+  font-family: var(--font-display);
+  font-size: var(--deck-fs-lead);
+  font-weight: 560;
+  letter-spacing: var(--tracking-snug);
+  line-height: 1.2;
+}
+
+.coda em {
+  color: var(--tone);
+  font-style: normal;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .line,
+  .coda,
   .ask span,
   .ask span::after {
     transition: none;

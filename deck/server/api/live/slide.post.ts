@@ -4,7 +4,7 @@ import { forwardToDurableIfNeeded, setLiveSlide } from '../../utils/live-store'
 import { requireStageKey } from '../../utils/room-store'
 
 export default defineEventHandler(async (event) => {
-  const forwarded = forwardToDurableIfNeeded(event)
+  const forwarded = await forwardToDurableIfNeeded(event)
   if (forwarded)
     return forwarded
   requireStageKey(event)

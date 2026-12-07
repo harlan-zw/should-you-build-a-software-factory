@@ -179,6 +179,15 @@ export function useLiveDeck(options: { mode?: 'stage' | 'presenter' | 'viewer' }
   async function broadcastSlide(index: number, click: number) {
     if (!import.meta.client || !isHost.value)
       return
+    if (socket && socket.readyState === WebSocket.OPEN) {
+      socket.send(JSON.stringify({
+        _tag: 'slide',
+        index,
+        click,
+        roomKey: roomKey.value || undefined,
+      }))
+      return
+    }
     try {
       const next = await $fetch<LiveState>('/api/live/slide', {
         method: 'POST',
@@ -235,11 +244,30 @@ export function useLiveDeck(options: { mode?: 'stage' | 'presenter' | 'viewer' }
     }
   }
 
-  // Fallback poll when WebSockets are blocked by conference Wi-Fi.
+  // Fallback poll when WebSockets are blocked by conference Wi-Fi, plus keepalive ping.
   const { resume: startPoll, pause: stopPoll } = useIntervalFn(() => {
     if (!connected.value)
       void fetchState(true)
   }, 2500, { immediate: false })
+
+  const { resume: startHeartbeat, pause: stopHeartbeat } = useIntervalFn(() => {
+    if (socket && socket.readyState === WebSocket.OPEN) {
+      try {
+        socket.send(JSON.stringify({ _tag: 'ping' }))
+      }
+      catch {
+        socket.close()
+      }
+    }
+  }, 20_000, { immediate: false })
+
+  function onVisibilityChange() {
+    if (document.visibilityState !== 'visible')
+      return
+    void fetchState(false)
+    if (!socket || socket.readyState !== WebSocket.OPEN)
+      connectWs()
+  }
 
   onMounted(() => {
     if (typeof route.query.roomKey === 'string' && route.query.roomKey)
@@ -250,11 +278,16 @@ export function useLiveDeck(options: { mode?: 'stage' | 'presenter' | 'viewer' }
     void fetchState(false)
     connectWs()
     startPoll()
+    startHeartbeat()
+    document.addEventListener('visibilitychange', onVisibilityChange)
   })
 
   onBeforeUnmount(() => {
     closed = true
     stopPoll()
+    stopHeartbeat()
+    if (import.meta.client)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
     if (reconnectTimer)
       clearTimeout(reconnectTimer)
     if (pulseTimer)

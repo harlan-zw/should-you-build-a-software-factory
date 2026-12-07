@@ -3,7 +3,7 @@ import { parseLiveReactionBody } from '../../../shared/live'
 import { forwardToDurableIfNeeded, recordLiveReaction } from '../../utils/live-store'
 
 export default defineEventHandler(async (event) => {
-  const forwarded = forwardToDurableIfNeeded(event)
+  const forwarded = await forwardToDurableIfNeeded(event)
   if (forwarded)
     return forwarded
   const parsed = parseLiveReactionBody(await readBody(event))

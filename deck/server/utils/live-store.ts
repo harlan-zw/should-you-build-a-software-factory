@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3'
 import type { LiveReactionBurst, LiveState, LiveWsEvent, ReactionId } from '../../shared/live'
+import { getRequestHeaders, getRequestURL, readRawBody } from 'h3'
 import {
   applyLiveReaction,
   applyLiveSlide,
@@ -21,8 +22,12 @@ interface DurableStorageLike {
   put: (key: string, value: unknown) => Promise<void>
 }
 
+interface CfWebSocketLike {
+  send: (data: string) => void
+}
+
 interface DurableLike {
-  ctx?: { storage?: DurableStorageLike, getWebSockets?: () => unknown[] }
+  ctx?: { storage?: DurableStorageLike, getWebSockets?: () => CfWebSocketLike[] }
   publish?: (topic: string, data: string) => void
 }
 
@@ -51,12 +56,29 @@ function cfContext(event?: H3Event): CloudflareContext | undefined {
 /**
  * If an HTTP request arrives on a stateless Worker isolate while `$DurableObject` is configured,
  * forward it directly into the Durable Object so all reads/writes hit one consistent coordinator.
+ *
+ * Nitro's outer Worker handler consumes `request.arrayBuffer()` before h3 runs, so for non-GET/HEAD
+ * requests we reconstruct a fresh `Request` from h3's buffered raw body before calling `durableFetch`.
  */
-export function forwardToDurableIfNeeded(event: H3Event): Promise<Response> | null {
+export async function forwardToDurableIfNeeded(event: H3Event): Promise<Response | null> {
   const cf = cfContext(event)
-  if (cf?.durableFetch && !cf.durable)
+  if (!cf?.durableFetch || cf.durable)
+    return null
+  const method = event.method || 'GET'
+  if (method === 'GET' || method === 'HEAD')
     return cf.durableFetch()
-  return null
+
+  const url = getRequestURL(event).toString()
+  const headers = new Headers()
+  for (const [key, value] of Object.entries(getRequestHeaders(event))) {
+    if (value !== undefined)
+      headers.set(key, value)
+  }
+  const rawBody = await readRawBody(event, false)
+  const init: RequestInit = { method, headers }
+  if (rawBody && rawBody.length > 0)
+    init.body = new Uint8Array(rawBody)
+  return cf.durableFetch(new Request(url, init))
 }
 
 function getDurable(event?: H3Event): DurableLike | null {
@@ -124,6 +146,20 @@ function snapshot(durable: DurableLike | null, now = Date.now()): LiveState {
 
 function broadcast(durable: DurableLike | null, payload: LiveWsEvent) {
   const encoded = JSON.stringify(payload)
+  // On Cloudflare Durable Objects, `ctx.getWebSockets()` returns ALL live & hibernated sockets
+  // (unlike crossws's ephemeral in-memory peer set which empties across hibernation).
+  const cfSockets = durable?.ctx?.getWebSockets?.()
+  if (Array.isArray(cfSockets)) {
+    for (const ws of cfSockets) {
+      try {
+        ws.send(encoded)
+      }
+      catch {
+        // Socket closing/closed; skip.
+      }
+    }
+    return
+  }
   if (durable?.publish) {
     try {
       durable.publish('live', encoded)

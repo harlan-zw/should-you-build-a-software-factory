@@ -4,7 +4,7 @@ import { useHead } from 'nuxt/app'
 import { computed, ref, watch } from 'vue'
 import { slides } from '#deck/manifest'
 import { slides as slideLoaders } from '#deck/slides'
-import { PROJECT_LINKS, REACTION_MAP, REACTIONS, SOCIAL_LINKS, TALK_LINKS } from '#shared/live'
+import { REACTION_MAP, REACTIONS, SOCIAL_LINKS, TALK_LINKS } from '#shared/live'
 import { useLiveDeck } from '~/composables/useLiveDeck'
 
 /**
@@ -339,27 +339,6 @@ const fullScreenHref = computed(() => {
                 <span>{{ link.detail }}</span>
               </div>
               <UIcon name="i-lucide-arrow-up-right" class="ext-ico" aria-hidden="true" />
-            </a>
-          </li>
-        </ul>
-      </section>
-
-      <!-- Linktree: Projects -->
-      <section class="links-section" aria-label="Open-source projects">
-        <h2>Projects</h2>
-        <ul class="project-grid">
-          <li v-for="proj in PROJECT_LINKS" :key="proj.href">
-            <a
-              :href="proj.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="proj-card"
-            >
-              <img v-if="proj.logo" :src="`/sources/sydney/${proj.logo}`" alt="" width="24" height="24" class="proj-logo">
-              <div class="proj-copy">
-                <strong>{{ proj.label }}</strong>
-                <span>{{ proj.detail }}</span>
-              </div>
             </a>
           </li>
         </ul>
@@ -980,14 +959,12 @@ h2 {
   color: var(--ui-text-dimmed);
 }
 
-.project-grid,
 .social-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
-.proj-card,
 .social-card {
   display: flex;
   align-items: center;
@@ -1000,14 +977,6 @@ h2 {
   text-decoration: none;
 }
 
-.proj-logo {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 5px;
-  object-fit: contain;
-}
-
 .social-ico {
   flex: none;
   width: 20px;
@@ -1015,20 +984,17 @@ h2 {
   color: var(--ui-text-toned);
 }
 
-.proj-copy,
 .social-card > div {
   display: grid;
   min-width: 0;
 }
 
-.proj-copy strong,
 .social-card strong {
   font-size: 14px;
   font-weight: 620;
   line-height: 1.2;
 }
 
-.proj-copy span,
 .social-card span {
   overflow: hidden;
   color: var(--ui-text-muted);

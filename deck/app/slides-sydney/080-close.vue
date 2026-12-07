@@ -10,15 +10,6 @@ import series from '../../../data/github/title-terrain.json'
 const pulldRepo = 'https://github.com/harlan-zw/pulld'
 const kitRepo = 'https://github.com/harlan-zw/harlan-agent-kit'
 
-const brands = [
-  { name: 'Nuxt', logo: 'nuxt.svg' },
-  { name: 'Unhead', logo: 'unhead.svg' },
-  { name: 'Nuxt SEO', logo: 'nuxt-seo.png' },
-  { name: 'gscdump', logo: 'gscdump.svg' },
-  { name: 'skilld', logo: 'skilld.svg' },
-  { name: 'mdream', logo: 'mdream.png' },
-]
-
 defineSlide({
   title: 'Free your main thread.',
   layout: 'hero',
@@ -70,12 +61,6 @@ defineSlide({
                 <UIcon v-if="social.icon" :name="social.icon" class="social-ico" aria-hidden="true" />
                 <span>{{ social.detail }}</span>
               </a>
-            </li>
-          </ul>
-          <ul class="brands" aria-label="Projects and products">
-            <li v-for="brand in brands" :key="brand.name" class="brand">
-              <img :src="`/sources/sydney/${brand.logo}`" width="38" height="38" alt="">
-              <span>{{ brand.name }}</span>
             </li>
           </ul>
         </div>
@@ -149,7 +134,7 @@ defineSlide({
 
 .reach {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: flex-start;
   gap: var(--deck-s-7);
 }
@@ -157,7 +142,7 @@ defineSlide({
 .identity {
   display: grid;
   gap: var(--deck-s-5);
-  width: 620px;
+  width: 580px;
 }
 
 .links {
@@ -191,7 +176,9 @@ defineSlide({
 .socials {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, max-content));
-  gap: 12px var(--deck-s-6);
+  gap: 14px var(--deck-s-6);
+  padding-top: var(--deck-s-4);
+  border-top: 1px solid var(--ui-border);
 }
 
 .social-link {
@@ -200,7 +187,7 @@ defineSlide({
   gap: 10px;
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: 21px;
+  font-size: 22px;
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
@@ -208,34 +195,9 @@ defineSlide({
 
 .social-ico {
   flex: none;
-  width: 21px;
-  height: 21px;
+  width: 22px;
+  height: 22px;
   color: var(--ui-text-highlighted);
-}
-
-.brands {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--deck-s-4) var(--deck-s-5);
-  padding-top: var(--deck-s-4);
-  border-top: 1px solid var(--ui-border);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: var(--deck-s-3);
-  color: var(--ui-text-highlighted);
-  font-size: var(--deck-fs-small);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.brand img {
-  flex: none;
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
 }
 
 .qr-monolith {

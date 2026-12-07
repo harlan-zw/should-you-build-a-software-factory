@@ -240,15 +240,6 @@ export const TALK_LINKS: readonly CompanionLink[] = [
   },
 ]
 
-export const PROJECT_LINKS: readonly CompanionLink[] = [
-  { label: 'Nuxt SEO', detail: 'nuxtseo.com', href: 'https://nuxtseo.com', logo: 'nuxt-seo.png', external: true },
-  { label: 'Unhead', detail: 'unhead.unjs.io', href: 'https://unhead.unjs.io', logo: 'unhead.svg', external: true },
-  { label: 'mdream', detail: 'mdream.dev', href: 'https://mdream.dev', logo: 'mdream.png', external: true },
-  { label: 'gscdump', detail: 'gscdump.com', href: 'https://gscdump.com', logo: 'gscdump.svg', external: true },
-  { label: 'ripide', detail: 'github.com/harlan-zw/ripide', href: 'https://github.com/harlan-zw/ripide', logo: 'ripide.svg', external: true },
-  { label: 'skilld', detail: 'skilld.dev', href: 'https://skilld.dev', logo: 'skilld.svg', external: true },
-]
-
 export const SOCIAL_LINKS: readonly CompanionLink[] = [
   { label: 'GitHub', detail: '@harlan-zw', href: 'https://github.com/harlan-zw', icon: 'i-simple-icons-github', external: true },
   { label: 'X / Twitter', detail: '@harlan_zw', href: 'https://x.com/harlan_zw', icon: 'i-simple-icons-x', external: true },

@@ -3,7 +3,7 @@ import { forwardToDurableIfNeeded, resetLiveReactions } from '../../utils/live-s
 import { requireStageKey } from '../../utils/room-store'
 
 export default defineEventHandler(async (event) => {
-  const forwarded = forwardToDurableIfNeeded(event)
+  const forwarded = await forwardToDurableIfNeeded(event)
   if (forwarded)
     return forwarded
   requireStageKey(event)
