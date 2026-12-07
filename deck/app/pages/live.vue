@@ -61,11 +61,11 @@ watch([liveIndex, liveClick], ([idx, clk]) => {
   }
 }, { immediate: true })
 
-// Preload current + adjacent slide chunks so mobile taps feel instant.
+// Preload current + next two + previous slide chunks so live sync flips feel instant on mobile.
 watch(activeIndex, (idx) => {
   if (!import.meta.client)
     return
-  for (const offset of [0, 1, -1]) {
+  for (const offset of [0, 1, 2, -1]) {
     const entry = slideLoaders[idx - 1 + offset]
     if (entry)
       void entry.component()

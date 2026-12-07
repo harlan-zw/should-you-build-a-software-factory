@@ -3,53 +3,62 @@ import { defineSlide } from '#imports'
 import snapshot from '../../../data/factory/agent-2026-11-30.json'
 
 const number = new Intl.NumberFormat('en-AU')
-const sources = snapshot.mergedBySource
-const max = Math.max(...sources.map(source => source.merged))
 
-/** Additional offloaded maintenance totals across the same 15 Aug – 29 Nov window (agent-2026-11-30.json). */
-const alsoHandled = [
-  { label: 'PR fixes after review', value: snapshot.stats.fixCommits },
-  { label: 'Conflicts resolved', value: snapshot.stats.conflictResolutions },
-  { label: 'Issues triaged', value: snapshot.work.issueTriage.completed },
+/** Scheduled / automated maintenance PRs only (15 Aug – 29 Nov 2026, agent-2026-11-30.json). */
+const automations = [...snapshot.mergedBySource]
+  .filter(source => source.routine)
+  .sort((a, b) => b.merged - a.merged)
+
+const max = Math.max(...automations.map(source => source.merged))
+const totalMerged = automations.reduce((sum, source) => sum + source.merged, 0)
+const scheduledRuns = snapshot.work.routine.runs
+const candidates = snapshot.work.routine.candidates
+const mergeRatePct = Math.round((totalMerged / candidates) * 100)
+
+const funnel = [
+  { label: 'Scheduled runs', value: number.format(scheduledRuns), note: '15 Aug – 30 Nov · 3.5 mo', owner: 'neutral' as const },
+  { label: 'Work spotted', value: number.format(candidates), note: 'Candidates found', owner: 'factory' as const },
+  { label: 'PRs merged', value: number.format(totalMerged), note: `${mergeRatePct}% of candidates merged`, owner: 'factory' as const },
 ]
 
 defineSlide({
-  title: 'Less boring work',
+  title: 'Self-healing projects',
   chapter: 'So what',
 })
 </script>
 
 <template>
   <DeckHeading size="md">
-    Less boring work
+    Self-healing projects
   </DeckHeading>
   <div class="schedule">
-    <figure class="m-0 min-w-0 deck-rise">
+    <figure class="m-0 min-w-0 deck-rise" role="img" :aria-label="`Merged automation PRs by schedule: ${automations.map(a => `${a.label} ${a.merged}`).join(', ')}. Total ${totalMerged} merged PRs.`">
       <ul class="sources">
-        <li v-for="source in sources" :key="source.source" class="source">
-          <strong>{{ source.label }}</strong>
-          <DeckCellBar :value="source.merged" :max="max" :cells="16" :owner="source.routine ? 'factory' : 'neutral'" :label="`${source.label}: ${source.merged} merges`" />
+        <li v-for="source in automations" :key="source.source" class="source">
+          <div class="source-name">
+            <strong>{{ source.label }}</strong>
+            <span>{{ source.detail }}</span>
+          </div>
+          <DeckCellBar :value="source.merged" :max="max" :cells="16" owner="factory" :label="`${source.label}: ${source.merged} merges`" />
           <b class="deck-fig">{{ source.merged }}</b>
         </li>
       </ul>
-      <p class="legend deck-source">
-        <span class="key"><i class="sw deck-tex" data-owner="factory" aria-hidden="true" />Automation PRs</span>
-        <span class="key"><i class="sw neutral" aria-hidden="true" />Issues &amp; main PRs</span>
-      </p>
     </figure>
 
     <dl class="extras">
       <div
-        v-for="(item, index) in alsoHandled"
+        v-for="(item, index) in funnel"
         :key="item.label"
         class="extra deck-rise"
-        :style="{ '--i': index * 0.25 + 0.5 }"
+        :data-owner="item.owner"
+        :style="{ '--i': index * 0.2 + 0.35 }"
       >
         <dt class="deck-eyebrow">
           {{ item.label }}
         </dt>
         <dd class="m-0">
-          <DeckStat size="md" :value="number.format(item.value)" owner="factory" />
+          <DeckStat size="md" :value="item.value" :owner="item.owner" />
+          <span class="extra-note">{{ item.note }}</span>
         </dd>
       </div>
     </dl>
@@ -59,7 +68,7 @@ defineSlide({
 <style scoped>
 .schedule {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(360px, 0.75fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(380px, 0.78fr);
   align-items: center;
   gap: var(--deck-s-8);
   width: 100%;
@@ -67,20 +76,32 @@ defineSlide({
 
 .sources {
   display: grid;
-  gap: var(--deck-s-4);
+  gap: var(--deck-s-5);
 }
 
 .source {
   display: grid;
-  grid-template-columns: 350px minmax(0, 1fr) 96px;
+  grid-template-columns: 380px minmax(0, 1fr) 92px;
   align-items: center;
   gap: var(--deck-s-5);
 }
 
-.source strong {
+.source-name {
+  display: grid;
+  gap: 4px;
+}
+
+.source-name strong {
   color: var(--ui-text-highlighted);
   font-size: var(--deck-fs-body);
-  font-weight: 500;
+  font-weight: 560;
+  line-height: 1.15;
+}
+
+.source-name span {
+  color: var(--ui-text-muted);
+  font-family: var(--font-mono);
+  font-size: 18px;
   line-height: 1.2;
 }
 
@@ -90,35 +111,13 @@ defineSlide({
 }
 
 .source :deep(.cell-bar) {
-  --cell-h: 24px;
+  --cell-h: 26px;
   --cell-gap: 5px;
-}
-
-.legend {
-  display: flex;
-  gap: var(--deck-s-6);
-  margin-top: var(--deck-s-6);
-}
-
-.key {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--deck-s-2);
-}
-
-.sw {
-  display: block;
-  width: 14px;
-  height: 14px;
-}
-
-.sw.neutral {
-  background: var(--ui-text-toned);
 }
 
 .extras {
   display: grid;
-  gap: var(--deck-s-6);
+  gap: var(--deck-s-5);
   margin: 0;
   padding-left: var(--deck-s-7);
   border-left: 1px solid var(--ui-border);
@@ -134,7 +133,23 @@ defineSlide({
   border-top: 1px solid var(--ui-border);
 }
 
-.extra :deep(.deck-fig) {
+.extra dd {
+  display: grid;
+  gap: 8px;
+}
+
+.extra[data-owner='neutral'] :deep(.deck-fig) {
+  color: var(--ui-text-highlighted);
+}
+
+.extra[data-owner='factory'] :deep(.deck-fig) {
   color: var(--deck-factory);
+}
+
+.extra-note {
+  color: var(--ui-text-muted);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  line-height: 1.2;
 }
 </style>

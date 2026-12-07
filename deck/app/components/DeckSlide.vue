@@ -1,33 +1,16 @@
 <script setup lang="ts">
 import type { SlideMeta } from '../../modules/deck/scan'
 import type { useLiveDeck } from '~/composables/useLiveDeck'
-import { computed, defineAsyncComponent, inject, toRef } from 'vue'
-import { slides } from '#deck/slides'
+import type { Act } from '~/utils/slide-cache'
+import { computed, inject, toRef } from 'vue'
 import { provideDeckClicks } from '~/composables/useDeckClicks'
+import { slideActs, slideComponents, totalSlides } from '~/utils/slide-cache'
 
 const props = defineProps<{ meta: SlideMeta, click: number, footer?: boolean }>()
 
-// The talk's length: spare slides after the close are not counted.
-const total = slides.filter(s => s.meta.chapter !== 'Spare').length
-
-const components = new Map(slides.map(s => [s.meta.id, defineAsyncComponent(s.component)]))
-const Slide = computed(() => components.get(props.meta.id))
-
-interface Act { name: string, first: number, last: number }
-
-/** Consecutive slides that share a chapter form one act of the talk. */
-const acts = slides.reduce<Act[]>((list, { meta }) => {
-  // Spare slides sit after the close and are not part of the talk's progress.
-  if (!meta.chapter || meta.chapter === 'Spare')
-    return list
-  const previous = list.at(-1)
-  if (previous?.name === meta.chapter && previous.last === meta.index - 1)
-    previous.last = meta.index
-  else
-    list.push({ name: meta.chapter, first: meta.index, last: meta.index })
-  return list
-}, [])
-
+const total = totalSlides
+const acts = slideActs
+const Slide = computed(() => slideComponents.get(props.meta.id))
 const act = computed(() => acts.find(a => props.meta.index >= a.first && props.meta.index <= a.last))
 
 function progress(a: Act) {
