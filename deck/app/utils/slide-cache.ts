@@ -7,9 +7,26 @@ export interface Act {
   last: number
 }
 
-/** Module-scoped async slide cache so transitions never recreate wrappers or flash blank. */
+/**
+ * Module-scoped async slide cache with automatic retry on transient mobile Wi-Fi blips
+ * so transitions never recreate wrappers or get permanently stuck on a failed chunk fetch.
+ */
 export const slideComponents = new Map(
-  slides.map(s => [s.meta.id, defineAsyncComponent(s.component)]),
+  slides.map(s => [
+    s.meta.id,
+    defineAsyncComponent({
+      loader: s.component,
+      timeout: 12_000,
+      onError(_error, retry, fail, attempts) {
+        if (attempts <= 4) {
+          setTimeout(retry, Math.min(800 * attempts, 3000))
+        }
+        else {
+          fail()
+        }
+      },
+    }),
+  ]),
 )
 
 export const totalSlides = slides.filter(s => s.meta.chapter !== 'Spare').length

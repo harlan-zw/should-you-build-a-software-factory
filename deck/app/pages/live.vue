@@ -219,8 +219,8 @@ const fullScreenHref = computed(() => {
           Sync to live · #{{ liveIndex }}
         </button>
         <span v-else class="live-pill" :data-ws="live.connected.value || undefined">
-          <span class="pulse-dot" aria-hidden="true" />
-          <span>Live · {{ activeIndex }} / {{ total }}</span>
+          <span class="pulse-dot" :data-offline="!live.connected.value || undefined" aria-hidden="true" />
+          <span>{{ live.connected.value ? 'Live' : 'Syncing' }} · {{ activeIndex }} / {{ total }}</span>
           <span v-if="live.state.value.viewers > 1" class="viewers">· {{ live.state.value.viewers }}</span>
         </span>
       </header>
@@ -520,6 +520,11 @@ const fullScreenHref = computed(() => {
   border-radius: 50%;
   background: var(--deck-pass);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--deck-pass) 25%, transparent);
+}
+
+.pulse-dot[data-offline] {
+  background: var(--deck-human);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--deck-human) 28%, transparent);
 }
 
 .sync-btn .pulse-dot {

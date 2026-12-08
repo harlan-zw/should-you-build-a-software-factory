@@ -36,6 +36,7 @@ let heartbeatTimer: ReturnType<typeof setInterval> | null = null
 let pulseTimer: ReturnType<typeof setTimeout> | null = null
 let reconnectDelay = 1000
 let visibilityBound = false
+let lastServerMessageAt = 0
 let lastHostPos: { index: number, click: number, roomKey?: string } | null = null
 
 function ingestBurst(burst: LiveReactionBurst) {
@@ -86,7 +87,7 @@ async function fetchSharedState(emitRecent = true) {
   if (!import.meta.client)
     return
   try {
-    const next = await $fetch<LiveState>(`${activeApiBase}/api/live`)
+    const next = await $fetch<LiveState>(`${activeApiBase}/api/live`, { timeout: 5000 })
     applyState(next, emitRecent)
   }
   catch {
@@ -136,6 +137,7 @@ function ensureSocket() {
       return
     sharedConnected.value = true
     reconnectDelay = 1000
+    lastServerMessageAt = Date.now()
     // If Wi-Fi dropped and just recovered mid-talk, immediately snap phones to current host slide.
     if (lastHostPos) {
       ws.send(JSON.stringify({
@@ -150,6 +152,7 @@ function ensureSocket() {
   ws.addEventListener('message', (event) => {
     if (sharedSocket !== ws)
       return
+    lastServerMessageAt = Date.now()
     try {
       const msg = JSON.parse(String(event.data)) as LiveWsEvent
       if (msg._tag === 'state') {
@@ -180,11 +183,20 @@ function ensureSocket() {
   })
 }
 
-function onVisibilityChange() {
-  if (document.visibilityState !== 'visible' || activeRefCount <= 0)
+function onNetworkOrFocusRecover() {
+  if (activeRefCount <= 0)
     return
+  if (document.visibilityState === 'hidden')
+    return
+  reconnectDelay = 600
   void fetchSharedState(false)
-  ensureSocket()
+  if (sharedSocket && sharedSocket.readyState === WebSocket.OPEN && Date.now() - lastServerMessageAt > 15_000) {
+    // Force recycle potentially half-open mobile socket after sleep/network switch.
+    sharedSocket.close()
+  }
+  else {
+    ensureSocket()
+  }
 }
 
 function acquireConnection(nextApiBase: string) {
@@ -218,19 +230,25 @@ function acquireConnection(nextApiBase: string) {
   }
   if (!heartbeatTimer) {
     heartbeatTimer = setInterval(() => {
-      if (sharedSocket && sharedSocket.readyState === WebSocket.OPEN) {
-        try {
-          sharedSocket.send(JSON.stringify({ _tag: 'ping' }))
-        }
-        catch {
-          sharedSocket.close()
-        }
+      if (!sharedSocket || sharedSocket.readyState !== WebSocket.OPEN)
+        return
+      // Detect silent half-open mobile sockets (e.g. Wi-Fi -> 5G handoff where `close` never fires).
+      if (lastServerMessageAt > 0 && Date.now() - lastServerMessageAt > 26_000) {
+        sharedSocket.close()
+        return
       }
-    }, 20_000)
+      try {
+        sharedSocket.send(JSON.stringify({ _tag: 'ping' }))
+      }
+      catch {
+        sharedSocket.close()
+      }
+    }, 12_000)
   }
   if (!visibilityBound) {
     visibilityBound = true
-    document.addEventListener('visibilitychange', onVisibilityChange)
+    document.addEventListener('visibilitychange', onNetworkOrFocusRecover)
+    window.addEventListener('online', onNetworkOrFocusRecover)
   }
 }
 
@@ -259,7 +277,8 @@ function releaseConnection() {
     }
     if (visibilityBound) {
       visibilityBound = false
-      document.removeEventListener('visibilitychange', onVisibilityChange)
+      document.removeEventListener('visibilitychange', onNetworkOrFocusRecover)
+      window.removeEventListener('online', onNetworkOrFocusRecover)
     }
     sharedSocket?.close()
     sharedSocket = null
@@ -342,6 +361,7 @@ export function useLiveDeck(options: { mode?: 'stage' | 'presenter' | 'viewer' }
         method: 'POST',
         body: { index, click },
         headers: key ? { 'x-room-key': key } : {},
+        timeout: 5000,
       })
       applyState(next, false)
     }
@@ -383,6 +403,7 @@ export function useLiveDeck(options: { mode?: 'stage' | 'presenter' | 'viewer' }
       const res = await $fetch<{ accepted: boolean, burst?: LiveReactionBurst, state: LiveState }>(`${apiBase.value}/api/live/react`, {
         method: 'POST',
         body: { emoji, slide, deviceId: deviceId.value },
+        timeout: 5000,
       })
       if (res.burst)
         seenBurstIds.add(res.burst.id)
