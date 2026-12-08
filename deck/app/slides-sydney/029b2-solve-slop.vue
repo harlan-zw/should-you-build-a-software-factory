@@ -3,7 +3,7 @@ import { defineSlide } from '#imports'
 
 /**
  * Prerequisite decision slide before the factory:
- * "Have you solved AI slop?" → YES (Continue →) vs NO (4 escalating guardrails
+ * "Is slop still being generated?" → NO (Continue →) vs YES (4 escalating guardrails
  * anchored by familiar logos + clear package scope foundation).
  */
 interface ScopedRepo {
@@ -15,7 +15,6 @@ interface PillarItem {
   label: string
   meta?: string
   pr?: boolean
-  fail?: boolean
 }
 
 interface Pillar {
@@ -87,7 +86,7 @@ const pillars: Pillar[] = [
 const colsPerTower = 6
 
 defineSlide({
-  title: 'Are we ready for a software factory?',
+  title: 'Is slop still being generated?',
   chapter: 'How',
   loop: 'factory',
 })
@@ -95,9 +94,9 @@ defineSlide({
 
 <template>
   <!-- Top-right decision fork aligned with the standard heading -->
-  <div class="fork deck-corner deck-fade" aria-label="Decision: Yes, continue. No, nail the prerequisites first.">
+  <div class="fork deck-corner deck-fade" aria-label="Decision: No, continue. Yes, nail the anti-slop guardrails first.">
     <div class="branch yes-branch">
-      <span class="tag yes">YES</span>
+      <span class="tag yes">NO</span>
       <span class="arrow pass" aria-hidden="true">→</span>
       <span class="outcome yes-pill">Continue →</span>
     </div>
@@ -105,13 +104,13 @@ defineSlide({
     <span class="fork-sep" aria-hidden="true" />
 
     <div class="branch no-branch">
-      <span class="tag no">NO</span>
+      <span class="tag no">YES</span>
       <span class="arrow fail" aria-hidden="true">↓</span>
     </div>
   </div>
 
   <DeckHeading size="md">
-    Are we ready for a software factory?
+    Is slop still being generated?
   </DeckHeading>
 
   <div class="stage">
@@ -142,9 +141,8 @@ defineSlide({
           <li
             v-for="item in pillar.items"
             :key="item.label"
-            class="item deck-panel"
+            class="item"
             :data-pr="item.pr || undefined"
-            :data-fail="item.fail || undefined"
           >
             <span class="item-label">{{ item.label }}</span>
             <code v-if="item.meta" class="item-meta">{{ item.meta }}</code>
@@ -283,7 +281,7 @@ defineSlide({
   align-items: center;
   gap: 12px;
   padding-bottom: var(--deck-s-3);
-  border-bottom: 1px solid var(--ui-border);
+  border-bottom: 1px solid var(--ui-border-accented);
 }
 
 .marks {
@@ -318,9 +316,9 @@ defineSlide({
 }
 
 .items {
-  display: grid;
-  align-content: start;
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--deck-s-5) * -1);
 }
 
 .item {
@@ -328,16 +326,15 @@ defineSlide({
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 18px;
-  border-radius: 12px;
-  background: color-mix(in oklab, var(--ui-bg-elevated) 60%, var(--ui-bg));
+  padding: 18px 2px;
+  border-bottom: 1px solid color-mix(in oklab, var(--ui-border) 80%, transparent);
 }
 
 .item-label {
   overflow: hidden;
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: 25px;
+  font-size: 26px;
   font-weight: 560;
   letter-spacing: var(--tracking-snug);
   line-height: 1.2;
@@ -348,23 +345,12 @@ defineSlide({
 .item-meta {
   color: var(--ui-text-muted);
   font-family: var(--font-mono);
-  font-size: 17px;
+  font-size: 18px;
   white-space: nowrap;
 }
 
-.item[data-pr] {
-  border-color: color-mix(in oklab, var(--deck-factory) 55%, var(--ui-border));
-  border-left: 3px solid var(--deck-factory);
-  background: color-mix(in oklab, var(--deck-factory) 9%, var(--ui-bg-elevated));
-}
-
-.item[data-fail] {
-  border-color: color-mix(in oklab, var(--deck-fail) 45%, var(--ui-border));
-  border-left: 3px solid var(--deck-fail);
-}
-
-.item[data-fail] .item-label {
-  color: var(--deck-fail);
+.item[data-pr] .item-meta {
+  color: var(--deck-factory);
 }
 
 .tower {

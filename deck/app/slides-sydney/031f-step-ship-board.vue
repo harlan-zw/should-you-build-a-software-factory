@@ -1,35 +1,7 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
 import { defineSlide } from '#imports'
 
 const boardUrl = 'https://agent.harlanzw.com/'
-const canEmbed = ref(false)
-const loaded = ref(false)
-const interactive = ref(true)
-
-function isSameSiteBoard(loc: Location): boolean {
-  return loc.protocol === 'https:' && (loc.hostname === 'harlanzw.com' || loc.hostname.endsWith('.harlanzw.com'))
-}
-
-function isOriginAllowed(origin: string, ancestors: string[]): boolean {
-  if (ancestors.length === 0)
-    return true
-  return ancestors.some(entry => entry === '*' || entry === origin)
-}
-
-onMounted(async () => {
-  // agent.harlanzw.com issues SameSite=Strict session cookies, so live framing only works on https://*.harlanzw.com.
-  if (!isSameSiteBoard(window.location))
-    return
-  try {
-    const health = await $fetch<{ live: boolean, frameAncestors: string[] }>('/api/board-health')
-    if (health.live && isOriginAllowed(window.location.origin, health.frameAncestors))
-      canEmbed.value = true
-  }
-  catch {
-    // Offline or health endpoint unavailable: keep the crisp fallback screenshot.
-  }
-})
 
 defineSlide({
   title: 'The board',
@@ -47,21 +19,6 @@ defineSlide({
       <a :href="boardUrl" target="_blank" rel="noopener noreferrer" class="url">
         agent.harlanzw.com
       </a>
-      <div class="chrome-right">
-        <span class="status" :data-live="(canEmbed && loaded) || undefined">
-          <span class="dot" aria-hidden="true" />
-          {{ canEmbed && loaded ? 'Live' : 'Snapshot' }}
-        </span>
-        <button
-          v-if="canEmbed && loaded"
-          type="button"
-          class="interact"
-          :data-on="interactive || undefined"
-          @click="interactive = !interactive"
-        >
-          {{ interactive ? 'Lock nav' : 'Interact' }}
-        </button>
-      </div>
     </div>
     <div class="viewport">
       <img
@@ -69,18 +26,8 @@ defineSlide({
         alt="The Harlan Agent board: filters for Review, Repair, Conflict resolution, Baseline, Triage and Issue work, plus Up next, Running and Done pull requests."
         width="1696"
         height="800"
-        class="fallback"
+        class="shot"
       >
-      <iframe
-        v-if="canEmbed"
-        :src="boardUrl"
-        title="Live Harlan Agent board"
-        allow="publickey-credentials-get 'src'"
-        class="live-frame"
-        :data-loaded="loaded || undefined"
-        :data-interactive="interactive || undefined"
-        @load="loaded = true"
-      />
     </div>
   </figure>
 </template>
@@ -117,47 +64,6 @@ defineSlide({
   color: var(--ui-text-highlighted);
 }
 
-.chrome-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ui-text-dimmed);
-  font-size: 14px;
-}
-
-.status[data-live] {
-  color: #34d399;
-}
-
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.interact {
-  padding: 3px 10px;
-  border: 1px solid var(--ui-border-accented);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--ui-text-toned);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.interact[data-on] {
-  border-color: var(--deck-factory);
-  color: var(--ui-text-highlighted);
-}
-
 .viewport {
   position: relative;
   min-height: 0;
@@ -165,30 +71,11 @@ defineSlide({
   background: var(--ui-bg);
 }
 
-.fallback {
+.shot {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top center;
-}
-
-.live-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-
-.live-frame[data-loaded] {
-  opacity: 1;
-}
-
-.live-frame[data-interactive] {
-  pointer-events: auto;
 }
 </style>
