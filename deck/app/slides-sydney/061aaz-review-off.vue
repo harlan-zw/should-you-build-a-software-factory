@@ -3,33 +3,36 @@ import { defineSlide } from '#imports'
 import prs from '../../../data/github/harlan-prs-2026-12.json'
 
 /**
- * Daily median open-to-merge time across three real phases (17 Nov – 7 Dec 2026):
- * - Review on (17–25 Nov): 38 min median (noisy, peaks at 151m)
- * - Review off (26–28 Nov): 14 min median
- * - Back on (29 Nov–7 Dec): 9 min median (10 min excl. onboarding chores) with newer models
+ * Daily median open-to-PR-ready time (all CI + review checks complete) across Review on vs Review off
+ * (17 – 28 Nov 2026, stripping out human merge wait time):
+ * - Review on (17–25 Nov): 39 min median (491 PRs, peaks at 80m)
+ * - Review off (26–28 Nov): 4 min median (176 PRs, flat 3–6m — ~10x faster)
  */
 const dateFmt = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const fmtDay = (iso: string) => dateFmt.format(new Date(iso))
 
 const on = prs.windows.find(w => w.id === 'reviewOn')!
 const off = prs.windows.find(w => w.id === 'reviewOff')!
-const back = prs.windows.find(w => w.id === 'backOn')!
+
+const onReady = on.p50ReadyMinutes ?? on.p50Minutes
+const offReady = off.p50ReadyMinutes ?? off.p50Minutes
 
 const sides = [
-  { window: on, owner: 'neutral', label: 'Review on' },
-  { window: off, owner: 'human', label: 'Review off' },
-  { window: back, owner: 'factory', label: 'Back on' },
+  { value: onReady, owner: 'neutral', label: 'Review on', note: `${on.merged} PRs · ${on.days} days` },
+  { value: offReady, owner: 'human', label: 'Review off', note: `${off.merged} PRs · ${off.days} days` },
 ] as const
 
 const days = prs.days
-/** Visual scale caps cleanly at 90m so the 38m -> 14m -> 9m drop is unmistakable; 151m peak gets an explicit label. */
-const capMin = 90
+  .filter(d => d.phase === 'reviewOn' || d.phase === 'reviewOff')
+  .map(d => ({ ...d, readyMinutes: d.p50ReadyMinutes ?? d.p50Minutes }))
+
+/** True linear scale up to 80m (highest daily median is 80m on 25 Nov — zero clipped bars). */
+const capMin = 80
 const chartH = 420
 const barHeight = (min: number) => Math.max(12, Math.round((Math.min(min, capMin) / capMin) * chartH))
 const refY = (min: number) => Math.round((Math.min(min, capMin) / capMin) * chartH)
 
 const offAt = days.findIndex(d => d.phase === 'reviewOff')
-const backAt = days.findIndex(d => d.phase === 'backOn')
 
 defineSlide({
   title: 'Do we need to review every PR?',
@@ -44,61 +47,58 @@ defineSlide({
 
   <div class="off">
     <div class="stat-col">
-      <DeckStat
+      <div
         v-for="(side, index) in sides"
         :key="side.label"
         class="median deck-rise"
         :data-owner="side.owner"
-        size="lg"
-        :label="side.label"
-        :value="side.window.p50Minutes"
-        unit="min"
-        :owner="side.owner"
-        :style="{ '--i': index * 0.15 }"
-      />
+        :style="{ '--i': index * 0.2 }"
+      >
+        <DeckStat
+          size="lg"
+          :label="side.label"
+          :value="side.value"
+          unit="min"
+          :owner="side.owner"
+        />
+        <span class="stat-note">{{ side.note }}</span>
+      </div>
     </div>
 
     <figure
       class="chart-wrap deck-rise"
       :style="{ '--i': 0.4 }"
       role="img"
-      aria-label="Daily median open-to-merge time from 17 November to 7 December 2026: Review on median 38 minutes (peaks at 151m), Review off median 14 minutes, Review back on median 9 minutes as newer models and tighter gates ship."
+      aria-label="Daily median open-to-PR-ready time (all checks and review complete) from 17 to 28 November 2026: Review on median 39 minutes across 491 PRs, Review off median 4 minutes across 176 PRs."
     >
       <div class="chart-head">
-        <span class="chart-title">Median time to merge (min / day)</span>
+        <span class="chart-title">Median time to PR ready (min / day)</span>
         <span class="chart-range">{{ fmtDay(days[0]!.date) }} – {{ fmtDay(days.at(-1)!.date) }}</span>
       </div>
 
       <div class="plot" :style="{ height: `${chartH}px` }">
-        <!-- Horizontal phase median reference lines -->
-        <span class="ref-line on" :style="{ bottom: `${refY(on.p50Minutes)}px` }">
-          <code>{{ on.p50Minutes }}m</code>
+        <!-- Horizontal phase median reference lines (9 of 12 cols = 75% on, 3 of 12 = 25% off) -->
+        <span class="ref-line on" :style="{ bottom: `${refY(onReady)}px` }">
+          <code>{{ onReady }}m</code>
         </span>
-        <span class="ref-line off-ref" :style="{ bottom: `${refY(off.p50Minutes)}px` }">
-          <code>{{ off.p50Minutes }}m</code>
-        </span>
-        <span class="ref-line back-ref" :style="{ bottom: `${refY(back.p50Minutes)}px` }">
-          <code>{{ back.p50Minutes }}m</code>
+        <span class="ref-line off-ref" :style="{ bottom: `${refY(offReady)}px` }">
+          <code>{{ offReady }}m</code>
         </span>
 
-        <!-- Daily bars grouped across the 3 phases -->
+        <!-- Daily bars across the 2 phases -->
         <div class="bars">
           <div
             v-for="(entry, idx) in days"
             :key="entry.date"
             class="bar-col"
-            :data-split="idx === offAt || idx === backAt || undefined"
+            :data-split="idx === offAt || undefined"
             :data-phase="entry.phase"
           >
             <span v-if="idx === offAt" class="split-tag human-tag">Review off</span>
-            <span v-if="idx === backAt" class="split-tag factory-tag">Back on</span>
-            <span v-if="entry.p50Minutes > capMin" class="peak-val">{{ entry.p50Minutes }}m</span>
             <span
               class="bar deck-grow-y"
-              :class="entry.phase === 'backOn' ? 'deck-tex' : entry.phase"
-              :data-owner="entry.phase === 'backOn' ? 'factory' : undefined"
-              :data-d="entry.phase === 'backOn' ? 3 : undefined"
-              :style="{ 'height': `${barHeight(entry.p50Minutes)}px`, '--i': idx }"
+              :class="entry.phase"
+              :style="{ 'height': `${barHeight(entry.readyMinutes)}px`, '--i': idx }"
             />
           </div>
         </div>
@@ -106,8 +106,7 @@ defineSlide({
 
       <div class="x-axis" aria-hidden="true">
         <span>{{ fmtDay(days[0]!.date) }}</span>
-        <span :style="{ gridColumn: `${offAt + 1} / span 3` }">{{ fmtDay(days[offAt]!.date) }}</span>
-        <span :style="{ gridColumn: `${backAt + 1} / span 3` }">{{ fmtDay(days[backAt]!.date) }}</span>
+        <span :style="{ gridColumn: `${offAt + 1} / span 2` }">{{ fmtDay(days[offAt]!.date) }}</span>
         <span class="x-end">{{ fmtDay(days.at(-1)!.date) }}</span>
       </div>
     </figure>
@@ -125,11 +124,16 @@ defineSlide({
 
 .stat-col {
   display: grid;
-  gap: var(--deck-s-5);
+  gap: var(--deck-s-6);
+}
+
+.median {
+  display: grid;
+  gap: 10px;
 }
 
 .median + .median {
-  padding-top: var(--deck-s-5);
+  padding-top: var(--deck-s-6);
   border-top: 1px solid var(--ui-border);
 }
 
@@ -142,9 +146,11 @@ defineSlide({
   color: var(--deck-human);
 }
 
-.median[data-owner='factory'] :deep(.deck-fig),
-.median[data-owner='factory'] :deep(.deck-eyebrow) {
-  color: var(--deck-factory);
+.stat-note {
+  color: var(--ui-text-muted);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  line-height: 1.2;
 }
 
 .chart-wrap {
@@ -197,11 +203,11 @@ defineSlide({
   background: var(--ui-bg);
   color: var(--ui-text-toned);
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 17px;
 }
 
 .ref-line.on {
-  right: 57%;
+  right: 25%;
   border-top-color: var(--ui-border-accented);
 }
 
@@ -211,31 +217,21 @@ defineSlide({
 }
 
 .ref-line.off-ref {
-  left: 43%;
-  right: 43%;
-  border-top-color: color-mix(in oklab, var(--deck-human) 70%, transparent);
+  left: 75%;
+  border-top-color: color-mix(in oklab, var(--deck-human) 75%, transparent);
 }
 
 .ref-line.off-ref code {
   color: var(--deck-human);
 }
 
-.ref-line.back-ref {
-  left: 57%;
-  border-top-color: color-mix(in oklab, var(--deck-factory) 75%, transparent);
-}
-
-.ref-line.back-ref code {
-  color: var(--deck-factory);
-}
-
 .bars {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(21, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: end;
-  gap: 10px;
+  gap: 16px;
   height: 100%;
 }
 
@@ -252,7 +248,7 @@ defineSlide({
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -6px;
+  left: -9px;
   border-left: 1px dashed var(--ui-border-accented);
   content: '';
 }
@@ -262,7 +258,7 @@ defineSlide({
   top: 0;
   left: 2px;
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -271,15 +267,11 @@ defineSlide({
   color: var(--deck-human);
 }
 
-.factory-tag {
-  color: var(--deck-factory);
-}
-
 .peak-val {
   margin-bottom: 6px;
   color: var(--ui-text-muted);
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 16px;
   text-align: center;
   white-space: nowrap;
 }
@@ -287,7 +279,7 @@ defineSlide({
 .bar {
   display: block;
   width: 100%;
-  border-radius: 3px 3px 0 0;
+  border-radius: 4px 4px 0 0;
 }
 
 .bar.reviewOn {
@@ -300,8 +292,8 @@ defineSlide({
 
 .x-axis {
   display: grid;
-  grid-template-columns: repeat(21, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
   color: var(--ui-text-dimmed);
   font-family: var(--font-mono);
   font-size: 18px;
@@ -309,7 +301,7 @@ defineSlide({
 }
 
 .x-end {
-  grid-column: 18 / -1;
+  grid-column: 12 / -1;
   text-align: right;
 }
 </style>

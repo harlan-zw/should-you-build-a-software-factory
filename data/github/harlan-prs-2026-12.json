@@ -3,22 +3,22 @@
     "from": "2026-11-17",
     "to": "2026-12-07"
   },
-  "scope": "Merged PRs authored by harlan-zw in public repositories, from GitHub search. Bucketed by UTC merge date. Open to merge, wall clock.",
-  "fetchedAt": "2026-12-07T05:30:04Z",
-  "context": "Extends harlan-prs-2026-11.json through 7 December 2026: Review on (17-25 Nov, p50 38m), Review off (26-28 Nov, p50 14m), Review back on with pulld and newer models (29 Nov-7 Dec, p50 9m all / 10m excluding pulld onboarding chores).",
+  "scope": "Merged PRs authored by harlan-zw in public repositories, from GitHub search & GraphQL statusCheckRollup. Bucketed by UTC merge date. Includes both open-to-merge (p50Minutes) and open-to-all-checks-complete / PR ready (p50ReadyMinutes).",
+  "fetchedAt": "2026-12-08T00:18:55Z",
+  "context": "Extends harlan-prs-2026-11.json through 7 December 2026. Open-to-PR-ready (all CI + review checks completed) drops from 39m median (Review on, 17-25 Nov, n=491) to 4m median (Review off, 26-28 Nov, n=176).",
   "days": [
-    { "date": "2026-11-17", "phase": "reviewOn", "merged": 88, "p50Minutes": 39 },
-    { "date": "2026-11-18", "phase": "reviewOn", "merged": 42, "p50Minutes": 32 },
-    { "date": "2026-11-19", "phase": "reviewOn", "merged": 57, "p50Minutes": 79 },
-    { "date": "2026-11-20", "phase": "reviewOn", "merged": 45, "p50Minutes": 24 },
-    { "date": "2026-11-21", "phase": "reviewOn", "merged": 17, "p50Minutes": 151 },
-    { "date": "2026-11-22", "phase": "reviewOn", "merged": 25, "p50Minutes": 63 },
-    { "date": "2026-11-23", "phase": "reviewOn", "merged": 72, "p50Minutes": 29 },
-    { "date": "2026-11-24", "phase": "reviewOn", "merged": 113, "p50Minutes": 24 },
-    { "date": "2026-11-25", "phase": "reviewOn", "merged": 32, "p50Minutes": 78 },
-    { "date": "2026-11-26", "phase": "reviewOff", "merged": 103, "p50Minutes": 15 },
-    { "date": "2026-11-27", "phase": "reviewOff", "merged": 14, "p50Minutes": 14 },
-    { "date": "2026-11-28", "phase": "reviewOff", "merged": 57, "p50Minutes": 12 },
+    { "date": "2026-11-17", "phase": "reviewOn", "merged": 88, "p50Minutes": 39, "p50ReadyMinutes": 42 },
+    { "date": "2026-11-18", "phase": "reviewOn", "merged": 42, "p50Minutes": 32, "p50ReadyMinutes": 6 },
+    { "date": "2026-11-19", "phase": "reviewOn", "merged": 57, "p50Minutes": 79, "p50ReadyMinutes": 60 },
+    { "date": "2026-11-20", "phase": "reviewOn", "merged": 45, "p50Minutes": 24, "p50ReadyMinutes": 11 },
+    { "date": "2026-11-21", "phase": "reviewOn", "merged": 17, "p50Minutes": 151, "p50ReadyMinutes": 51 },
+    { "date": "2026-11-22", "phase": "reviewOn", "merged": 25, "p50Minutes": 63, "p50ReadyMinutes": 25 },
+    { "date": "2026-11-23", "phase": "reviewOn", "merged": 72, "p50Minutes": 29, "p50ReadyMinutes": 21 },
+    { "date": "2026-11-24", "phase": "reviewOn", "merged": 113, "p50Minutes": 24, "p50ReadyMinutes": 52 },
+    { "date": "2026-11-25", "phase": "reviewOn", "merged": 32, "p50Minutes": 78, "p50ReadyMinutes": 80 },
+    { "date": "2026-11-26", "phase": "reviewOff", "merged": 103, "p50Minutes": 15, "p50ReadyMinutes": 6 },
+    { "date": "2026-11-27", "phase": "reviewOff", "merged": 14, "p50Minutes": 14, "p50ReadyMinutes": 3 },
+    { "date": "2026-11-28", "phase": "reviewOff", "merged": 59, "p50Minutes": 12, "p50ReadyMinutes": 3 },
     { "date": "2026-11-29", "phase": "backOn", "merged": 22, "p50Minutes": 8 },
     { "date": "2026-11-30", "phase": "backOn", "merged": 28, "p50Minutes": 16 },
     { "date": "2026-12-01", "phase": "backOn", "merged": 27, "p50Minutes": 11 },
@@ -30,8 +30,8 @@
     { "date": "2026-12-07", "phase": "backOn", "merged": 36, "p50Minutes": 5 }
   ],
   "windows": [
-    { "id": "reviewOn", "label": "Review on", "from": "2026-11-17", "to": "2026-11-25", "days": 9, "merged": 491, "p50Minutes": 38 },
-    { "id": "reviewOff", "label": "Review off", "from": "2026-11-26", "to": "2026-11-28", "days": 3, "merged": 174, "p50Minutes": 14 },
+    { "id": "reviewOn", "label": "Review on", "from": "2026-11-17", "to": "2026-11-25", "days": 9, "merged": 491, "p50Minutes": 38, "p50ReadyMinutes": 39 },
+    { "id": "reviewOff", "label": "Review off", "from": "2026-11-26", "to": "2026-11-28", "days": 3, "merged": 176, "p50Minutes": 14, "p50ReadyMinutes": 4 },
     { "id": "backOn", "label": "Back on · new models", "from": "2026-11-29", "to": "2026-12-07", "days": 9, "merged": 366, "p50Minutes": 9, "p50ExcludingChoresMinutes": 10 }
   ]
 }

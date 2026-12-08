@@ -22,6 +22,7 @@ const loopSteps: { label: string, glyph: DeckGlyphName }[] = [
 const drivers: { name: string, logo?: string, icon?: string }[] = [
   { name: 'Claude', logo: 'claude.svg' },
   { name: 'Codex', logo: 'codex.svg' },
+  { name: 'Gemini / Antigravity', icon: 'i-logos-google-gemini-icon' },
   { name: 'OpenCode', icon: 'i-simple-icons-opencode' },
 ]
 
@@ -62,7 +63,7 @@ defineSlide({
 </script>
 
 <template>
-  <div class="arch deck-rise" aria-label="Architecture: GitHub Actions events and automations (Sentry and user feedback, app health checks, dependencies) mint an OIDC JWT and stream jobs through the Cloudflare Relay over outbound WebSockets to the Home server bwrap worker pool running Claude, Codex, Antigravity, and OpenCode on a stripped snapshot with no .git or tokens. Typed safe outputs return to GitHub Actions to publish.">
+  <div class="arch deck-rise" aria-label="Architecture: GitHub Actions events and automations (Sentry and user feedback, app health checks, dependencies) mint an OIDC JWT and stream jobs through the Cloudflare Relay over outbound WebSockets to the Home server (Ubuntu on Minisforum MS-02 Ultra) bubblewrap worker pool running Claude, Codex, Gemini / Antigravity, and OpenCode. Typed safe outputs return to GitHub Actions to publish.">
     <section class="col left">
       <div class="group">
         <p class="col-label input-label">
@@ -106,8 +107,14 @@ defineSlide({
     <section class="hub deck-panel deck-surface-emphasis deck-rise" data-owner="factory" :style="{ '--i': 0.7 }">
       <header class="hub-head">
         <div class="server-id">
-          <img src="/sources/hogwild-hardware/minisforum-ms02-ultra-cutout.png" alt="Home server" class="hw-img">
-          <strong class="hub-name">Home server</strong>
+          <img src="/sources/hogwild-hardware/minisforum-ms02-ultra-cutout.png" alt="Minisforum MS-02 Ultra home server" class="hw-img">
+          <div class="server-copy">
+            <strong class="hub-name">Home server</strong>
+            <span class="server-meta">
+              <UIcon name="i-logos-ubuntu" class="os-ico" aria-hidden="true" />
+              <span>Ubuntu · Minisforum MS-02 Ultra</span>
+            </span>
+          </div>
         </div>
 
         <ul class="tools" aria-label="Agent drivers">
@@ -118,14 +125,13 @@ defineSlide({
         </ul>
       </header>
 
-      <div class="pool" aria-label="Worker pool running isolated stripped snapshots inside a bwrap container with no .git or tokens">
+      <div class="pool" aria-label="Worker pool running isolated workers inside a bubblewrap container">
         <div class="pool-head">
           <span class="pool-title">Worker pool</span>
-          <span class="pool-sub"><code>stripped snapshot</code></span>
         </div>
 
         <div class="bwrap-box deck-surface-inset">
-          <span class="bwrap-pill">bwrap / no .git · no tokens</span>
+          <span class="bwrap-pill">bubblewrap</span>
           <ul class="slots">
             <li v-for="slot in poolSlots" :key="slot.id" class="slot" :data-active="slot.active || undefined">
               <template v-if="slot.active">
@@ -398,10 +404,15 @@ defineSlide({
   object-fit: contain;
 }
 
+.server-copy {
+  display: grid;
+  gap: 6px;
+}
+
 .hub-name {
   color: var(--ui-text-highlighted);
   font-family: var(--font-display);
-  font-size: 40px;
+  font-size: 38px;
   font-stretch: var(--wdth-heading);
   font-weight: var(--wght-title);
   letter-spacing: var(--tracking-tight);
@@ -409,10 +420,27 @@ defineSlide({
   white-space: nowrap;
 }
 
+.server-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ui-text-toned);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.os-ico {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+
 .tools {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .tool {
@@ -453,16 +481,6 @@ defineSlide({
   font-weight: 650;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-}
-
-.pool-sub {
-  color: var(--ui-text-toned);
-  font-family: var(--font-mono);
-  font-size: 16px;
-}
-
-.pool-sub code {
-  color: var(--deck-factory);
 }
 
 .bwrap-box {

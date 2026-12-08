@@ -1,16 +1,8 @@
 <script setup lang="ts">
-import type { DeckGlyphName } from '~/components/DeckGlyph.vue'
 import { defineSlide } from '#imports'
 import { useDeckClickCount } from '~/composables/useDeckClicks'
 
 const click = useDeckClickCount()
-
-const chips: { label: string, glyph: DeckGlyphName }[] = [
-  { label: 'Laptop or homelab', glyph: 'local-server' },
-  { label: '0 inbound ports', glyph: 'zero-ports' },
-  { label: 'Use your sub', glyph: 'flat-sub' },
-  { label: '4 risk presets', glyph: 'primitives' },
-]
 
 defineSlide({
   title: 'Open-source?',
@@ -31,15 +23,6 @@ defineSlide({
       <UIcon name="i-simple-icons-github" class="gh-ico" aria-hidden="true" />
       <span>harlan-zw/pulld</span>
     </a>
-
-    <ul class="chips" aria-label="pulld open-source highlights">
-      <li v-for="chip in chips" :key="chip.label">
-        <DeckChip owner="factory" mono size="meta" class="cap-chip">
-          <DeckGlyph :name="chip.glyph" owner="factory" :size="18" class="cap-ico" />
-          <span>{{ chip.label }}</span>
-        </DeckChip>
-      </li>
-    </ul>
   </div>
 </template>
 
@@ -78,21 +61,5 @@ defineSlide({
   width: 64px;
   height: 64px;
   color: var(--deck-factory);
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--deck-s-4);
-}
-
-.cap-chip :deep(.swatch) {
-  display: none;
-}
-
-.cap-ico {
-  color: var(--ui-text-toned);
 }
 </style>

@@ -26,7 +26,7 @@ defineSlide({
       Automate the factory <em data-owner="human">you already are</em>.
     </p>
     <p class="coda" :data-on="click >= 2 || undefined">
-      Have an agent do <em data-owner="factory">the boring work</em> you don't want to do.
+      Automate an agent to do <em data-owner="factory">the boring work</em> you don't want to do.
     </p>
   </div>
 </template>
